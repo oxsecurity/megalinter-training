@@ -13,13 +13,15 @@ on:
     - cron: "0 5 * * 1"
   workflow_dispatch:
 
-permissions: read-all
+permissions: {}
 
 jobs:
   seeds:
     name: ${{ matrix.state }} on MegaLinter ${{ matrix.megalinter }}
     if: github.repository == 'oxsecurity/megalinter-training'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 45
     strategy:
       fail-fast: false
