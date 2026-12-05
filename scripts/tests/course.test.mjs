@@ -6,11 +6,13 @@ import { parseClaim } from "../badges/parse-claim.mjs";
 import { updateRecord } from "../badges/award.mjs";
 import { buildManifest } from "../build/universe.mjs";
 import { assertSeeds } from "../build/seeds.mjs";
+import { LAB_WORDS, formatLab, formatPage, paintPills, reflowPrompts } from "../build/lab-blocks.mjs";
 import { learnByDoing, showcase } from "../build/doc-links.mjs";
 import { linkedinUrl } from "../build/site.mjs";
 import { compare } from "../i18n/check-structure.mjs";
 import { asList, isExcluded, isV11OrLater, megalinterActionRef, unjustifiedDisables, unjustifiedSuppressions } from "../lib/megalinter-config.mjs";
-import { ROOT, allLabs, parseArgs, readUniverse } from "../lib/util.mjs";
+import { PILL_PALETTE, pillCss } from "../lib/pills.mjs";
+import { ROOT, allLabs, parseArgs, readUniverse, splitFrontMatter } from "../lib/util.mjs";
 import { breakConfig } from "../training/teammate.mjs";
 import { claimUrl } from "../training/claim.mjs";
 import { checkLab } from "../verify/check-lab-template.mjs";
@@ -201,4 +203,55 @@ test("the documentation blocks list the levels and the labs of a page", () => {
   assert.match(showcase(universe), /\| \*\*3\. Platform setup\*\* \| +13 \|/);
   assert.match(learnByDoing(universe, "install-native"), /Lab 1\.3/);
   assert.equal(learnByDoing(universe, "no-such-page"), null);
+});
+
+test("the site formats every lab of every locale into its blocks", () => {
+  for (const locale of universe.course.locales) {
+    assert.ok(LAB_WORDS[locale], `LAB_WORDS has no ${locale}`);
+    for (const lab of allLabs(universe)) {
+      const file = path.join(ROOT, "labs", locale, lab.file);
+      if (!fs.existsSync(file)) continue;
+      const { body } = splitFrontMatter(fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n"));
+      const html = formatLab(body, locale, { file });
+      for (const block of ["lab-situation", "lab-before", "lab-step", "blk-do", "blk-see", "lab-troubleshoot", "lab-check", "lab-deeper", "step-goal"]) {
+        assert.ok(html.includes(block), `${locale} ${lab.file}: no ${block}`);
+      }
+      assert.ok(html.includes(".ml-code-prompt"), `${locale} ${lab.file}: no prompt card`);
+      assert.equal((html.match(/<div/g) || []).length, (html.match(/<\/div>/g) || []).length, `${locale} ${lab.file}: unbalanced blocks`);
+    }
+  }
+});
+
+test("a lab missing a section of the template fails the site build", () => {
+  const lab = ["# Lab", "", "## Steps", "", "### 1. One", "", "#### Do", "", "1. Go", ""].join("\n");
+  assert.throws(() => formatLab(lab, "en", { file: "x.md" }), /The situation/);
+  assert.throws(() => formatLab(lab, "de"), /LAB_WORDS/);
+});
+
+test("prompts become cards whose prose wraps, commands keep their lines", () => {
+  const source = [
+    "1. Send:",
+    "",
+    '    ```text title="Ask your agent"',
+    "    Fix the problems,",
+    "    then commit. Check with:",
+    "    npx -y github:x check --lab 1.1",
+    "    ```",
+    "",
+  ];
+  const page = formatPage(source.join("\n"), "en").split("\n");
+  assert.equal(page[2], '    ``` { .text .ml-code .ml-code-prompt title="Ask your agent" }');
+  assert.equal(page[3], "    Fix the problems, then commit. Check with:");
+  assert.equal(page[4], "    npx -y github:x check --lab 1.1");
+  const plain = ["```text", "a", "b", "```"].join("\n");
+  assert.equal(reflowPrompts(plain), plain);
+  assert.ok(formatPage(['```bash title="Run in a terminal"', "node -v", "```"].join("\n"), "en").includes(".ml-code-terminal"));
+});
+
+test("a bold (N) is painted as the pill N of the screenshots", () => {
+  assert.equal(paintPills("Click **(2)**"), 'Click <span class="pill-ref pill-ref-2">2</span>');
+  assert.equal(paintPills("Click **Save (3)**"), 'Click **Save** <span class="pill-ref pill-ref-3">3</span>');
+  assert.equal(paintPills("Step (2) of **Lab 1.2**"), "Step (2) of **Lab 1.2**");
+  assert.equal(PILL_PALETTE.length, 10);
+  assert.ok(pillCss().includes(".pill-ref-1 { background-color: #e5322d; }"));
 });

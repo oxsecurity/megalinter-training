@@ -1,0 +1,1355 @@
+/*
+ * Theme of the MegaLinter training site: the OX Security look of megalinter.io (palette, Satoshi font,
+ * white header with links, navy footer, navy dark scheme with lime accents), then one format per element
+ * of a lab, so a learner tells at a glance what to send to the agent, why, and what to expect.
+ * The elements are made by scripts/build/lab-blocks.mjs from the markdown of the labs.
+ */
+
+/* Satoshi, by the Indian Type Foundry, from Fontshare (free for personal and commercial use under the
+   ITF Free Font License), self-hosted like on megalinter.io: nothing is fetched from Google Fonts. */
+@font-face {
+  font-family: Satoshi;
+  src: url("../fonts/Satoshi-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url("../fonts/Satoshi-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url("../fonts/Satoshi-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url("../fonts/Satoshi-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The theme wraps this in its own fallback stack, so it must be a single family name */
+:root {
+  --md-text-font: "Satoshi";
+
+  /* The gradient of the hero of megalinter.io, in both schemes */
+  --ml-gradient: linear-gradient(118deg, #1c37ed 0%, #4e46ef 28%, #9164f0 56%, #e8a2f3 84%, #d1f1f2 100%);
+}
+
+/* OX Security palette (https://www.ox.security), as on megalinter.io:
+   navy #061C37 / #07224A, indigo #3F11F7, lime #C6F43C, off-white #F7F7FF.
+   Scoped per scheme so the slate block is not clobbered by an unscoped :root rule. */
+[data-md-color-scheme="default"] {
+  --md-default-fg-color: #061c37;
+  --md-default-fg-color--light: #4a5a6e;
+  --md-default-fg-color--lighter: #959ea9;
+  --md-default-fg-color--lightest: #e8e8ed;
+  --md-default-bg-color: #fff;
+  --md-default-bg-color--light: #f7f7ff;
+  --md-default-bg-color--lighter: #f7f7ff;
+  --md-default-bg-color--lightest: #fff;
+  --md-primary-fg-color: #061c37;
+  --md-primary-fg-color--light: #07224a;
+  --md-primary-fg-color--dark: #03101f;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #f7f7ff;
+  --md-accent-fg-color: #3f11f7;
+  --md-accent-fg-color--transparent: rgb(63 17 247 / 10%);
+  --md-accent-bg-color: #fff;
+  --md-accent-bg-color--light: #f7f7ff;
+  --md-typeset-a-color: #3f11f7;
+  --md-typeset-mark-color: #e3ff8f;
+  --md-footer-bg-color: #061c37;
+  --md-footer-bg-color--dark: #03101f;
+  --md-typeset-table-color--light: #eaedfe;
+
+  /* The lab elements */
+  --ml-indigo: #3f11f7;
+  --ml-indigo-soft: #eaedfe;
+  --ml-surface: #f7f7ff;
+  --ml-card-border: #dcdcf5;
+  --ml-prompt-bg: #f4f2ff;
+  --ml-prompt-fg: #061c37;
+  --ml-step-line: #dcdcf5;
+  --ml-step-num-bg: #3f11f7;
+  --ml-step-num-fg: #fff;
+  --ml-why: #4a5a6e;
+  --ml-why-bg: #f6f7f9;
+  --ml-see: #12734a;
+  --ml-see-bg: #ecfbf2;
+  --ml-see-border: #9fdcb8;
+  --ml-hood: #4a5a6e;
+  --ml-hood-border: #c5cad3;
+  --ml-trouble: #9a5b00;
+  --ml-trouble-bg: #fff8eb;
+  --ml-trouble-border: #f0c77a;
+  --ml-chip-bg: #eaedfe;
+  --ml-chip-fg: #2a0cb0;
+  --ml-check-bg: #061c37;
+}
+
+/* Navy slate: --md-hue drives every computed dark surface in the theme */
+[data-md-color-scheme="slate"] {
+  --md-hue: 212;
+  --md-default-bg-color: #061c37;
+  --md-default-fg-color--lightest: #1d3a5f;
+  --md-primary-fg-color: #061c37;
+  --md-primary-fg-color--light: #07224a;
+  --md-primary-fg-color--dark: #03101f;
+  --md-primary-bg-color: #f7f7ff;
+  --md-primary-bg-color--light: #fff;
+
+  /* Indigo is unreadable on navy, so dark mode leans on the lime accent */
+  --md-accent-fg-color: #c6f43c;
+  --md-accent-fg-color--transparent: rgb(198 244 60 / 10%);
+  --md-accent-bg-color: #061c37;
+  --md-accent-bg-color--light: #07224a;
+  --md-typeset-a-color: #c6f43c;
+  --md-typeset-mark-color: rgb(198 244 60 / 30%);
+  --md-footer-bg-color: #03101f;
+  --md-footer-bg-color--dark: #020b16;
+  --md-code-bg-color: #07224a;
+  --ml-indigo: #b8a8ff;
+  --ml-indigo-soft: #0b2e5e;
+  --ml-surface: #07224a;
+  --ml-card-border: #1d3a5f;
+  --ml-prompt-bg: #0b2e5e;
+  --ml-prompt-fg: #f7f7ff;
+  --ml-step-line: #1d3a5f;
+  --ml-step-num-bg: #c6f43c;
+  --ml-step-num-fg: #061c37;
+  --ml-why: #b4bfcc;
+  --ml-why-bg: #07224a;
+  --ml-see: #6ee7a8;
+  --ml-see-bg: rgb(110 231 168 / 8%);
+  --ml-see-border: rgb(110 231 168 / 40%);
+  --ml-hood: #b4bfcc;
+  --ml-hood-border: #2b4a72;
+  --ml-trouble: #ffc266;
+  --ml-trouble-bg: rgb(255 194 102 / 7%);
+  --ml-trouble-border: rgb(255 194 102 / 40%);
+  --ml-chip-bg: #0b2e5e;
+  --ml-chip-fg: #e3ddff;
+  --ml-check-bg: #03101f;
+}
+
+/* ------------------------------------------------------------------ header and footer */
+
+/* Links of the header (site-theme/overrides/partials/header.html), where the header has room */
+.ml-header-links {
+  display: none;
+}
+
+@media screen and (width >= 76.25em) {
+  .ml-header-links {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1.1rem;
+    margin: 0 0.8rem 0 auto;
+  }
+
+  /* The links replace the title, unless the window is wide enough for both */
+  .md-header__inner:has(.ml-header-links) .md-header__title {
+    display: none;
+  }
+
+  .ml-header-link {
+    color: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  .ml-header-link:hover {
+    color: var(--md-accent-fg-color);
+    opacity: 1;
+  }
+
+  .ml-header-link--external::after {
+    content: " ↗";
+    font-size: 0.65rem;
+  }
+}
+
+@media screen and (width >= 90em) {
+  .md-header__inner:has(.ml-header-links) {
+    max-width: 76rem;
+  }
+
+  .md-header__inner:has(.ml-header-links) .md-header__title {
+    display: block;
+    flex: 0 0 11rem;
+  }
+}
+
+.md-header {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-header__topic:first-child {
+  font-weight: 700;
+}
+
+/* The footer is navy in both schemes, as on megalinter.io: its text must be light */
+.md-footer {
+  background-color: var(--md-footer-bg-color);
+  color: #f7f7ff;
+}
+
+.md-footer-meta {
+  background-color: var(--md-footer-bg-color--dark);
+  color: #f7f7ff;
+}
+
+.md-footer__direction,
+.md-footer .md-footer__title {
+  color: rgb(247 247 255 / 75%);
+}
+
+.md-footer a,
+html .md-footer-meta.md-typeset a:not(:focus, :hover) {
+  color: #f7f7ff;
+}
+
+html .md-footer-meta.md-typeset a:hover {
+  color: #c6f43c;
+}
+
+.md-copyright,
+.md-copyright__highlight {
+  color: rgb(247 247 255 / 80%);
+}
+
+/* ------------------------------------------------------------------ typography, links, buttons */
+
+.md-typeset h1,
+.md-typeset h2 {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset h3 {
+  font-weight: 700;
+}
+
+.md-typeset a {
+  text-underline-offset: 2px;
+}
+
+.md-typeset .md-button {
+  border-radius: 0.6rem;
+}
+
+.md-typeset .md-button--primary {
+  background: #3f11f7;
+  border-color: #3f11f7;
+  color: #fff;
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  background: #2a0cb0;
+  border-color: #2a0cb0;
+  color: #fff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  background: #c6f43c;
+  border-color: #c6f43c;
+  color: #061c37;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary:hover {
+  background: #d6ff63;
+  border-color: #d6ff63;
+  color: #061c37;
+}
+
+/* Tables: the indigo tint of megalinter.io, rounded */
+.md-typeset__table {
+  min-width: 100%;
+}
+
+.md-typeset table:not([class]) {
+  display: table;
+  border: 1px solid var(--ml-card-border);
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.md-typeset__table th {
+  background-color: var(--ml-indigo-soft);
+}
+
+.md-typeset__table tr:nth-child(2n) {
+  background-color: var(--ml-surface);
+}
+
+[data-md-color-scheme="slate"] .md-typeset__table th {
+  background-color: #0b2e5e;
+}
+
+[data-md-color-scheme="slate"] .md-typeset__table tr:nth-child(2n) {
+  background-color: #07224a;
+}
+
+/* Admonitions: OX indigo for information, rounded like the cards of megalinter.io */
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.6rem;
+}
+
+.md-typeset .admonition.info,
+.md-typeset details.info,
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  border-color: #3f11f7;
+  background-color: var(--ml-prompt-bg);
+}
+
+.md-typeset .info > .admonition-title,
+.md-typeset .note > .admonition-title {
+  background-color: rgb(63 17 247 / 8%);
+}
+
+.md-typeset .info > .admonition-title::before,
+.md-typeset .note > .admonition-title::before {
+  background-color: #3f11f7;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.info,
+[data-md-color-scheme="slate"] .md-typeset .admonition.note {
+  border-color: #b8a8ff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .info > .admonition-title,
+[data-md-color-scheme="slate"] .md-typeset .note > .admonition-title {
+  background-color: rgb(184 168 255 / 12%);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .info > .admonition-title::before,
+[data-md-color-scheme="slate"] .md-typeset .note > .admonition-title::before {
+  background-color: #b8a8ff;
+}
+
+/* ------------------------------------------------------------------ home page */
+
+/* The hero of megalinter.io: the OX gradient, the title, the pitch, the first step */
+.md-typeset .ml-hero {
+  margin: 0 0 1.6rem;
+  padding: 2.4rem 2.4rem 2rem;
+  border-radius: 1.2rem;
+  background: var(--ml-gradient);
+  color: #fff;
+  box-shadow: 0 1rem 2.5rem rgb(63 17 247 / 18%);
+}
+
+.md-typeset .ml-hero .ml-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.8rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 16%);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-typeset .ml-hero h1 {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.md-typeset .ml-hero h1 .headerlink {
+  display: none;
+}
+
+.md-typeset .ml-hero p {
+  color: rgb(255 255 255 / 92%);
+  font-size: 0.95rem;
+}
+
+.md-typeset .ml-hero a:not(.md-button) {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 50%);
+}
+
+.md-typeset .ml-hero .md-button--primary,
+[data-md-color-scheme="slate"] .md-typeset .ml-hero .md-button--primary {
+  background: #c6f43c;
+  border-color: #c6f43c;
+  color: #061c37;
+}
+
+.md-typeset .ml-hero .md-button--primary:hover {
+  background: #d6ff63;
+  border-color: #d6ff63;
+}
+
+.md-typeset .ml-hero-powered a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: rgb(255 255 255 / 92%);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.md-typeset .ml-hero-powered img {
+  position: relative;
+  top: 0.24rem;
+  width: auto;
+  height: 1.2rem;
+}
+
+@media screen and (width <= 44.9375em) {
+  .md-typeset .ml-hero {
+    margin: 0 -0.8rem 1.2rem;
+    padding: 1.6rem 1.2rem;
+    border-radius: 0;
+  }
+
+  .md-typeset .ml-hero h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* The levels, as cards with their badge, one per row */
+.md-typeset .grid.cards.ml-levels {
+  grid-template-columns: 1fr;
+}
+
+.md-typeset .grid.cards.ml-levels > ul > li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.9rem;
+  align-items: center;
+  border-radius: 1rem;
+  padding: 1rem 1.1rem;
+}
+
+.md-typeset .grid.cards.ml-levels > ul > li > p:first-child {
+  grid-row: span 3;
+  margin: 0;
+}
+
+.md-typeset .grid.cards.ml-levels > ul > li > p {
+  margin: 0.15rem 0;
+}
+
+.md-typeset .grid.cards.ml-levels > ul > li:hover {
+  border-color: #9164f0;
+  box-shadow: 0 0.6rem 1.6rem rgb(6 28 55 / 10%);
+}
+
+.md-typeset a.ml-level-title {
+  color: var(--md-default-fg-color);
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.md-typeset a.ml-level-title:hover {
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset img.ml-level-badge {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ the strip under a title */
+
+.md-typeset .lab-meta p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: -0.6rem 0 1.2rem;
+}
+
+.md-typeset .lab-meta-level,
+.md-typeset .lab-meta-time,
+.md-typeset .lab-meta-count,
+.md-typeset .lab-meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--ml-surface);
+  border: 1px solid var(--ml-card-border);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.md-typeset a.lab-meta-level {
+  background: var(--ml-indigo-soft);
+  border-color: transparent;
+  color: var(--ml-chip-fg);
+}
+
+.md-typeset a.lab-meta-level:hover {
+  background: #3f11f7;
+  color: #fff;
+}
+
+.md-typeset .lab-meta-time::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: currentcolor;
+  mask: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>')
+    center / contain no-repeat;
+}
+
+/* The paragraph under the title of a lab says what it is about: a lead */
+.md-typeset .lab-meta + p {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------------ the sections of a lab */
+
+.md-typeset .lab-section {
+  position: relative;
+  margin: 1.6rem 0;
+  padding: 0.2rem 1.2rem 0.6rem;
+  border: 1px solid var(--ml-card-border);
+  border-radius: 0.9rem;
+}
+
+/* The heading of a section reads as an eyebrow, with its icon */
+.md-typeset .lab-section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0.4rem;
+  color: var(--ml-indigo);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-typeset .lab-section > h2::before {
+  content: "";
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  background-color: currentcolor;
+  mask: var(--ml-icon) center / contain no-repeat;
+}
+
+/* The situation: the story card */
+.md-typeset .lab-situation {
+  --ml-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>');
+
+  border: 0;
+  border-left: 4px solid transparent;
+  border-image: var(--ml-gradient) 1;
+  border-radius: 0;
+  background: var(--ml-surface);
+  font-size: 0.86rem;
+}
+
+/* Before you start: the checklist */
+.md-typeset .lab-before {
+  --ml-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>');
+}
+
+.md-typeset .lab-before .task-list-item {
+  margin-bottom: 0.3rem;
+}
+
+.md-typeset .lab-before .task-list-control {
+  cursor: pointer;
+}
+
+.md-typeset .task-list-indicator::before {
+  background-color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--ml-see);
+}
+
+/* Check your work: the dark card that ends every lab */
+.md-typeset .lab-check {
+  --ml-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>');
+
+  border: 0;
+  background: var(--ml-check-bg);
+  color: #e3e7ee;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lab-check {
+  box-shadow: 0 0 0 1px #1d3a5f;
+}
+
+.md-typeset .lab-check > h2 {
+  color: #c6f43c;
+}
+
+.md-typeset .lab-check a {
+  color: #c6f43c;
+}
+
+.md-typeset .lab-check code {
+  background: #0b2e5e;
+  color: #f7f7ff;
+}
+
+/* Go deeper: the links as cards */
+.md-typeset .lab-deeper {
+  --ml-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>');
+
+  border-style: dashed;
+}
+
+.md-typeset .lab-deeper > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.5rem;
+  margin: 0.4rem 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .lab-deeper > ul > li {
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.6rem;
+  background: var(--ml-surface);
+  font-size: 0.74rem;
+}
+
+.md-typeset .lab-deeper > ul > li::marker {
+  content: none;
+}
+
+.md-typeset .lab-deeper a {
+  font-weight: 700;
+}
+
+/* You finished a level: the hero gradient */
+.md-typeset .lab-finished {
+  --ml-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>');
+
+  border: 0;
+  background: var(--ml-gradient);
+  color: #fff;
+}
+
+.md-typeset .lab-finished > h2,
+.md-typeset .lab-finished a {
+  color: #fff;
+}
+
+.md-typeset .lab-finished code {
+  background: rgb(6 28 55 / 35%);
+  color: #fff;
+}
+
+/* If it goes wrong: folded until needed, amber */
+.md-typeset details.lab-troubleshoot {
+  margin: 1.6rem 0;
+  padding: 0 1rem;
+  border: 1px solid var(--ml-trouble-border);
+  border-radius: 0.9rem;
+  background: var(--ml-trouble-bg);
+  box-shadow: none;
+  font-size: 0.78rem;
+}
+
+.md-typeset details.lab-troubleshoot > summary {
+  margin: 0 -1rem;
+  padding: 0.7rem 2.4rem 0.7rem 2.6rem;
+  border-radius: 0.9rem;
+  background: none;
+  color: var(--ml-trouble);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-typeset details.lab-troubleshoot > summary::before {
+  top: 0.7rem;
+  left: 0.9rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  background-color: var(--ml-trouble);
+  mask-image: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.3 4.3M14.8 9.2l4.3-4.3M14.8 14.8l4.3 4.3M9.2 14.8l-4.3 4.3"/></svg>');
+}
+
+.md-typeset details.lab-troubleshoot > summary::after {
+  top: 0.7rem;
+  color: var(--ml-trouble);
+}
+
+.md-typeset details.lab-troubleshoot li strong {
+  color: var(--md-default-fg-color);
+}
+
+/* ------------------------------------------------------------------ the steps */
+
+/* The steps form a timeline: a line on the left, each step's number in a circle on it */
+.md-typeset .lab-step {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.2rem 2.6rem;
+}
+
+.md-typeset .lab-step::before {
+  content: "";
+  position: absolute;
+  top: 2.4rem;
+  bottom: 0;
+  left: 0.95rem;
+  width: 2px;
+  background: var(--ml-step-line);
+}
+
+.md-typeset .lab-step > h3 {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.md-typeset .lab-step .step-num {
+  position: absolute;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-top: -0.25rem;
+  border-radius: 50%;
+  background: var(--ml-step-num-bg);
+  color: var(--ml-step-num-fg);
+  font-size: 0.85rem;
+  font-weight: 900;
+  box-shadow: 0 0 0 4px var(--md-default-bg-color);
+}
+
+.md-typeset .lab-step--done .step-num {
+  background: var(--ml-see);
+  color: var(--md-default-bg-color);
+}
+
+/* Goal: the target of the step */
+.md-typeset .step-goal {
+  margin: 0 0 0.8rem;
+  font-weight: 500;
+}
+
+.md-typeset .step-goal-key {
+  display: inline-flex;
+  margin-right: 0.5rem;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: var(--ml-indigo-soft);
+  color: var(--ml-chip-fg);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-typeset .step-goal-key::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  background-color: currentcolor;
+  mask: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="black"/></svg>')
+    center / contain no-repeat;
+}
+
+/* The blocks of a step: Do, Why, You should now see. Told apart by their label and border before their color */
+.md-typeset .blk {
+  margin: 0.8rem 0;
+  padding: 0.1rem 1rem 0.3rem;
+  border-radius: 0.7rem;
+}
+
+.md-typeset .blk > .blk-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.3rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.md-typeset .blk > .blk-label::before {
+  content: "";
+  width: 0.85rem;
+  height: 0.85rem;
+  background-color: currentcolor;
+  mask: var(--ml-icon) center / contain no-repeat;
+}
+
+/* Do: the actions, the strongest block */
+.md-typeset .blk-do {
+  --ml-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>');
+
+  border: 2px solid var(--ml-indigo);
+  background: var(--md-default-bg-color);
+}
+
+.md-typeset .blk-do > .blk-label {
+  color: var(--ml-indigo);
+}
+
+.md-typeset .blk-do > ol {
+  margin-left: 0;
+  list-style: none;
+  counter-reset: ml-task;
+}
+
+.md-typeset .blk-do > ol > li {
+  position: relative;
+  margin-left: 2rem;
+  counter-increment: ml-task;
+}
+
+.md-typeset .blk-do > ol > li::before {
+  content: counter(ml-task);
+  position: absolute;
+  top: 0.1em;
+  left: -2rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--ml-indigo-soft);
+  color: var(--ml-chip-fg);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+  text-align: center;
+}
+
+/* Bold in Do and You should now see is what the learner sees on a screen: a button, a check, a question
+   the installer asks. A short one is a chip; a long one stays plain bold (lab-blocks.mjs marks it) */
+.md-typeset .blk-do strong:not(.ui-text),
+.md-typeset .blk-see strong:not(.ui-text) {
+  padding: 0.05em 0.4em;
+  border-radius: 0.3em;
+  background: var(--ml-chip-bg);
+  color: var(--ml-chip-fg);
+  font-weight: 700;
+  box-decoration-break: clone;
+}
+
+/* Why: the reasons, muted and smaller */
+.md-typeset .blk-why {
+  --ml-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>');
+
+  border-left: 3px solid var(--md-default-fg-color--lighter);
+  border-radius: 0 0.7rem 0.7rem 0;
+  background: var(--ml-why-bg);
+  color: var(--ml-why);
+  font-size: 0.76rem;
+}
+
+.md-typeset .blk-why > .blk-label {
+  color: var(--ml-why);
+}
+
+/* You should now see: the expected result, green, with its Done tick */
+.md-typeset .blk-see {
+  --ml-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>');
+
+  border: 1px solid var(--ml-see-border);
+  background: var(--ml-see-bg);
+}
+
+.md-typeset .blk-see > .blk-label {
+  color: var(--ml-see);
+}
+
+.md-typeset .lab-step-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0 0 0.5rem;
+  color: var(--ml-see);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.md-typeset .lab-tick {
+  width: 1.05em;
+  height: 1.05em;
+  accent-color: var(--ml-see);
+  cursor: pointer;
+}
+
+.md-nav__link.lab-step-is-done::after {
+  content: " ✓";
+  color: var(--ml-see);
+  font-weight: 700;
+}
+
+/* Under the hood: folded and secondary, what the agent ran */
+.md-typeset details.under-the-hood {
+  margin: 0.8rem 0;
+  border: 1px dashed var(--ml-hood-border);
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.74rem;
+}
+
+.md-typeset details.under-the-hood > summary {
+  padding-left: 2.4rem;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--ml-hood);
+  font-weight: 700;
+}
+
+.md-typeset details.under-the-hood > summary::before {
+  background-color: var(--ml-hood);
+  mask-image: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></svg>');
+}
+
+.md-typeset details.under-the-hood > summary::after {
+  color: var(--ml-hood);
+}
+
+/* ------------------------------------------------------------------ code blocks, by their title */
+
+/* Ask your agent: the key action of the course. A card with the agent's mark, the prompt in the text
+   font (it is a message, not code) and the copy button always visible */
+.md-typeset .ml-code-prompt {
+  position: relative;
+  margin: 0.8rem 0;
+  padding: 2px;
+  border-radius: 0.8rem;
+  background: var(--ml-gradient);
+  box-shadow: 0 0.5rem 1.4rem rgb(63 17 247 / 14%);
+}
+
+.md-typeset .ml-code-prompt > .filename {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 6.5rem 0.45rem 0.9rem;
+  border-radius: 0.7rem 0.7rem 0 0;
+  background: none;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.md-typeset .ml-code-prompt > .filename::before {
+  content: "";
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  background-color: #fff;
+  mask: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="14" r="1.2" fill="black"/><circle cx="15" cy="14" r="1.2" fill="black"/><path d="M2 13v3M22 13v3"/></svg>')
+    center / contain no-repeat;
+}
+
+/* Static, so the copy button is placed in the card (its title bar), not over the prompt */
+.md-typeset .ml-code-prompt > pre {
+  position: static;
+  margin: 0;
+}
+
+.md-typeset .ml-code-prompt > pre > code {
+  padding: 0.9rem 1rem;
+  border-radius: 0 0 0.65rem 0.65rem;
+  background: var(--ml-prompt-bg);
+  color: var(--ml-prompt-fg);
+  font-family: var(--md-text-font-family);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The copy button of a prompt: a labelled button, not a faint icon. It sits in the title bar of the
+   card, so the prompt keeps the full width */
+.md-typeset .ml-code-prompt .md-code__nav {
+  top: 0.4rem;
+  right: 0.5rem;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.md-typeset .ml-code-prompt .md-code__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: auto;
+  height: auto;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 92%);
+  color: #2a0cb0;
+  opacity: 1;
+}
+
+.md-typeset .ml-code-prompt .md-code__button::after {
+  position: static;
+  width: 0.8rem;
+  height: 0.8rem;
+  background-color: currentcolor;
+}
+
+.md-typeset .ml-code-prompt .md-code__button:hover {
+  background: #fff;
+  color: #3f11f7;
+}
+
+.md-typeset .ml-copy-label {
+  font-family: var(--md-text-font-family);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ml-code-prompt .md-code__button {
+  background: #c6f43c;
+  color: #061c37;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ml-code-prompt {
+  box-shadow: 0 0.5rem 1.4rem rgb(0 0 0 / 35%);
+}
+
+/* A terminal (Lab 1.1) and what the agent ran: the dark terminal of megalinter.io, secondary */
+.md-typeset .ml-code-terminal,
+.md-typeset .ml-code-ran {
+  overflow: hidden;
+  border-radius: 0.7rem;
+  background: #111114;
+}
+
+.md-typeset .ml-code-terminal > .filename,
+.md-typeset .ml-code-ran > .filename {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.8rem;
+  background: #1c1c22;
+  color: #9a9aae;
+  font-size: 0.64rem;
+  font-weight: 500;
+}
+
+/* The three lights of a terminal window */
+.md-typeset .ml-code-terminal > .filename::before,
+.md-typeset .ml-code-ran > .filename::before {
+  content: "";
+  width: 2.2rem;
+  height: 0.55rem;
+  background:
+    radial-gradient(circle at 0.275rem 50%, #ff5f57 0.27rem, transparent 0.28rem), radial-gradient(circle at 1.1rem 50%, #febc2e 0.27rem, transparent 0.28rem),
+    radial-gradient(circle at 1.925rem 50%, #28c840 0.27rem, transparent 0.28rem);
+}
+
+.md-typeset .ml-code-terminal > pre > code,
+.md-typeset .ml-code-ran > pre > code {
+  background: #111114;
+  color: #d8d8e4;
+}
+
+.md-typeset .ml-code-terminal > pre > code span,
+.md-typeset .ml-code-ran > pre > code span {
+  color: #d8d8e4;
+}
+
+.md-typeset .ml-code-terminal .md-code__button,
+.md-typeset .ml-code-ran .md-code__button {
+  color: #9a9aae;
+}
+
+/* A configuration file: a file tab */
+.md-typeset .ml-code-file > .filename {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--ml-indigo-soft);
+  color: var(--ml-chip-fg);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.md-typeset .ml-code-file > .filename::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  background-color: currentcolor;
+  mask: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>')
+    center / contain no-repeat;
+}
+
+/* Inside the dark Check your work card, the prompt keeps its card */
+.md-typeset .lab-check .ml-code-prompt {
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ screenshots */
+
+/* The pictures of the labs: framed, so a full-width capture does not swamp the text it illustrates */
+.md-typeset .lab-figure {
+  margin: 0.8rem 0 1.2rem;
+}
+
+.md-typeset .lab-figure img,
+.md-typeset .blk img:not(.off-glb) {
+  border: 1px solid var(--ml-card-border);
+  border-radius: 0.6rem;
+  box-shadow: 0 0.4rem 1.2rem rgb(6 28 55 / 10%);
+}
+
+.md-typeset .lab-figure > a.glightbox {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  cursor: zoom-in;
+}
+
+/* A magnifier in the corner, on hover only, so it never hides part of the picture while reading */
+.md-typeset .lab-figure > a.glightbox::after {
+  content: "";
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background-color: #3f11f7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 60%;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+  pointer-events: none;
+}
+
+.md-typeset .lab-figure > a.glightbox:hover::after,
+.md-typeset .lab-figure > a.glightbox:focus-visible::after {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.md-typeset .lab-figure > figcaption {
+  max-width: none;
+  margin-top: 0.3rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.68rem;
+  font-style: normal;
+  text-align: left;
+}
+
+.md-typeset .lab-figure > figcaption b {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .lab-figure-zoom {
+  color: var(--md-typeset-a-color);
+  cursor: zoom-in;
+  white-space: nowrap;
+}
+
+/* A bold (N) of the text: the pill numbered N of the screenshot, in its color (pills.css) */
+.md-typeset .pill-ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  margin: 0 0.15em;
+  padding: 0 0.3em;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 0.1em;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .pill-ref {
+  box-shadow: 0 0 0 1.5px #f7f7ff;
+}
+
+/* The viewer of lightbox.js */
+.ml-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.4rem 1.2rem 1.2rem;
+  background-color: rgb(3 16 31 / 90%);
+  cursor: zoom-out;
+  overscroll-behavior: contain;
+}
+
+.ml-lightbox[hidden] {
+  display: none;
+}
+
+body.ml-lightbox-open {
+  overflow: hidden;
+}
+
+.ml-lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.ml-lightbox__image {
+  max-width: 100%;
+  max-height: calc(100vh - 6rem);
+  object-fit: contain;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 55%);
+  cursor: default;
+}
+
+.ml-lightbox__caption {
+  max-width: 40rem;
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.ml-lightbox__close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 14%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.ml-lightbox__close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ml-lightbox__close:hover,
+.ml-lightbox__close:focus-visible {
+  background-color: rgb(255 255 255 / 28%);
+}
+
+/* ------------------------------------------------------------------ comments */
+
+.md-typeset #__comments {
+  margin-top: 2.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* ------------------------------------------------------------------ phones */
+
+@media screen and (width <= 44.9375em) {
+  .md-typeset .lab-section {
+    padding: 0.1rem 0.8rem 0.4rem;
+  }
+
+  /* No timeline on a phone: the width goes to the text, the number sits before the title */
+  .md-typeset .lab-step {
+    padding-left: 0;
+  }
+
+  .md-typeset .lab-step::before {
+    display: none;
+  }
+
+  .md-typeset .lab-step .step-num {
+    position: static;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin: 0 0.5rem 0 0;
+    font-size: 0.75rem;
+    vertical-align: 0.1rem;
+  }
+
+  .md-typeset .ml-code-prompt > pre > code {
+    font-size: 0.78rem;
+  }
+
+  /* A prompt inside a numbered task takes back the width of the number */
+  .md-typeset .blk-do > ol > li > .ml-code-prompt {
+    margin-left: -1.7rem;
+  }
+
+  .md-typeset .ml-code-prompt > .filename {
+    padding-right: 5.6rem;
+  }
+
+  .md-typeset .blk {
+    padding: 0.1rem 0.7rem 0.3rem;
+  }
+
+  .md-typeset .blk-do > ol > li {
+    margin-left: 1.7rem;
+  }
+
+  .md-typeset .blk-do > ol > li::before {
+    left: -1.7rem;
+  }
+
+  .md-typeset .md-typeset__table {
+    display: block;
+    overflow-x: auto;
+  }
+}

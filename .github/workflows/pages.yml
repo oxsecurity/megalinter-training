@@ -12,6 +12,8 @@ on:
       - "site-theme/**"
       - "training-universe.json"
       - "scripts/build/site.mjs"
+      - "scripts/build/lab-blocks.mjs"
+      - "scripts/lib/pills.mjs"
       - "scripts/build/universe.mjs"
       - "scripts/badges/badge-svg.mjs"
       - "scripts/i18n/check-translations.mjs"

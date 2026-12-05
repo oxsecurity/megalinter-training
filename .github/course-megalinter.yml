@@ -11,6 +11,9 @@ DISABLE:
 DISABLE_LINTERS:
   # The course has no JSON schema to validate besides package.json
   - JSON_V8R
+# The scripts of the site theme follow the Prettier style of the rest of the course (.prettierrc.json),
+# not the standard style MegaLinter applies to JavaScript by default
+JAVASCRIPT_DEFAULT_STYLE: prettier
 # The Jinja partials of the site theme are templates, not HTML pages
 HTML_HTMLHINT_FILTER_REGEX_EXCLUDE: (^site-theme/)
 # The online audits of zizmor need a token able to read other repositories

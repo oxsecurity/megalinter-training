@@ -9,6 +9,8 @@ import path from "node:path";
 import YAML from "yaml";
 import { badgeSvg } from "../badges/badge-svg.mjs";
 import { translationStatus } from "../i18n/check-translations.mjs";
+import { pillCss } from "../lib/pills.mjs";
+import { formatLab, formatPage } from "./lab-blocks.mjs";
 import { ROOT, isMain, listFiles, parseArgs, readUniverse, splitFrontMatter, toPosix } from "../lib/util.mjs";
 
 const WORK = path.join(ROOT, ".site-src");
@@ -38,9 +40,13 @@ function levelPage(universe, level, locale, t, docs) {
     "",
     `# ${t.level} ${level.level} - ${t.levels[level.level]}`,
     "",
-    `${t.duration}: ${t.durations[level.level]} · ${t.badge}: **${level.badge}**`,
+    `<div class="lab-meta" markdown>`,
     "",
-    `![${level.badge}](../assets/badges/level-${level.level}.svg){ width="120" }`,
+    `<span class="lab-meta-time">${t.duration}: ${t.durations[level.level]}</span> <span class="lab-meta-count">${level.labs.length} ${t.labs.toLowerCase()}</span> <span class="lab-meta-badge">${t.badge}: ${level.badge}</span>`,
+    "",
+    "</div>",
+    "",
+    `![${level.badge}](../assets/badges/level-${level.level}.svg){ .off-glb .ml-level-badge width="120" }`,
     "",
     `| ${t.lab} | ${t.time} |`,
     "|:--|:--|",
@@ -49,15 +55,83 @@ function levelPage(universe, level, locale, t, docs) {
   ].join("\n");
 }
 
+// The levels of the home page: one card each, with the badge it earns
 function levelsTable(universe, t) {
   return [
-    `| ${t.level} | ${t.labs} | ${t.duration} | ${t.badge} |`,
-    "|:--|:--|:--|:--|",
-    ...universe.levels.map(
-      (level) =>
-        `| [${level.level} - ${t.levels[level.level]}](${level.slug}/index.md) | ${level.labs.length} | ${t.durations[level.level]} | ${level.badge} |`,
-    ),
+    `<div class="grid cards ml-levels" markdown>`,
+    "",
+    ...universe.levels.flatMap((level) => [
+      `-   ![${level.badge}](assets/badges/level-${level.level}.svg){ .off-glb .ml-level-badge width="72" }`,
+      "",
+      `    [${t.level} ${level.level} - ${t.levels[level.level]}](${level.slug}/index.md){ .ml-level-title }`,
+      "",
+      `    <span class="lab-meta-count">${level.labs.length} ${t.labs.toLowerCase()}</span> <span class="lab-meta-time">${t.durations[level.level]}</span>`,
+      "",
+      `    ${t.badge}: **${level.badge}**`,
+      "",
+    ]),
+    "</div>",
   ].join("\n");
+}
+
+// The home page opens on the OX Security hero of megalinter.io: the title, the pitch and the first step
+function formatHome(body, t) {
+  const lines = body.split("\n");
+  const h1 = lines.findIndex((line) => line.startsWith("# "));
+  let end = h1 + 1;
+  while (end < lines.length && lines[end].trim() === "") end++;
+  while (end < lines.length && lines[end].trim() !== "") end++;
+  const button = lines.find((line) => /\{ \.md-button \.md-button--primary \}\s*$/.test(line));
+  const hero = [
+    `<div class="ml-hero" markdown>`,
+    "",
+    `<p class="ml-eyebrow">${t.hero_eyebrow}</p>`,
+    "",
+    lines[h1],
+    "",
+    ...lines.slice(h1 + 1, end).filter((line) => line.trim() !== ""),
+    "",
+    ...(button ? [button, ""] : []),
+    `<p class="ml-hero-powered"><a href="https://www.ox.security/?ref=megalinter-training" target="_blank" rel="noopener">${t.hero_by} <img src="theme/images/ox-security-logo-white.png" alt="OX Security" class="off-glb"></a></p>`,
+    "",
+    "</div>",
+  ];
+  return [...lines.slice(0, h1), ...hero, ...lines.slice(end)].join("\n");
+}
+
+// The strip under the title of a lab: its level, its time, where it stands in the level
+function labMeta(universe, data, t) {
+  const level = universe.levels.find((l) => l.level === data.level);
+  const lab = level.labs.find((l) => l.lab === data.lab);
+  return [
+    `<div class="lab-meta" markdown>`,
+    "",
+    `[${t.level} ${level.level} · ${t.levels[level.level]}](index.md){ .lab-meta-level } <span class="lab-meta-time">${lab.time} ${t.minutes}</span> <span class="lab-meta-count">${t.lab} ${level.level}.${lab.lab} · ${lab.lab}/${level.labs.length}</span>`,
+    "",
+    "</div>",
+  ].join("\n");
+}
+
+// Pictures live in labs/_assets/, next to the locales, and are copied into each locale build as _assets/:
+// a page one folder less deep in the build than in labs/ gets its relative path adjusted
+function rewriteAssets(text, relative) {
+  const depth = relative.split("/").length - 1;
+  const prefix = depth === 0 ? "" : "../".repeat(depth);
+  return text.replace(/\((?:\.\.\/)+_assets\//g, `(${prefix}_assets/`);
+}
+
+function formatSource(universe, locale, t, relative, text) {
+  const end = text.startsWith("---\n") ? text.indexOf("\n---\n", 4) + 5 : 0;
+  const head = text.slice(0, end);
+  const { data } = splitFrontMatter(text);
+  let body = rewriteAssets(text.slice(end), relative);
+  if (data.lab && data.level) {
+    body = formatLab(body, locale, { meta: labMeta(universe, data, t), file: `labs/${locale}/${relative}` });
+  } else {
+    body = formatPage(body, locale);
+    if (relative === "index.md") body = formatHome(body, t);
+  }
+  return head + body;
 }
 
 function holdersTable(universe, records, t) {
@@ -133,7 +207,7 @@ export function prepareLocale(universe, siteConfig, locale, records, stale) {
       text = `${text.slice(0, h1)}\n${staleNotice(t, relative, siteConfig.site_url)}${text.slice(h1)}`;
     }
     text = text.replace("<!-- levels-table -->", levelsTable(universe, t)).replace("<!-- badge-holders -->", holdersTable(universe, records, t));
-    fs.writeFileSync(target, text);
+    fs.writeFileSync(target, formatSource(universe, locale, t, relative, text));
   }
   for (const level of universe.levels) {
     fs.writeFileSync(path.join(docs, level.slug, "index.md"), levelPage(universe, level, locale, t, docs));
@@ -159,6 +233,13 @@ export function prepareLocale(universe, siteConfig, locale, records, stale) {
     extra: {
       ...base.extra,
       comments_title: t.comments,
+      // The links of the header, as on megalinter.io (site-theme/overrides/partials/header.html)
+      header_links: [
+        ...universe.levels.map((level) => ({ name: `${t.level} ${level.level}`, link: `${level.slug}/` })),
+        { name: pageTitle(path.join(source, "badges.md")), link: "badges/" },
+        { name: pageTitle(path.join(source, "help.md")), link: "help/" },
+        { name: "MegaLinter", link: "https://megalinter.io/beta/", external: true },
+      ],
       alternate: universe.course.locales.map((l) => ({ name: siteConfig.i18n[l].language_name, link: localeUrl(l), lang: l })),
     },
     nav: [
@@ -170,7 +251,13 @@ export function prepareLocale(universe, siteConfig, locale, records, stale) {
       "help.md",
     ],
   };
-  fs.cpSync(path.join(ROOT, "site-theme"), path.join(root, "overrides"), { recursive: true });
+  // The templates of the theme, then its stylesheets, scripts, fonts and pictures, served under theme/
+  fs.cpSync(path.join(ROOT, "site-theme", "overrides"), path.join(root, "overrides"), { recursive: true });
+  fs.cpSync(path.join(ROOT, "site-theme", "assets"), path.join(docs, "theme"), { recursive: true });
+  fs.writeFileSync(path.join(docs, "theme", "stylesheets", "pills.css"), pillCss());
+  // The screenshots of the labs, shared by every locale
+  const assets = path.join(ROOT, "labs", "_assets");
+  if (fs.existsSync(assets)) fs.cpSync(assets, path.join(docs, "_assets"), { recursive: true });
   fs.writeFileSync(path.join(root, "mkdocs.yml"), YAML.stringify(config));
   return root;
 }

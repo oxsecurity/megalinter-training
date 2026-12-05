@@ -5,9 +5,16 @@ site_url: https://oxsecurity.github.io/megalinter-training/
 repo_url: https://github.com/oxsecurity/megalinter-training
 edit_uri: edit/main/labs/
 copyright: Free course by <a href="https://www.ox.security/?ref=megalinter-training" target="_blank">OX Security</a>. Patchwork and its team are fictional.
+# The look of megalinter.io (OX Security): logo, palette, Satoshi font, header links. The colors and the
+# format of each element of a lab live in site-theme/assets/stylesheets/extra.css, the theme files are
+# copied by scripts/build/site.mjs: site-theme/overrides/ is the theme's custom_dir, site-theme/assets/
+# is served under theme/ of each locale.
 theme:
   name: material
+  # Satoshi is self-hosted (site-theme/assets/fonts): nothing is fetched from Google Fonts
   font: false
+  logo: theme/images/mega-linter-square.png
+  favicon: theme/images/mega-linter-square.png
   features:
     - content.code.copy
     - content.tabs.link
@@ -16,23 +23,24 @@ theme:
     - navigation.sections
     - navigation.top
     - search.highlight
+    - toc.follow
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: teal
-      accent: indigo
+      primary: white
       toggle:
         icon: material/weather-night
         name: Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: teal
-      accent: indigo
+      primary: black
       toggle:
         icon: material/weather-sunny
         name: Light mode
 plugins:
   - search
+  # Wraps every picture in a link the lightbox opens over the page (site-theme/assets/javascripts/lightbox.js)
+  - glightbox
 markdown_extensions:
   - admonition
   - attr_list
@@ -46,6 +54,17 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
+  # "Before you start" becomes a checklist the learner ticks (scripts/build/lab-blocks.mjs)
+  - pymdownx.tasklist:
+      custom_checkbox: true
+extra_css:
+  - theme/stylesheets/extra.css
+  - theme/stylesheets/pills.css
+extra_javascript:
+  # Lab pages: step numbers, ticks saved in the browser, figure captions, the label of the copy button
+  - theme/javascripts/lab-page.js
+  # The screenshots open full size over the page
+  - theme/javascripts/lightbox.js
 extra:
   # Comments of the lab pages: GitHub Discussions of the course repository, through giscus.
   # The ids come from https://giscus.app once Discussions are on.
@@ -59,6 +78,8 @@ extra:
 i18n:
   en:
     language_name: English
+    hero_eyebrow: Hands-on course · MegaLinter v11
+    hero_by: A free course by
     level: Level
     labs: Labs
     lab: Lab
@@ -85,6 +106,8 @@ i18n:
       3: about 8 h 30
   fr:
     language_name: Français
+    hero_eyebrow: Formation pratique · MegaLinter v11
+    hero_by: Une formation gratuite de
     level: Niveau
     labs: Labs
     lab: Lab
@@ -111,6 +134,8 @@ i18n:
       3: environ 8 h 30
   es:
     language_name: Español
+    hero_eyebrow: Curso práctico · MegaLinter v11
+    hero_by: Un curso gratuito de
     level: Nivel
     labs: Labs
     lab: Lab
