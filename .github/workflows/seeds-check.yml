@@ -39,6 +39,8 @@ jobs:
         env:
           STATE: ${{ matrix.state }}
         run: node scripts/build/seeds.mjs write --state "$STATE" --out "$RUNNER_TEMP/state"
+      # FLAVOR_SUGGESTIONS=false: with JSON_REPORTER, the beta image crashes while suggesting a flavor and
+      # writes no report (oxsecurity/megalinter#9757). Remove it once a beta image holds that fix
       - name: Run MegaLinter
         env:
           IMAGE: ghcr.io/oxsecurity/megalinter:${{ matrix.megalinter }}
@@ -46,7 +48,7 @@ jobs:
           docker run --rm \
             -e JSON_REPORTER=true -e SARIF_REPORTER=true -e VALIDATE_ALL_CODEBASE=true \
             -e GITHUB_COMMENT_REPORTER=false -e GITHUB_STATUS_REPORTER=false -e APPLY_FIXES=none \
-            -e SHOW_ELAPSED_TIME=true -e MEGALINTER_VOLUME_ROOT="$RUNNER_TEMP/state" \
+            -e SHOW_ELAPSED_TIME=true -e MEGALINTER_VOLUME_ROOT="$RUNNER_TEMP/state"             -e FLAVOR_SUGGESTIONS=false \
             -v "$RUNNER_TEMP/state:/tmp/lint:rw" "$IMAGE" || true
       - name: Check the seeds
         env:
