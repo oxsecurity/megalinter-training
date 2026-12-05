@@ -16,4 +16,7 @@ HTML_HTMLHINT_FILTER_REGEX_EXCLUDE: (^site-theme/)
 # The online audits of zizmor need a token able to read other repositories
 ACTION_ZIZMOR_ARGUMENTS:
   - --offline
+# osv-scanner matches a bare directory name at the scan root only: the practice code is nested
+REPOSITORY_OSV_SCANNER_ARGUMENTS:
+  - --experimental-exclude=g:**/start-states/**
 SHOW_ELAPSED_TIME: true

@@ -26,6 +26,6 @@
     "check": "node scripts/build/universe.mjs --check && node scripts/verify/check-lab-template.mjs && node scripts/verify/check-links.mjs && node scripts/i18n/check-structure.mjs && node scripts/i18n/check-translations.mjs"
   },
   "dependencies": {
-    "yaml": "2.8.1"
+    "yaml": "^2.9.1"
   }
 }
