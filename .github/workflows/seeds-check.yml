@@ -56,6 +56,14 @@ jobs:
         env:
           STATE: ${{ matrix.state }}
         run: node scripts/build/seeds.mjs assert --state "$STATE" --report "$RUNNER_TEMP/state/megalinter-reports/mega-linter-report.json"
+      # The reports explain a seed that stopped firing: what the linter found instead, or why it did not run
+      - name: Keep the MegaLinter reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: megalinter-reports-${{ matrix.state }}-${{ matrix.megalinter }}
+          path: ${{ runner.temp }}/state/megalinter-reports/
+          retention-days: 14
 
   report:
     name: Report a drift
