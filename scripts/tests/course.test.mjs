@@ -141,7 +141,8 @@ test("the claim link opens the form with the fork prefilled", () => {
 
 test("the lab template check finds a missing part", () => {
   const lab = allLabs(universe)[3];
-  const text = fs.readFileSync(path.join(ROOT, "labs", "en", lab.file), "utf8");
+  // A Windows checkout (core.autocrlf) has CRLF line ends: the replacements below match LF
+  const text = fs.readFileSync(path.join(ROOT, "labs", "en", lab.file), "utf8").replace(/\r\n/g, "\n");
   assert.deepEqual(checkLab(lab, text, universe.course.cli), []);
   assert.ok(checkLab(lab, text.replace("#### You should now see", "#### Result"), universe.course.cli).length > 0);
   assert.ok(
