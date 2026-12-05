@@ -1,0 +1,3 @@
+# SQLFluff settings of the reports, which run on the PostgreSQL replica
+[sqlfluff]
+dialect = postgres

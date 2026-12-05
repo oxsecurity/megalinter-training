@@ -9,12 +9,12 @@ depends_on:
   variables: [FILTER_REGEX_EXCLUDE, ADDITIONAL_EXCLUDED_DIRECTORIES, EXCLUDED_DIRECTORIES, FORWARD_EXCLUDED_DIRECTORIES]
   runner_options: [--native]
   skills: [megalinter-setup]
-  linters: [JAVASCRIPT_ES, JAVASCRIPT_PRETTIER]
+  linters: [JAVASCRIPT_ES, JAVASCRIPT_STANDARD]
   reporters: []
   ci: []
   docs: [config-filtering]
   hooks: []
-source_rev: 25dda5801e87
+source_rev: 2bbcfe821801
 ---
 
 # Laboratorio 2.3 - Excluya lo que no es suyo

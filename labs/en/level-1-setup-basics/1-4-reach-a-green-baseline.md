@@ -9,7 +9,7 @@ depends_on:
   variables: [DISABLE_LINTERS, DISABLE, PYTHON_BANDIT_ARGUMENTS]
   runner_options: [--native]
   skills: [megalinter-check, megalinter-fix]
-  linters: [PYTHON_RUFF, PYTHON_FLAKE8, PYTHON_PYLINT, PYTHON_BLACK, PYTHON_BANDIT, PYTHON_MYPY, TYPESCRIPT_ES, TYPESCRIPT_PRETTIER, COPYPASTE_JSCPD, BASH_SHELLCHECK, BASH_SHFMT, DOCKERFILE_HADOLINT, REPOSITORY_CHECKOV, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL, SPELL_LYCHEE, JSON_JSONLINT, YAML_YAMLLINT, SQL_SQLFLUFF]
+  linters: [PYTHON_RUFF, PYTHON_FLAKE8, PYTHON_BLACK, PYTHON_BANDIT, PYTHON_MYPY, TYPESCRIPT_ES, COPYPASTE_JSCPD, BASH_SHELLCHECK, BASH_SHFMT, DOCKERFILE_HADOLINT, REPOSITORY_CHECKOV, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL, SPELL_LYCHEE, JSON_JSONLINT, YAML_YAMLLINT, SQL_SQLFLUFF]
   reporters: [GitHubComment, Console]
   ci: [gitHubActions]
   docs: [config-linters, config-variables]
@@ -55,7 +55,7 @@ agent reason about the findings before touching anything.
 
 #### You should now see
 
-A grouped summary: Python (ruff, bandit, mypy...), TypeScript (eslint, prettier), shell, Dockerfile,
+A grouped summary: Python (ruff, bandit, mypy...), TypeScript (eslint), shell, Dockerfile,
 Markdown, spelling, JSON, YAML, SQL. Most findings are real. A few are not, such as `assert` in tests.
 
 ### 2. Fix what is real
@@ -109,7 +109,7 @@ Goal: false positives handled in the configuration, each with a reason.
     ```text title="Ask your agent"
     For the findings that are false positives for this project, configure the linter
     instead of changing the code: bandit should accept assert in the tests folder, and
-    decide with me about the hadolint and checkov findings you consider noise. Every
+    decide with me about the hadolint findings you consider noise. Every
     setting or inline suppression you add must have a comment saying why.
     ```
 

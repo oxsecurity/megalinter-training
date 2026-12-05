@@ -82,10 +82,10 @@ made the feedback fast: on commit and in CI.
 
 ## If it goes wrong
 
-- **golangci-lint fails with "no go files" or a module error**: the notifier is a module of its own, in
-  `notifier/`. Ask your agent how MegaLinter finds Go modules and whether a setting is needed
-- **An errcheck finding looks pointless**: decide whether the error can really be ignored, then handle
-  it explicitly in the code, which is the Go way
+- **revive asks for a comment on an exported name**: write one that starts with the name, as Go
+  documentation does. Make the name unexported only if no other package uses it
+- **A finding about an unchecked error looks pointless**: decide whether the error can really be
+  ignored, then handle it explicitly in the code, which is the Go way
 
 ## Check your work
 

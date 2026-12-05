@@ -168,6 +168,35 @@ test("a seed fires only on its file and rule", () => {
   assert.equal(results.find((r) => r.seed.id === "p1-flake8-unused-import").ok, false);
 });
 
+test("a seed matches a rule id without its prefix, and findings that name its file", () => {
+  const report = {
+    linters: [
+      {
+        name: "BASH_SHELLCHECK",
+        is_active: true,
+        findings: [
+          { rule: "2086", file: "scripts/deploy.sh", line: 5, message: "Double quote to prevent globbing and word splitting." },
+          { rule: "2164", file: "scripts/other.sh", line: 4, message: "Use 'cd ... || exit'" },
+        ],
+      },
+      {
+        name: "COPYPASTE_JSCPD",
+        is_active: true,
+        findings: [{ rule: "jscpd/duplicate-code", file: "web/src/api.ts", line: 9, message: "Duplicated code block, duplicated at [web/src/drafts.ts:5](0)" }],
+      },
+      { name: "PYTHON_BLACK", is_active: true, findings: [{ rule: "black", message: "would reformat api/patchwork/db.py\n1 file would be reformatted" }] },
+      { name: "PYTHON_FLAKE8", is_active: true, findings: [{ rule: "F401", file: "api/other.py", message: "api/patchwork/app.py imports os" }] },
+    ],
+  };
+  const results = assertSeeds(universe, "patchwork-1", report);
+  const ok = (id) => results.find((r) => r.seed.id === id).ok;
+  assert.equal(ok("p1-shellcheck-quote"), true);
+  assert.equal(ok("p1-shellcheck-cd"), false);
+  assert.equal(ok("p1-jscpd-duplicate"), true);
+  assert.equal(ok("p1-black-format"), true);
+  assert.equal(ok("p1-flake8-unused-import"), false);
+});
+
 test("the documentation blocks list the levels and the labs of a page", () => {
   assert.match(showcase(universe), /\| \*\*3\. Platform setup\*\* \| +13 \|/);
   assert.match(learnByDoing(universe, "install-native"), /Lab 1\.3/);

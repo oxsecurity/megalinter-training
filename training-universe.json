@@ -463,16 +463,6 @@
       "marker": "import os"
     },
     {
-      "id": "p1-pylint-unused-import",
-      "state": "patchwork-1",
-      "linter": "PYTHON_PYLINT",
-      "file": "api/patchwork/app.py",
-      "rule": "W0611|unused-import",
-      "kind": "fix",
-      "lab": "1.4",
-      "marker": "import os"
-    },
-    {
       "id": "p1-black-format",
       "state": "patchwork-1",
       "linter": "PYTHON_BLACK",
@@ -529,14 +519,6 @@
       "kind": "fix",
       "lab": "1.4",
       "marker": "const refreshSeconds = 30"
-    },
-    {
-      "id": "p1-ts-prettier",
-      "state": "patchwork-1",
-      "linter": "TYPESCRIPT_PRETTIER",
-      "file": "web/src/main.ts",
-      "kind": "fix",
-      "lab": "1.4"
     },
     {
       "id": "p1-jscpd-duplicate",
@@ -611,15 +593,6 @@
       "file": "api/Dockerfile",
       "rule": "CKV_DOCKER_3",
       "kind": "fix",
-      "lab": "1.4"
-    },
-    {
-      "id": "p1-checkov-docker-healthcheck",
-      "state": "patchwork-1",
-      "linter": "REPOSITORY_CHECKOV",
-      "file": "api/Dockerfile",
-      "rule": "CKV_DOCKER_2",
-      "kind": "justify",
       "lab": "1.4"
     },
     {
@@ -818,9 +791,9 @@
       "lab": "2.3"
     },
     {
-      "id": "p2-prettier-dist",
+      "id": "p2-standard-dist",
       "state": "patchwork-2",
-      "linter": "JAVASCRIPT_PRETTIER",
+      "linter": "JAVASCRIPT_STANDARD",
       "file": "web/dist/patchwork.min.js",
       "kind": "exclude",
       "lab": "2.3"
@@ -835,9 +808,9 @@
       "lab": "2.3"
     },
     {
-      "id": "p2-prettier-vendor",
+      "id": "p2-standard-vendor",
       "state": "patchwork-2",
-      "linter": "JAVASCRIPT_PRETTIER",
+      "linter": "JAVASCRIPT_STANDARD",
       "file": "web/vendor/sparkline.js",
       "kind": "exclude",
       "lab": "2.3"
@@ -866,7 +839,7 @@
       "id": "p2-checkov-privileged-pod",
       "state": "patchwork-2",
       "linter": "REPOSITORY_CHECKOV",
-      "file": "infra/k8s/deployment.yaml",
+      "file": "kubernetes/deployment.yaml",
       "rule": "CKV_K8S_16",
       "kind": "fix",
       "lab": "2.4",
@@ -876,21 +849,11 @@
       "id": "p2-kubeconform-replicas",
       "state": "patchwork-2",
       "linter": "KUBERNETES_KUBECONFORM",
-      "file": "infra/k8s/deployment.yaml",
+      "file": "kubernetes/deployment.yaml",
       "rule": "replicas",
       "kind": "fix",
       "lab": "2.4",
       "marker": "replicas: \"2\""
-    },
-    {
-      "id": "p2-kubescape-privileged",
-      "state": "patchwork-2",
-      "linter": "KUBERNETES_KUBESCAPE",
-      "file": "infra/k8s/deployment.yaml",
-      "rule": "C-0057",
-      "kind": "fix",
-      "lab": "2.4",
-      "marker": "privileged: true"
     },
     {
       "id": "p2-actionlint-shellcheck",
@@ -900,7 +863,7 @@
       "rule": "shellcheck|SC2086",
       "kind": "fix",
       "lab": "2.4",
-      "marker": "> $NOTES_FILE"
+      "marker": "git log --oneline $LAST_TAG..HEAD"
     },
     {
       "id": "p2-zizmor-template-injection",
@@ -932,32 +895,34 @@
       "keep": "Venkataraghavan"
     },
     {
-      "id": "p2-markdownlint-list-spacing",
+      "id": "p2-markdownlint-list-marker",
       "state": "patchwork-2",
       "linter": "MARKDOWN_MARKDOWNLINT",
       "file": "docs/hackathon.md",
-      "rule": "MD032",
+      "rule": "MD030",
       "kind": "fix",
-      "lab": "2.4"
+      "lab": "2.4",
+      "marker": "*   We store"
     },
     {
-      "id": "p2c-golangci-errcheck",
+      "id": "p2c-govet-printf",
       "state": "patchwork-2c",
       "linter": "GO_GOLANGCI_LINT",
-      "file": "notifier/main.go",
-      "rule": "errcheck",
+      "file": "notifier/digest/digest.go",
+      "rule": "printf|wrong type",
       "kind": "fix",
       "lab": "2.10",
-      "marker": "\tos.Remove(\"/tmp/patchwork-digest.lock\")"
+      "marker": "m.Reviewer, m.Pulls)"
     },
     {
       "id": "p2c-revive-exported",
       "state": "patchwork-2c",
       "linter": "GO_REVIVE",
-      "file": "notifier/main.go",
+      "file": "notifier/digest/digest.go",
       "rule": "exported",
       "kind": "fix",
-      "lab": "2.10"
+      "lab": "2.10",
+      "marker": "}\n\nfunc Render(m Message)"
     },
     {
       "id": "c3-eslint-unused",
@@ -980,19 +945,20 @@
       "marker": "undefinedSetting"
     },
     {
-      "id": "c3-prettier",
+      "id": "c3-standard",
       "state": "cli-3",
-      "linter": "JAVASCRIPT_PRETTIER",
+      "linter": "JAVASCRIPT_STANDARD",
       "file": "bin/patchwork-cli.js",
+      "rule": "indent|semi|quotes",
       "kind": "fix",
       "lab": "3.3"
     },
     {
-      "id": "c3-markdownlint-heading-blank",
+      "id": "c3-markdownlint-fence",
       "state": "cli-3",
       "linter": "MARKDOWN_MARKDOWNLINT",
       "file": "README.md",
-      "rule": "MD022",
+      "rule": "MD040",
       "kind": "fix",
       "lab": "3.3"
     },

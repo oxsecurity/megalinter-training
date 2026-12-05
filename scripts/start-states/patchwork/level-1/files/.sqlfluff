@@ -1,0 +1,3 @@
+# SQLFluff settings of the Patchwork database scripts
+[sqlfluff]
+dialect = sqlite

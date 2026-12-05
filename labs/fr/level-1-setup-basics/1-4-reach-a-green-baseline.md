@@ -9,12 +9,12 @@ depends_on:
   variables: [DISABLE_LINTERS, DISABLE, PYTHON_BANDIT_ARGUMENTS]
   runner_options: [--native]
   skills: [megalinter-check, megalinter-fix]
-  linters: [PYTHON_RUFF, PYTHON_FLAKE8, PYTHON_PYLINT, PYTHON_BLACK, PYTHON_BANDIT, PYTHON_MYPY, TYPESCRIPT_ES, TYPESCRIPT_PRETTIER, COPYPASTE_JSCPD, BASH_SHELLCHECK, BASH_SHFMT, DOCKERFILE_HADOLINT, REPOSITORY_CHECKOV, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL, SPELL_LYCHEE, JSON_JSONLINT, YAML_YAMLLINT, SQL_SQLFLUFF]
+  linters: [PYTHON_RUFF, PYTHON_FLAKE8, PYTHON_BLACK, PYTHON_BANDIT, PYTHON_MYPY, TYPESCRIPT_ES, COPYPASTE_JSCPD, BASH_SHELLCHECK, BASH_SHFMT, DOCKERFILE_HADOLINT, REPOSITORY_CHECKOV, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL, SPELL_LYCHEE, JSON_JSONLINT, YAML_YAMLLINT, SQL_SQLFLUFF]
   reporters: [GitHubComment, Console]
   ci: [gitHubActions]
   docs: [config-linters, config-variables]
   hooks: []
-source_rev: 85d6733965f6
+source_rev: c8d83c62afd0
 ---
 
 # Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert
@@ -57,7 +57,7 @@ l'agent à raisonner sur les résultats avant de toucher à quoi que ce soit.
 
 #### Vous devriez maintenant voir
 
-Un résumé groupé : Python (ruff, bandit, mypy...), TypeScript (eslint, prettier), shell, Dockerfile,
+Un résumé groupé : Python (ruff, bandit, mypy...), TypeScript (eslint), shell, Dockerfile,
 Markdown, orthographe, JSON, YAML, SQL. La plupart des résultats sont réels. Quelques-uns ne le sont pas,
 comme les `assert` dans les tests.
 
@@ -113,7 +113,7 @@ Objectif : les faux positifs traités dans la configuration, chacun avec une rai
     ```text title="Demandez à votre agent"
     Pour les résultats qui sont des faux positifs pour ce projet, configurez le linter
     au lieu de modifier le code : bandit doit accepter assert dans le dossier tests, et
-    décidez avec moi des résultats de hadolint et checkov que vous considérez comme du bruit.
+    décidez avec moi des résultats de hadolint que vous considérez comme du bruit.
     Chaque paramètre ou suppression inline que vous ajoutez doit avoir un commentaire qui dit pourquoi.
     ```
 

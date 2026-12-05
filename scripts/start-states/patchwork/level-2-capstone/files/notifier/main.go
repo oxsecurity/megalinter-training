@@ -4,21 +4,9 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+
+	"github.com/patchwork/patchwork/notifier/digest"
 )
-
-// Digest is the daily message sent to each reviewer.
-type Digest struct {
-	Reviewer string
-	Pulls    []string
-}
-
-func Render(d Digest) string {
-	message := fmt.Sprintf("Hello %s, %d pull requests wait for you:\n", d.Reviewer, len(d.Pulls))
-	for _, pull := range d.Pulls {
-		message += "- " + pull + "\n"
-	}
-	return message
-}
 
 func send(url string, body string) {
 	response, _ := http.Post(url, "text/plain", nil)
@@ -28,7 +16,7 @@ func send(url string, body string) {
 }
 
 func main() {
-	digest := Digest{Reviewer: "maya", Pulls: []string{"Fix login", "Add page"}}
-	fmt.Print(Render(digest))
-	send(os.Getenv("PATCHWORK_DIGEST_URL"), Render(digest))
+	text := digest.Render(digest.Message{Reviewer: "maya", Pulls: []string{"Fix login", "Add page"}})
+	fmt.Print(text)
+	send(os.Getenv("PATCHWORK_DIGEST_URL"), text)
 }

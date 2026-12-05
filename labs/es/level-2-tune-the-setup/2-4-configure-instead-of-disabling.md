@@ -9,12 +9,12 @@ depends_on:
   variables: [DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
-  linters: [PYTHON_BANDIT, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, KUBERNETES_KUBESCAPE, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
+  linters: [PYTHON_BANDIT, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
   reporters: []
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
   hooks: []
-source_rev: 03f83c2dc5cb
+source_rev: 7e4cdbfa5f9b
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -61,7 +61,7 @@ cargada por la skill, indica cómo corregir en lugar de silenciar.
 
 #### Lo que debería ver ahora
 
-Un commit que modifica `api/patchwork/`, `infra/`, `.github/workflows/release-notes.yml` y `docs/`.
+Un commit que modifica `api/patchwork/`, `infra/`, `kubernetes/`, `.github/workflows/release-notes.yml` y `docs/`.
 
 ### 2. Configure lo que no encaja
 
@@ -118,7 +118,7 @@ Una lista corta en la que cada excepción tiene un motivo.
 
 ## Si algo sale mal
 
-- **kubescape y checkov siguen reportando el deployment**: pida al agente que vuelva a ejecutar
+- **kubeconform y checkov siguen reportando el deployment**: pida al agente que vuelva a ejecutar
   ambos sobre el archivo; una corrección de Kubernetes a menudo necesita el `securityContext` y los
   límites de recursos a la vez
 - **zizmor sigue reportando el workflow**: la entrada debe pasar por una variable de entorno, no pegarse

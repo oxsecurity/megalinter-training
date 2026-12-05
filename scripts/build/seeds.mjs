@@ -21,9 +21,31 @@ export function writeState(universe, stateId, out) {
   return state;
 }
 
+// Some SARIF outputs drop the letter prefix of a rule id (shellcheck gives 2086 for SC2086): a numeric
+// rule id also matches with each letter prefix the seed's rule uses
+function ruleIds(seed, finding) {
+  const rule = String(finding.rule || "");
+  if (!/^\d+$/.test(rule)) return [rule];
+  const prefixes = new Set(String(seed.rule || "").match(/[A-Za-z]+(?=\d)/g) || []);
+  return [rule, ...[...prefixes].map((prefix) => `${prefix}${rule}`)];
+}
+
 function ruleMatches(seed, finding) {
   const pattern = new RegExp(seed.rule, "i");
-  return pattern.test(finding.rule || "") || pattern.test(finding.message || "");
+  return ruleIds(seed, finding).some((id) => pattern.test(id)) || pattern.test(finding.message || "");
+}
+
+const findingPath = (finding) => (finding.file || "").replace(/^\.?\//, "");
+const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// A finding concerns the seed's file when it is reported on it, when it has no file and its message names
+// the file (a tool output kept whole, such as black's), or when its message names a location in the file
+// (a duplicate reported on its other copy, such as jscpd's "duplicated at web/src/drafts.ts:5")
+export function concernsFile(seed, finding) {
+  if (findingPath(finding).endsWith(seed.file)) return true;
+  const message = finding.message || "";
+  if (!findingPath(finding)) return message.includes(seed.file);
+  return new RegExp(`(^|[\\s\\[(/])${escape(seed.file)}:\\d`).test(message);
 }
 
 export function assertSeeds(universe, stateId, report) {
@@ -40,7 +62,7 @@ export function assertSeeds(universe, stateId, report) {
       results.push({ seed, ok: failed, detail: failed ? "reported problems (no SARIF findings to match the rule)" : "no problem reported" });
       continue;
     }
-    const inFile = linter.findings.filter((f) => (f.file || "").replace(/^\.?\//, "").endsWith(seed.file));
+    const inFile = linter.findings.filter((f) => concernsFile(seed, f));
     const matched = inFile.find((f) => ruleMatches(seed, f));
     results.push({
       seed,

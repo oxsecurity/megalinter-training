@@ -9,7 +9,7 @@ depends_on:
   variables: [GITLAB_ACCESS_TOKEN_MEGALINTER, GITLAB_COMMENT_REPORTER]
   runner_options: []
   skills: [megalinter-check, megalinter-fix]
-  linters: [JAVASCRIPT_ES, JAVASCRIPT_PRETTIER, MARKDOWN_MARKDOWNLINT, YAML_YAMLLINT]
+  linters: [JAVASCRIPT_ES, JAVASCRIPT_STANDARD, MARKDOWN_MARKDOWNLINT, YAML_YAMLLINT]
   reporters: [GitlabComment]
   ci: [gitLabCI]
   docs: [install-gitlab, reporters]

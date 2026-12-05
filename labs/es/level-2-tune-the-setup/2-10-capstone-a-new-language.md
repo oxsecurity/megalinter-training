@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters]
   hooks: [megalinter-native-incremental]
-source_rev: 162af5ce17de
+source_rev: c2debeaa70a2
 ---
 
 # Laboratorio 2.10 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
@@ -85,11 +85,10 @@ adonde la gente mira e hizo que la respuesta fuera rápida: en el commit y en la
 
 ## Si algo sale mal
 
-- **golangci-lint falla con "no go files" o con un error de módulo**: el notificador es un módulo
-  propio, en `notifier/`. Pregunte a su agente cómo encuentra MegaLinter los módulos Go y si hace falta
-  algún ajuste
-- **Un hallazgo de errcheck parece inútil**: decida si el error puede realmente ignorarse y luego
-  trátelo explícitamente en el código, que es la manera de hacerlo en Go
+- **revive pide un comentario en un nombre exportado**: escriba uno que empiece por el nombre, como
+  hace la documentación de Go. Haga el nombre no exportado solo si ningún otro paquete lo usa
+- **Un hallazgo sobre un error no comprobado parece inútil**: decida si el error puede realmente
+  ignorarse y luego trátelo explícitamente en el código, que es la manera de hacerlo en Go
 
 ## Verifique su trabajo
 

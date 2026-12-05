@@ -9,7 +9,7 @@ depends_on:
   variables: [DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
-  linters: [PYTHON_BANDIT, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, KUBERNETES_KUBESCAPE, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
+  linters: [PYTHON_BANDIT, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
   reporters: []
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
@@ -57,7 +57,7 @@ The fix-guide of each linter, loaded by the skill, says how to fix rather than s
 
 #### You should now see
 
-A commit touching `api/patchwork/`, `infra/`, `.github/workflows/release-notes.yml` and `docs/`.
+A commit touching `api/patchwork/`, `infra/`, `kubernetes/`, `.github/workflows/release-notes.yml` and `docs/`.
 
 ### 2. Configure what does not fit
 
@@ -113,7 +113,7 @@ A short list where every exception has a reason.
 
 ## If it goes wrong
 
-- **kubescape and checkov still report the deployment**: ask the agent to run both on the file again; a
+- **kubeconform and checkov still report the deployment**: ask the agent to run both on the file again; a
   Kubernetes fix often needs the `securityContext` and the resource limits together
 - **zizmor still reports the workflow**: the input must go through an environment variable, not be
   pasted with `${{ }}` inside `run:`

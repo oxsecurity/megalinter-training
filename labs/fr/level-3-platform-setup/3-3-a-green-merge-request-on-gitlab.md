@@ -9,12 +9,12 @@ depends_on:
   variables: [GITLAB_ACCESS_TOKEN_MEGALINTER, GITLAB_COMMENT_REPORTER]
   runner_options: []
   skills: [megalinter-check, megalinter-fix]
-  linters: [JAVASCRIPT_ES, JAVASCRIPT_PRETTIER, MARKDOWN_MARKDOWNLINT, YAML_YAMLLINT]
+  linters: [JAVASCRIPT_ES, JAVASCRIPT_STANDARD, MARKDOWN_MARKDOWNLINT, YAML_YAMLLINT]
   reporters: [GitlabComment]
   ci: [gitLabCI]
   docs: [install-gitlab, reporters]
   hooks: []
-source_rev: 8ef65465bf52
+source_rev: 72727464b1b4
 ---
 
 # Lab 3.3 - Une merge request au vert sur GitLab

@@ -9,12 +9,12 @@ depends_on:
   variables: [DISABLE_LINTERS, DISABLE, PYTHON_BANDIT_ARGUMENTS]
   runner_options: [--native]
   skills: [megalinter-check, megalinter-fix]
-  linters: [PYTHON_RUFF, PYTHON_FLAKE8, PYTHON_PYLINT, PYTHON_BLACK, PYTHON_BANDIT, PYTHON_MYPY, TYPESCRIPT_ES, TYPESCRIPT_PRETTIER, COPYPASTE_JSCPD, BASH_SHELLCHECK, BASH_SHFMT, DOCKERFILE_HADOLINT, REPOSITORY_CHECKOV, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL, SPELL_LYCHEE, JSON_JSONLINT, YAML_YAMLLINT, SQL_SQLFLUFF]
+  linters: [PYTHON_RUFF, PYTHON_FLAKE8, PYTHON_BLACK, PYTHON_BANDIT, PYTHON_MYPY, TYPESCRIPT_ES, COPYPASTE_JSCPD, BASH_SHELLCHECK, BASH_SHFMT, DOCKERFILE_HADOLINT, REPOSITORY_CHECKOV, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL, SPELL_LYCHEE, JSON_JSONLINT, YAML_YAMLLINT, SQL_SQLFLUFF]
   reporters: [GitHubComment, Console]
   ci: [gitHubActions]
   docs: [config-linters, config-variables]
   hooks: []
-source_rev: 85d6733965f6
+source_rev: c8d83c62afd0
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -58,7 +58,7 @@ que el agente razone sobre los hallazgos antes de tocar nada.
 
 #### Lo que debería ver ahora
 
-Un resumen agrupado: Python (ruff, bandit, mypy...), TypeScript (eslint, prettier), shell, Dockerfile,
+Un resumen agrupado: Python (ruff, bandit, mypy...), TypeScript (eslint), shell, Dockerfile,
 Markdown, ortografía, JSON, YAML, SQL. La mayoría de los hallazgos son reales. Algunos no lo son, como
 `assert` en los tests.
 
@@ -113,7 +113,7 @@ Objetivo: los falsos positivos tratados en la configuración, cada uno con un mo
     ```text title="Pídale a su agente"
     Para los hallazgos que son falsos positivos en este proyecto, configure el linter
     en lugar de cambiar el código: bandit debe aceptar assert en la carpeta tests, y
-    decida conmigo sobre los hallazgos de hadolint y checkov que considere ruido. Cada
+    decida conmigo sobre los hallazgos de hadolint que considere ruido. Cada
     ajuste o supresión en línea que añada debe llevar un comentario que explique por qué.
     ```
 

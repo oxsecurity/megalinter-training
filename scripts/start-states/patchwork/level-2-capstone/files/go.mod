@@ -1,3 +1,3 @@
-module github.com/patchwork/notifier
+module github.com/patchwork/patchwork
 
 go 1.24
