@@ -688,7 +688,7 @@
       "rule": "key-duplicates",
       "kind": "fix",
       "lab": "1.4",
-      "marker": "  timeout: 60"
+      "marker": "  timeout: 30\n  max_suggestions: 3\n  timeout: 60"
     },
     {
       "id": "p1-sqlfluff-keywords",
