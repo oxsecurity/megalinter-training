@@ -1185,6 +1185,19 @@ html .md-footer-meta.md-typeset a:hover {
   color: var(--md-default-fg-color);
 }
 
+/* In the dark Check your work card, whatever the color scheme of the page */
+.md-typeset .lab-check .lab-figure > figcaption {
+  color: #b9c2d0;
+}
+
+.md-typeset .lab-check .lab-figure > figcaption b {
+  color: #f7f7ff;
+}
+
+.md-typeset .lab-check .lab-figure-zoom {
+  color: #c6f43c;
+}
+
 .md-typeset .lab-figure-zoom {
   color: var(--md-typeset-a-color);
   cursor: zoom-in;
