@@ -48,7 +48,7 @@ jobs:
           docker run --rm \
             -e JSON_REPORTER=true -e SARIF_REPORTER=true -e VALIDATE_ALL_CODEBASE=true \
             -e GITHUB_COMMENT_REPORTER=false -e GITHUB_STATUS_REPORTER=false -e APPLY_FIXES=none \
-            -e SHOW_ELAPSED_TIME=true -e MEGALINTER_VOLUME_ROOT="$RUNNER_TEMP/state"             -e FLAVOR_SUGGESTIONS=false \
+            -e SHOW_ELAPSED_TIME=true -e MEGALINTER_VOLUME_ROOT="$RUNNER_TEMP/state" -e FLAVOR_SUGGESTIONS=false \
             -v "$RUNNER_TEMP/state:/tmp/lint:rw" "$IMAGE" || true
       - name: Check the seeds
         env:
