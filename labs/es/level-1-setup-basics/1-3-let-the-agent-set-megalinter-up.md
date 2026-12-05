@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, install-native, install-assisted, flavors]
   hooks: []
-source_rev: 392580c34172
+source_rev: 8c3a737d4061
 ---
 
 # Laboratorio 1.3 - Deje que su agente configure MegaLinter
@@ -55,6 +55,7 @@ Objetivo: MegaLinter en la CI y en su máquina, con una sola petición.
     - **Flavor**: acepte lo que propone. Para un repositorio que mezcla tantos lenguajes suele ser
       `all` o `cupcake`
     - **Qué linters se ejecutan de forma nativa**: vaya al paso 2 antes de responder
+    - **Hooks de pre-commit**: responda "sin hooks por ahora". Los configura en el Laboratorio 2.8
 
 #### Por qué
 
@@ -65,13 +66,14 @@ opciones elegidas según lo que encontró en el repositorio. Eso le da un workfl
 <details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
 
 ```text title="Lo que ejecutó el agente"
-npx mega-linter-runner@beta --install --no-prompt --flavor all --setup-ci gitHubActions \
+npx mega-linter-runner --install --no-prompt --flavor all --setup-ci gitHubActions \
   --setup-default-branch main --release beta --fix
 npx mega-linter-runner@beta --native --prerun
 ```
 
-`--install` escribe `.github/workflows/mega-linter.yml` y `.mega-linter.yml`. `--prerun` analiza el
-repositorio sin ejecutar ningún linter y propone los linters adecuados para su máquina.
+`--install` escribe `.github/workflows/mega-linter.yml` y `.mega-linter.yml`, y `--release beta` hace
+que ambos usen la beta. `--prerun` analiza el repositorio sin ejecutar ningún linter y propone los
+linters adecuados para su máquina.
 
 </details>
 
@@ -105,6 +107,10 @@ esta lista en el Laboratorio 2.2.
 
 `.mega-linter.yml` contiene una lista `NATIVE_LINTERS`, y el agente informa de una primera ejecución
 nativa, con errores: es lo esperado, el Laboratorio 1.4 se ocupa de ellos.
+
+Algunos archivos ya están modificados (`git status` los muestra): `APPLY_FIXES: all` deja que los
+formateadores y ruff corrijan lo que pueden durante esa primera ejecución, como un import sin usar o una
+coma final. Conserve estos cambios: son correcciones reales y van en la pull request del paso 4.
 
 ### 3. Lea lo que se escribió
 
@@ -158,6 +164,10 @@ MegaLinter que enumera los linters que encontraron errores.
   beta y `oxsecurity/megalinter@beta`, el curso enseña v11"
 - **La configuración nativa falla por falta de un runtime**: pida a su agente que ejecute el doctor de
   MegaLinter (`--doctor`) y que siga lo que indica, o que deje ese linter a la CI
+- **uv falla con `invalid peer certificate: UnknownIssuer`**: la red de su empresa inspecciona el TLS, y
+  uv no confía en su certificado. Añada `UV_NATIVE_TLS=true` a sus variables de entorno (uv usa entonces
+  los certificados de su sistema), reinicie su agente y pídale que vuelva a ejecutar la configuración
+  nativa
 - **La comprobación de MegaLinter no arranca**: Actions está desactivado en su fork. Vea el paso 2 del
   Laboratorio 1.2
 

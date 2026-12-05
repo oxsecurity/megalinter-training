@@ -54,6 +54,7 @@ Goal: MegaLinter in CI and on your machine, from one request.
     - **Flavor**: accept what it proposes. For a repository mixing this many languages it is usually
       `all` or `cupcake`
     - **Which linters run natively**: go to step 2 before answering
+    - **Pre-commit hooks**: answer "no hooks for now". You set them up in Lab 2.8
 
 #### Why
 
@@ -64,13 +65,14 @@ installer, with options chosen from what it found in the repository. That gives 
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
 ```text title="What the agent ran"
-npx mega-linter-runner@beta --install --no-prompt --flavor all --setup-ci gitHubActions \
+npx mega-linter-runner --install --no-prompt --flavor all --setup-ci gitHubActions \
   --setup-default-branch main --release beta --fix
 npx mega-linter-runner@beta --native --prerun
 ```
 
-`--install` writes `.github/workflows/mega-linter.yml` and `.mega-linter.yml`. `--prerun` analyzes the
-repository without running a linter, and proposes which linters suit your machine.
+`--install` writes `.github/workflows/mega-linter.yml` and `.mega-linter.yml`, and `--release beta`
+makes both use the beta. `--prerun` analyzes the repository without running a linter, and proposes
+which linters suit your machine.
 
 </details>
 
@@ -104,6 +106,10 @@ Lab 2.2.
 
 `.mega-linter.yml` contains a `NATIVE_LINTERS` list, and the agent reports a first native run, with
 errors: that is expected, Lab 1.4 deals with them.
+
+A few files are also already modified (`git status` lists them): `APPLY_FIXES: all` lets the formatters
+and ruff fix what they can during that first run, such as an unused import or a trailing comma. Keep
+these changes: they are real fixes, and they go in the pull request of step 4.
 
 ### 3. Read what was written
 
@@ -157,6 +163,9 @@ MegaLinter listing the linters that found errors.
   and `oxsecurity/megalinter@beta`, the course teaches v11"
 - **The native setup fails on a missing runtime**: ask your agent to run the MegaLinter doctor
   (`--doctor`) and to follow what it says, or to leave that linter to CI
+- **uv fails with `invalid peer certificate: UnknownIssuer`**: your company network inspects TLS, and
+  uv does not trust its certificate. Add `UV_NATIVE_TLS=true` to your environment variables (uv then uses
+  your system's certificates), restart your agent, and ask it to run the native setup again
 - **The MegaLinter check does not start**: Actions is off in your fork. See step 2 of Lab 1.2
 
 ## Check your work
