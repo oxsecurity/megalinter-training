@@ -60,7 +60,11 @@ export function docLinks({ megalinter, check = false }) {
     }
   };
   const trainingPage = path.join(docs, "training.md");
-  apply(trainingPage, replaceBlock(fs.readFileSync(trainingPage, "utf8"), "training-showcase", showcase(universe)));
+  if (fs.existsSync(trainingPage)) {
+    apply(trainingPage, replaceBlock(fs.readFileSync(trainingPage, "utf8"), "training-showcase", showcase(universe)));
+  } else {
+    console.log("::warning::docs/training.md is not in this MegaLinter version yet: no levels block to check");
+  }
   for (const file of listFiles(docs, (f) => f.endsWith(".md"))) {
     const text = fs.readFileSync(file, "utf8");
     if (!text.includes("<!-- training-links:start -->")) continue;

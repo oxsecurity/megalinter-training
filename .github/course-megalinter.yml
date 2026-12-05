@@ -1,9 +1,19 @@
 # MegaLinter configuration of the course repository (not of the practice code)
+# The practice code under scripts/start-states/ is wrong on purpose: its problems are the labs, and the
+# seeds check verifies they fire. It is excluded here, by path for the linters that receive files, and by
+# directory name for the linters that scan the whole repository.
 FILTER_REGEX_EXCLUDE: (^scripts/start-states/|^training-manifest\.json$)
+ADDITIONAL_EXCLUDED_DIRECTORIES:
+  - start-states
 DISABLE:
   # Lab pages quote prompts and other languages: spelling is reviewed in the Pull Request
   - SPELL
 DISABLE_LINTERS:
-  # The course has no dependency manifest besides package.json, scanned by the security linters
+  # The course has no JSON schema to validate besides package.json
   - JSON_V8R
+# The Jinja partials of the site theme are templates, not HTML pages
+HTML_HTMLHINT_FILTER_REGEX_EXCLUDE: (^site-theme/)
+# The online audits of zizmor need a token able to read other repositories
+ACTION_ZIZMOR_ARGUMENTS:
+  - --offline
 SHOW_ELAPSED_TIME: true

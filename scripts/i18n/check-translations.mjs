@@ -2,28 +2,15 @@
 // Reports the translated pages that are missing (error) or older than their English page (warning:
 // a translation may lag behind an English fix for a while, the site then shows the English notice).
 import fs from "node:fs";
-import path from "node:path";
 import { sourceHash } from "../build/universe.mjs";
-import { ROOT, isMain, listFiles, readUniverse, splitFrontMatter, toPosix } from "../lib/util.mjs";
+import { isMain, readUniverse, splitFrontMatter, translationPairs } from "../lib/util.mjs";
 
 export function translationStatus(universe = readUniverse()) {
-  const english = path.join(ROOT, "labs", "en");
-  const result = [];
-  for (const locale of universe.course.locales.filter((l) => l !== "en")) {
-    for (const file of listFiles(english, (f) => f.endsWith(".md"))) {
-      const relative = path.relative(english, file);
-      const translated = path.join(ROOT, "labs", locale, relative);
-      const target = toPosix(path.relative(ROOT, translated));
-      if (!fs.existsSync(translated)) {
-        result.push({ file: target, status: "missing" });
-        continue;
-      }
-      const { data } = splitFrontMatter(fs.readFileSync(translated, "utf8"));
-      const expected = sourceHash(fs.readFileSync(file, "utf8"));
-      result.push({ file: target, status: data.source_rev === expected ? "current" : "stale" });
-    }
-  }
-  return result;
+  return translationPairs(universe).map(({ english, translated, target }) => {
+    if (!fs.existsSync(translated)) return { file: target, status: "missing" };
+    const { data } = splitFrontMatter(fs.readFileSync(translated, "utf8"));
+    return { file: target, status: data.source_rev === sourceHash(fs.readFileSync(english, "utf8")) ? "current" : "stale" };
+  });
 }
 
 if (isMain(import.meta.url)) {

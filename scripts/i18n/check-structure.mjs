@@ -4,9 +4,8 @@
 // non-text front matter. The text itself is not compared: English is the reference, translations
 // are made by agents locally and reviewed in the Pull Request.
 import fs from "node:fs";
-import path from "node:path";
 import { fences, headings } from "../lib/lab-template.mjs";
-import { ROOT, isMain, listFiles, readUniverse, splitFrontMatter, toPosix } from "../lib/util.mjs";
+import { isMain, splitFrontMatter, translationPairs } from "../lib/util.mjs";
 
 const KEPT_FRONT_MATTER = ["id", "level", "lab", "depends_on"];
 
@@ -48,18 +47,12 @@ export function compare(source, translated) {
 }
 
 if (isMain(import.meta.url)) {
-  const universe = readUniverse();
-  const english = path.join(ROOT, "labs", "en");
   let count = 0;
-  for (const locale of universe.course.locales.filter((l) => l !== "en")) {
-    for (const file of listFiles(english, (f) => f.endsWith(".md"))) {
-      const relative = path.relative(english, file);
-      const translated = path.join(ROOT, "labs", locale, relative);
-      if (!fs.existsSync(translated)) continue;
-      for (const error of compare(fs.readFileSync(file, "utf8"), fs.readFileSync(translated, "utf8"))) {
-        console.error(`::error file=${toPosix(path.relative(ROOT, translated))}::${error}`);
-        count++;
-      }
+  for (const { english, translated, target } of translationPairs()) {
+    if (!fs.existsSync(translated)) continue;
+    for (const error of compare(fs.readFileSync(english, "utf8"), fs.readFileSync(translated, "utf8"))) {
+      console.error(`::error file=${target}::${error}`);
+      count++;
     }
   }
   if (count > 0) process.exit(1);

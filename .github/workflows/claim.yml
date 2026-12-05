@@ -45,9 +45,11 @@ jobs:
           ISSUE_URL: ${{ github.event.issue.html_url }}
         run: |
           node scripts/badges/award.mjs > claim-result.json
-          echo "awarded=$(node -p "require('./claim-result.json').awarded")" >> "$GITHUB_OUTPUT"
-          echo "ok=$(node -p "require('./claim-result.json').ok")" >> "$GITHUB_OUTPUT"
-          echo "login=$(node -p "require('./claim-result.json').login.toLowerCase()")" >> "$GITHUB_OUTPUT"
+          {
+            echo "awarded=$(node -p "require('./claim-result.json').awarded")"
+            echo "ok=$(node -p "require('./claim-result.json').ok")"
+            echo "login=$(node -p "require('./claim-result.json').login.toLowerCase()")"
+          } >> "$GITHUB_OUTPUT"
       - name: Commit the badge
         if: steps.audit.outputs.awarded == 'true'
         env:

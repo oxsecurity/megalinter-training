@@ -109,6 +109,19 @@ export function parseArgs(argv) {
   return args;
 }
 
+// Every English page with its translation in each other locale ({ locale, english, translated, target })
+export function translationPairs(universe = readUniverse()) {
+  const english = path.join(ROOT, "labs", "en");
+  const pairs = [];
+  for (const locale of universe.course.locales.filter((l) => l !== "en")) {
+    for (const file of listFiles(english, (f) => f.endsWith(".md"))) {
+      const translated = path.join(ROOT, "labs", locale, path.relative(english, file));
+      pairs.push({ locale, english: file, translated, target: toPosix(path.relative(ROOT, translated)) });
+    }
+  }
+  return pairs;
+}
+
 export function isMain(moduleUrl) {
   return Boolean(process.argv[1]) && path.resolve(fileURLToPath(moduleUrl)) === path.resolve(process.argv[1]);
 }
