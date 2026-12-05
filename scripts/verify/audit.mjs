@@ -36,7 +36,7 @@ export async function audit({ login, level, lab, gitlabUrl, claim = false, local
       }
     }
   }
-  return { login, level: Number(level), ok: results.every((result) => result.ok), results };
+  return { login, level: Number(level), lab: lab ? String(lab) : undefined, ok: results.every((result) => result.ok), results };
 }
 
 export function formatReport(report, universe = readUniverse()) {
@@ -50,7 +50,9 @@ export function formatReport(report, universe = readUniverse()) {
   }
   const badge = universe.levels.find((item) => item.level === report.level)?.badge;
   lines.push("");
-  lines.push(report.ok ? `All checks pass for **${badge}**.` : "Some checks do not pass yet. Each line above names the lab to go back to.");
+  // A single lab passing is not the level: name the lab, or the agent reports the badge as earned
+  const passed = report.lab ? `Lab ${report.lab} passes.` : `All checks pass for **${badge}**.`;
+  lines.push(report.ok ? passed : "Some checks do not pass yet. Each line above names the lab to go back to.");
   return lines.join("\n");
 }
 
