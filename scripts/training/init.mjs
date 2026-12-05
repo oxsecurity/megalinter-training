@@ -5,8 +5,10 @@ const WAIT_FOR_ACTIONS_MS = 10 * 60 * 1000;
 
 async function actionsEnabled(gh, owner, name) {
   const workflows = await gh.request(`/repos/${owner}/${name}/actions/workflows?per_page=100`);
+  // A new fork lists no workflow until Actions is turned on. Once it is, the scheduled workflows stay
+  // disabled_fork (GitHub never runs a fork's schedules by itself): one active workflow is the signal
   const states = (workflows?.workflows || []).map((workflow) => workflow.state);
-  return !states.includes("disabled_fork");
+  return states.includes("active");
 }
 
 export async function init() {
