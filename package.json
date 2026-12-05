@@ -23,9 +23,13 @@
   },
   "scripts": {
     "test": "node --test \"scripts/tests/*.test.mjs\"",
-    "check": "node scripts/build/universe.mjs --check && node scripts/verify/check-lab-template.mjs && node scripts/verify/check-links.mjs && node scripts/i18n/check-structure.mjs && node scripts/i18n/check-translations.mjs"
+    "check": "node scripts/build/universe.mjs --check && node scripts/verify/check-lab-template.mjs && node scripts/verify/check-links.mjs && node scripts/i18n/check-structure.mjs && node scripts/i18n/check-translations.mjs && node scripts/build/annotate.mjs --check && node scripts/build/render-transcript.mjs --check && node scripts/verify/check-pills.mjs",
+    "screenshots": "node scripts/build/capture-web.mjs && node scripts/build/render-transcript.mjs && node scripts/build/annotate.mjs"
   },
   "dependencies": {
     "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
   }
 }

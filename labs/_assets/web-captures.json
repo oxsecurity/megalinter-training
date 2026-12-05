@@ -1,0 +1,350 @@
+{
+  "_comment": "Web pages of the labs, taken by scripts/build/capture-web.mjs in a Chrome signed in to GitHub (CDP_URL). The fork is a learner fork that walked Level 1: Lab 1.3 to 1.5 pull requests merged, plus two open pull requests kept for the merge box (one green, one red). The ruleset form needs the existing ruleset renamed while it is captured (its name must be unique). Pills: Playwright selectors, the box is found on the page.",
+  "captures": {
+    "web/fork-create.png": {
+      "url": "https://github.com/oxsecurity/megalinter-training/fork",
+      "clip": {
+        "selectors": [
+          "h1:has-text('Create a new fork')",
+          "button:has-text('Create fork')"
+        ],
+        "pad": 40,
+        "padTop": 14
+      },
+      "pills": [
+        {
+          "n": 1,
+          "selector": "#owner-dropdown-header-button",
+          "place": "before"
+        },
+        {
+          "n": 2,
+          "selector": "#repository-name-input"
+        },
+        {
+          "n": 3,
+          "selector": "button:has-text('Create fork')"
+        }
+      ]
+    },
+    "web/fork-home.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 640,
+        "height": 196
+      },
+      "pills": [
+        {
+          "n": 4,
+          "selector": "header a[href='/{{FORK_OWNER}}/megalinter-training']:visible"
+        },
+        {
+          "n": 5,
+          "selector": "xpath=//a[@href='/oxsecurity/megalinter-training' and @data-hovercard-type='repository']/parent::*"
+        }
+      ]
+    },
+    "web/fork-actions.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/actions",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 760,
+        "height": 236
+      },
+      "pills": [
+        {
+          "n": 1,
+          "selector": "xpath=//nav//a[@href='/{{FORK_OWNER}}/megalinter-training/actions']"
+        },
+        {
+          "n": 2,
+          "selector": "a[href$='/actions/workflows/mega-linter.yml']"
+        }
+      ]
+    },
+    "web/rulesets.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/settings/rules",
+      "steps": [
+        {
+          "click": "button:has-text('New ruleset')"
+        },
+        {
+          "wait": "[role=menuitem]:has-text('New branch ruleset')"
+        }
+      ],
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 410
+      },
+      "pills": [
+        {
+          "n": 1,
+          "selector": "xpath=//nav//a[@href='/{{FORK_OWNER}}/megalinter-training/settings']"
+        },
+        {
+          "n": 2,
+          "selector": "nav a[href$='/settings/rules']"
+        },
+        {
+          "n": 3,
+          "selector": "button:has-text('New ruleset')"
+        },
+        {
+          "n": 4,
+          "selector": "[role=menuitem]:has-text('New branch ruleset')"
+        }
+      ]
+    },
+    "web/ruleset-new.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/settings/rules/new?target=branch&enforcement=disabled",
+      "steps": [
+        {
+          "fill": [
+            "xpath=//label[contains(.,'Ruleset Name')]/following::input[1]",
+            "main"
+          ]
+        },
+        {
+          "click": "button[aria-label='Disabled, Enforcement status']"
+        },
+        {
+          "click": "[role=menuitemradio]:has-text('Active')"
+        },
+        {
+          "click": "button:has-text('Add target')"
+        },
+        {
+          "click": "[role=menuitem]:has-text('Include default branch')"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//label[contains(.,'Ruleset Name')]",
+          "button:has-text('Add target')"
+        ],
+        "pad": 44,
+        "extend": 70
+      },
+      "pills": [
+        {
+          "n": 5,
+          "selector": "xpath=//label[contains(.,'Ruleset Name')]/following::input[1]",
+          "place": "before"
+        },
+        {
+          "n": 6,
+          "selector": "button[aria-label^='Active']",
+          "place": "before"
+        },
+        {
+          "n": 7,
+          "selector": "button:has-text('Add target')"
+        }
+      ],
+      "frozen": "The fork already has a ruleset named main, so GitHub refuses the name in this form: rename it (gh api -X PUT repos/<fork>/rulesets/<id> -f name=main-gate) for the capture, then back to main"
+    },
+    "web/ruleset-checks.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/settings/rules/new?target=branch&enforcement=disabled",
+      "steps": [
+        {
+          "fill": [
+            "xpath=//label[contains(.,'Ruleset Name')]/following::input[1]",
+            "main"
+          ]
+        },
+        {
+          "click": "button[aria-label='Disabled, Enforcement status']"
+        },
+        {
+          "click": "[role=menuitemradio]:has-text('Active')"
+        },
+        {
+          "click": "button:has-text('Add target')"
+        },
+        {
+          "click": "[role=menuitem]:has-text('Include default branch')"
+        },
+        {
+          "click": "xpath=//label[contains(.,'Require status checks to pass')]"
+        },
+        {
+          "click": "button:has-text('Add checks')"
+        },
+        {
+          "type": "MegaLinter"
+        },
+        {
+          "wait": "li[role=option]:has-text('MegaLinter')"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//label[contains(.,'Require status checks to pass')]/ancestor::div[2]",
+          "li[role=option]:has-text('MegaLinter')"
+        ],
+        "pad": 16
+      },
+      "pills": [
+        {
+          "n": 8,
+          "selector": "xpath=//label[contains(.,'Require status checks to pass')]/ancestor::div[2]"
+        },
+        {
+          "n": 9,
+          "selector": "button:has-text('Add checks')"
+        },
+        {
+          "n": 10,
+          "selector": "li[role=option]:has-text('MegaLinter')"
+        }
+      ],
+      "frozen": "The fork already has a ruleset named main, so GitHub refuses the name in this form: rename it (gh api -X PUT repos/<fork>/rulesets/<id> -f name=main-gate) for the capture, then back to main"
+    },
+    "web/pr-mergebox-green.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/3",
+      "steps": [
+        {
+          "scrollTop": "[data-testid='mergebox-partial']"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "[data-testid='mergebox-partial']"
+        ],
+        "pad": 6
+      },
+      "pills": [
+        {
+          "n": 4,
+          "selector": "h3:has-text('All checks have passed')"
+        },
+        {
+          "n": 5,
+          "selector": "button:has-text('Merge pull request')"
+        }
+      ],
+      "frozen": "Pull request #3 of the fork (branch readme-tests, a one-line README change) was opened for this capture and closed after it: reopen such a pull request to capture again"
+    },
+    "web/pr-mergebox-red.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "steps": [
+        {
+          "scrollTop": "[data-testid='mergebox-partial']"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "[data-testid='mergebox-partial']"
+        ],
+        "pad": 6
+      },
+      "pills": [
+        {
+          "n": 6,
+          "selector": "[data-testid='mergebox-partial'] :text-is('Required') >> nth=0"
+        },
+        {
+          "n": 7,
+          "selector": "button:has-text('Merge pull request')"
+        }
+      ],
+      "frozen": "Pull request #4 of the fork (branch reviewer-log, a log line using an undefined name so that MegaLinter fails) was opened for this capture and closed after it: reopen such a pull request to capture again"
+    },
+    "web/pr-setup-merged.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "clip": {
+        "x": 50,
+        "y": 112,
+        "width": 1300,
+        "height": 152
+      },
+      "pills": [
+        {
+          "n": 6,
+          "selector": "main :text-is('Merged') >> nth=0"
+        }
+      ]
+    },
+    "web/pr-setup-success.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        ],
+        "pad": 14,
+        "extend": 178,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 7,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        }
+      ]
+    },
+    "web/pr-feature-merged.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/2",
+      "clip": {
+        "x": 50,
+        "y": 112,
+        "width": 1300,
+        "height": 152
+      },
+      "pills": [
+        {
+          "n": 5,
+          "selector": "main :text-is('Merged') >> nth=0"
+        }
+      ]
+    },
+    "web/claim-form.png": {
+      "url": "https://github.com/oxsecurity/megalinter-training/issues/new?template=claim-level.yml&title=Badge+claim%3A+level+1+for+your-login&fork=https%3A%2F%2Fgithub.com%2F{{FORK_OWNER}}%2Fmegalinter-training",
+      "steps": [
+        {
+          "click": "button:has-text('None')"
+        },
+        {
+          "click": "[role=option]:has-text('1'), [role=menuitemradio]:has-text('1')"
+        }
+      ],
+      "clip": {
+        "x": 50,
+        "y": 112,
+        "width": 1030,
+        "height": 700
+      },
+      "pills": [
+        {
+          "n": 3,
+          "selector": "xpath=//*[normalize-space(text())='Level']/following::button[1]"
+        },
+        {
+          "n": 4,
+          "selector": "input[placeholder*='linkedin']"
+        },
+        {
+          "n": 5,
+          "selector": "xpath=//label[contains(.,'I understand that a badge')]"
+        },
+        {
+          "n": 6,
+          "selector": "button:has-text('Create'):visible >> nth=-1"
+        }
+      ]
+    }
+  }
+}

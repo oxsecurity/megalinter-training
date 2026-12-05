@@ -14,7 +14,12 @@ depends_on:
   ci: []
   docs: [agent-plugins, install-native, coding-agents]
   hooks: []
-source_rev: 0b852931a394
+screenshots:
+  - annotated/agent/1-1-tools
+  - annotated/agent/1-1-agent
+  - annotated/agent/1-1-skills
+  - annotated/agent/1-1-check
+source_rev: 2b03a3966030
 ---
 
 # Laboratorio 1.1 - Instale su agente y el plugin de MegaLinter
@@ -84,7 +89,10 @@ pull requests y leer los resultados de la CI, exactamente como lo haría usted.
 
 #### Lo que debería ver ahora
 
-`node --version`, `git --version`, `gh auth status` y `uv --version` responden sin error.
+`node --version` **(1)**, `git --version` **(2)**, `uv --version` **(3)** y `gh auth status` **(4)** responden
+sin error.
+
+![Un terminal: node, git y uv muestran su versión, y gh auth status indica Logged in to github.com](../../_assets/annotated/agent/1-1-tools.png)
 
 ### 2. Instale un agente de programación
 
@@ -136,7 +144,9 @@ referencia de los ejemplos; los prompts están en lenguaje natural y funcionan e
 
 #### Lo que debería ver ahora
 
-Su agente arranca y responde a un "hola" en su terminal o en su editor.
+Su agente arranca y responde a un "hola" **(1)** en su terminal o en su editor.
+
+![Un terminal: claude --version muestra su versión, y claude responde Hello](../../_assets/annotated/agent/1-1-agent.png)
 
 ### 3. Añada el plugin de MegaLinter a su agente
 
@@ -193,8 +203,10 @@ largos logs de la CI fuera de la conversación.
 
 #### Lo que debería ver ahora
 
-Pregunte a su agente "¿Qué skills de MegaLinter tiene?". Le muestra `megalinter-setup`, `megalinter-check`
-y `megalinter-fix`.
+Pregunte a su agente "¿Qué skills de MegaLinter tiene?" **(1)**. Le muestra `megalinter-setup`,
+`megalinter-check` y `megalinter-fix` **(2)**, y los subagentes que lanzan las skills **(3)**.
+
+![Claude Code enumera las cuatro skills de MegaLinter en una tabla, y luego los tres subagentes](../../_assets/annotated/agent/1-1-skills.png)
 
 ## Si algo sale mal
 
@@ -213,6 +225,10 @@ A partir de ahora, su agente ejecuta las verificaciones del curso. Pídale:
 Verifique mi trabajo del Laboratorio 1.1 con la CLI del curso:
 npx -y github:oxsecurity/megalinter-training check --lab 1.1
 ```
+
+El agente ejecuta la verificación y lee su resultado **(1)**:
+
+![Claude Code ejecuta la verificación del curso: el Laboratorio 1.1 pasa, las cuatro herramientas están instaladas](../../_assets/annotated/agent/1-1-check.png)
 
 ## Para profundizar
 

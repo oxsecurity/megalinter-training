@@ -14,6 +14,14 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, install-native, install-assisted, flavors]
   hooks: []
+screenshots:
+  - annotated/agent/1-3-setup
+  - annotated/agent/1-3-native
+  - annotated/agent/1-3-lychee
+  - annotated/agent/1-3-walkthrough
+  - annotated/agent/1-3-pr
+  - annotated/web/pr-setup-error
+  - annotated/agent/1-3-check
 ---
 
 # Lab 1.3 - Let your agent set MegaLinter up
@@ -40,7 +48,7 @@ Goal: MegaLinter in CI and on your machine, from one request.
 
 #### Do
 
-1. Send this to your agent:
+1. Send this to your agent **(1)**:
 
     ```text title="Ask your agent"
     Use the megalinter-setup skill to set MegaLinter up on this repository, both in CI
@@ -49,7 +57,7 @@ Goal: MegaLinter in CI and on your machine, from one request.
     not push anything yet.
     ```
 
-2. The skill analyzes the repository, then runs the installer. It may ask you questions:
+2. The skill **(2)** analyzes the repository, then runs the installer **(3)**. It may ask you questions:
     - **Where MegaLinter runs**: CI and native
     - **Flavor**: accept what it proposes. For a repository mixing this many languages it is usually
       `all` or `cupcake`
@@ -78,8 +86,10 @@ which linters suit your machine.
 
 #### You should now see
 
-New files in your clone: `.github/workflows/mega-linter.yml`, `.mega-linter.yml`, and usually
+New files in your clone **(4)**: `.github/workflows/mega-linter.yml`, `.mega-linter.yml`, and usually
 `.cspell.json` and `.jscpd.json`.
+
+![Claude Code loads the megalinter-setup skill, runs the installer with the beta release, then lists the files it created](../../_assets/annotated/agent/1-3-setup.png)
 
 ### 2. Decide what runs on your machine
 
@@ -87,13 +97,19 @@ Goal: a short list of fast linters in `NATIVE_LINTERS`.
 
 #### Do
 
-1. The agent shows the linters proposed for your machine and the ones left to CI, each with a reason.
-   Read both lists.
-2. Accept the proposal. If you want to understand one reason, ask:
+1. The agent shows the linters proposed for your machine and the ones left to CI, each with a reason
+   **(1)**, and asks about pre-commit hooks **(2)**. Read both lists.
+
+    ![Claude Code shows a table: the linters proposed to run natively, the ones left to CI and why, then the hook choices](../../_assets/annotated/agent/1-3-native.png)
+2. Accept the proposal. If you want to understand one reason, ask **(3)**:
 
     ```text title="Ask your agent"
     Why is SPELL_LYCHEE left to CI and not run on my machine?
     ```
+
+    The agent answers from the analysis of your repository **(4)**:
+
+    ![Claude Code explains that lychee checks links over the network, so it is slow and stays in CI](../../_assets/annotated/agent/1-3-lychee.png)
 
 #### Why
 
@@ -117,7 +133,7 @@ Goal: know your setup, line by line.
 
 #### Do
 
-1. Ask:
+1. Ask **(1)**:
 
     ```text title="Ask your agent"
     Walk me through .mega-linter.yml and the GitHub Actions workflow you created:
@@ -132,7 +148,10 @@ You will own this setup. The two lines that matter most are the version (`beta` 
 #### You should now see
 
 The workflow uses `oxsecurity/megalinter@beta` (or a flavor such as
-`oxsecurity/megalinter/flavors/cupcake@beta`), and `.mega-linter.yml` sets `MEGALINTER_VERSION: beta`.
+`oxsecurity/megalinter/flavors/cupcake@beta`) **(2)**, and `.mega-linter.yml` sets `MEGALINTER_VERSION: beta`
+**(3)**.
+
+![Claude Code reads both files, then explains the version and flavor CI uses and each setting of .mega-linter.yml](../../_assets/annotated/agent/1-3-walkthrough.png)
 
 ### 4. Open the pull request
 
@@ -140,12 +159,17 @@ Goal: the setup on GitHub, with MegaLinter running on it.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Commit the setup on the setup-megalinter branch, push it and open a pull request
     to main. Then tell me when the MegaLinter check has finished, without fixing anything.
     ```
+
+    The agent commits **(2)**, opens the pull request **(3)**, waits for the check and reports it
+    **(4)**:
+
+    ![Claude Code commits, pushes, opens pull request 1, then reports that both MegaLinter runs failed](../../_assets/annotated/agent/1-3-pr.png)
 
 #### Why
 
@@ -155,7 +179,9 @@ red, and Lab 1.4 turns it green.
 #### You should now see
 
 A pull request in your fork, with a **MegaLinter** check that ends in failure, and a comment from
-MegaLinter listing the linters that found errors.
+MegaLinter **(5)** listing the linters that found errors **(6)**.
+
+![The MegaLinter comment on the pull request: MegaLinter analysis Error, and a table of linters with their errors](../../_assets/annotated/web/pr-setup-error.png)
 
 ## If it goes wrong
 
@@ -176,6 +202,10 @@ The check reads your `main` branch: merge first in Lab 1.4, or run it now to see
 Check my work on Lab 1.3 with the course CLI:
 npx -y github:oxsecurity/megalinter-training check --lab 1.3
 ```
+
+Run before the merge, the check says what is missing **(1)**:
+
+![Claude Code runs the course check: Lab 1.3 does not pass yet, the setup is not merged on main](../../_assets/annotated/agent/1-3-check.png)
 
 ## Go deeper
 

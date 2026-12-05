@@ -8,6 +8,8 @@ import { buildManifest } from "../build/universe.mjs";
 import { assertSeeds } from "../build/seeds.mjs";
 import { LAB_WORDS, formatLab, formatPage, paintPills, reflowPrompts } from "../build/lab-blocks.mjs";
 import { learnByDoing, showcase } from "../build/doc-links.mjs";
+import { annotatedName, pillFromBox } from "../build/annotate.mjs";
+import { leaks, markdown, readSessions } from "../build/render-transcript.mjs";
 import { linkedinUrl } from "../build/site.mjs";
 import { compare } from "../i18n/check-structure.mjs";
 import { asList, isExcluded, isV11OrLater, megalinterActionRef, unjustifiedDisables, unjustifiedSuppressions } from "../lib/megalinter-config.mjs";
@@ -16,6 +18,7 @@ import { ROOT, allLabs, parseArgs, readUniverse, splitFrontMatter } from "../lib
 import { breakConfig } from "../training/teammate.mjs";
 import { claimUrl } from "../training/claim.mjs";
 import { checkLab } from "../verify/check-lab-template.mjs";
+import { checkPills } from "../verify/check-pills.mjs";
 import { labsOfLevel, rules } from "../verify/rules.mjs";
 
 const universe = readUniverse();
@@ -254,4 +257,24 @@ test("a bold (N) is painted as the pill N of the screenshots", () => {
   assert.equal(paintPills("Step (2) of **Lab 1.2**"), "Step (2) of **Lab 1.2**");
   assert.equal(PILL_PALETTE.length, 10);
   assert.ok(pillCss().includes(".pill-ref-1 { background-color: #e5322d; }"));
+});
+
+test("every lab cites exactly the pills of its screenshots, in every locale", () => {
+  const { problems, checked } = checkPills();
+  assert.deepEqual(problems, []);
+  assert.ok(checked > 0);
+});
+
+test("a pill is placed in percent of the captured area", () => {
+  const area = { x: 100, y: 50, width: 1000, height: 500 };
+  assert.deepEqual(pillFromBox(3, { x: 200, y: 100, width: 100, height: 50 }, area), { n: 3, x: 10, y: 10, w: 10, h: 10 });
+  assert.equal(annotatedName("web/fork.png#owner"), "web/fork--owner.png");
+  assert.equal(annotatedName("web/fork.png"), "web/fork.png");
+});
+
+test("an agent session excerpt never shows a local path, an e-mail or an attribution", () => {
+  for (const [name, session] of Object.entries(readSessions())) assert.deepEqual(leaks(name, session), []);
+  assert.equal(leaks("x", { blocks: [{ type: "output", text: "C:\\Users\\someone\\repo" }] }).length, 1);
+  assert.equal(leaks("x", { blocks: [{ type: "answer", text: "write to jane.doe@company.io" }] }).length, 1);
+  assert.match(markdown("| a | b |\n|---|---|\n| `x` | **y** |"), /<table/);
 });

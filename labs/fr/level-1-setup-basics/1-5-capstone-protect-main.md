@@ -14,7 +14,16 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github]
   hooks: []
-source_rev: c882d922b28b
+screenshots:
+  - annotated/web/rulesets
+  - annotated/web/ruleset-new
+  - annotated/web/ruleset-checks
+  - annotated/agent/1-5-feature
+  - annotated/web/pr-feature-merged
+  - annotated/web/pr-mergebox-red
+  - annotated/agent/1-5-claim
+  - annotated/web/claim-form
+source_rev: 07874532edaa
 ---
 
 # Lab 1.5 - Défi final : protégez main et livrez une fonctionnalité au vert
@@ -41,11 +50,21 @@ Objectif : GitHub refuse de merger une pull request dont la vérification MegaLi
 
 #### À faire
 
-1. Dans votre fork, ouvrez **Settings**, puis **Rules**, puis **Rulesets**, et cliquez sur **New ruleset**,
-   puis **New branch ruleset**.
-2. Nommez-le `main`, réglez **Enforcement status** sur **Active**, et sous **Target branches** ajoutez la
-   branche par défaut.
-3. Cochez **Require status checks to pass**, cliquez sur **Add checks**, tapez `MegaLinter` et sélectionnez-le.
+1. Dans votre fork, ouvrez **Settings** **(1)**, puis **Rulesets** **(2)** dans la barre latérale (sous
+   **Rules** sur certains comptes), et cliquez sur **New ruleset** **(3)**, puis **New branch ruleset** **(4)**.
+
+    ![Les paramètres Rulesets du fork, avec le menu New ruleset ouvert sur New branch ruleset](../../_assets/annotated/web/rulesets.png)
+
+2. Nommez-le `main` **(5)**, réglez **Enforcement status** sur **Active** **(6)**, et sous **Target branches**
+   cliquez sur **Add target** **(7)** et choisissez **Include default branch**.
+
+    ![Le formulaire du nouveau ruleset de branche : le nom main, le statut Active, et la branche par défaut comme cible](../../_assets/annotated/web/ruleset-new.png)
+
+3. Cochez **Require status checks to pass** **(8)**, cliquez sur **Add checks** **(9)**, tapez `MegaLinter` et
+   sélectionnez-le **(10)**.
+
+    ![Require status checks to pass coché, et la liste Add checks qui propose MegaLinter pour la recherche MegaLinter](../../_assets/annotated/web/ruleset-checks.png)
+
 4. Cliquez sur **Create**.
 
 #### Pourquoi
@@ -56,7 +75,7 @@ la même façon à vous, à vos coéquipiers et à leurs agents. La vérificatio
 
 #### Vous devriez maintenant voir
 
-**Settings**, **Rules**, **Rulesets** liste `main` comme Active.
+**Settings**, **Rulesets** liste `main` comme Active.
 
 ### 2. Livrez la fonctionnalité avec votre agent
 
@@ -64,7 +83,7 @@ Objectif : une fonctionnalité mergée via une pull request au vert.
 
 #### À faire
 
-1. Envoyez :
+1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
     Sur une nouvelle branche, faites en sorte que l'API Patchwork accepte un nombre optionnel de
@@ -73,6 +92,11 @@ Objectif : une fonctionnalité mergée via une pull request au vert.
     poussez et ouvrez une pull request. Surveillez la vérification MegaLinter avec le skill
     megalinter-check jusqu'à ce qu'elle soit au vert.
     ```
+
+    L'agent écrit la modification et son test, lance la vérification native avec un sous-agent **(2)**,
+    ouvre la pull request **(3)** et surveille la CI jusqu'au vert **(4)** :
+
+    ![Claude Code ajoute le nombre de relecteurs et un test, lance la vérification native, ouvre la pull request 2 et annonce la CI au vert](../../_assets/annotated/agent/1-5-feature.png)
 
 2. Quand la vérification est verte, mergez la pull request.
 
@@ -84,8 +108,13 @@ quelques secondes, la CI confirme avec tous les linters, le ruleset garantit que
 
 #### Vous devriez maintenant voir
 
-La pull request mergée avec une vérification **MegaLinter** verte. Quand la vérification est rouge, le
-bouton **Merge pull request** reste gris.
+La pull request mergée **(5)** avec une vérification **MegaLinter** verte. Quand la vérification est rouge,
+le ruleset marque la vérification **MegaLinter** comme **Required** **(6)** et le bouton
+**Merge pull request** reste gris **(7)**.
+
+![La pull request de la fonctionnalité, marquée Merged](../../_assets/annotated/web/pr-feature-merged.png)
+
+![Le bloc de merge d'une pull request avec une vérification MegaLinter en échec marquée Required, et un bouton Merge pull request gris](../../_assets/annotated/web/pr-mergebox-red.png)
 
 ## Vous avez terminé le Niveau 1
 
@@ -106,15 +135,22 @@ Vérifiez mon travail sur le Niveau 1 avec la CLI du cours :
 npx -y github:oxsecurity/megalinter-training check --level 1
 ```
 
-Quand tous les labs passent, réclamez votre badge **MegaLinter Setup Basics** :
+Quand tous les labs passent, réclamez votre badge **MegaLinter Setup Basics** **(1)** :
 
 ```text title="Demandez à votre agent"
 Donnez-moi le lien pour réclamer mon badge du Niveau 1 :
 npx -y github:oxsecurity/megalinter-training claim --level 1
 ```
 
-Ouvrez le lien, choisissez **Level 1** dans la liste, ajoutez l'URL de votre profil LinkedIn si vous voulez
-y afficher le badge, et envoyez. L'audit répond dans l'issue en quelques minutes.
+L'agent vous donne le lien du formulaire de réclamation **(2)** :
+
+![Claude Code lance la commande claim, qui affiche le lien du formulaire de réclamation](../../_assets/annotated/agent/1-5-claim.png)
+
+Ouvrez le lien, choisissez **Level 1** **(3)** dans la liste, ajoutez l'URL de votre profil LinkedIn **(4)** si
+vous voulez y afficher le badge, cochez la case sous **About the badge** **(5)**, et cliquez sur **Create**
+**(6)**. L'audit répond dans l'issue en quelques minutes.
+
+![Le formulaire de réclamation de badge sur GitHub : la liste des niveaux, votre fork, l'URL LinkedIn, la case About the badge et Create](../../_assets/annotated/web/claim-form.png)
 
 ## Pour aller plus loin
 

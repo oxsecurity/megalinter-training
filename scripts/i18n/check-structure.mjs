@@ -7,7 +7,7 @@ import fs from "node:fs";
 import { fences, headings } from "../lib/lab-template.mjs";
 import { isMain, splitFrontMatter, translationPairs } from "../lib/util.mjs";
 
-const KEPT_FRONT_MATTER = ["id", "level", "lab", "depends_on"];
+const KEPT_FRONT_MATTER = ["id", "level", "lab", "depends_on", "screenshots"];
 
 export function shape(text) {
   const { data, body } = splitFrontMatter(text);

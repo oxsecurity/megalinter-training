@@ -14,6 +14,14 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters, config-variables]
   hooks: []
+screenshots:
+  - annotated/agent/1-4-report
+  - annotated/agent/1-4-fix
+  - annotated/agent/1-4-justify
+  - annotated/agent/1-4-green
+  - annotated/web/pr-mergebox-green
+  - annotated/web/pr-setup-merged
+  - annotated/web/pr-setup-success
 ---
 
 # Lab 1.4 - Read the report and reach a green baseline
@@ -39,7 +47,7 @@ Goal: know what MegaLinter found before anything is changed.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Use the megalinter-check skill on my setup-megalinter pull request. Group the errors
@@ -55,8 +63,11 @@ agent reason about the findings before touching anything.
 
 #### You should now see
 
-A grouped summary: Python (ruff, bandit, mypy...), TypeScript (eslint), shell, Dockerfile,
-Markdown, spelling, JSON, YAML, SQL. Most findings are real. A few are not, such as `assert` in tests.
+A grouped summary, read from CI by a watcher sub-agent **(2)**: Python (ruff, bandit, mypy...), TypeScript
+(eslint), shell, Dockerfile, Markdown, spelling, JSON, YAML, SQL. Most findings are real **(3)**. A few are
+not, such as `assert` in tests **(4)**.
+
+![Claude Code watches the CI job, then sorts the findings: a table of real problems, then a table of false positives](../../_assets/annotated/agent/1-4-report.png)
 
 ### 2. Fix what is real
 
@@ -64,7 +75,7 @@ Goal: the real problems fixed in the code.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Use the megalinter-fix skill to fix the real problems on the setup-megalinter branch:
@@ -95,8 +106,10 @@ Only the linters of `NATIVE_LINTERS` run, on your machine, without Docker.
 
 #### You should now see
 
-A diff touching `api/`, `web/src/`, `scripts/`, `config/`, `db/`, `README.md` and `api/Dockerfile`, and a
-native run with far fewer errors.
+A diff touching `api/`, `web/src/`, `scripts/`, `config/`, `db/`, `README.md` and `api/Dockerfile` **(2)**,
+a native run with far fewer errors **(3)**, and a summary of each fix **(4)**.
+
+![Claude Code edits the files, runs the native check, then lists what it fixed](../../_assets/annotated/agent/1-4-fix.png)
 
 ### 3. Justify what is not real
 
@@ -104,7 +117,7 @@ Goal: false positives handled in the configuration, each with a reason.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     For the findings that are false positives for this project, configure the linter
@@ -126,8 +139,11 @@ audit checks that every disable has a reason.
 
 #### You should now see
 
-`.mega-linter.yml` (or a linter configuration file) holds the settings, each with a comment. The tests
-still contain their `assert`s.
+`.mega-linter.yml` (or a linter configuration file, such as `.bandit.yml` **(2)**) holds the settings, each
+with a comment. The tests still contain their `assert`s. A finding that turns out to be real is fixed
+instead **(3)**.
+
+![Claude Code configures bandit for the tests folder with a comment, and finds the hadolint findings were real and already fixed](../../_assets/annotated/agent/1-4-justify.png)
 
 ### 4. Merge a green pull request
 
@@ -135,7 +151,7 @@ Goal: MegaLinter green in CI, and the setup on `main`.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Commit and push to the setup-megalinter branch, then use the megalinter-check skill
@@ -143,7 +159,13 @@ Goal: MegaLinter green in CI, and the setup on `main`.
     real problems first. Tell me when it is green.
     ```
 
-2. When the check is green, open the pull request on GitHub and click **Merge pull request**.
+    The agent pushes, watches CI, fixes what is still red **(2)**, and tells you when it is green **(3)**:
+
+    ![Claude Code pushes, finds 10 linters still red, fixes them, and reports MegaLinter green](../../_assets/annotated/agent/1-4-green.png)
+
+2. When the check is green **(4)**, open the pull request on GitHub and click **Merge pull request** **(5)**.
+
+    ![The merge box of a pull request: All checks have passed, and the green Merge pull request button](../../_assets/annotated/web/pr-mergebox-green.png)
 
 #### Why
 
@@ -152,8 +174,12 @@ there. A green native run is not a green CI, which is why the agent watches the 
 
 #### You should now see
 
-The pull request merged, with a green **MegaLinter** check, and the MegaLinter comment saying no error
-was found.
+The pull request merged **(6)**, with a green **MegaLinter** check, and the MegaLinter comment saying no error
+was found **(7)**.
+
+![The Set up MegaLinter pull request, marked Merged](../../_assets/annotated/web/pr-setup-merged.png)
+
+![The MegaLinter comment on the pull request: MegaLinter analysis Success, every linter at 0 errors](../../_assets/annotated/web/pr-setup-success.png)
 
 ## If it goes wrong
 

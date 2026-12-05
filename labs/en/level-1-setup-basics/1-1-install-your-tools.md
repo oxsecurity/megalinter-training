@@ -14,6 +14,11 @@ depends_on:
   ci: []
   docs: [agent-plugins, install-native, coding-agents]
   hooks: []
+screenshots:
+  - annotated/agent/1-1-tools
+  - annotated/agent/1-1-agent
+  - annotated/agent/1-1-skills
+  - annotated/agent/1-1-check
 ---
 
 # Lab 1.1 - Install your agent and the MegaLinter plugin
@@ -83,7 +88,10 @@ and read CI results, exactly as you would.
 
 #### You should now see
 
-`node --version`, `git --version`, `gh auth status` and `uv --version` each answer without an error.
+`node --version` **(1)**, `git --version` **(2)**, `uv --version` **(3)** and `gh auth status` **(4)** each answer
+without an error.
+
+![A terminal: node, git and uv print their versions, and gh auth status says Logged in to github.com](../../_assets/annotated/agent/1-1-tools.png)
 
 ### 2. Install a coding agent
 
@@ -135,7 +143,9 @@ reference of the examples; the prompts are plain language and work in the other 
 
 #### You should now see
 
-Your agent starts and answers a "hello" in your terminal or editor.
+Your agent starts and answers a "hello" **(1)** in your terminal or editor.
+
+![A terminal: claude --version prints its version, and claude answers Hello](../../_assets/annotated/agent/1-1-agent.png)
 
 ### 3. Add the MegaLinter plugin to your agent
 
@@ -191,8 +201,10 @@ Claude Code and Cursor also get three sub-agents that keep long CI logs out of t
 
 #### You should now see
 
-Ask your agent "Which MegaLinter skills do you have?". It lists `megalinter-setup`, `megalinter-check`
-and `megalinter-fix`.
+Ask your agent "Which MegaLinter skills do you have?" **(1)**. It lists `megalinter-setup`, `megalinter-check`
+and `megalinter-fix` **(2)**, and the sub-agents the skills start **(3)**.
+
+![Claude Code lists the four MegaLinter skills in a table, then the three sub-agents](../../_assets/annotated/agent/1-1-skills.png)
 
 ## If it goes wrong
 
@@ -211,6 +223,10 @@ From now on, your agent runs the course checks. Ask it:
 Check my work on Lab 1.1 with the course CLI:
 npx -y github:oxsecurity/megalinter-training check --lab 1.1
 ```
+
+The agent runs the check and reads its result **(1)**:
+
+![Claude Code runs the course check: Lab 1.1 passes, the four tools are installed](../../_assets/annotated/agent/1-1-check.png)
 
 ## Go deeper
 

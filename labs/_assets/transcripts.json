@@ -1,0 +1,635 @@
+{
+  "_comment": "Excerpts of real sessions, rendered by scripts/build/render-transcript.mjs into labs/_assets/agent/<name>.png. Agent sessions come from the recorded Claude Code sessions (stream-json) of the end to end walk of Level 1 on 2026-12-05 (megalinter repository, e2e skill, scenario training), named in source. Terminal sessions were run on a learner machine on the same day. Excerpts only: never write a line the session did not print. Long outputs end with an elided block. The clone is ~/patchwork and the GitHub login your-login, whatever they were on the recording machine.",
+  "sessions": {
+    "1-1-tools": {
+      "kind": "terminal",
+      "cwd": "~",
+      "source": "terminal, Windows 11 with Git Bash, 2026-12-05",
+      "blocks": [
+        {
+          "type": "command",
+          "text": "node --version"
+        },
+        {
+          "type": "output",
+          "text": "v24.11.1",
+          "pill": 1
+        },
+        {
+          "type": "command",
+          "text": "git --version"
+        },
+        {
+          "type": "output",
+          "text": "git version 2.51.0.windows.1",
+          "pill": 2
+        },
+        {
+          "type": "command",
+          "text": "uv --version"
+        },
+        {
+          "type": "output",
+          "text": "uv 0.7.2 (481d05d8d 2025-04-30)",
+          "pill": 3
+        },
+        {
+          "type": "command",
+          "text": "gh auth status"
+        },
+        {
+          "type": "output",
+          "text": "github.com\n  ✓ Logged in to github.com account your-login (keyring)\n  - Active account: true\n  - Git operations protocol: https",
+          "pill": 4
+        },
+        {
+          "type": "elided",
+          "text": "token lines"
+        }
+      ]
+    },
+    "1-1-agent": {
+      "kind": "terminal",
+      "cwd": "~",
+      "source": "terminal, Windows 11 with Git Bash, 2026-12-05",
+      "blocks": [
+        {
+          "type": "command",
+          "text": "claude --version"
+        },
+        {
+          "type": "output",
+          "text": "2.1.336 (Claude Code)"
+        },
+        {
+          "type": "command",
+          "text": "claude -p \"hello\""
+        },
+        {
+          "type": "output",
+          "text": "Hello! What would you like to work on?",
+          "pill": 1
+        },
+        {
+          "type": "elided",
+          "text": "the rest of the answer"
+        }
+      ]
+    },
+    "1-1-skills": {
+      "cwd": "~",
+      "source": "Level 1 walk 2026-12-05, 134054-claude-1-1-step3-youshouldsee",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Which MegaLinter skills do you have?",
+          "pill": 1
+        },
+        {
+          "type": "answer",
+          "text": "I have four MegaLinter skills, plus three sub-agents that they use.\n\n**Skills** (you can run them with `/megalinter:<name>`):\n\n| Skill | What it does |\n|---|---|\n| `megalinter:megalinter` | The main entry point. It checks the state of your repo, then runs the setup, check and fix skills in a loop until the repo is clean. |\n| `megalinter:megalinter-setup` | Installs or upgrades MegaLinter in CI, natively on your machine without Docker (beta), or both. |\n| `megalinter:megalinter-check` | Collects lint errors. It can either watch a CI job and read its logs, or run MegaLinter locally, natively or with Docker. |\n| `megalinter:megalinter-fix` | Fixes the reported errors. It runs the linters' auto-fixes first, then makes guided manual fixes. |",
+          "pill": 2
+        },
+        {
+          "type": "answer",
+          "continued": true,
+          "text": "**Sub-agents** (the skills start these; they keep long output out of our conversation):\n- `megalinter-runner`: runs MegaLinter locally and returns a short list of errors.\n- `megalinter-watcher`: watches a CI lint job and returns the parsed errors.\n- `megalinter-fixer`: fixes the errors from one linter. Several can run at once, one per failing linter.",
+          "pill": 3
+        }
+      ]
+    },
+    "1-1-check": {
+      "cwd": "~",
+      "source": "Level 1 walk 2026-12-05, 134138-claude-1-1-step99-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Check my work on Lab 1.1 with the course CLI:\nnpx -y github:oxsecurity/megalinter-training check --lab 1.1"
+        },
+        {
+          "type": "tool",
+          "name": "PowerShell",
+          "text": "npx -y github:oxsecurity/megalinter-training check --lab 1.1",
+          "output": "✅ **Lab 1.1**: Node.js, Git, the GitHub CLI and uv are installed\n\nAll checks pass for **MegaLinter Setup Basics**.",
+          "pill": 1
+        },
+        {
+          "type": "answer",
+          "text": "Lab 1.1 passes. The course CLI confirmed that Node.js, Git, the GitHub CLI and uv are all installed, so every check for **MegaLinter Setup Basics** is complete."
+        }
+      ]
+    },
+    "1-2-init": {
+      "cwd": "~/projects",
+      "source": "Level 1 walk 2026-12-05, 134611-claude-1-2-step3-1 (Actions not turned on yet)",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Clone my fork of megalinter-training (it is under my GitHub account), go into it,\nand run the course init: npx -y github:oxsecurity/megalinter-training init",
+          "pill": 1
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "gh api user --jq .login; gh repo list --fork --limit 200 --json nameWithOwner | grep -i megalinter-training",
+          "output": "your-login\n[{\"nameWithOwner\":\"your-login/megalinter-training\"}, …"
+        },
+        {
+          "type": "tool",
+          "name": "PowerShell",
+          "text": "gh repo clone your-login/megalinter-training",
+          "output": "Cloning into 'megalinter-training'...",
+          "pill": 2
+        },
+        {
+          "type": "tool",
+          "name": "PowerShell",
+          "text": "npx -y github:oxsecurity/megalinter-training init",
+          "output": "GitHub Actions is off on new forks. Open https://github.com/your-login/megalinter-training/actions\nand click \"I understand my workflows, go ahead and enable them\". Waiting for it, up to 10 minutes...",
+          "pill": 3
+        },
+        {
+          "type": "answer",
+          "text": "I cloned your fork `your-login/megalinter-training` into the working folder and started `npx -y github:oxsecurity/megalinter-training init` from inside it. The init is stuck on a step only you can do.\n\n**Action needed:** GitHub turns Actions off on new forks. Open https://github.com/your-login/megalinter-training/actions and click **\"I understand my workflows, go ahead and enable them\"**."
+        }
+      ]
+    },
+    "1-2-tour": {
+      "source": "Level 1 walk 2026-12-05, 140248-claude-1-2-step4-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Give me a short tour of this repository: what each folder does, which languages\nand file types it contains, and whether it already has any linting or CI.",
+          "pill": 1
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "git ls-files | head -200 && echo --- && git ls-files | sed 's/.*\\.//' | sort | uniq -c | sort -rn"
+        },
+        {
+          "type": "elided",
+          "text": "2 more tool calls"
+        },
+        {
+          "type": "answer",
+          "text": "Patchwork is a small hackathon project, 20 tracked files in total. It collects open pull requests across repositories and suggests who should review each one.\n\n## Folders\n\n| Folder | What it does | File types |\n|---|---|---|\n| `api/` | Python service that reads pull requests and scores reviewers. | Python, `requirements.txt`, `Dockerfile` |\n| `web/` | TypeScript page that lists the PRs (`main.ts`, `api.ts`, `drafts.ts`), built with `tsc` | TypeScript, `package.json`, `tsconfig.json` |\n| `scripts/` | Deploy and backup helpers | Bash (`deploy.sh`, `backup.sh`) |\n| `db/` | Database schema | SQL |\n| `config/` | Service settings and the list of reviewers | YAML (`settings.yml`), JSON (`reviewers.json`) |\n\n**Languages:** Python (5 files), TypeScript (3), JSON (3), Shell (2), plus one file each of YAML, SQL, Markdown, JavaScript and Dockerfile.",
+          "pill": 2
+        },
+        {
+          "type": "answer",
+          "continued": true,
+          "text": "## Linting and CI\n\n- **CI:** there isn't any. No `.github/workflows`, GitLab, Azure or Bitbucket pipeline files.\n- **Linting:** only a partial ESLint setup for TypeScript.\n- **Nothing covers the rest:** no linter is set up for Python, shell, YAML, SQL, Dockerfile or Markdown.",
+          "pill": 3
+        },
+        {
+          "type": "elided",
+          "text": "the rest of the answer"
+        }
+      ]
+    },
+    "1-2-check": {
+      "source": "Level 1 walk 2026-12-05, 140313-claude-1-2-step99-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Check my work on Lab 1.2 with the course CLI:\nnpx -y github:oxsecurity/megalinter-training check --lab 1.2"
+        },
+        {
+          "type": "tool",
+          "name": "PowerShell",
+          "text": "npx -y github:oxsecurity/megalinter-training check --lab 1.2",
+          "output": "✅ **Lab 1.2**: Your fork holds Patchwork on main and the course on the course branch\n\nAll checks pass for **MegaLinter Setup Basics**.",
+          "pill": 1
+        },
+        {
+          "type": "answer",
+          "text": "Lab 1.2 passes. The course CLI confirmed that your fork has Patchwork on `main` and the course material on the `course` branch."
+        }
+      ]
+    },
+    "1-3-setup": {
+      "source": "Level 1 walk 2026-12-05, 141739-claude-1-3-step1-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Use the megalinter-setup skill to set MegaLinter up on this repository, both in CI\n(GitHub Actions) and natively on my machine. Use the beta version of MegaLinter,\nbecause I am learning v11. Work on a new branch called setup-megalinter, and do\nnot push anything yet.",
+          "pill": 1
+        },
+        {
+          "type": "tool",
+          "name": "Skill",
+          "text": "megalinter:megalinter-setup",
+          "output": "Launching skill: megalinter:megalinter-setup",
+          "pill": 2
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "git checkout -b setup-megalinter && git remote -v && git ls-files && ls -a",
+          "output": "Switched to a new branch 'setup-megalinter'"
+        },
+        {
+          "type": "text",
+          "text": "Mixed stack (Python, TypeScript, shell, SQL, Docker) → flavor `all`. Running the installer with the beta release."
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "npx --yes mega-linter-runner@beta --install --no-prompt --flavor all --setup-ci gitHubActions --setup-default-branch main --fix --release beta",
+          "output": "Welcome to the MegaLinter configuration generator !\n   create .github\\workflows\\mega-linter.yml\n   create .mega-linter.yml\n   create .cspell.json\n   create .jscpd.json\n    force .gitignore\nYou're all set !",
+          "pill": 3
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "npx --yes mega-linter-runner@beta --native --prerun",
+          "output": "  YAML_YAMLLINT                            run natively: not a slow linter (speed 3/5)\n  COPYPASTE_JSCPD                          CI only: scans the whole repository: better left to CI\n  PYTHON_MYPY                              CI only: slow linter (speed 1/5)\n  SPELL_LYCHEE                             CI only: slow linter (speed 2/5)"
+        },
+        {
+          "type": "elided",
+          "text": "the native setup and its first run"
+        },
+        {
+          "type": "answer",
+          "text": "MegaLinter v11 beta is set up for CI (GitHub Actions) and for native runs on your machine, on the new `setup-megalinter` branch. Nothing is committed or pushed.\n\n**CI (GitHub Actions)**\n- I used the `all` flavor because the repo mixes Python, TypeScript/JS, shell, SQL, Docker, YAML and JSON.\n- `.github/workflows/mega-linter.yml` uses `oxsecurity/megalinter@beta`, with `main` as the default branch.\n- `.mega-linter.yml` sets `MEGALINTER_FLAVOR: all`, `MEGALINTER_VERSION: beta` and `APPLY_FIXES: all`, which turns on automatic fixes.\n- The installer also created `.cspell.json` (spell checker) and `.jscpd.json` (copy-paste checker), and added `*.megalinter-setup.bak` to `.gitignore`.",
+          "pill": 4
+        },
+        {
+          "type": "elided",
+          "text": "native mode, first run, decisions for you"
+        }
+      ]
+    },
+    "1-3-native": {
+      "source": "Level 1 walk 2026-12-05, 140452-claude-1-3-step1-1 (the answer that asks for the decisions)",
+      "blocks": [
+        {
+          "type": "elided",
+          "text": "the installer and the native analysis of step 1"
+        },
+        {
+          "type": "answer",
+          "text": "## Your decisions\n\n**1. Which linters run on your machine (`NATIVE_LINTERS`).** CI still runs every active linter. This list only sets what runs locally, in seconds. All of these are in the `all` flavor, so CI checks them too.\n\n| Proposed for native (fast) | Left to CI only (why) |\n|---|---|\n| **Python:** BLACK, FLAKE8, ISORT, BANDIT, RUFF, TY | PYLINT, MYPY, PYRIGHT (slow) |\n| **TypeScript/JS:** TYPESCRIPT_ES, JAVASCRIPT_ES, JAVASCRIPT_STANDARD | COPYPASTE_JSCPD (scans the whole repo) |\n| **Shell:** BASH_EXEC, BASH_SHELLCHECK, BASH_SHFMT | SPELL_CSPELL, SPELL_LYCHEE (slow) |\n| **Dockerfile:** DOCKERFILE_HADOLINT | JSON_V8R, YAML_V8R (slow) |\n| **GitHub Actions:** ACTION_ACTIONLINT, ACTION_ZIZMOR | All 13 `REPOSITORY_*` scanners: Trivy, Checkov, Grype, secret scanners and so on (scan the whole repo) |\n| **JSON/YAML/Markdown:** JSON_JSONLINT, JSON_PRETTIER, YAML_PRETTIER, YAML_YAMLLINT, MARKDOWN_MARKDOWNLINT, MARKDOWN_MARKDOWN_TABLE_FORMATTER | |",
+          "pill": 1
+        },
+        {
+          "type": "answer",
+          "continued": true,
+          "text": "**2. Pre-commit hooks.** Native mode doesn't run on commits by itself. The hooks run `NATIVE_LINTERS`, **apply fixes** to the committed files, and block the commit or push when a linter reports an error.\n- **On commit only** (recommended): lints the files in each commit.\n- **On commit and push:** the same, plus a full native run before each push.\n- **No hooks.**",
+          "pill": 2
+        }
+      ]
+    },
+    "1-3-lychee": {
+      "source": "Level 1 walk 2026-12-05, 142150-claude-1-3-step2-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Why is SPELL_LYCHEE left to CI and not run on my machine?",
+          "pill": 3
+        },
+        {
+          "type": "answer",
+          "text": "Because the setup analysis rates lychee as a slow linter. Its row in `prerun-report.json` says `recommended: false`, reason \"slow linter (speed 2/5)\". Only linters rated 3/5 or faster were proposed for local runs.\n\nIt's slow because lychee is a **link checker**: it finds URLs in your files and makes network requests to see whether each one still works. So it:\n\n- **Depends on the network:** a run takes as long as the slowest server it contacts.\n- **Gives unreliable results:** links can fail because of timeouts, rate limits or being offline, not because they're broken.\n- **Checks things that rarely change between commits:** a link breaks when the remote site changes, not when you edit code.\n\nThat's why link checkers, spell checkers and type checkers are usually left to CI. It costs you nothing locally: lychee is part of the `all` flavor, so CI still runs it on every push and PR.",
+          "pill": 4
+        }
+      ]
+    },
+    "1-3-walkthrough": {
+      "source": "Level 1 walk 2026-12-05, 142227-claude-1-3-step3-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Walk me through .mega-linter.yml and the GitHub Actions workflow you created:\nwhat each setting does, and which MegaLinter version and flavor the CI will use.",
+          "pill": 1
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "text": ".mega-linter.yml"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "text": ".github/workflows/mega-linter.yml"
+        },
+        {
+          "type": "answer",
+          "text": "## Version and flavor the CI will use\n\n- **Version: `beta`.** The workflow uses `oxsecurity/megalinter@beta` (`.github/workflows/mega-linter.yml:79`). `beta` is a moving tag rebuilt from MegaLinter's main branch, so CI can pick up new linters or behavior changes without any commit on your side.\n- **Flavor: `all`, the full image.** `oxsecurity/megalinter@…` with no `/flavors/<name>` path is the full image with every linter. A smaller flavor would look like `oxsecurity/megalinter/flavors/python@beta`.\n- **Which setting controls this:** `MEGALINTER_FLAVOR: all` and `MEGALINTER_VERSION: beta` in `.mega-linter.yml` are only read by `mega-linter-runner` and the coding agents for local runs. CI ignores them and uses the `uses:` line.",
+          "pill": 2
+        },
+        {
+          "type": "answer",
+          "continued": true,
+          "text": "## `.mega-linter.yml`\n\n| Setting | Effect |\n|---|---|\n| `MEGALINTER_FLAVOR: all` / `MEGALINTER_VERSION: beta` | The Docker image used for local runs and by agents (see above). |\n| `APPLY_FIXES: all` | Linters that can auto-fix (black, isort, ruff, prettier, shfmt, eslint…) rewrite files instead of only reporting. |\n| `NATIVE_LINTERS` | The 21 linters that native mode (no Docker) runs locally for fast checks. CI ignores this list and runs every applicable linter in the image. |",
+          "pill": 3
+        },
+        {
+          "type": "elided",
+          "text": "the other settings and the steps of the workflow"
+        }
+      ]
+    },
+    "1-3-pr": {
+      "source": "Level 1 walk 2026-12-05, 142329-claude-1-3-step4-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Commit the setup on the setup-megalinter branch, push it and open a pull request\nto main. Then tell me when the MegaLinter check has finished, without fixing anything.",
+          "pill": 1
+        },
+        {
+          "type": "elided",
+          "text": "3 tool calls reading the changes"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "git add .mega-linter.yml .github/workflows/mega-linter.yml .cspell.json .jscpd.json .gitignore && git commit -q -m \"Set up MegaLinter …\" && git push -u origin setup-megalinter",
+          "pill": 2
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "gh pr create --repo your-login/megalinter-training --base main --head setup-megalinter --title \"Set up MegaLinter\" --body …",
+          "output": "Warning: 9 uncommitted changes\nhttps://github.com/your-login/megalinter-training/pull/1",
+          "pill": 3
+        },
+        {
+          "type": "text",
+          "text": "PR is open; launching a watcher for the MegaLinter check."
+        },
+        {
+          "type": "elided",
+          "text": "the agent waits for the two MegaLinter runs"
+        },
+        {
+          "type": "answer",
+          "text": "The MegaLinter check on PR #1 has finished, and both runs failed:\n\n| Trigger | Result | Duration |\n|---|---|---|\n| pull_request | ❌ failure | 3m25s |\n| push | ❌ failure | 2m24s |\n\nI haven't opened the logs, so I can't yet say which linters failed. As you asked, I haven't fixed anything.",
+          "pill": 4
+        }
+      ]
+    },
+    "1-3-check": {
+      "source": "Level 1 walk 2026-12-05, 142926-claude-1-3-step99-1 (run before the merge of Lab 1.4)",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Check my work on Lab 1.3 with the course CLI:\nnpx -y github:oxsecurity/megalinter-training check --lab 1.3"
+        },
+        {
+          "type": "elided",
+          "text": "the check runs"
+        },
+        {
+          "type": "answer",
+          "text": "Lab 1.3 doesn't pass yet. The check said:\n\n> ❌ **Lab 1.3**: No .mega-linter.yml on main: merge the setup your agent made\n\nHere's where things stand:\n- `.mega-linter.yml` is on the `setup-megalinter` branch, in commit `8c221e0 Set up MegaLinter`.\n- That branch has been pushed, and PR #1 (`setup-megalinter` → `main`) is **open but not merged**.",
+          "pill": 1
+        },
+        {
+          "type": "elided",
+          "text": "the rest of the answer"
+        }
+      ]
+    },
+    "1-4-report": {
+      "source": "Level 1 walk 2026-12-05, 142958-claude-1-4-step1-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Use the megalinter-check skill on my setup-megalinter pull request. Group the errors\nby linter, and for each linter tell me whether the findings look like real problems\nor like false positives for this project.",
+          "pill": 1
+        },
+        {
+          "type": "tool",
+          "name": "Skill",
+          "text": "megalinter:megalinter-check",
+          "output": "Launching skill: megalinter:megalinter-check"
+        },
+        {
+          "type": "tool",
+          "name": "Agent",
+          "text": "megalinter:megalinter-watcher: Watch MegaLinter CI on PR",
+          "pill": 2
+        },
+        {
+          "type": "answer",
+          "text": "I checked the MegaLinter CI job on PR #1 ([job log](https://github.com/your-login/megalinter-training/actions/runs/47524800787/job/145688832449)). It failed, with **18 blocking linters and 2 non-blocking ones**.\n\n## Real problems: actual bugs or security issues\n\n| Linter | Findings | Verdict |\n|---|---|---|\n| **PYTHON_MYPY / PYTHON_PYRIGHT / PYTHON_TY** | `scoring.py:9`: `scores.get(reviewer, 0) + \"1\"` adds an int and a string | **Real bug.** This crashes with a `TypeError` whenever there is a reviewer. |\n| **PYTHON_BANDIT** B608 | `db.py:11`: the SQL query is built with `% repo` | **Real SQL injection.** Pass the value as a parameter. |\n| **YAML_YAMLLINT** key-duplicates | `config/settings.yml`: `timeout` is defined twice (30 and 60) | **Real.** The file silently uses 60. |",
+          "pill": 3
+        },
+        {
+          "type": "elided",
+          "text": "the other real problems and code-quality issues"
+        },
+        {
+          "type": "answer",
+          "continued": true,
+          "text": "## False positives or configuration problems for this project\n\n| Linter | Findings | Why |\n|---|---|---|\n| **PYTHON_BANDIT** B101 | `assert` in `api/tests/` | **False positive.** pytest relies on `assert`. Skip B101 for the tests folder. |\n| **YAML_YAMLLINT** truthy | `on:` in the workflow file | **False positive.** `on:` is standard GitHub Actions syntax. |",
+          "pill": 4
+        },
+        {
+          "type": "elided",
+          "text": "the rest of the answer"
+        }
+      ]
+    },
+    "1-4-fix": {
+      "source": "Level 1 walk 2026-12-05, 143200-claude-1-4-step2-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Use the megalinter-fix skill to fix the real problems on the setup-megalinter branch:\nthe unused imports, the SQL query built with string formatting, the type error in the\nscoring, the shell quoting, the Dockerfile, the broken JSON and YAML, the SQL keyword\ncase, the spelling mistakes, the dead link and the duplicated TypeScript code. Run the\nnative check after the fixes. Do not disable any linter and do not add inline\nsuppressions in this step.",
+          "pill": 1
+        },
+        {
+          "type": "tool",
+          "name": "Skill",
+          "text": "megalinter:megalinter-fix",
+          "output": "Launching skill: megalinter:megalinter-fix"
+        },
+        {
+          "type": "elided",
+          "text": "the agent reads the reports and the sources"
+        },
+        {
+          "type": "tool",
+          "name": "Edit",
+          "text": "api/patchwork/db.py",
+          "pill": 2,
+          "output": "-        \"SELECT id, title, author FROM pull_requests WHERE repo = '%s' AND state = 'open'\"\n-        % repo\n+        \"SELECT id, title, author FROM pull_requests\"\n+        \" WHERE repo = ? AND state = 'open'\"\n…\n-    return connection.execute(query).fetchall()\n+    return connection.execute(query, (repo,)).fetchall()"
+        },
+        {
+          "type": "tool",
+          "name": "Edit",
+          "text": "api/patchwork/scoring.py",
+          "output": "-0) + \"1\"\n+0) + 1"
+        },
+        {
+          "type": "elided",
+          "text": "8 more edits"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "(mega-linter-runner --help 2>/dev/null | grep -q -- --native && R=mega-linter-runner || R=\"npx mega-linter-runner@beta\"; $R --native -e JSON_REPORTER=true -e SARIF_REPORTER=true 2>&1 | grep -E \"^\\| (✅|❌|⚠️)\" )",
+          "output": "| ✅ BASH       | bash-exec                | file          |     2 |       |      0 |\n| ✅ BASH       | shellcheck               | list_of_files |     2 |       |      0 |\n| ✅ BASH       | shfmt                    | list_of_files |     2 |     2 |      0 |\n| ✅ DOCKERFILE | hadolint                 | list_of_files |     1 |       |      0 |\n…\n| ❌ PYTHON     | bandit                   | list_of_files |     5 |       |      1 |\n| ✅ PYTHON     | black                    | list_of_files |     5 |     3 |      0 |\n| ❌ PYTHON     | flake8                   | list_of_files |     5 |       |      1 |\n| ✅ PYTHON     | isort                    | list_of_files |     5 |     3 |      0 |\n| ❌ PYTHON     | ruff                     | list_of_files |     5 |     3 |      1 |\n| ✅ PYTHON     | ty                       | list_of_files |     5 |     3 |      0 |\n…",
+          "pill": 3
+        },
+        {
+          "type": "answer",
+          "text": "I fixed all the problems you listed and committed them as `ca16a71` on `setup-megalinter`. Nothing is pushed. I didn't disable any linter or add any inline suppression. In the native check, shellcheck, hadolint, ty and yamllint now pass, and bandit no longer reports the SQL query. The Python tests pass (2/2).\n\n**What changed**\n- **SQL built with string formatting** (`db.py`): the query now uses a `?` placeholder and passes the value separately.\n- **Scoring type error** (`scoring.py`): the code added the string `\"1\"` to a number; it now adds `1`.\n- **Shell quoting** (`deploy.sh`): `$TARGET` is now in quotes, `cd` exits if it fails, and `rm -rf` stops if `TARGET` is empty.",
+          "pill": 4
+        },
+        {
+          "type": "elided",
+          "text": "the other fixes, and the errors left for the next steps"
+        }
+      ]
+    },
+    "1-4-justify": {
+      "source": "Level 1 walk 2026-12-05, 143407-claude-1-4-step3-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "For the findings that are false positives for this project, configure the linter\ninstead of changing the code: bandit should accept assert in the tests folder, and …",
+          "pill": 1
+        },
+        {
+          "type": "elided",
+          "text": "the agent writes and tests the bandit configuration"
+        },
+        {
+          "type": "answer",
+          "text": "**Bandit (done, not committed yet).** I added `.bandit.yml` at the repo root, with comments explaining why. It skips B101 (`assert_used`) only for files under a `tests/` folder. All other bandit checks still run on the tests, and B101 still applies to application code. I checked it locally with bandit 1.9.4: the run on `api/` is now clean, and an `assert` in a file outside `tests/` is still reported.",
+          "pill": 2
+        },
+        {
+          "type": "answer",
+          "continued": true,
+          "text": "**Hadolint: nothing to configure.** The 6 findings from the CI run were all real problems: the `latest` tag, apt packages without pinned versions, the pip cache, and shell-form `CMD`. Your \"Fix MegaLinter findings\" commit already fixed them in `api/Dockerfile`, and `hadolint api/Dockerfile` passes locally.",
+          "pill": 3
+        },
+        {
+          "type": "elided",
+          "text": "one more finding to decide together"
+        }
+      ]
+    },
+    "1-4-green": {
+      "source": "Level 1 walk 2026-12-05, 143650-claude-1-4-step4-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Commit and push to the setup-megalinter branch, then use the megalinter-check skill\nto watch the CI. If MegaLinter is still red, fix the remaining errors the same way,\nreal problems first. Tell me when it is green.",
+          "pill": 1
+        },
+        {
+          "type": "tool",
+          "name": "PowerShell",
+          "text": "git push origin setup-megalinter"
+        },
+        {
+          "type": "tool",
+          "name": "Skill",
+          "text": "megalinter:megalinter-check",
+          "output": "Launching skill: megalinter:megalinter-check"
+        },
+        {
+          "type": "tool",
+          "name": "Agent",
+          "text": "megalinter:megalinter-watcher: Watch MegaLinter CI job"
+        },
+        {
+          "type": "text",
+          "text": "Still red: 10 blocking linters. Let me look at the code and config before fixing.",
+          "pill": 2
+        },
+        {
+          "type": "elided",
+          "text": "fixes, two commits, two more CI runs watched"
+        },
+        {
+          "type": "answer",
+          "text": "**MegaLinter is green.** Both the push run and the pull_request run for `e4de2d1` passed, and MegaLinter didn't push any auto-fix commit, so the branch tip is my last commit.\n\n**`d587d86` — real problems first**\n- **Vulnerable dependencies:** upgraded `requests` to 2.33.0 and pinned `certifi` 2026.10.18 and `idna` 3.15 in `api/requirements.txt`. One of the issues was rated critical.\n- **Python:** changed `author == None` to `author is None`.\n\n**`e4de2d1` — what was still failing**\n- **zizmor:** pinned every action in the workflow to a commit SHA, with the version in a comment.",
+          "pill": 3
+        },
+        {
+          "type": "elided",
+          "text": "the rest of the answer"
+        }
+      ]
+    },
+    "1-5-feature": {
+      "source": "Level 1 walk 2026-12-05, 145536-claude-1-5-step2-1",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "On a new branch, let the Patchwork API accept an optional number of reviewers to\nsuggest (default 3) in handle_request and suggest_reviewers, with a test. Run the\nMegaLinter native check before committing, fix what it reports, then push and open\na pull request. Watch the MegaLinter check with the megalinter-check skill until it\nis green.",
+          "pill": 1
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "git checkout -b reviewer-count"
+        },
+        {
+          "type": "elided",
+          "text": "the change and its test"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "text": "PYTHONPATH=api python -m pytest -q api/tests",
+          "output": "...                                                                      [100%]\n3 passed in 0.03s"
+        },
+        {
+          "type": "tool",
+          "name": "Agent",
+          "text": "megalinter:megalinter-runner: Native MegaLinter run",
+          "pill": 2
+        },
+        {
+          "type": "elided",
+          "text": "commit, push, pull request"
+        },
+        {
+          "type": "text",
+          "text": "PR open: https://github.com/your-login/megalinter-training/pull/2. Watching the MegaLinter CI check now.",
+          "pill": 3
+        },
+        {
+          "type": "tool",
+          "name": "Agent",
+          "text": "megalinter:megalinter-watcher: Watch MegaLinter CI on PR 2"
+        },
+        {
+          "type": "answer",
+          "text": "PR #2 is open and the MegaLinter check is green: https://github.com/your-login/megalinter-training/pull/2\n\n**The change** (branch `reviewer-count`):\n- `suggest_reviewers(pulls, author, count=3)` in `api/patchwork/scoring.py` and `handle_request(repo, author=None, count=3)` in `api/patchwork/app.py` now take an optional number of reviewers.\n- The new test `test_reviewer_count_is_configurable` checks the default (3) and custom counts (2 and 5). All 3 tests pass.\n\n**CI:** both MegaLinter runs on the PR passed with no errors. MegaLinter didn't push any fix commits onto the branch.",
+          "pill": 4
+        }
+      ]
+    },
+    "1-5-claim": {
+      "source": "Level 1 walk 2026-12-05, 150553-claude-1-5-step99-2",
+      "blocks": [
+        {
+          "type": "prompt",
+          "text": "Give me the link to claim my Level 1 badge:\nnpx -y github:oxsecurity/megalinter-training claim --level 1",
+          "pill": 1
+        },
+        {
+          "type": "tool",
+          "name": "PowerShell",
+          "text": "npx -y github:oxsecurity/megalinter-training claim --level 1",
+          "output": "To claim MegaLinter Setup Basics, open this form, pick level 1 in the list, and submit:\nhttps://github.com/oxsecurity/megalinter-training/issues/new?template=claim-level.yml&title=Badge+claim%3A+level+1+for+your-login&fork=https%3A%2F%2Fgithub.com%2Fyour-login%2Fmegalinter-training",
+          "pill": 2
+        },
+        {
+          "type": "elided",
+          "text": "the rest of the answer"
+        }
+      ]
+    }
+  }
+}

@@ -255,9 +255,14 @@ export function prepareLocale(universe, siteConfig, locale, records, stale) {
   fs.cpSync(path.join(ROOT, "site-theme", "overrides"), path.join(root, "overrides"), { recursive: true });
   fs.cpSync(path.join(ROOT, "site-theme", "assets"), path.join(docs, "theme"), { recursive: true });
   fs.writeFileSync(path.join(docs, "theme", "stylesheets", "pills.css"), pillCss());
-  // The screenshots of the labs, shared by every locale
+  // The screenshots of the labs, shared by every locale: the annotated copies only, not the raw captures
+  // (web/, agent/) nor their specs, which the screenshot tools read (scripts/build/annotate.mjs)
   const assets = path.join(ROOT, "labs", "_assets");
-  if (fs.existsSync(assets)) fs.cpSync(assets, path.join(docs, "_assets"), { recursive: true });
+  const published = (source) => {
+    const relative = toPosix(path.relative(assets, source));
+    return !/^(web|agent)(\/|$)/.test(relative) && !/(^|\/)[^/]*\.json$/.test(relative);
+  };
+  if (fs.existsSync(assets)) fs.cpSync(assets, path.join(docs, "_assets"), { recursive: true, filter: published });
   fs.writeFileSync(path.join(root, "mkdocs.yml"), YAML.stringify(config));
   return root;
 }

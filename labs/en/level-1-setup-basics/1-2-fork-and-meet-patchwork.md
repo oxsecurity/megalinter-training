@@ -14,6 +14,14 @@ depends_on:
   ci: [gitHubActions]
   docs: []
   hooks: []
+screenshots:
+  - annotated/web/fork-create
+  - annotated/web/fork-home
+  - annotated/web/fork-actions
+  - annotated/agent/1-2-init
+  - annotated/web/fork-after-init
+  - annotated/agent/1-2-tour
+  - annotated/agent/1-2-check
 ---
 
 # Lab 1.2 - Fork the training and meet Patchwork
@@ -39,7 +47,10 @@ Goal: get your own copy of the course on GitHub.
 #### Do
 
 1. Open [github.com/oxsecurity/megalinter-training/fork](https://github.com/oxsecurity/megalinter-training/fork).
-2. Keep the name `megalinter-training` and the owner set to your own account, then click **Create fork**.
+2. Set the owner to your own account **(1)**, keep the name `megalinter-training` **(2)**, then click
+   **Create fork** **(3)**.
+
+    ![The Create a new fork page of GitHub: the owner list, the repository name and the Create fork button](../../_assets/annotated/web/fork-create.png)
 
 #### Why
 
@@ -48,8 +59,10 @@ runs for free. Keep its name: the course commands and the audit expect it.
 
 #### You should now see
 
-`https://github.com/<your-login>/megalinter-training`, with "forked from oxsecurity/megalinter-training"
-under its name.
+`https://github.com/<your-login>/megalinter-training` **(4)**, with "forked from oxsecurity/megalinter-training"
+**(5)** under its name.
+
+![The page of the fork on GitHub: its name, and forked from oxsecurity/megalinter-training under it](../../_assets/annotated/web/fork-home.png)
 
 ### 2. Turn Actions on in your fork
 
@@ -57,7 +70,7 @@ Goal: let workflows run in your fork.
 
 #### Do
 
-1. In your fork, open the **Actions** tab.
+1. In your fork, open the **Actions** tab **(1)**.
 2. Click **I understand my workflows, go ahead and enable them**.
 
 #### Why
@@ -67,7 +80,9 @@ you. MegaLinter runs in GitHub Actions from Lab 1.3 on.
 
 #### You should now see
 
-The Actions tab lists workflows instead of the warning.
+The Actions tab **(1)** lists workflows **(2)** instead of the warning.
+
+![The Actions tab of the fork, with the MegaLinter workflow listed in the sidebar](../../_assets/annotated/web/fork-actions.png)
 
 ### 3. Let your agent turn the fork into Patchwork
 
@@ -76,12 +91,17 @@ Goal: a `main` branch that holds Patchwork alone, and the course moved aside.
 #### Do
 
 1. Open your agent in the folder where you keep your projects.
-2. Send it this:
+2. Send it this **(1)**:
 
     ```text title="Ask your agent"
     Clone my fork of megalinter-training (it is under my GitHub account), go into it,
     and run the course init: npx -y github:oxsecurity/megalinter-training init
     ```
+
+    The agent finds your fork, clones it **(2)** and runs `init`. If Actions is still off, `init` says so
+    and waits for the button of step 2 **(3)**:
+
+    ![Claude Code clones the fork and runs init, which waits for Actions to be turned on](../../_assets/annotated/agent/1-2-init.png)
 
 3. If the agent asks to run `git`, `gh` or `npx` commands, accept: that is what it needs.
 
@@ -106,8 +126,10 @@ the course as your new `main`, sets it as the default branch, and checks it out 
 
 #### You should now see
 
-Your fork's page shows the Patchwork README, with folders `api`, `web`, `scripts`, `config` and `db`.
-The branch menu lists `main` and `course`.
+Your fork's page shows the Patchwork README, with folders `api`, `web`, `scripts`, `config` and `db` **(5)**.
+The branch menu **(4)** lists `main` and `course`.
+
+![The fork after init: the main branch holds the folders api, config, db, scripts and web](../../_assets/annotated/web/fork-after-init.png)
 
 ### 4. Meet Patchwork
 
@@ -115,7 +137,7 @@ Goal: know what you are about to lint.
 
 #### Do
 
-1. Ask your agent for a tour:
+1. Ask your agent for a tour **(1)**:
 
     ```text title="Ask your agent"
     Give me a short tour of this repository: what each folder does, which languages
@@ -130,7 +152,9 @@ case MegaLinter covers.
 
 #### You should now see
 
-A summary naming at least Python, TypeScript and shell, and saying there is no linting or CI yet.
+A summary naming at least Python, TypeScript and shell **(2)**, and saying there is no linting or CI yet **(3)**.
+
+![Claude Code describes the folders and languages of Patchwork, then says there is no CI and almost no linting](../../_assets/annotated/agent/1-2-tour.png)
 
 ## If it goes wrong
 
@@ -147,6 +171,10 @@ A summary naming at least Python, TypeScript and shell, and saying there is no l
 Check my work on Lab 1.2 with the course CLI:
 npx -y github:oxsecurity/megalinter-training check --lab 1.2
 ```
+
+The check confirms your fork holds Patchwork on `main` **(1)**:
+
+![Claude Code runs the course check: Lab 1.2 passes](../../_assets/annotated/agent/1-2-check.png)
 
 ## Go deeper
 

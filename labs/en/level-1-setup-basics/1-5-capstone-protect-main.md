@@ -14,6 +14,15 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github]
   hooks: []
+screenshots:
+  - annotated/web/rulesets
+  - annotated/web/ruleset-new
+  - annotated/web/ruleset-checks
+  - annotated/agent/1-5-feature
+  - annotated/web/pr-feature-merged
+  - annotated/web/pr-mergebox-red
+  - annotated/agent/1-5-claim
+  - annotated/web/claim-form
 ---
 
 # Lab 1.5 - Capstone: protect main and ship a feature green
@@ -38,11 +47,21 @@ Goal: GitHub refuses to merge a pull request whose MegaLinter check failed.
 
 #### Do
 
-1. In your fork, open **Settings**, then **Rules**, then **Rulesets**, and click **New ruleset**, then
-   **New branch ruleset**.
-2. Name it `main`, set **Enforcement status** to **Active**, and under **Target branches** add the
-   default branch.
-3. Tick **Require status checks to pass**, click **Add checks**, type `MegaLinter` and select it.
+1. In your fork, open **Settings** **(1)**, then **Rulesets** **(2)** in the sidebar (under **Rules** on some
+   accounts), and click **New ruleset** **(3)**, then **New branch ruleset** **(4)**.
+
+    ![The Rulesets settings of the fork, with the New ruleset menu open on New branch ruleset](../../_assets/annotated/web/rulesets.png)
+
+2. Name it `main` **(5)**, set **Enforcement status** to **Active** **(6)**, and under **Target branches** click
+   **Add target** **(7)** and pick **Include default branch**.
+
+    ![The new branch ruleset form: the name main, the enforcement status Active, and the Default branch as target](../../_assets/annotated/web/ruleset-new.png)
+
+3. Tick **Require status checks to pass** **(8)**, click **Add checks** **(9)**, type `MegaLinter` and select
+   it **(10)**.
+
+    ![Require status checks to pass ticked, and the Add checks list showing MegaLinter for the search MegaLinter](../../_assets/annotated/web/ruleset-checks.png)
+
 4. Click **Create**.
 
 #### Why
@@ -53,7 +72,7 @@ workflow.
 
 #### You should now see
 
-**Settings**, **Rules**, **Rulesets** lists `main` as Active.
+**Settings**, **Rulesets** lists `main` as Active.
 
 ### 2. Ship the feature with your agent
 
@@ -61,7 +80,7 @@ Goal: a feature merged through a green pull request.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     On a new branch, let the Patchwork API accept an optional number of reviewers to
@@ -70,6 +89,11 @@ Goal: a feature merged through a green pull request.
     a pull request. Watch the MegaLinter check with the megalinter-check skill until it
     is green.
     ```
+
+    The agent writes the change and its test, runs the native check through a runner sub-agent **(2)**,
+    opens the pull request **(3)** and watches CI until it is green **(4)**:
+
+    ![Claude Code adds the reviewer count and a test, runs the native check, opens pull request 2 and reports CI green](../../_assets/annotated/agent/1-5-feature.png)
 
 2. When the check is green, merge the pull request.
 
@@ -80,8 +104,12 @@ confirms with every linter, the ruleset makes sure nothing skips the last step.
 
 #### You should now see
 
-The pull request merged with a green **MegaLinter** check. On a red check, the **Merge pull request** button stays
-grey.
+The pull request merged **(5)** with a green **MegaLinter** check. On a red check, the ruleset marks the
+**MegaLinter** check **Required** **(6)** and the **Merge pull request** button stays grey **(7)**.
+
+![The feature pull request, marked Merged](../../_assets/annotated/web/pr-feature-merged.png)
+
+![The merge box of a pull request with a failing MegaLinter check marked Required, and a grey Merge pull request button](../../_assets/annotated/web/pr-mergebox-red.png)
 
 ## You finished Level 1
 
@@ -102,15 +130,22 @@ Check my work on Level 1 with the course CLI:
 npx -y github:oxsecurity/megalinter-training check --level 1
 ```
 
-When every lab passes, claim your **MegaLinter Setup Basics** badge:
+When every lab passes, claim your **MegaLinter Setup Basics** badge **(1)**:
 
 ```text title="Ask your agent"
 Give me the link to claim my Level 1 badge:
 npx -y github:oxsecurity/megalinter-training claim --level 1
 ```
 
-Open the link, pick **Level 1** in the list, add your LinkedIn profile URL if you want the badge on it,
-and submit. The audit answers in the issue within a few minutes.
+The agent gives you the link of the claim form **(2)**:
+
+![Claude Code runs the claim command, which prints the link of the claim form](../../_assets/annotated/agent/1-5-claim.png)
+
+Open the link, pick **Level 1** **(3)** in the list, add your LinkedIn profile URL **(4)** if you want the badge
+on it, tick the box under **About the badge** **(5)**, and click **Create** **(6)**. The audit answers in the
+issue within a few minutes.
+
+![The badge claim form on GitHub: the level list, your fork, the LinkedIn URL, the About the badge box and Create](../../_assets/annotated/web/claim-form.png)
 
 ## Go deeper
 

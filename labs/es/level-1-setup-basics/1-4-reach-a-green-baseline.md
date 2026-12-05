@@ -14,7 +14,15 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters, config-variables]
   hooks: []
-source_rev: c8d83c62afd0
+screenshots:
+  - annotated/agent/1-4-report
+  - annotated/agent/1-4-fix
+  - annotated/agent/1-4-justify
+  - annotated/agent/1-4-green
+  - annotated/web/pr-mergebox-green
+  - annotated/web/pr-setup-merged
+  - annotated/web/pr-setup-success
+source_rev: b0fdfaa19027
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -42,7 +50,7 @@ Objetivo: saber lo que encontró MegaLinter antes de cambiar nada.
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
     Use la skill megalinter-check en mi pull request setup-megalinter. Agrupe los errores
@@ -58,9 +66,11 @@ que el agente razone sobre los hallazgos antes de tocar nada.
 
 #### Lo que debería ver ahora
 
-Un resumen agrupado: Python (ruff, bandit, mypy...), TypeScript (eslint), shell, Dockerfile,
-Markdown, ortografía, JSON, YAML, SQL. La mayoría de los hallazgos son reales. Algunos no lo son, como
-`assert` en los tests.
+Un resumen agrupado, leído de la CI por un subagente de vigilancia **(2)**: Python (ruff, bandit, mypy...),
+TypeScript (eslint), shell, Dockerfile, Markdown, ortografía, JSON, YAML, SQL. La mayoría de los hallazgos son
+reales **(3)**. Algunos no lo son, como `assert` en los tests **(4)**.
+
+![Claude Code vigila el job de CI y luego clasifica los hallazgos: una tabla de problemas reales y luego una tabla de falsos positivos](../../_assets/annotated/agent/1-4-report.png)
 
 ### 2. Corrija lo que es real
 
@@ -68,7 +78,7 @@ Objetivo: los problemas reales corregidos en el código.
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
     Use la skill megalinter-fix para corregir los problemas reales en la rama setup-megalinter:
@@ -99,8 +109,10 @@ Solo se ejecutan los linters de `NATIVE_LINTERS`, en su máquina, sin Docker.
 
 #### Lo que debería ver ahora
 
-Un diff que toca `api/`, `web/src/`, `scripts/`, `config/`, `db/`, `README.md` y `api/Dockerfile`, y una
-ejecución nativa con muchos menos errores.
+Un diff que toca `api/`, `web/src/`, `scripts/`, `config/`, `db/`, `README.md` y `api/Dockerfile` **(2)**,
+una ejecución nativa con muchos menos errores **(3)**, y un resumen de cada corrección **(4)**.
+
+![Claude Code edita los archivos, ejecuta la comprobación nativa y luego enumera lo que corrigió](../../_assets/annotated/agent/1-4-fix.png)
 
 ### 3. Justifique lo que no es real
 
@@ -108,7 +120,7 @@ Objetivo: los falsos positivos tratados en la configuración, cada uno con un mo
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
     Para los hallazgos que son falsos positivos en este proyecto, configure el linter
@@ -130,8 +142,11 @@ agujero que nadie encontrará. La auditoría de la insignia comprueba que cada d
 
 #### Lo que debería ver ahora
 
-`.mega-linter.yml` (o un archivo de configuración del linter) contiene los ajustes, cada uno con un
-comentario. Los tests siguen conteniendo sus `assert`.
+`.mega-linter.yml` (o un archivo de configuración del linter, como `.bandit.yml` **(2)**) contiene los
+ajustes, cada uno con un comentario. Los tests siguen conteniendo sus `assert`. Un hallazgo que resulta
+ser real se corrige en su lugar **(3)**.
+
+![Claude Code configura bandit para la carpeta de tests con un comentario, y comprueba que los hallazgos de hadolint eran reales y ya estaban corregidos](../../_assets/annotated/agent/1-4-justify.png)
 
 ### 4. Fusione una pull request en verde
 
@@ -139,7 +154,7 @@ Objetivo: MegaLinter en verde en la CI, y la configuración en `main`.
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
     Haga commit y push a la rama setup-megalinter, y luego use la skill megalinter-check
@@ -147,7 +162,15 @@ Objetivo: MegaLinter en verde en la CI, y la configuración en `main`.
     misma forma, primero los problemas reales. Avíseme cuando esté en verde.
     ```
 
-2. Cuando la comprobación esté en verde, abra la pull request en GitHub y haga clic en **Merge pull request**.
+    El agente hace push, vigila la CI, corrige lo que sigue en rojo **(2)**, y le avisa cuando está en verde
+    **(3)**:
+
+    ![Claude Code hace push, encuentra 10 linters todavía en rojo, los corrige y anuncia MegaLinter en verde](../../_assets/annotated/agent/1-4-green.png)
+
+2. Cuando la comprobación esté en verde **(4)**, abra la pull request en GitHub y haga clic en
+   **Merge pull request** **(5)**.
+
+    ![El bloque de fusión de una pull request: All checks have passed, y el botón verde Merge pull request](../../_assets/annotated/web/pr-mergebox-green.png)
 
 #### Por qué
 
@@ -157,8 +180,12 @@ agente vigila la pull request.
 
 #### Lo que debería ver ahora
 
-La pull request fusionada, con una comprobación **MegaLinter** en verde, y el comentario de MegaLinter
-indicando que no se encontró ningún error.
+La pull request fusionada **(6)**, con una comprobación **MegaLinter** en verde, y el comentario de MegaLinter
+indicando que no se encontró ningún error **(7)**.
+
+![La pull request Set up MegaLinter, marcada Merged](../../_assets/annotated/web/pr-setup-merged.png)
+
+![El comentario de MegaLinter en la pull request: MegaLinter analysis Success, cada linter con 0 errores](../../_assets/annotated/web/pr-setup-success.png)
 
 ## Si algo sale mal
 
