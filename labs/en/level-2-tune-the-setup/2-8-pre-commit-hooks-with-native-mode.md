@@ -131,5 +131,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.8
 
 ## Go deeper
 
-- [Native mode pre-commit hooks](https://megalinter.io/latest/install-native/#pre-commit-hook)
+- [Native mode pre-commit hooks](https://megalinter.io/beta/install-native/#pre-commit-hook)
 - [pre-commit](https://pre-commit.com/)

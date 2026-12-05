@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [agent-plugins, install-native, coding-agents]
   hooks: []
-source_rev: 872fe5883b0b
+source_rev: 0b852931a394
 ---
 
 # Lab 1.1 - Installez votre agent et le plugin MegaLinter
@@ -217,6 +217,6 @@ npx -y github:oxsecurity/megalinter-training check --lab 1.1
 
 ## Pour aller plus loin
 
-- [MegaLinter pour les agents de code](https://megalinter.io/latest/agentic-engineering/)
+- [MegaLinter pour les agents de code](https://megalinter.io/beta/agentic-engineering/)
 - [Installer le plugin pour agents](https://megalinter.io/latest/agent-plugins/) pour chaque agent
-- [Le mode natif](https://megalinter.io/latest/install-native/), que vous mettez en place au Lab 1.3
+- [Le mode natif](https://megalinter.io/beta/install-native/), que vous mettez en place au Lab 1.3

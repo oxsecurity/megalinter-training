@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: [megalinter-native-incremental, megalinter-native-full]
-source_rev: 5c81b9df9028
+source_rev: 9bfd79c12287
 ---
 
 # Laboratorio 2.8 - Hooks de pre-commit con el modo nativo
@@ -135,5 +135,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.8
 
 ## Para profundizar
 
-- [Hooks de pre-commit del modo nativo](https://megalinter.io/latest/install-native/#pre-commit-hook)
+- [Hooks de pre-commit del modo nativo](https://megalinter.io/beta/install-native/#pre-commit-hook)
 - [pre-commit](https://pre-commit.com/)

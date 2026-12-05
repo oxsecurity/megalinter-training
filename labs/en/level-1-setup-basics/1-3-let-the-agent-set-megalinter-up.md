@@ -171,5 +171,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 1.3
 ## Go deeper
 
 - [Install in GitHub Actions](https://megalinter.io/latest/install-github/)
-- [Native mode](https://megalinter.io/latest/install-native/) and [which linters to run natively](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
+- [Native mode](https://megalinter.io/beta/install-native/) and [which linters to run natively](https://megalinter.io/beta/install-native/#which-linters-to-run-natively)
 - [Flavors](https://megalinter.io/latest/flavors/): smaller images for fewer languages

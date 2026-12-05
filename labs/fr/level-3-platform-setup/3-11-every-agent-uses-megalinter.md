@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [install-agent-skills, agent-plugins, agentic-engineering]
   hooks: []
-source_rev: ca83bb1cb527
+source_rev: 8c83b6f3cd70
 ---
 
 # Lab 3.11 - Chaque agent de l'équipe utilise MegaLinter
@@ -104,5 +104,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.11
 
 ## Pour aller plus loin
 
-- [MegaLinter pour les agents de code](https://megalinter.io/latest/agentic-engineering/)
+- [MegaLinter pour les agents de code](https://megalinter.io/beta/agentic-engineering/)
 - [Installer les skills](https://megalinter.io/latest/install-agent-skills/)

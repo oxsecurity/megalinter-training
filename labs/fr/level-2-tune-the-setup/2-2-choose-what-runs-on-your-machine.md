@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: []
-source_rev: 4512619be2f0
+source_rev: 221370ce2c55
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -123,5 +123,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.2
 
 ## Pour aller plus loin
 
-- [Quels linters lancer en natif](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
-- [Différences entre le mode natif et Docker](https://megalinter.io/latest/install-native/#differences-with-docker)
+- [Quels linters lancer en natif](https://megalinter.io/beta/install-native/#which-linters-to-run-natively)
+- [Différences entre le mode natif et Docker](https://megalinter.io/beta/install-native/#differences-with-docker)

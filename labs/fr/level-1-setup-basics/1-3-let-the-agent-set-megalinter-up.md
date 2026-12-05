@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, install-native, install-assisted, flavors]
   hooks: []
-source_rev: 362eb548ade7
+source_rev: 392580c34172
 ---
 
 # Lab 1.3 - Laissez votre agent mettre MegaLinter en place
@@ -174,5 +174,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 1.3
 ## Pour aller plus loin
 
 - [Installer dans GitHub Actions](https://megalinter.io/latest/install-github/)
-- [Le mode natif](https://megalinter.io/latest/install-native/) et [quels linters lancer en natif](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
+- [Le mode natif](https://megalinter.io/beta/install-native/) et [quels linters lancer en natif](https://megalinter.io/beta/install-native/#which-linters-to-run-natively)
 - [Les flavors](https://megalinter.io/latest/flavors/) : des images plus petites pour moins de langages

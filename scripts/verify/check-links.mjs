@@ -8,25 +8,28 @@ import path from "node:path";
 import { ROOT, isMain, listFiles, readUniverse, splitFrontMatter, toPosix } from "../lib/util.mjs";
 
 const LINK = /\[[^\]]*\]\(([^)\s]+)\)/g;
-const MEGALINTER_DOC = /^https:\/\/megalinter\.io\/latest\/([^#?]*)/;
+// The local docs folder is the development (beta) documentation: a page that exists there may not be
+// released yet, and /latest/ then answers 404 to the learner. Link pages new in v11 with /beta/ until the
+// v11 release (agentic-engineering, install-native)
+const MEGALINTER_DOC = /^https:\/\/megalinter\.io\/(latest|beta)\/([^#?]*)/;
 
 function docsFolder() {
   const folder = path.resolve(ROOT, "..", "megalinter", "docs");
   return fs.existsSync(folder) ? folder : null;
 }
 
-async function docExists(slug, folder, cache) {
+async function docExists(slug, folder, cache, channel = "latest") {
   const clean = slug.replace(/\/$/, "");
   if (clean === "") return true;
-  if (cache.has(clean)) return cache.get(clean);
+  if (cache.has(`${channel}/${clean}`)) return cache.get(`${channel}/${clean}`);
   let exists;
   if (folder) {
     exists = fs.existsSync(path.join(folder, `${clean}.md`)) || fs.existsSync(path.join(folder, clean, "index.md"));
   } else {
-    const response = await fetch(`https://megalinter.io/latest/${clean}/`, { method: "HEAD" });
+    const response = await fetch(`https://megalinter.io/${channel}/${clean}/`, { method: "HEAD" });
     exists = response.ok;
   }
-  cache.set(clean, exists);
+  cache.set(`${channel}/${clean}`, exists);
   return exists;
 }
 
@@ -48,7 +51,7 @@ export async function checkLinks() {
         const target = match[1];
         const doc = MEGALINTER_DOC.exec(target);
         if (doc) {
-          if (!(await docExists(doc[1], folder, cache))) errors.push(`${relativeFile}: ${target} is not a MegaLinter documentation page`);
+          if (!(await docExists(doc[2], folder, cache, doc[1]))) errors.push(`${relativeFile}: ${target} is not a MegaLinter documentation page`);
         } else if (!/^[a-z]+:/.test(target) && !target.startsWith("#")) {
           const resolved = path.resolve(path.dirname(file), target.split("#")[0]);
           if (!fs.existsSync(resolved)) errors.push(`${relativeFile}: ${target} does not exist`);

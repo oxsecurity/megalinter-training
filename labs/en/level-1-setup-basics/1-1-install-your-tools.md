@@ -214,6 +214,6 @@ npx -y github:oxsecurity/megalinter-training check --lab 1.1
 
 ## Go deeper
 
-- [MegaLinter for coding agents](https://megalinter.io/latest/agentic-engineering/)
+- [MegaLinter for coding agents](https://megalinter.io/beta/agentic-engineering/)
 - [Install the agent plugin](https://megalinter.io/latest/agent-plugins/) for every agent
-- [Native mode](https://megalinter.io/latest/install-native/), which you set up in Lab 1.3
+- [Native mode](https://megalinter.io/beta/install-native/), which you set up in Lab 1.3

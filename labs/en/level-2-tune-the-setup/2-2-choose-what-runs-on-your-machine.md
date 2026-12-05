@@ -119,5 +119,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.2
 
 ## Go deeper
 
-- [Which linters to run natively](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
-- [Differences between native mode and Docker](https://megalinter.io/latest/install-native/#differences-with-docker)
+- [Which linters to run natively](https://megalinter.io/beta/install-native/#which-linters-to-run-natively)
+- [Differences between native mode and Docker](https://megalinter.io/beta/install-native/#differences-with-docker)
