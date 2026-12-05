@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { forkFromCwd, git, learner, sleep } from "./context.mjs";
 
 const WAIT_FOR_ACTIONS_MS = 10 * 60 * 1000;
+const WAIT_FOR_RENAME_MS = 2 * 60 * 1000;
 
 async function actionsEnabled(gh, owner, name) {
   const workflows = await gh.request(`/repos/${owner}/${name}/actions/workflows?per_page=100`);
@@ -46,12 +47,19 @@ export async function init() {
     console.log("Actions is on.");
   }
 
-  // An earlier init may have stopped after the rename: the course is on course, and main does not exist yet
-  if (courseBranch && !(await gh.branch(fork.owner, fork.name, "main"))) {
-    console.log("The course is already on the course branch.");
-  } else {
+  // Idempotent: a run interrupted after the rename finds course already there, and goes on
+  if (!courseBranch) {
     console.log("Moving the course to the course branch...");
     await gh.request(`/repos/${fork.owner}/${fork.name}/branches/main/rename`, { method: "POST", body: { new_name: "course" }, allow404: false });
+  }
+  // GitHub renames in the background: pushing main before the old main is gone is rejected (non-fast-forward).
+  // Ask git, not the API: after a rename, GET /branches/main redirects to course
+  const start = Date.now();
+  while (git(["ls-remote", "--heads", "origin", "main"])) {
+    if (Date.now() - start > WAIT_FOR_RENAME_MS) {
+      throw new Error(`main still exists next to course in ${fork.owner}/${fork.name}, and it does not hold Patchwork. Delete the fork and fork again.`);
+    }
+    await sleep(3000);
   }
 
   console.log("Creating main from the Patchwork start state...");
