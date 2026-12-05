@@ -9,12 +9,12 @@ depends_on:
   variables: [APPLY_FIXES, APPLY_FIXES_EVENT, APPLY_FIXES_MODE]
   runner_options: [--fix]
   skills: [megalinter-setup]
-  linters: [PYTHON_BLACK, TYPESCRIPT_PRETTIER, BASH_SHFMT]
+  linters: [PYTHON_BLACK, BASH_SHFMT]
   reporters: []
   ci: [gitHubActions]
   docs: [config-apply-fixes]
   hooks: []
-source_rev: 44befa76b025
+source_rev: 222b7e0275b5
 ---
 
 # Laboratorio 2.6 - Deje que MegaLinter corrija por usted
@@ -25,7 +25,7 @@ indentación.
 
 ## La situación
 
-Tomás escribe TypeScript con cuatro espacios, Aiko con dos. Cada revisión se convierte en una discusión
+Tomás alinea su Python a mano, Aiko lo escribe en líneas largas. Cada revisión se convierte en una discusión
 de estilo. Maya quiere que decidan los formateadores, en la CI, para todos.
 
 ## Antes de empezar
@@ -94,9 +94,9 @@ Objetivo: un commit de corrección hecho por MegaLinter, fusionado.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En una rama nueva, añada un pequeño helper de TypeScript en web/src/format.ts que
-    formatee el título de una pull request, escrito con una indentación incoherente y sin
-    puntos y coma, a propósito. No ejecute los formateadores en local. Haga push, abra una
+    En una rama nueva, añada un pequeño helper de Python en api/patchwork/format.py que
+    formatee el título de una pull request, escrito con espacios incoherentes, comillas
+    simples y una línea muy larga, a propósito. No ejecute los formateadores en local. Haga push, abra una
     pull request y avíseme cuando MegaLinter haya hecho push de un commit en ella.
     ```
 

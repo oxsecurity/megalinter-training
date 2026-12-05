@@ -9,12 +9,12 @@ depends_on:
   variables: [APPLY_FIXES, APPLY_FIXES_EVENT, APPLY_FIXES_MODE]
   runner_options: [--fix]
   skills: [megalinter-setup]
-  linters: [PYTHON_BLACK, TYPESCRIPT_PRETTIER, BASH_SHFMT]
+  linters: [PYTHON_BLACK, BASH_SHFMT]
   reporters: []
   ci: [gitHubActions]
   docs: [config-apply-fixes]
   hooks: []
-source_rev: 44befa76b025
+source_rev: 222b7e0275b5
 ---
 
 # Lab 2.6 - Laissez MegaLinter corriger pour vous
@@ -24,7 +24,7 @@ correction et commite le résultat dans la pull request : plus personne ne passe
 
 ## La situation
 
-Tomás écrit son TypeScript avec quatre espaces, Aiko avec deux. Chaque revue tourne au débat de style.
+Tomás aligne son Python à la main, Aiko l'écrit sur de longues lignes. Chaque revue tourne au débat de style.
 Maya veut que les formateurs tranchent, en CI, pour tout le monde.
 
 ## Avant de commencer
@@ -94,9 +94,9 @@ Objectif : un commit de correction fait par MegaLinter, mergé.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Sur une nouvelle branche, ajoutez dans web/src/format.ts une petite fonction TypeScript
-    qui formate le titre d'une pull request, écrite exprès avec une indentation incohérente
-    et sans points-virgules. Ne lancez pas les formateurs en local. Poussez-la, ouvrez une
+    Sur une nouvelle branche, ajoutez dans api/patchwork/format.py une petite fonction Python
+    qui formate le titre d'une pull request, écrite exprès avec des espaces incohérents, des
+    apostrophes simples et une très longue ligne. Ne lancez pas les formateurs en local. Poussez-la, ouvrez une
     pull request, et prévenez-moi quand MegaLinter y a poussé un commit.
     ```
 

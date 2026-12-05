@@ -9,7 +9,7 @@ depends_on:
   variables: [APPLY_FIXES, APPLY_FIXES_EVENT, APPLY_FIXES_MODE]
   runner_options: [--fix]
   skills: [megalinter-setup]
-  linters: [PYTHON_BLACK, TYPESCRIPT_PRETTIER, BASH_SHFMT]
+  linters: [PYTHON_BLACK, BASH_SHFMT]
   reporters: []
   ci: [gitHubActions]
   docs: [config-apply-fixes]
@@ -23,7 +23,7 @@ commits the result to the pull request, so nobody spends a review on indentation
 
 ## The situation
 
-Tomás writes TypeScript with four spaces, Aiko with two. Every review turns into a style discussion.
+Tomás lines up his Python by hand, Aiko writes it on long lines. Every review turns into a style discussion.
 Maya wants the formatters to decide, in CI, for everyone.
 
 ## Before you start
@@ -91,9 +91,9 @@ Goal: a fix commit made by MegaLinter, merged.
 1. Send:
 
     ```text title="Ask your agent"
-    On a new branch, add a small TypeScript helper in web/src/format.ts that formats a
-    pull request title, written with inconsistent indentation and no semicolons, on
-    purpose. Do not run the formatters locally. Push it, open a pull request, and tell
+    On a new branch, add a small Python helper in api/patchwork/format.py that formats a
+    pull request title, written with inconsistent spacing, single quotes and one very
+    long line, on purpose. Do not run the formatters locally. Push it, open a pull request, and tell
     me when MegaLinter has pushed a commit to it.
     ```
 
