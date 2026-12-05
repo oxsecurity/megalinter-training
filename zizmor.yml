@@ -1,0 +1,8 @@
+# The course follows the MegaLinter beta on purpose (@beta, until v11 is released), as Lab 1.4 teaches:
+# MegaLinter's own actions are pinned to a tag, every other action to a commit SHA
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "oxsecurity/*": ref-pin
+        "*": hash-pin
