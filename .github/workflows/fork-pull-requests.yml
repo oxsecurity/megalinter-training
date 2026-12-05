@@ -6,7 +6,7 @@ on:
   pull_request_target: # zizmor: ignore[dangerous-triggers] no checkout, no code from the pull request
     types: [opened]
 
-permissions: read-all
+permissions: {}
 
 jobs:
   redirect:
