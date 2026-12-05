@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, install-native, install-assisted, flavors]
   hooks: []
-source_rev: 8c3a737d4061
+source_rev: 72555a24daa0
 ---
 
 # Laboratorio 1.3 - Deje que su agente configure MegaLinter
@@ -110,7 +110,8 @@ nativa, con errores: es lo esperado, el Laboratorio 1.4 se ocupa de ellos.
 
 Algunos archivos ya están modificados (`git status` los muestra): `APPLY_FIXES: all` deja que los
 formateadores y ruff corrijan lo que pueden durante esa primera ejecución, como un import sin usar o una
-coma final. Conserve estos cambios: son correcciones reales y van en la pull request del paso 4.
+coma final. Conserve estos cambios: son correcciones reales y el Laboratorio 1.4 los commitea con los
+demás.
 
 ### 3. Lea lo que se escribió
 

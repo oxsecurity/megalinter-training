@@ -109,7 +109,7 @@ errors: that is expected, Lab 1.4 deals with them.
 
 A few files are also already modified (`git status` lists them): `APPLY_FIXES: all` lets the formatters
 and ruff fix what they can during that first run, such as an unused import or a trailing comma. Keep
-these changes: they are real fixes, and they go in the pull request of step 4.
+these changes: they are real fixes, and Lab 1.4 commits them with the others.
 
 ### 3. Read what was written
 

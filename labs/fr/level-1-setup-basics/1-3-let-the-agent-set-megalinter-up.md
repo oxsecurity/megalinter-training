@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, install-native, install-assisted, flavors]
   hooks: []
-source_rev: 8c3a737d4061
+source_rev: 72555a24daa0
 ---
 
 # Lab 1.3 - Laissez votre agent mettre MegaLinter en place
@@ -110,8 +110,8 @@ avec des erreurs : c'est normal, le Lab 1.4 s'en occupe.
 
 Quelques fichiers sont aussi déjà modifiés (`git status` les liste) : `APPLY_FIXES: all` laisse les
 formateurs et ruff corriger ce qu'ils peuvent pendant cette première exécution, comme un import inutilisé
-ou une virgule finale. Gardez ces modifications : ce sont de vraies corrections, et elles vont dans la pull
-request de l'étape 4.
+ou une virgule finale. Gardez ces modifications : ce sont de vraies corrections, et le Lab 1.4 les
+commite avec les autres.
 
 ### 3. Lisez ce qui a été écrit
 
