@@ -6,7 +6,7 @@ level: 2
 lab: 4
 lang: fr
 depends_on:
-  variables: [DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
+  variables: [TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
   linters: [PYTHON_BANDIT, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
   hooks: []
-source_rev: 7e4cdbfa5f9b
+source_rev: 5af259a1eda1
 ---
 
 # Lab 2.4 - Configurez les linters au lieu de les désactiver
@@ -123,6 +123,10 @@ Une courte liste où chaque exception a une raison.
   de ressources ensemble
 - **zizmor signale toujours le workflow** : l'entrée doit passer par une variable d'environnement, et
   non être collée avec `${{ }}` dans `run:`
+- **tflint échoue avec `Failed to install a plugin` et `401 Bad credentials`** : MegaLinter cache
+  `GITHUB_TOKEN` aux linters, donc `tflint --init` envoie un texte de remplacement au lieu du jeton.
+  Demandez à votre agent d'ajouter `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]` dans
+  `.mega-linter.yml`
 
 ## Vérifiez votre travail
 

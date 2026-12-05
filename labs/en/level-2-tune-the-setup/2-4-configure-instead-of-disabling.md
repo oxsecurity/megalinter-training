@@ -6,7 +6,7 @@ level: 2
 lab: 4
 lang: en
 depends_on:
-  variables: [DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
+  variables: [TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
   linters: [PYTHON_BANDIT, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
@@ -117,6 +117,9 @@ A short list where every exception has a reason.
   Kubernetes fix often needs the `securityContext` and the resource limits together
 - **zizmor still reports the workflow**: the input must go through an environment variable, not be
   pasted with `${{ }}` inside `run:`
+- **tflint fails with `Failed to install a plugin` and `401 Bad credentials`**: MegaLinter hides
+  `GITHUB_TOKEN` from linters, so `tflint --init` sends a placeholder instead of the token. Ask your agent
+  to add `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]` to `.mega-linter.yml`
 
 ## Check your work
 

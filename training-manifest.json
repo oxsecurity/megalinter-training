@@ -366,6 +366,7 @@
       "file": "labs/en/level-2-tune-the-setup/2-4-configure-instead-of-disabling.md",
       "depends_on": {
         "variables": [
+          "TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES",
           "DISABLE_LINTERS",
           "DISABLE_ERRORS_LINTERS",
           "LINTER_RULES_PATH"
@@ -1342,6 +1343,9 @@
       ],
       "SARIF_REPORTER": [
         "lab-2-7"
+      ],
+      "TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES": [
+        "lab-2-4"
       ],
       "VALIDATE_ALL_CODEBASE": [
         "lab-1-3",
