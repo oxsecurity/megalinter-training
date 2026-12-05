@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters, config-variables]
   hooks: []
-source_rev: 7f6c422d4ea8
+source_rev: 85d6733965f6
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -166,6 +166,13 @@ indicando que no se encontró ningún error.
   corregir y decidan juntos si es real
 - **SPELL_LYCHEE falla en un enlace que funciona en su navegador**: algunos sitios bloquean los robots.
   Pida a su agente que excluya esa URL concreta en un `lychee.toml`, con un comentario
+- **zizmor falla con `401 Unauthorized`**: necesita el token del workflow para sus auditorías en línea.
+  Pida a su agente que añada `GITHUB_TOKEN` a `ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES` en
+  `.mega-linter.yml`, con un comentario
+- **zizmor señala `unpinned-uses` en el workflow de MegaLinter**: fije las demás acciones a un SHA de
+  commit, pero mantenga `oxsecurity/megalinter@beta`: el curso sigue la beta, y un SHA la congelaría.
+  Permita esa etiqueta en un `zizmor.yml` (política `unpinned-uses` `"oxsecurity/*": ref-pin`), con un
+  comentario
 - **La CI falla en un linter que pasó en nativo**: es normal, la CI ejecuta más linters. Lea el
   comentario de la pull request
 

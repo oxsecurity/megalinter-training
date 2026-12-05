@@ -161,6 +161,12 @@ was found.
   decide together whether it is real
 - **SPELL_LYCHEE fails on a link that works in your browser**: some sites block robots. Ask your agent
   to exclude that one URL in a `lychee.toml`, with a comment
+- **zizmor fails with `401 Unauthorized`**: it needs the workflow token for its online audits. Ask your
+  agent to add `GITHUB_TOKEN` to `ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES` in `.mega-linter.yml`, with a
+  comment
+- **zizmor reports `unpinned-uses` in the MegaLinter workflow**: pin the other actions to a commit SHA,
+  but keep `oxsecurity/megalinter@beta`: the course follows the beta, and a SHA would freeze it. Allow
+  that one tag in a `zizmor.yml` (`unpinned-uses` policy `"oxsecurity/*": ref-pin`), with a comment
 - **CI fails on a linter that passed natively**: normal, CI runs more linters. Read the comment on the
   pull request
 
