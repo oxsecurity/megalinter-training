@@ -278,7 +278,7 @@ export const rules = {
     for (const pull of await ev.pulls()) {
       const commits = await ev.pullCommits("patchwork", pull.number);
       const botCommit = commits.find(
-        (commit) => /^\[MegaLinter\] Apply linters/i.test(commit.commit.message) || /^megalinter-bot$|\[bot\]$/.test(commit.author?.login || ""),
+        (commit) => /^\[MegaLinter\] Apply linters/i.test(commit.commit.message) || /^(megalinter-bot|github-actions\[bot\])$/.test(commit.author?.login || ""),
       );
       if (botCommit) {
         return pass(`MegaLinter committed fixes to pull request #${pull.number}`, botCommit.commit.author?.date);
@@ -590,7 +590,7 @@ export const rules = {
     let upgrade = null;
     for (const pull of (await ev.mergedPulls()).filter((p) => /mega-?linter/i.test(p.title))) {
       const files = await ev.pullFiles("patchwork", pull.number);
-      if (files.some((file) => /^\.github\/workflows\/|(^|\/)\.mega-linter\.ya?ml$|\.pre-commit-config\.yaml$/.test(file.filename))) {
+      if (files.some((file) => /^\.github\/workflows\/|(^|\/)\.mega-linter\.ya?ml$|\.pre-commit-config\.yaml$/.test(file))) {
         upgrade = pull;
         break;
       }

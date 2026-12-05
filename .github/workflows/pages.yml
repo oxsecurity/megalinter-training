@@ -12,7 +12,10 @@ on:
       - "site-theme/**"
       - "training-universe.json"
       - "scripts/build/site.mjs"
+      - "scripts/build/universe.mjs"
       - "scripts/badges/badge-svg.mjs"
+      - "scripts/i18n/check-translations.mjs"
+      - "scripts/lib/util.mjs"
   workflow_dispatch:
 
 permissions: read-all

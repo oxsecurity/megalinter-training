@@ -8,6 +8,9 @@ on:
     paths:
       - "scripts/start-states/**"
       - "training-universe.json"
+      - "scripts/build/start-branches.mjs"
+      - "scripts/build/seeds.mjs"
+      - "scripts/lib/util.mjs"
   workflow_dispatch:
 
 permissions: read-all

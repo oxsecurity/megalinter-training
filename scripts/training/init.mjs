@@ -44,8 +44,13 @@ export async function init() {
     console.log("Actions is on.");
   }
 
-  console.log("Moving the course to the course branch...");
-  await gh.request(`/repos/${fork.owner}/${fork.name}/branches/main/rename`, { method: "POST", body: { new_name: "course" }, allow404: false });
+  // An earlier init may have stopped after the rename: the course is on course, and main does not exist yet
+  if (courseBranch && !(await gh.branch(fork.owner, fork.name, "main"))) {
+    console.log("The course is already on the course branch.");
+  } else {
+    console.log("Moving the course to the course branch...");
+    await gh.request(`/repos/${fork.owner}/${fork.name}/branches/main/rename`, { method: "POST", body: { new_name: "course" }, allow404: false });
+  }
 
   console.log("Creating main from the Patchwork start state...");
   const startBranch = universe.startStates.find((state) => state.id === "patchwork-1").branch;

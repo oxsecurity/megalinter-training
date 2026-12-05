@@ -81,3 +81,10 @@ jobs:
             gh issue edit "$ISSUE" --add-label badge-awarded
             gh issue close "$ISSUE" --reason completed
           fi
+      - name: Tell the learner the audit stopped
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh issue comment "$ISSUE" --body "The audit could not finish ($RUN_URL). Edit this issue (any change) to run it again in a few minutes. If it fails again, a maintainer will look at it."

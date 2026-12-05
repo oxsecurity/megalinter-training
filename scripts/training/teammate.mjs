@@ -43,12 +43,17 @@ function layerFiles(layer) {
 
 // Lab 3.10: a teammate "speeds up" the CI and breaks the setup in two ways an agent must diagnose
 export function breakConfig(text, login) {
-  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  // A key set twice is invalid YAML: the ruff setting replaces the learner's own
+  const lines = text
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .filter((line) => !/^PYTHON_RUFF_CONFIG_FILE\s*:/.test(line));
   const extendsIndex = lines.findIndex((line) => /^EXTENDS\s*:/.test(line));
   const wrongUrl = `https://raw.githubusercontent.com/${login}/megalinter-training-config/main/mega-linter-fast.yml`;
   if (extendsIndex >= 0) {
     let end = extendsIndex + 1;
-    while (end < lines.length && /^\s+-/.test(lines[end])) {
+    // List items may be indented or not ("EXTENDS:\n- url" is valid YAML too)
+    while (end < lines.length && /^\s*-(\s|$)/.test(lines[end])) {
       end++;
     }
     lines.splice(extendsIndex, end - extendsIndex, `EXTENDS: ${wrongUrl}`);

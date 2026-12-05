@@ -10,7 +10,7 @@ import { learnByDoing, showcase } from "../build/doc-links.mjs";
 import { linkedinUrl } from "../build/site.mjs";
 import { compare } from "../i18n/check-structure.mjs";
 import { asList, isExcluded, isV11OrLater, megalinterActionRef, unjustifiedDisables, unjustifiedSuppressions } from "../lib/megalinter-config.mjs";
-import { ROOT, allLabs, readUniverse } from "../lib/util.mjs";
+import { ROOT, allLabs, parseArgs, readUniverse } from "../lib/util.mjs";
 import { breakConfig } from "../training/teammate.mjs";
 import { claimUrl } from "../training/claim.mjs";
 import { checkLab } from "../verify/check-lab-template.mjs";
@@ -82,12 +82,16 @@ test("a disable needs a reason of two words or more", () => {
   assert.ok(unjustifiedDisables("DISABLE_LINTERS:\n  - PYTHON_BANDIT\n").length > 0);
   assert.equal(unjustifiedDisables("# bandit duplicates ruff S rules\nDISABLE_LINTERS:\n  - PYTHON_BANDIT\n").length, 0);
   assert.equal(unjustifiedDisables("DISABLE_LINTERS: [PYTHON_BANDIT] # covered by ruff\n").length, 0);
+  assert.ok(unjustifiedDisables("DISABLE_LINTERS:\n- PYTHON_BANDIT\n").length > 0);
 });
 
 test("an inline suppression needs a reason", () => {
   assert.equal(unjustifiedSuppressions("a.py", "x = random.choice(r)  # nosec B311\n").length, 1);
   assert.equal(unjustifiedSuppressions("a.py", "x = random.choice(r)  # nosec B311 picks a backup reviewer, not security\n").length, 0);
   assert.equal(unjustifiedSuppressions("a.ts", "// the fixture keeps any on purpose\n// eslint-disable-next-line\nconst a: any = 1;\n").length, 0);
+  assert.equal(unjustifiedSuppressions("a.py", "import os  # noqa: F401 kept for the plugins\n").length, 0);
+  assert.equal(unjustifiedSuppressions("a.py", "import os  # noqa: F401\n").length, 1);
+  assert.equal(unjustifiedSuppressions("a.md", "<!-- markdownlint-disable-next-line MD013 the table row stays long -->\n").length, 0);
 });
 
 test("exclusions follow MegaLinter: directory names at any level, Python regexes", () => {
@@ -110,6 +114,23 @@ test("Kwame's change breaks EXTENDS and points to a missing ruff configuration",
   assert.match(broken, /^EXTENDS: https:\/\/raw\.githubusercontent\.com\/ada\/megalinter-training-config\/main\/mega-linter-fast\.yml$/m);
   assert.doesNotMatch(broken, /example\.com/);
   assert.match(broken, /PYTHON_RUFF_CONFIG_FILE: \.ruff-ci\.toml/);
+  const flat = breakConfig("EXTENDS:\n- https://example.com/a.yml\nPYTHON_RUFF_CONFIG_FILE: ruff.toml\n", "ada");
+  assert.doesNotMatch(flat, /example\.com|: ruff\.toml/);
+  assert.match(flat, /PYTHON_RUFF_CONFIG_FILE: \.ruff-ci\.toml/);
+});
+
+test("Lab 3.12 passes on a merged MegaLinter upgrade of the workflow", async () => {
+  const ev = {
+    tree: async () => [".github/dependabot.yml"],
+    file: async () => "updates:\n  - package-ecosystem: github-actions\n",
+    mergedPulls: async () => [{ number: 7, title: "Upgrade MegaLinter to v11", merged_at: "2026-12-01T10:00:00Z" }],
+    pullFiles: async () => [".github/workflows/mega-linter.yml"],
+  };
+  assert.equal((await rules["3.12"](ev)).ok, true);
+});
+
+test("command line options keep an = inside their value", () => {
+  assert.equal(parseArgs(["--gitlab=https://gitlab.com/a/b?x=y"]).gitlab, "https://gitlab.com/a/b?x=y");
 });
 
 test("the claim link opens the form with the fork prefilled", () => {

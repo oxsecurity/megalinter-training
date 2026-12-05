@@ -94,7 +94,11 @@ export function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const value = argv[i];
     if (value.startsWith("--")) {
-      const [key, inline] = value.slice(2).split("=", 2);
+      // Splits on the first "=" only: a value may hold "=" (a URL query)
+      const option = value.slice(2);
+      const equals = option.indexOf("=");
+      const key = equals < 0 ? option : option.slice(0, equals);
+      const inline = equals < 0 ? undefined : option.slice(equals + 1);
       if (inline !== undefined) {
         args[key] = inline;
       } else if (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {

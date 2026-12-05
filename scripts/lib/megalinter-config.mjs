@@ -93,7 +93,7 @@ export function unjustifiedDisables(text) {
     // A comment above the key justifies the whole list
     const listReason = hasReason(i);
     for (let j = i + 1; j < lines.length; j++) {
-      const item = lines[j].match(/^\s+-\s*([A-Za-z0-9_]+)/);
+      const item = lines[j].match(/^\s*-\s*([A-Za-z0-9_]+)/);
       if (item) {
         if (!listReason && !hasReason(j)) {
           missing.push(`${match[1]}: ${item[1]}`);
@@ -109,7 +109,7 @@ export function unjustifiedDisables(text) {
 }
 
 const SUPPRESSIONS = [
-  /#\s*noqa\b(:\s*[A-Z0-9, ]+)?/i,
+  /#\s*noqa\b(:\s*[A-Z]+\d+(,\s*[A-Z]+\d+)*)?/i,
   /#\s*nosec\b(\s+B\d+(,\s*B\d+)*)?/i,
   /#\s*type:\s*ignore(\[[^\]]*\])?/,
   /#\s*pylint:\s*disable=[\w,-]+/,
@@ -120,7 +120,7 @@ const SUPPRESSIONS = [
   /#\s*checkov:skip=[\w]+/,
   /\/\/\s*nolint(:[\w,]+)?/,
   /#\s*yamllint\s+disable(-line)?(\s+rule:[\w-]+)*/,
-  /<!--\s*markdownlint-disable(-next-line|-line)?(\s+[\w-]+)*/,
+  /<!--\s*markdownlint-disable(-next-line|-line)?(\s+(MD\d{3}|[a-z]+(-[a-z]+)+))*/,
   /cspell:\s*disable(-next-line|-line)?/,
 ];
 
