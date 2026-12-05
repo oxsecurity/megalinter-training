@@ -21,6 +21,6 @@ export async function claim(args) {
   const badge = universe.levels.find((item) => item.level === level).badge;
   console.log(`To claim ${badge}, open this form, pick level ${level} in the list, and submit:`);
   console.log(claimUrl(universe, { login, level, gitlab: args.gitlab }));
-  console.log("\nCheck first: check --level " + level);
+  console.log(`\nCheck first: npx -y github:${universe.course.repo} check --level ${level}`);
   return 0;
 }

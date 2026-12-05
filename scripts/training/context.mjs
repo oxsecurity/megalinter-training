@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { GitHub, parseRepoUrl } from "../lib/github.mjs";
 import { readUniverse } from "../lib/util.mjs";
 
@@ -8,7 +8,13 @@ export function git(args, options = {}) {
 
 export function hasTool(tool, args = ["--version"]) {
   try {
-    execFileSync(tool, args, { stdio: "ignore", shell: process.platform === "win32" });
+    if (process.platform === "win32") {
+      // npm, npx and claude are .cmd files there, run through the shell: one command line, as Node 24
+      // deprecates arguments passed next to shell: true (DEP0190). The arguments are the CLI's own constants
+      execSync([tool, ...args].join(" "), { stdio: "ignore" });
+    } else {
+      execFileSync(tool, args, { stdio: "ignore" });
+    }
     return true;
   } catch {
     return false;

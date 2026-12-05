@@ -36,11 +36,15 @@ export async function main(argv) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href || process.argv[1]?.endsWith("megalinter-training")) {
+  // exitCode, not process.exit(): on Windows, exiting while fetch closes its sockets aborts Node with
+  // "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)" after the output, and a failing exit code
   main(process.argv.slice(2)).then(
-    (code) => process.exit(code),
+    (code) => {
+      process.exitCode = code;
+    },
     (error) => {
       console.error(`\n${error.message}`);
-      process.exit(1);
+      process.exitCode = 1;
     },
   );
 }
