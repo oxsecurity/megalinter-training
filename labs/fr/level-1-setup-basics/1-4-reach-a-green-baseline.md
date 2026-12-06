@@ -22,7 +22,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: 56e7829195f4
+source_rev: d1e01f5ae123
 ---
 
 # Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert
@@ -145,6 +145,14 @@ personne ne trouvera. L'audit des badges vérifie que chaque désactivation a un
 paramètres, chacun avec un commentaire. Les tests contiennent toujours leurs `assert`. Un résultat qui
 s'avère réel est corrigé à la place **(3)**.
 
+Les clés à lire :
+
+- **`assert_used.skips: ["*/tests/*"]`** dans `.bandit.yml` : bandit ne signale plus les `assert` (B101)
+  dans les dossiers de tests. Tous les autres contrôles de bandit y tournent toujours, et B101 tourne
+  toujours sur le code de l'application. MegaLinter trouve `.bandit.yml` par son nom à la racine du dépôt
+- **`ignored: [DL3008]`** dans `.hadolint.yaml`, si l'agent justifie un résultat de hadolint au lieu de le
+  corriger : hadolint ne demande plus de figer les versions des paquets `apt-get`, dans tous les Dockerfiles
+
 ![Claude Code configure bandit pour le dossier des tests avec un commentaire, et constate que les résultats de hadolint étaient réels et déjà corrigés](../../_assets/annotated/agent/1-4-justify.png)
 
 ### 4. Acceptez le reste comme une dette
@@ -198,6 +206,16 @@ Les linters et les nombres dépendent de ce qui reste dans votre dépôt.
 
 `.mega-linter.yml` avec un seuil par linter encore en erreur, chacun avec un commentaire, et aucun linter
 dans `DISABLE_LINTERS`.
+
+Les clés à lire :
+
+- **`PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3`** : les 2 erreurs actuelles de ruff ne font pas échouer
+  l'exécution, une 3e oui. Chaque seuil a cette forme, `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`, réglé
+  sur le nombre actuel plus un
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN`** et **`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`** :
+  la même chose, pour eslint et markdownlint, avec leurs propres nombres
+- **`DISABLE_ERRORS_LINTERS: [SPELL_LYCHEE]`** : lychee tourne et signale ses liens cassés, mais ne fait
+  jamais échouer l'exécution, quel que soit leur nombre
 
 ### 5. Mergez une pull request au vert
 

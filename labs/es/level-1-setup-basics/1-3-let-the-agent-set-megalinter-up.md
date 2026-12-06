@@ -22,7 +22,7 @@ screenshots:
   - annotated/agent/1-3-pr
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: 8601d4ba79bd
+source_rev: c17f60765040
 ---
 
 # Laboratorio 1.3 - Deje que su agente configure MegaLinter
@@ -91,6 +91,29 @@ linters adecuados para su máquina.
 Archivos nuevos en su clon **(4)**: `.github/workflows/mega-linter.yml`, `.mega-linter.yml` y, normalmente,
 `.cspell.json` y `.jscpd.json`.
 
+Las claves de `.mega-linter.yml`:
+
+- **`MEGALINTER_FLAVOR: all`**: la imagen de MegaLinter que usan las ejecuciones locales y los agentes de
+  programación; `all` contiene todos los linters
+- **`MEGALINTER_VERSION: beta`**: la versión de MegaLinter de las ejecuciones locales, aquí la beta de v11
+- **`APPLY_FIXES: all`**: cada linter capaz de corregir sus hallazgos (formateadores, ruff, eslint...) los
+  corrige durante la ejecución; `none` solo informa
+- **`SHOW_ELAPSED_TIME: true`**: el informe muestra cuánto tiempo tardó cada linter
+
+Las claves de `.github/workflows/mega-linter.yml`:
+
+- **`on: push` y `pull_request`**: MegaLinter se ejecuta en cada push y en cada pull request hacia `main`
+- **`APPLY_FIXES_EVENT: pull_request`**: en la CI, las correcciones se aplican solo en las pull requests
+- **`APPLY_FIXES_MODE: commit`**: esas correcciones se commitean en la rama de la pull request; con
+  `pull_request`, llegarían en una pull request aparte
+- **`VALIDATE_ALL_CODEBASE: true`**: cada ejecución analiza todo el repositorio, no solo los archivos
+  modificados. El Laboratorio 2.9 lo cambia
+- **`concurrency` con `cancel-in-progress: true`**: un nuevo push cancela la ejecución del commit al que
+  sustituye
+
+`.cspell.json` contiene las palabras que cspell acepta y las rutas que omite, `.jscpd.json` el umbral de
+copia y pega de jscpd y las rutas que omite.
+
 ![Claude Code carga la skill megalinter-setup, ejecuta el instalador con la release beta y luego enumera los archivos creados](../../_assets/annotated/agent/1-3-setup.png)
 
 ### 2. Decida qué se ejecuta en su máquina
@@ -124,6 +147,11 @@ esta lista en el Laboratorio 2.2.
 
 `.mega-linter.yml` contiene una lista `NATIVE_LINTERS`, y el agente informa de una primera ejecución
 nativa, con errores: es lo esperado, el Laboratorio 1.4 se ocupa de ellos.
+
+**`NATIVE_LINTERS`** enumera claves de linters, como `PYTHON_RUFF` o `BASH_SHELLCHECK`: los linters que
+`mega-linter-runner --native` ejecuta en su máquina, sin Docker. La CI ignora esta lista y sigue
+ejecutando todos los linters activos. Una clave de linter es siempre `<DESCRIPTOR>_<LINTER>`, el nombre
+que muestra el informe y el prefijo de todas las variables de ese linter.
 
 Algunos archivos ya están modificados (`git status` los muestra): `APPLY_FIXES: all` deja que los
 formateadores y ruff corrijan lo que pueden durante esa primera ejecución, como un import sin usar o una

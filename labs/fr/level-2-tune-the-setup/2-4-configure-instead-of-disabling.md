@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
   hooks: []
-source_rev: 5c750a608e04
+source_rev: 0f5041576d68
 ---
 
 # Lab 2.4 - Configurez les linters au lieu de les désactiver
@@ -102,6 +102,21 @@ fautes au Niveau 1.
 `.cspell.json` liste les noms, la ligne de `random.choice` porte un `# nosec B311` suivi d'une raison, et
 chaque skip de checkov dit pourquoi.
 
+Les clés à lire :
+
+- **`"words": [...]`** dans `.cspell.json` : cspell accepte ces mots dans tous les fichiers du dépôt
+- **`# nosec B311`** en fin de ligne, suivi de sa raison : bandit ignore le contrôle B311 sur cette ligne
+  seulement
+- **`disable = import-error`** dans `.pylintrc` : pylint ne signale plus les modules qu'il ne peut pas
+  importer. MegaLinter utilise votre `.pylintrc` à la place du sien par défaut dès que le fichier existe à
+  la racine
+- **`# checkov:skip=<ID>:<reason>`** dans la ressource : checkov ignore ce contrôle sur cette ressource
+  seulement, et affiche la raison dans son rapport
+- **`TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`** : MegaLinter cache les secrets de
+  l'environnement à tous les linters ; cette clé confie `GITHUB_TOKEN` à tflint seul, pour que
+  `tflint --init` puisse télécharger ses plugins. `<LINTER_KEY>_UNSECURED_ENV_VARIABLES` fonctionne de la
+  même façon pour n'importe quel linter
+
 ### 3. Remboursez la dette du Niveau 1
 
 Objectif : les seuils du Lab 1.4 abaissés, ou supprimés.
@@ -129,6 +144,14 @@ jamais ajoutés à la dette.
 
 Moins de lignes `_DISABLE_ERRORS_IF_LESS_THAN` dans `.mega-linter.yml`, et des nombres plus bas sur celles
 qui restent. Le Lab 2.6 et le capstone suppriment les dernières.
+
+Les clés à lire :
+
+- **`PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN`** supprimée : une seule erreur de ruff fait de nouveau
+  échouer l'exécution. Chaque ligne supprimée est une dette remboursée
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2`**, par exemple, abaissée depuis un nombre plus élevé :
+  la dernière erreur d'eslint ne fait pas échouer l'exécution, une deuxième oui. Un seuil ne fait que
+  descendre
 
 ### 4. Revoyez chaque exception
 

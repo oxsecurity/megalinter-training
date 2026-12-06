@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: ebc7655be8b5
+source_rev: c39e208edcad
 ---
 
 # Lab 2.7 - Des rapports là où vous regardez
@@ -75,6 +75,14 @@ permissions:
 #### Vous devriez maintenant voir
 
 Le workflow définit `SARIF_REPORTER: true` (ou `.mega-linter.yml` le fait) et contient une étape d'envoi.
+
+Les clés à lire :
+
+- **`SARIF_REPORTER: true`** : MegaLinter écrit `megalinter-reports/megalinter-report.sarif`, chaque
+  résultat de chaque linter en SARIF, le format que lit le code scanning de GitHub
+- **`github/codeql-action/upload-sarif`** : l'étape qui envoie ce fichier dans l'onglet Security, avec
+  `if: always()` pour qu'une exécution en rouge envoie aussi ses résultats
+- **`security-events: write`** dans les `permissions` du job : autorise l'étape à les envoyer
 
 ### 2. Lisez l'onglet Security
 

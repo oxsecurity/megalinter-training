@@ -22,7 +22,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: 56e7829195f4
+source_rev: d1e01f5ae123
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -143,6 +143,15 @@ agujero que nadie encontrará. La auditoría de la insignia comprueba que cada d
 ajustes, cada uno con un comentario. Los tests siguen conteniendo sus `assert`. Un hallazgo que resulta
 ser real se corrige en su lugar **(3)**.
 
+Las claves que hay que leer:
+
+- **`assert_used.skips: ["*/tests/*"]`** en `.bandit.yml`: bandit ya no informa de `assert` (B101) en las
+  carpetas de tests. Todas las demás comprobaciones de bandit siguen ejecutándose allí, y B101 sigue
+  ejecutándose en el código de la aplicación. MegaLinter encuentra `.bandit.yml` por su nombre en la raíz
+  del repositorio
+- **`ignored: [DL3008]`** en `.hadolint.yaml`, si el agente justifica un hallazgo de hadolint en lugar de
+  corregirlo: hadolint ya no pide fijar las versiones de los paquetes `apt-get`, en ningún Dockerfile
+
 ![Claude Code configura bandit para la carpeta de tests con un comentario, y comprueba que los hallazgos de hadolint eran reales y ya estaban corregidos](../../_assets/annotated/agent/1-4-justify.png)
 
 ### 4. Acepte el resto como deuda
@@ -195,6 +204,16 @@ Los linters y los números dependen de lo que quede en su repositorio.
 
 `.mega-linter.yml` con un umbral por cada linter todavía en error, cada uno con un comentario, y ningún
 linter en `DISABLE_LINTERS`.
+
+Las claves que hay que leer:
+
+- **`PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3`**: los 2 errores actuales de ruff no hacen fallar la
+  ejecución, un tercero sí. Todos los umbrales tienen esta forma,
+  `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`, con el valor del recuento actual más uno
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN`** y **`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`**:
+  lo mismo, para eslint y markdownlint, con sus propios recuentos
+- **`DISABLE_ERRORS_LINTERS: [SPELL_LYCHEE]`**: lychee se ejecuta e informa de sus enlaces rotos, pero
+  nunca hace fallar la ejecución, sea cual sea su número
 
 ### 5. Fusione una pull request en verde
 

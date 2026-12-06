@@ -22,7 +22,7 @@ screenshots:
   - annotated/agent/1-3-pr
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: 8601d4ba79bd
+source_rev: c17f60765040
 ---
 
 # Lab 1.3 - Laissez votre agent mettre MegaLinter en place
@@ -91,6 +91,31 @@ fait utiliser la beta. `--prerun` analyse le dépôt sans lancer de linter, et p
 De nouveaux fichiers dans votre clone **(4)** : `.github/workflows/mega-linter.yml`, `.mega-linter.yml`, et
 généralement `.cspell.json` et `.jscpd.json`.
 
+Les clés de `.mega-linter.yml` :
+
+- **`MEGALINTER_FLAVOR: all`** : l'image MegaLinter qu'utilisent les exécutions locales et les agents de
+  code ; `all` contient tous les linters
+- **`MEGALINTER_VERSION: beta`** : la version de MegaLinter des exécutions locales, ici la beta de la v11
+- **`APPLY_FIXES: all`** : chaque linter capable de corriger ses résultats (formateurs, ruff, eslint...)
+  les corrige pendant l'exécution ; `none` se contente de les signaler
+- **`SHOW_ELAPSED_TIME: true`** : le rapport indique le temps pris par chaque linter
+
+Les clés de `.github/workflows/mega-linter.yml` :
+
+- **`on: push` et `pull_request`** : MegaLinter tourne à chaque push, et sur chaque pull request vers
+  `main`
+- **`APPLY_FIXES_EVENT: pull_request`** : en CI, les corrections ne sont appliquées que sur les pull
+  requests
+- **`APPLY_FIXES_MODE: commit`** : ces corrections sont commitées sur la branche de la pull request ; avec
+  `pull_request`, elles arriveraient dans une pull request séparée
+- **`VALIDATE_ALL_CODEBASE: true`** : chaque exécution analyse tout le dépôt, pas seulement les fichiers
+  modifiés. Le Lab 2.9 le change
+- **`concurrency` avec `cancel-in-progress: true`** : un nouveau push annule l'exécution du commit qu'il
+  remplace
+
+`.cspell.json` contient les mots que cspell accepte et les chemins qu'il ignore, `.jscpd.json` le seuil de
+copier-coller de jscpd et les chemins qu'il ignore.
+
 ![Claude Code charge le skill megalinter-setup, lance l'installeur avec la release beta, puis liste les fichiers créés](../../_assets/annotated/agent/1-3-setup.png)
 
 ### 2. Décidez de ce qui tourne sur votre machine
@@ -124,6 +149,11 @@ attend. Vous ajusterez cette liste au Lab 2.2.
 
 `.mega-linter.yml` contient une liste `NATIVE_LINTERS`, et l'agent rapporte une première exécution native,
 avec des erreurs : c'est normal, le Lab 1.4 s'en occupe.
+
+**`NATIVE_LINTERS`** liste des clés de linters, comme `PYTHON_RUFF` ou `BASH_SHELLCHECK` : les linters
+que `mega-linter-runner --native` exécute sur votre machine, sans Docker. La CI ignore cette liste et
+continue de lancer tous les linters actifs. Une clé de linter est toujours `<DESCRIPTOR>_<LINTER>`, le nom
+qu'affiche le rapport, et le préfixe de chaque variable qui concerne ce linter.
 
 Quelques fichiers sont aussi déjà modifiés (`git status` les liste) : `APPLY_FIXES: all` laisse les
 formateurs et ruff corriger ce qu'ils peuvent pendant cette première exécution, comme un import inutilisé

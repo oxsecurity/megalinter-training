@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters]
   hooks: [megalinter-native-incremental]
-source_rev: 8beae51441a0
+source_rev: 8a4e4c184d2b
 ---
 
 # Laboratorio 2.10 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
@@ -81,6 +81,13 @@ rápida la verificación local, y dejar menos deuda de la que encontró.
 
 La pull request de Ravi fusionada, con una comprobación **MegaLinter** en verde, y linters de Go en
 `NATIVE_LINTERS`.
+
+Las claves que hay que leer:
+
+- **`GO_GOLANGCI_LINT`** (y `GO_REVIVE` si está activo) añadido a `NATIVE_LINTERS`: Go también se
+  comprueba en su máquina
+- **`.golangci.yml`**, si el agente configura golangci-lint: cada regla que desactiva, con un comentario
+- ningún **`GO_..._DISABLE_ERRORS_IF_LESS_THAN`**, y menos umbrales o ninguno que quede del Laboratorio 1.4
 
 ## Ha terminado el Nivel 2
 

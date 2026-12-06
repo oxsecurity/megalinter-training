@@ -118,11 +118,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-setup-basics/1-3-let-the-agent-set-megalinter-up.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-1-setup-basics/1-3-let-the-agent-set-megalinter-up.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -183,11 +183,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-setup-basics/1-4-reach-a-green-baseline.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-1-setup-basics/1-4-reach-a-green-baseline.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -309,11 +309,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-2-choose-what-runs-on-your-machine.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-2-choose-what-runs-on-your-machine.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -351,11 +351,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-3-exclude-what-is-not-yours.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-3-exclude-what-is-not-yours.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -407,11 +407,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-4-configure-instead-of-disabling.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-4-configure-instead-of-disabling.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -493,11 +493,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-6-let-megalinter-fix-for-you.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-6-let-megalinter-fix-for-you.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -533,11 +533,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-7-reports-where-you-look.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-7-reports-where-you-look.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -573,11 +573,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-8-pre-commit-hooks-with-native-mode.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-8-pre-commit-hooks-with-native-mode.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -611,11 +611,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-9-faster-ci.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-9-faster-ci.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -659,11 +659,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-10-capstone-a-new-language.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-10-capstone-a-new-language.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },

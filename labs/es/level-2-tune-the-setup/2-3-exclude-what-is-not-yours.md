@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [config-filtering]
   hooks: []
-source_rev: a02ba56b266b
+source_rev: d2109e95b519
 ---
 
 # Laboratorio 2.3 - Excluya lo que no es suyo
@@ -62,6 +62,15 @@ ocultando el código que mide.
 
 `.mega-linter.yml` con uno de los dos ajustes y un comentario que explica por qué, y una ejecución nativa
 sin hallazgos en `web/dist` ni en `web/vendor`.
+
+La clave, una de las dos:
+
+- **`ADDITIONAL_EXCLUDED_DIRECTORIES: [dist, vendor]`**: MegaLinter omite cada carpeta que tenga uno de
+  estos nombres, a cualquier profundidad, además de su lista por defecto (`node_modules`, `.git`...).
+  `EXCLUDED_DIRECTORIES` sustituiría esa lista por defecto
+- **`FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)`**: MegaLinter omite cada archivo cuya ruta coincide
+  con la expresión regular, para todos los linters. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` hace lo mismo
+  para un solo linter
 
 ### 2. Demuestre que su propio código sigue analizándose
 

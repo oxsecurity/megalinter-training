@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-apply-fixes]
   hooks: []
-source_rev: 0f4da286a4cc
+source_rev: ee09628fe84a
 ---
 
 # Laboratorio 2.6 - Deje que MegaLinter corrija por usted
@@ -84,6 +84,17 @@ local antes de continuar.
 
 `APPLY_FIXES: all` y `APPLY_FIXES_MODE: commit` en el workflow, fusionados en `main`.
 
+Las claves del workflow:
+
+- **`APPLY_FIXES: all`**: cada linter capaz de corregir sus hallazgos los corrige durante la ejecución de
+  la CI
+- **`APPLY_FIXES_EVENT: pull_request`**: las correcciones se aplican en las pull requests, nunca en un
+  push a `main`
+- **`APPLY_FIXES_MODE: commit`**: MegaLinter commitea las correcciones en la rama de la pull request
+- **`persist-credentials: true`** en el paso de checkout: conserva el token en el clon, para que
+  MegaLinter pueda hacer push de ese commit
+- **`contents: write`** en los `permissions` del job: permite a ese token hacer push al repositorio
+
 ### 3. Vea cómo MegaLinter corrige una pull request
 
 Objetivo: un commit de corrección hecho por MegaLinter, fusionado.
@@ -139,6 +150,10 @@ en que aparece un hallazgo que no pueden corregir.
 
 Una pull request que elimina las líneas `_DISABLE_ERRORS_IF_LESS_THAN` de los formateadores, o una
 respuesta que indica que no queda ninguna.
+
+**`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`** eliminado, por ejemplo: markdownlint corrige lo
+que puede antes de contar, así que un hallazgo que no puede corregir hace fallar la ejecución de
+inmediato.
 
 ## Si algo sale mal
 

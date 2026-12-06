@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
   hooks: []
-source_rev: 5c750a608e04
+source_rev: 0f5041576d68
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -102,6 +102,20 @@ el Nivel 1.
 `.cspell.json` lista los nombres, la línea de `random.choice` lleva un `# nosec B311` seguido de un
 motivo, y cada omisión de checkov dice por qué.
 
+Las claves que hay que leer:
+
+- **`"words": [...]`** en `.cspell.json`: cspell acepta estas palabras en todos los archivos del
+  repositorio
+- **`# nosec B311`** al final de la línea, seguido de su motivo: bandit omite la comprobación B311 solo en
+  esa línea
+- **`disable = import-error`** en `.pylintrc`: pylint ya no informa de los módulos que no puede importar.
+  MegaLinter usa su `.pylintrc` en lugar del suyo por defecto en cuanto el archivo existe en la raíz
+- **`# checkov:skip=<ID>:<reason>`** en el recurso: checkov omite esa comprobación solo en ese recurso, e
+  imprime el motivo en su informe
+- **`TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`**: MegaLinter oculta los secretos del
+  entorno a todos los linters; esto entrega `GITHUB_TOKEN` solo a tflint, para que `tflint --init` pueda
+  descargar sus plugins. `<LINTER_KEY>_UNSECURED_ENV_VARIABLES` funciona igual para cualquier linter
+
 ### 3. Salde la deuda del Nivel 1
 
 Objetivo: los umbrales del Laboratorio 1.4 reducidos, o eliminados.
@@ -129,6 +143,13 @@ añaden a la deuda.
 
 Menos líneas `_DISABLE_ERRORS_IF_LESS_THAN` en `.mega-linter.yml`, y números más bajos en las que quedan.
 El Laboratorio 2.6 y el proyecto final eliminan las últimas.
+
+Las claves que hay que leer:
+
+- **`PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN`** eliminado: un solo error de ruff vuelve a hacer fallar la
+  ejecución. Cada línea eliminada es deuda saldada
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2`**, por ejemplo, bajado desde un número más alto: el
+  último error de eslint no hace fallar la ejecución, un segundo sí. Un umbral solo baja
 
 ### 4. Revise cada excepción
 

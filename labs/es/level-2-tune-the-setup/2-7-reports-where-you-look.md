@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: ebc7655be8b5
+source_rev: c39e208edcad
 ---
 
 # Laboratorio 2.7 - Informes donde usted mira
@@ -75,6 +75,14 @@ permissions:
 #### Lo que debería ver ahora
 
 El workflow define `SARIF_REPORTER: true` (o lo hace `.mega-linter.yml`) y tiene un paso de subida.
+
+Las claves que hay que leer:
+
+- **`SARIF_REPORTER: true`**: MegaLinter escribe `megalinter-reports/megalinter-report.sarif`, todos los
+  hallazgos de todos los linters en SARIF, el formato que lee el code scanning de GitHub
+- **`github/codeql-action/upload-sarif`**: el paso que envía ese archivo a la pestaña Security, con
+  `if: always()` para que una ejecución en rojo también envíe sus hallazgos
+- **`security-events: write`** en los `permissions` del job: permite al paso enviarlos
 
 ### 2. Lea la pestaña Security
 

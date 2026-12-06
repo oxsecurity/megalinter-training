@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: [megalinter-native-incremental, megalinter-native-full]
-source_rev: 1d680c197bb3
+source_rev: 3a3355e17344
 ---
 
 # Laboratorio 2.8 - Hooks de pre-commit con el modo nativo
@@ -96,6 +96,19 @@ repos:
 
 Una pull request que añade `.pre-commit-config.yaml` (y `megalinter-reports/` en `.gitignore`), y los
 hooks instalados en su clon.
+
+Las claves que hay que leer:
+
+- **`repo: local`**: los hooks ejecutan comandos de su máquina, escritos en este archivo, en lugar de hooks
+  descargados de un repositorio en una `rev`
+- **`entry: npx --yes mega-linter-runner@beta --native --fix ...`**: el comando que ejecuta cada hook.
+  `--native` ejecuta los linters de `NATIVE_LINTERS` sin Docker, `--fix` aplica sus correcciones
+- **`--filesonly`**, solo en el primer hook: omite los linters que analizan todo el repositorio, para que
+  un commit se compruebe en segundos. pre-commit pasa al comando los archivos del commit
+- **`stages: [pre-commit]`** y **`stages: [pre-push]`**: cuándo se ejecuta cada hook, en `git commit` o en
+  `git push`
+- **`require_serial: true`**: pre-commit ejecuta MegaLinter una sola vez con todos los archivos, en lugar
+  de varias ejecuciones en paralelo
 
 ### 2. Vea cómo el hook rechaza un commit incorrecto
 

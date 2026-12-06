@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: []
-source_rev: d1d977b6131e
+source_rev: 6534d426a4c8
 ---
 
 # Laboratorio 2.2 - Elija lo que se ejecuta en su máquina
@@ -112,6 +112,11 @@ npx mega-linter-runner@beta --native-setup TERRAFORM_TFLINT KUBERNETES_KUBECONFO
 
 Un commit que cambia `NATIVE_LINTERS`, y una ejecución nativa que lista los linters que omitió
 ("not listed in NATIVE_LINTERS").
+
+**`NATIVE_LINTERS`** recibe las claves de los nuevos linters rápidos, como `TERRAFORM_TFLINT` o
+`KUBERNETES_KUBECONFORM`: a partir de ahora, las ejecuciones nativas también los usan. Los linters que se
+dejan a la CI, como `REPOSITORY_TRIVY`, no están en la lista: siguen ejecutándose en la CI, en cada pull
+request.
 
 ## Si algo sale mal
 

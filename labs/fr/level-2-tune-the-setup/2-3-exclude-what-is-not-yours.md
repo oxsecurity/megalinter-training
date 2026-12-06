@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [config-filtering]
   hooks: []
-source_rev: a02ba56b266b
+source_rev: d2109e95b519
 ---
 
 # Lab 2.3 - Excluez ce qui n'est pas à vous
@@ -63,6 +63,15 @@ en cachant le code qu'il mesure.
 
 `.mega-linter.yml` avec l'un des deux réglages et un commentaire qui explique pourquoi, et un run natif
 sans résultat dans `web/dist` ni `web/vendor`.
+
+La clé, l'une des deux :
+
+- **`ADDITIONAL_EXCLUDED_DIRECTORIES: [dist, vendor]`** : MegaLinter ignore chaque dossier qui porte l'un
+  de ces noms, à n'importe quelle profondeur, en plus de sa liste par défaut (`node_modules`, `.git`...).
+  `EXCLUDED_DIRECTORIES` remplacerait cette liste par défaut
+- **`FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)`** : MegaLinter ignore chaque fichier dont le chemin
+  correspond à l'expression régulière, pour tous les linters. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` fait la
+  même chose pour un seul linter
 
 ### 2. Prouvez que votre propre code est toujours linté
 

@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, flavors]
   hooks: []
-source_rev: d9393842c676
+source_rev: 933eee0a5b86
 ---
 
 # Laboratorio 2.9 - Una CI más rápida
@@ -83,6 +83,10 @@ concurrency:
 
 La ejecución de MegaLinter de la pull request lista solo los linters afectados por sus archivos, y tarda
 menos.
+
+**`VALIDATE_ALL_CODEBASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}`**: la
+expresión vale `true` en un push a `main`, lo que analiza todo el repositorio, y `false` en cualquier otro
+caso, lo que analiza solo los archivos que difieren de `main`.
 
 ### 2. Considere una imagen más pequeña
 
