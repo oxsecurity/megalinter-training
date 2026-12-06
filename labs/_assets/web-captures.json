@@ -489,6 +489,53 @@
         }
       ],
       "frozen": "Lab 2.3 step 3: the MegaLinter comment of the teammate pull request after the exclusion, before Lab 2.4 changes it"
+    },
+    "web/pr-teammate-fixed.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "viewport": [
+        1440,
+        2600
+      ],
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 18,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='actionlint']]"
+        },
+        {
+          "n": 19,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='checkov']]"
+        },
+        {
+          "n": 20,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='grype']]"
+        },
+        {
+          "n": 21,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='secretlint']]"
+        },
+        {
+          "n": 22,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='tflint']]"
+        }
+      ],
+      "frozen": "Lab 2.4 step 5: the MegaLinter comment of the teammate pull request after the fixes, before Lab 2.5 changes it"
     }
   }
 }

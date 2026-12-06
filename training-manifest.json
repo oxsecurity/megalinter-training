@@ -369,6 +369,7 @@
       "depends_on": {
         "variables": [
           "TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES",
+          "PYTHON_PYLINT_PRE_COMMANDS",
           "DISABLE_LINTERS",
           "DISABLE_ERRORS_LINTERS",
           "LINTER_RULES_PATH"
@@ -392,7 +393,8 @@
           "ACTION_ACTIONLINT",
           "ACTION_ZIZMOR",
           "SPELL_CSPELL",
-          "MARKDOWN_MARKDOWNLINT"
+          "MARKDOWN_MARKDOWNLINT",
+          "REPOSITORY_TRIVY"
         ],
         "reporters": [],
         "ci": [
@@ -407,11 +409,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-4-configure-instead-of-disabling.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-4-configure-instead-of-disabling.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -1336,6 +1338,9 @@
       "PYTHON_BANDIT_ARGUMENTS": [
         "lab-1-4"
       ],
+      "PYTHON_PYLINT_PRE_COMMANDS": [
+        "lab-2-4"
+      ],
       "PYTHON_RUFF_CONFIG_FILE": [
         "lab-3-10"
       ],
@@ -1563,6 +1568,7 @@
       ],
       "REPOSITORY_TRIVY": [
         "lab-2-2",
+        "lab-2-4",
         "lab-2-5"
       ],
       "SPELL_CSPELL": [

@@ -6,14 +6,21 @@ level: 2
 lab: 4
 lang: en
 depends_on:
-  variables: [TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
+  variables: [TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES, PYTHON_PYLINT_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
-  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
+  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT, REPOSITORY_TRIVY]
   reporters: []
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
   hooks: []
+screenshots:
+  - annotated/agent/2-4-fixes
+  - annotated/agent/2-4-question
+  - annotated/agent/2-4-config
+  - annotated/agent/2-4-exceptions
+  - annotated/agent/2-4-trivy
+  - annotated/web/pr-teammate-fixed
 ---
 
 # Lab 2.4 - Configure linters instead of disabling them
@@ -39,7 +46,7 @@ Goal: the code problems fixed, in every language.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Fix the MegaLinter errors of this branch. Leave the secrets and the vulnerable
@@ -64,7 +71,11 @@ clone.
 
 #### You should now see
 
-A commit touching `api/patchwork/`, `infra/`, `kubernetes/` and `.github/workflows/release-notes.yml`.
+The agent's report, and the changes not yet committed: the workflow **(2)**, the Kubernetes deployment
+**(3)**, the Terraform bucket **(4)** and the Python code **(5)**, here the timeout of the GitHub request
+**(6)**:
+
+![VS Code shows the diff of github_client.py with the new timeout, beside the agent's report of the fixes per language](../../_assets/annotated/agent/2-4-fixes.png)
 
 ### 2. Answer what is not a plain fix
 
@@ -72,18 +83,25 @@ Goal: false positives handled by configuration, each with a reason.
 
 #### Do
 
-1. The skill asks you before it disables or skips anything. Answer:
+1. The skill asks you before it disables or skips anything **(7)**. For the demo infrastructure, answer:
+    - the public bucket of `infra/terraform/main.tf`: **make it private and harden it** **(8)**, and skip
+      the checks that need a second region, with a reason
+    - the image tag and digest of `kubernetes/deployment.yaml`: **skip them with a reason**, the release
+      workflow sets the tag at deploy time
+    - the probes of the deployment: **skip them with a reason**, the API runs a one-shot command with no
+      server to probe
+
+    ![Claude Code asks how to handle the public S3 bucket flagged by checkov, and recommends making it private](../../_assets/annotated/agent/2-4-question.png)
+
+2. The skill settles the other cases by itself, or asks you about them. The right answers:
     - the team's names in `config/team.yml` (cspell): **add them to the project dictionary**
     - `random.choice` in `github_client.py` (bandit B311): **justify it inline**. It picks a backup reviewer,
       it is not security
-    - `import-error` on `yaml` and `requests` (pylint): **give pylint its own configuration file**, with a
-      comment: MegaLinter does not install the API's dependencies. Your own file also stops the `E0015
-      suggestion-mode` error of MegaLinter's default pylint configuration
-    - the hardening checks of checkov on the demo infrastructure (probes, resource limits, image digest...):
-      **fix** the cheap ones, **skip** the others with a reason (`checkov:skip=<ID>:<reason>`)
+    - `import-error` on `yaml` and `requests` (pylint): **install them for pylint**, with a comment:
+      MegaLinter does not install the API's dependencies
     - tflint `Failed to install a plugin` with `401 Bad credentials`: **let tflint read the token**.
-      MegaLinter hides `GITHUB_TOKEN` from linters, so `tflint --init` can not download its plugins:
-      `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`, with a comment
+      MegaLinter hides `GITHUB_TOKEN` from linters, so `tflint --init` can not download its plugins
+    - the unused `environment` variable (tflint): **delete it**
 
 #### Why
 
@@ -93,6 +111,11 @@ inline suppression is local and visible to the reader of that line. Both are cor
 
 #### You should now see
 
+`.mega-linter.yml` gives tflint its token **(10)** and pylint the libraries of the API **(11)**, each with
+a comment, and the agent says why **(12)**:
+
+![VS Code shows the diff of .mega-linter.yml: the thresholds removed, the tflint token and the pylint pre-command added, beside the agent's report](../../_assets/annotated/agent/2-4-config.png)
+
 `.cspell.json` lists the names, the line of `random.choice` carries a `# nosec B311` followed by a reason,
 and every checkov skip says why.
 
@@ -101,8 +124,8 @@ The keys to read:
 - **`"words": [...]`** in `.cspell.json`: cspell accepts these words in every file of the repository
 - **`# nosec B311`** at the end of the line, followed by its reason: bandit skips check B311 on that line
   only
-- **`disable = import-error`** in `.pylintrc`: pylint no longer reports the modules it can not import.
-  MegaLinter uses your `.pylintrc` instead of its default one as soon as the file exists at the root
+- **`PYTHON_PYLINT_PRE_COMMANDS`**: a command MegaLinter runs before pylint. With `venv: pylint`, it
+  installs `requests` and `PyYAML` where pylint runs, so pylint can read the modules the API imports
 - **`# checkov:skip=<ID>:<reason>`** in the resource: checkov skips that check on that resource only,
   and prints the reason in its report
 - **`TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`**: MegaLinter hides the secrets of the
@@ -111,11 +134,12 @@ The keys to read:
 
 ### 3. Pay back the debt of Level 1
 
-Goal: the thresholds of Lab 1.4 lowered, or gone.
+Goal: the thresholds of Lab 1.4 gone.
 
 #### Do
 
-1. Send:
+1. Look at `.mega-linter.yml`: step 1 fixed the errors the thresholds accepted too, so the agent removed
+   the five `_DISABLE_ERRORS_IF_LESS_THAN` lines **(9)**. If some are left, send:
 
     ```text title="Ask your agent"
     Pay back the MegaLinter debt we accepted in Level 1: fix those errors, then remove
@@ -133,15 +157,16 @@ Never raise a threshold for new code: Tomás's findings are fixed or justified, 
 
 #### You should now see
 
-Fewer `_DISABLE_ERRORS_IF_LESS_THAN` lines in `.mega-linter.yml`, and lower numbers on the ones left. Lab
-2.6 and the capstone remove the last ones.
+No `_DISABLE_ERRORS_IF_LESS_THAN` line left in `.mega-linter.yml`. Only `DISABLE_ERRORS_LINTERS:
+[SPELL_LYCHEE]` stays, with its reason: lychee checks websites, whose state changes without any change of
+your code.
 
 The keys to read:
 
 - **`PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN`** removed: one ruff error fails the run again. Each line
   removed is debt paid
-- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2`**, for example, lowered from a higher number: eslint's
-  last error does not fail the run, a second one does. A threshold only goes down
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2`**, for example, if one is left: eslint's last error does
+  not fail the run, a second one does. A threshold only goes down
 
 ### 4. Review every exception
 
@@ -149,7 +174,7 @@ Goal: no disable without a reason, anywhere.
 
 #### Do
 
-1. Send:
+1. Send **(13)**:
 
     ```text title="Ask your agent"
     List every exception in this repository with its reason: disabled linters and
@@ -163,11 +188,54 @@ honest, and it is what the badge audit checks.
 
 #### You should now see
 
-A short list where every exception has a reason: `DISABLE`, `DISABLE_LINTERS`, `DISABLE_ERRORS_LINTERS`,
-the thresholds, and the inline suppressions (`noqa`, `nosec`, `eslint-disable`, `checkov:skip`...).
+A short list where every exception has a reason **(14)**: `DISABLE`, `DISABLE_LINTERS`,
+`DISABLE_ERRORS_LINTERS`, the thresholds, and the inline suppressions (`noqa`, `nosec`, `eslint-disable`,
+`checkov:skip`...). The ones without a reason get one **(15)**:
+
+![Claude Code lists the exceptions of the repository in tables, each with its reason, and adds the missing reason of an ESLint rule](../../_assets/annotated/agent/2-4-exceptions.png)
+
+### 5. Commit and watch the pull request
+
+Goal: the fixes on Tomás's pull request, and the CI run that confirms them.
+
+#### Do
+
+1. Send:
+
+    ```text title="Ask your agent"
+    Commit and push.
+    ```
+
+2. The agent watches the MegaLinter job of the pull request. CI runs every linter, including the ones
+   your machine does not run: when one reports something new, the agent fixes it or asks you **(16)**.
+   Trivy, for example, reports the same image tag as checkov: answer the same way, with a reason **(17)**
+
+    ![Claude Code asks how to handle three trivy misconfigurations, two of them already decided for checkov](../../_assets/annotated/agent/2-4-trivy.png)
+
+#### Why
+
+Your native run covers the linters of `NATIVE_LINTERS` only. CI is the full check: a fix often lets a
+linter see further (tflint, once it has its token, finds the unused variable), and a second scanner can
+report what the first one reported.
+
+#### You should now see
+
+A MegaLinter comment where the workflow **(18)**, the infrastructure **(19)** and Terraform **(22)**
+linters pass. Only the secrets **(21)** and the vulnerable dependencies **(20)** still fail: they are Lab
+2.5. DevSkim fails too, on the `TODO` comment next to the hard-coded key, which goes with the key.
+
+![The MegaLinter comment after the fixes: actionlint, checkov and tflint pass, the secret and dependency scanners still fail](../../_assets/annotated/web/pr-teammate-fixed.png)
 
 ## If it goes wrong
 
+- **The agent swaps `random.choice` for `secrets.choice`, or finds a use for the unused variable**: both
+  only silence the linter, and the check of this lab says so. Ask for `# nosec B311` with its reason, and
+  for the variable to be deleted
+- **cspell reports dozens of words in a configuration file the agent copied**, such as a whole
+  `.pylintrc`: ask for a short file with only the settings you need
+- **pylint fails with `E0015 Unrecognized option found: suggestion-mode`**: MegaLinter's default pylint
+  configuration sets an option pylint 4 removed, fixed in recent beta images. Until your image has the
+  fix, a `.pylintrc` holding `errors-only=yes` keeps the same rules
 - **kubeconform and checkov still report the deployment**: ask the agent to run both on the file again; a
   Kubernetes fix often needs the `securityContext` and the resource limits together
 - **zizmor still reports the workflow**: the input must go through an environment variable, not be
