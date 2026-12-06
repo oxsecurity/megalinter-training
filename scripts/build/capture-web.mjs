@@ -55,6 +55,15 @@ async function run(page, step) {
       return target(value).evaluate((element) => window.scrollBy(0, element.getBoundingClientRect().top - 120));
     case "wait":
       return typeof value === "number" ? page.waitForTimeout(value) : target(value).waitFor();
+    // Every element matching the selector removed from the page: checks of apps a learner does not have
+    // (the maintainer's fork runs Socket Security) never appear in the course
+    case "remove":
+      return page.locator(value).evaluateAll((elements) => elements.forEach((element) => element.remove()));
+    // [selector, text]: the text of an element, such as a count of checks that still counts removed ones
+    case "setText":
+      return target(value[0]).evaluate((element, text) => {
+        element.textContent = text;
+      }, value[1]);
     default:
       throw new Error(`unknown step "${action}"`);
   }
