@@ -18,6 +18,7 @@ screenshots:
   - annotated/web/rulesets
   - annotated/web/ruleset-new
   - annotated/web/ruleset-checks
+  - annotated/agent/1-5-feature-native
   - annotated/agent/1-5-feature
   - annotated/web/pr-feature-merged
   - annotated/web/pr-mergebox-red
@@ -87,10 +88,15 @@ Goal: a feature merged through a green pull request.
     with a test. Ship it in a pull request, and tell me when MegaLinter is green.
     ```
 
-    The agent writes the change and its test, runs the native check through a runner sub-agent **(2)**,
-    opens the pull request **(3)** and watches CI until it is green **(4)**:
+    The agent writes the change and its test, then runs the native check through a runner sub-agent
+    **(2)**:
 
-    ![Claude Code adds the reviewer count and a test, runs the native check, opens pull request 2 and reports CI green](../../_assets/annotated/agent/1-5-feature.png)
+    ![Claude Code writes the change and its tests, then runs MegaLinter natively through a runner sub-agent](../../_assets/annotated/agent/1-5-feature-native.png)
+
+    It opens the pull request, and a watcher sub-agent follows CI until the agent reports it green **(3)**,
+    with the accepted debt unchanged **(4)**:
+
+    ![VS Code shows the new count parameter of scoring.py beside Claude Code's report: MegaLinter green on pull request 2, the debt unchanged](../../_assets/annotated/agent/1-5-feature.png)
 
 2. When the check is green, merge the pull request.
 

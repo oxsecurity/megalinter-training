@@ -230,7 +230,7 @@
       "frozen": "Lab 1.4 step 5: the setup pull request of a fresh fork, green and not merged yet"
     },
     "web/pr-mergebox-red.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/3",
       "steps": [
         {
           "scrollTop": "[data-testid='mergebox-partial']"
@@ -252,7 +252,7 @@
           "selector": "button:has-text('Merge pull request')"
         }
       ],
-      "frozen": "Pull request #4 of the fork (branch reviewer-log, a log line using an undefined name so that MegaLinter fails) was opened for this capture and closed after it: reopen such a pull request to capture again"
+      "frozen": "Pull request #3 of the fork (branch reviewer-log, a log line using an undefined name so that MegaLinter fails) was opened for this capture and closed after it: reopen such a pull request to capture again"
     },
     "web/pr-setup-merged.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
