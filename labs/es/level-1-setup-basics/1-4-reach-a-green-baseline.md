@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: 5761dfa237e1
+source_rev: "558f11e046b4"
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -82,7 +82,7 @@ Algunos son falsos positivos que hay que tratar en la configuración **(4)**, co
 zizmor que no consigue conectarse a GitHub. El agente también puede señalar problemas que ningún linter
 informó.
 
-![La segunda tabla de la respuesta del agente: los falsos positivos, cada uno con la corrección más acotada](../../_assets/annotated/agent/1-4-report-fp.png)
+![La segunda parte de la respuesta del agente: los probables falsos positivos, cada uno con la corrección más acotada](../../_assets/annotated/agent/1-4-report-fp.png)
 
 ### 2. Corrija lo que no puede esperar
 
@@ -94,7 +94,7 @@ Objetivo: los problemas peligrosos corregidos hoy.
 
     ```text title="Pídale a su agente"
     Corrija ahora los hallazgos peligrosos: problemas de seguridad y errores reales. Deje el
-    resto para más adelante.
+    resto para más adelante, y compruebe sus correcciones con MegaLinter en mi máquina.
     ```
 
 2. Lea el diff que le muestra el agente. Pida una explicación de cualquier cambio que no entienda.
@@ -123,7 +123,7 @@ Archivos modificados en `api/`, `scripts/`, `config/` y `web/`. Haga clic en uno
 Source Control para ver su diff, como la consulta de `db.py` que ahora recibe `repo` como parámetro
 **(2)**. El agente vuelve a ejecutar en nativo los linters afectados por sus cambios, en segundos **(3)**:
 
-![Claude Code vuelve a ejecutar en nativo los linters afectados con mega-linter-runner --native](../../_assets/annotated/agent/1-4-fix-native.png)
+![Claude Code comprueba sus correcciones en nativo con MegaLinter: bandit, ty, ruff y shellcheck pasan, flake8 y hadolint mantienen hallazgos menores](../../_assets/annotated/agent/1-4-fix-native.png)
 
 Luego resume cada corrección **(4)**. Los agentes suelen corregir de paso algunos hallazgos fáciles: no
 pasa nada.
@@ -159,22 +159,21 @@ Un archivo de configuración del linter para cada excepción, como `.bandit.yml`
 `.mega-linter.yml`, cada uno con un comentario. El agente enumera cada excepción con su motivo **(3)**. Los
 tests siguen conteniendo sus `assert`.
 
-![VS Code muestra .bandit.yml junto a la tabla de excepciones de Claude Code: eslint, bandit, pyright, zizmor, yamllint, cspell](../../_assets/annotated/agent/1-4-justify.png)
+![VS Code muestra .bandit.yml junto a la tabla de excepciones de Claude Code: eslint, bandit, yamllint, pyright, cspell](../../_assets/annotated/agent/1-4-justify.png)
 
 Las claves que hay que leer:
 
-- **`assert_used.skips: ["*/tests/*.py"]`** **(2)** en `.bandit.yml`: bandit ya no informa de `assert`
-  (B101) en las carpetas de tests. Todas las demás comprobaciones de bandit siguen ejecutándose allí, y
-  B101 sigue ejecutándose en el código de la aplicación. MegaLinter encuentra `.bandit.yml` por su nombre
-  en la raíz del repositorio
-- **`ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`** **(4)** en `.mega-linter.yml`, si zizmor falló
-  con `401 Unauthorized`: MegaLinter oculta los tokens de la CI a todos los linters, y esta lista devuelve
-  `GITHUB_TOKEN` solo a zizmor, para sus auditorías en línea. Todos los linters tienen esta variable
-  `<LINTER_KEY>_UNSECURED_ENV_VARIABLES`
+- **`assert_used.skips`** **(2)** en `.bandit.yml`, como `["*/test_*.py"]` o `["*/tests/*.py"]`: bandit ya
+  no informa de `assert` (B101) en los archivos de tests. Todas las demás comprobaciones de bandit siguen
+  ejecutándose allí, y B101 sigue ejecutándose en el código de la aplicación. MegaLinter encuentra
+  `.bandit.yml` por su nombre en la raíz del repositorio
+- **`# yamllint disable-line rule:truthy`** **(4)** encima de `on:` en el workflow, con su razón: yamllint
+  lee `on` como el booleano `true`, y GitHub Actions exige esta clave. El comentario desactiva una regla,
+  solo en la línea siguiente
 - **`ignored: [DL3008]`** en `.hadolint.yaml`, si el agente justifica un hallazgo de hadolint en lugar de
   corregirlo: hadolint ya no pide fijar las versiones de los paquetes `apt-get`, en ningún Dockerfile
 
-![La clave ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES añadida a .mega-linter.yml, en la vista de diff de VS Code](../../_assets/annotated/agent/1-4-justify-config.png)
+![El comentario de yamllint y su razón añadidos encima de on: en el workflow, en la vista de diff de VS Code](../../_assets/annotated/agent/1-4-justify-config.png)
 
 ### 4. Acepte el resto como deuda
 
@@ -191,7 +190,7 @@ Objetivo: los hallazgos restantes anotados, y sin poder crecer.
 
 2. El agente pregunta antes de escribir nada **(2)**, una pestaña por decisión:
 
-    ![Claude Code hace cuatro preguntas: los umbrales, hadolint, lychee y si debe hacer push](../../_assets/annotated/agent/1-4-debt-question.png)
+    ![Claude Code hace dos preguntas: cómo resolver zizmor, un linter de seguridad que no acepta como deuda, y si debe hacer commit y push](../../_assets/annotated/agent/1-4-debt-question.png)
 
     Responda con estas reglas:
     - **Aceptar**: `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN` para cada linter todavía en error, con el valor
@@ -202,7 +201,8 @@ Objetivo: los hallazgos restantes anotados, y sin poder crecer.
       informe, y nadie salda esa deuda
     - **Rechazar**: cualquier deuda en un linter de seguridad (bandit, checkov, zizmor, los escáneres de
       secretos y de dependencias). Un hallazgo de seguridad se corrige hoy, nunca se acepta: la auditoría
-      de la insignia lo rechaza
+      de la insignia lo rechaza. Para los `unpinned-uses` de zizmor en el workflow, responda **fijar las
+      acciones a SHA de commit**
     - **Corregir ahora** lo que un umbral no puede contener: hadolint cuenta un error por Dockerfile, así
       que un umbral dejaría pasar nuevos hallazgos en el mismo archivo
     - **Hacer commit y push**: solo la CI ejecuta todos los linters, así que da los recuentos exactos
@@ -237,18 +237,22 @@ Los linters y los números dependen de lo que quede en su repositorio.
 #### Lo que debería ver ahora
 
 `.mega-linter.yml` con un umbral por cada linter todavía en error, cada uno con un comentario, y ningún
-linter en `DISABLE_LINTERS`. El agente hace commit, push, y resume lo que debería mostrar la CI **(9)**:
-ningún umbral en un linter de seguridad.
+linter en `DISABLE_LINTERS`. El agente hace commit, push (puede preguntarle antes: responda que sí), y
+resume la deuda aceptada **(9)**: ningún umbral en un linter de seguridad.
 
 ![VS Code muestra los umbrales en .mega-linter.yml junto al resumen de la deuda aceptada de Claude Code](../../_assets/annotated/agent/1-4-debt.png)
 
 Las claves que hay que leer:
 
-- **`COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2`** **(3)**: el clon actual de jscpd no hace fallar la
-  ejecución, un segundo sí. Todos los umbrales tienen esta forma,
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3`** **(3)**: los 2 errores actuales de eslint no hacen
+  fallar la ejecución, un tercero sí. Todos los umbrales tienen esta forma,
   `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`, con el valor del recuento actual más uno
-- **`PYTHON_FLAKE8_...: 3`** **(4)**, **`PYTHON_RUFF_...: 2`** **(5)**, **`SPELL_CSPELL_...: 3`** **(6)** y
-  **`TYPESCRIPT_ES_...: 2`** **(7)**: lo mismo, para flake8, ruff, cspell y eslint, con sus propios recuentos
+- **`PYTHON_FLAKE8_...: 2`** **(4)**, **`YAML_YAMLLINT_...: 3`** **(5)** y **`SPELL_CSPELL_...: 3`** **(6)**:
+  lo mismo, para flake8, yamllint y cspell, con sus propios recuentos
+- **jscpd** **(7)**: su recuento es su número de clones, así que recibe el mismo umbral,
+  `COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2` para 1 clon. Si su agente subió en su lugar el
+  porcentaje `threshold` de `.jscpd.json`, como aquí, pídale que lo vuelva a poner a 0 y que use el umbral
+  de MegaLinter: un porcentaje más alto deja crecer la duplicación sin que nadie lo vea
 - **`DISABLE_ERRORS_LINTERS: [SPELL_LYCHEE]`** **(8)**: lychee se ejecuta e informa de sus enlaces rotos,
   pero nunca hace fallar la ejecución, sea cual sea su número
 
@@ -270,12 +274,12 @@ Objetivo: MegaLinter en verde en la CI, y la configuración en `main`.
     El agente hace push de lo que queda y vigila la CI **(2)**, corrige lo que sigue en rojo, y le avisa
     cuando está en verde **(3)**:
 
-    ![Claude Code hace push de un commit vacío para volver a lanzar las comprobaciones tras el commit de correcciones de MegaLinter, y luego anuncia MegaLinter en verde](../../_assets/annotated/agent/1-4-green.png)
+    ![Claude Code vigila la ejecución de su push, corrige los últimos errores de cspell, y luego anuncia MegaLinter en verde con los errores todavía aceptados](../../_assets/annotated/agent/1-4-green.png)
 
-    Cuando MegaLinter corrigió archivos durante una ejecución en la CI, los sube en un commit
-    "[MegaLinter] Apply linters fixes". GitHub no lanza ninguna comprobación sobre un commit subido por un
-    workflow, así que el agente hace push de un commit vacío después: las comprobaciones vuelven a
-    ejecutarse sobre el código corregido.
+    Si MegaLinter corrigió archivos durante una ejecución en la CI, los sube en un commit "[MegaLinter]
+    Apply linters fixes". GitHub no lanza ninguna comprobación sobre un commit subido por un workflow, así
+    que el agente hace push de un commit vacío a continuación: las comprobaciones vuelven a ejecutarse
+    sobre el código corregido.
 
 2. Cuando la comprobación esté en verde **(4)**, abra la pull request en GitHub y haga clic en
    **Merge pull request** **(5)**.
@@ -297,7 +301,7 @@ su umbral en **Max errors** y un ☑️ en lugar de un ❌ **(8)**. Un linter �
 por `DISABLE_ERRORS_LINTERS`, y los formateadores como markdownlint, cuyos errores MegaLinter no bloquea
 por defecto (`FORMATTERS_DISABLE_ERRORS`). El Nivel 2 lo salda todo.
 
-![La pull request Set up MegaLinter, marcada Merged](../../_assets/annotated/web/pr-setup-merged.png)
+![La pull request de instalación, marcada Merged](../../_assets/annotated/web/pr-setup-merged.png)
 
 ![El comentario de MegaLinter en la pull request: Success with warnings, y jscpd con 1 error para un máximo de 2](../../_assets/annotated/web/pr-setup-success.png)
 

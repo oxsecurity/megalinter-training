@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: 9b8cae911c15
+source_rev: "e99dfc56f8bd"
 ---
 
 # Lab 1.3 - Laissez votre agent mettre MegaLinter en place
@@ -206,18 +206,21 @@ Objectif : la configuration sur GitHub, avec MegaLinter qui tourne dessus.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Ouvrez une pull request avec la configuration. Dites-moi quand la vérification MegaLinter est
-    terminée, et ne corrigez rien pour l'instant.
+    Ouvrez une pull request avec les fichiers de configuration, sans les modifier. Dites-moi quand
+    la vérification MegaLinter est terminée. Ne corrigez pas encore les erreurs de lint, et laissez
+    mes autres modifications hors du commit.
     ```
 
     L'agent commite sur une nouvelle branche **(2)** et ouvre la pull request **(3)**. Un sous-agent
-    surveille la vérification, pour que les longs logs de CI restent hors de votre conversation :
+    surveille la vérification, pour que les longs logs de CI restent hors de votre conversation. Les fichiers
+    corrigés par la première exécution native restent non commités dans votre clone : le Lab 1.4 les
+    commite avec les autres corrections.
 
-    ![Claude Code commite sur une nouvelle branche, ouvre la pull request 1, puis confie la surveillance de la CI au sous-agent megalinter-watcher](../../_assets/annotated/agent/1-3-pr.png)
+    ![Claude Code commite sur une nouvelle branche, ouvre la pull request, puis confie la surveillance de la CI au sous-agent megalinter-watcher](../../_assets/annotated/agent/1-3-pr.png)
 
-    Quand la vérification se termine, l'agent en rend compte **(4)**, par type de résultat :
+    Quand la vérification se termine, l'agent en rend compte **(4)** : chaque linter en erreur, son nombre d'erreurs et ce qu'il a trouvé :
 
-    ![Claude Code indique que la vérification MegaLinter a échoué, avec des tableaux des problèmes de sécurité et des erreurs de code](../../_assets/annotated/agent/1-3-pr-report.png)
+    ![Claude Code indique que la vérification MegaLinter a échoué, avec un tableau des linters en erreur et de ce que chacun a trouvé](../../_assets/annotated/agent/1-3-pr-report.png)
 
 #### Pourquoi
 

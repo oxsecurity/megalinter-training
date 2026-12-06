@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: 9b8cae911c15
+source_rev: "e99dfc56f8bd"
 ---
 
 # Laboratorio 1.3 - Deje que su agente configure MegaLinter
@@ -204,18 +204,21 @@ Objetivo: la configuración en GitHub, con MegaLinter ejecutándose sobre ella.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    Abra una pull request con la configuración. Avíseme cuando la comprobación de MegaLinter haya
-    terminado, y no corrija nada todavía.
+    Abra una pull request con los archivos de configuración, sin cambiarlos. Avíseme cuando la
+    comprobación de MegaLinter haya terminado. No corrija todavía los errores de lint, y deje mis
+    otros cambios sin commit.
     ```
 
     El agente hace commit en una rama nueva **(2)** y abre la pull request **(3)**. Un subagente vigila la
-    comprobación, para que los largos logs de la CI queden fuera de su conversación:
+    comprobación, para que los largos logs de la CI queden fuera de su conversación. Los archivos que la
+    primera ejecución nativa corrigió quedan sin commit en su clon: el Lab 1.4 los commitea con las demás
+    correcciones.
 
-    ![Claude Code hace commit en una rama nueva, abre la pull request 1 y luego confía la vigilancia de la CI al subagente megalinter-watcher](../../_assets/annotated/agent/1-3-pr.png)
+    ![Claude Code hace commit en una rama nueva, abre la pull request y luego confía la vigilancia de la CI al subagente megalinter-watcher](../../_assets/annotated/agent/1-3-pr.png)
 
-    Cuando la comprobación termina, el agente informa de ella **(4)**, agrupada por tipo de hallazgo:
+    Cuando la comprobación termina, el agente informa de ella **(4)**: cada linter en error, su número de errores y lo que encontró:
 
-    ![Claude Code informa de que la comprobación de MegaLinter falló, con tablas de problemas de seguridad y errores de código](../../_assets/annotated/agent/1-3-pr-report.png)
+    ![Claude Code informa de que la comprobación de MegaLinter falló, con una tabla de los linters en error y lo que encontró cada uno](../../_assets/annotated/agent/1-3-pr-report.png)
 
 #### Por qué
 

@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/1-1-agent
   - annotated/agent/1-1-skills
   - annotated/agent/1-1-check
-source_rev: 2b03a3966030
+source_rev: "fe3a283a5c05"
 ---
 
 # Laboratorio 1.1 - Instale su agente y el plugin de MegaLinter
@@ -206,7 +206,7 @@ largos logs de la CI fuera de la conversación.
 Pregunte a su agente "¿Qué skills de MegaLinter tiene?" **(1)**. Le muestra `megalinter-setup`,
 `megalinter-check` y `megalinter-fix` **(2)**, y los subagentes que lanzan las skills **(3)**.
 
-![Claude Code enumera las cuatro skills de MegaLinter en una tabla, y luego los tres subagentes](../../_assets/annotated/agent/1-1-skills.png)
+![Claude Code enumera las cuatro skills de MegaLinter, cada una con lo que hace, y luego los tres subagentes](../../_assets/annotated/agent/1-1-skills.png)
 
 ## Si algo sale mal
 

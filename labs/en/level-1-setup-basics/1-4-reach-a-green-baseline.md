@@ -77,7 +77,7 @@ dependencies, the deploy script...
 A few are false positives to handle in the configuration **(4)**, such as `assert` in the tests, or zizmor
 failing to reach GitHub. The agent may also point at problems no linter reported.
 
-![The second table of the agent's answer: the false positives, each with the narrowest fix](../../_assets/annotated/agent/1-4-report-fp.png)
+![The second part of the agent's answer: the likely false positives, each with the narrowest fix](../../_assets/annotated/agent/1-4-report-fp.png)
 
 ### 2. Fix what can not wait
 
@@ -89,7 +89,7 @@ Goal: the dangerous problems fixed today.
 
     ```text title="Ask your agent"
     Fix the dangerous findings now: security problems and real bugs. Leave the rest
-    for later.
+    for later, and check your fixes with MegaLinter on my machine.
     ```
 
 2. Read the diff the agent shows you. Ask for an explanation of any change you do not understand.
@@ -118,7 +118,7 @@ Files changed in `api/`, `scripts/`, `config/` and `web/`. Click one in the Sour
 its diff, such as the query of `db.py` now taking `repo` as a parameter **(2)**. The agent re-runs the
 linters it touched natively, in seconds **(3)**:
 
-![Claude Code re-runs the affected linters natively with mega-linter-runner --native](../../_assets/annotated/agent/1-4-fix-native.png)
+![Claude Code checks its fixes natively with MegaLinter: bandit, ty, ruff and shellcheck pass, flake8 and hadolint keep minor findings](../../_assets/annotated/agent/1-4-fix-native.png)
 
 Then it sums up each fix **(4)**. Agents often fix a few easy findings on the way: that is fine.
 
@@ -153,21 +153,21 @@ A linter configuration file for each exception, such as `.bandit.yml` **(2)**, o
 with a comment. The agent lists every exception with its reason **(3)**. The tests still contain their
 `assert`s.
 
-![VS Code shows .bandit.yml beside Claude Code's table of exceptions: eslint, bandit, pyright, zizmor, yamllint, cspell](../../_assets/annotated/agent/1-4-justify.png)
+![VS Code shows .bandit.yml beside Claude Code's table of exceptions: eslint, bandit, yamllint, pyright, cspell](../../_assets/annotated/agent/1-4-justify.png)
 
 The keys to read:
 
-- **`assert_used.skips: ["*/tests/*.py"]`** **(2)** in `.bandit.yml`: bandit no longer reports `assert`
-  (B101) in the tests folders. Every other bandit check still runs there, and B101 still runs on the
-  application code. MegaLinter finds `.bandit.yml` by its name at the root of the repository
-- **`ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`** **(4)** in `.mega-linter.yml`, if zizmor failed
-  with `401 Unauthorized`: MegaLinter hides the tokens of the CI from every linter, and this list gives
-  `GITHUB_TOKEN` back to zizmor only, for its online audits. Every linter has this
-  `<LINTER_KEY>_UNSECURED_ENV_VARIABLES` variable
+- **`assert_used.skips`** **(2)** in `.bandit.yml`, such as `["*/test_*.py"]` or `["*/tests/*.py"]`: bandit
+  no longer reports `assert` (B101) in the test files. Every other bandit check still runs there, and B101
+  still runs on the application code. MegaLinter finds `.bandit.yml` by its name at the root of the
+  repository
+- **`# yamllint disable-line rule:truthy`** **(4)** above `on:` in the workflow, with its reason: yamllint
+  reads `on` as the boolean `true`, and GitHub Actions requires this key. The comment turns off one rule,
+  on the next line only
 - **`ignored: [DL3008]`** in `.hadolint.yaml`, if the agent justifies a hadolint finding instead of fixing
   it: hadolint no longer asks to pin the versions of `apt-get` packages, in every Dockerfile
 
-![The ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES key added to .mega-linter.yml, in VS Code's diff view](../../_assets/annotated/agent/1-4-justify-config.png)
+![The yamllint comment and its reason added above on: in the workflow, in VS Code's diff view](../../_assets/annotated/agent/1-4-justify-config.png)
 
 ### 4. Accept the rest as debt
 
@@ -184,7 +184,7 @@ Goal: the remaining findings written down, and unable to grow.
 
 2. The agent asks before it writes anything **(2)**, one tab per decision:
 
-    ![Claude Code asks four questions: the thresholds, hadolint, lychee, and whether to push](../../_assets/annotated/agent/1-4-debt-question.png)
+    ![Claude Code asks two questions: how to clear zizmor, a security linter it will not accept as debt, and whether to commit and push](../../_assets/annotated/agent/1-4-debt-question.png)
 
     Answer with these rules:
     - **Accept**: `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN` for each linter still in error, set to its current
@@ -194,7 +194,8 @@ Goal: the remaining findings written down, and unable to grow.
     - **Refuse**: `DISABLE_LINTERS` or `DISABLE`. They hide the linter: its findings disappear from the
       report, and nobody pays that debt back
     - **Refuse**: any debt on a security linter (bandit, checkov, zizmor, the secret and dependency
-      scanners). A security finding is fixed today, never accepted: the badge audit refuses it
+      scanners). A security finding is fixed today, never accepted: the badge audit refuses it. For
+      zizmor's `unpinned-uses` on the workflow, answer **pin the actions to commit SHAs**
     - **Fix now** what a threshold can not hold: hadolint counts one error per Dockerfile, so a threshold
       would let new findings in the same file pass
     - **Commit and push**: only CI runs every linter, so it gives the exact counts
@@ -228,18 +229,22 @@ The linters and numbers depend on what is left in your repository.
 #### You should now see
 
 `.mega-linter.yml` with one threshold per linter still in error, each with a comment, and no linter in
-`DISABLE_LINTERS`. The agent commits, pushes, and sums up what CI should show **(9)**: no threshold on a
-security linter.
+`DISABLE_LINTERS`. The agent commits, pushes (it may ask you first: say yes), and sums up the accepted debt
+**(9)**: no threshold on a security linter.
 
 ![VS Code shows the thresholds in .mega-linter.yml beside Claude Code's summary of the accepted debt](../../_assets/annotated/agent/1-4-debt.png)
 
 The keys to read:
 
-- **`COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2`** **(3)**: jscpd's 1 current clone does not fail the
-  run, a 2nd does. Every threshold has this form, `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`, set to the
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3`** **(3)**: eslint's 2 current errors do not fail the
+  run, a 3rd does. Every threshold has this form, `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`, set to the
   current count plus one
-- **`PYTHON_FLAKE8_...: 3`** **(4)**, **`PYTHON_RUFF_...: 2`** **(5)**, **`SPELL_CSPELL_...: 3`** **(6)** and
-  **`TYPESCRIPT_ES_...: 2`** **(7)**: the same, for flake8, ruff, cspell and eslint, with their own counts
+- **`PYTHON_FLAKE8_...: 2`** **(4)**, **`YAML_YAMLLINT_...: 3`** **(5)** and **`SPELL_CSPELL_...: 3`** **(6)**:
+  the same, for flake8, yamllint and cspell, with their own counts
+- **jscpd** **(7)**: its count is its number of clones, so it gets the same threshold,
+  `COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2` for 1 clone. If your agent raised the `threshold`
+  percentage of `.jscpd.json` instead, as here, ask it to put that back to 0 and use the MegaLinter
+  threshold: a raised percentage lets the duplication grow without anyone seeing it
 - **`DISABLE_ERRORS_LINTERS: [SPELL_LYCHEE]`** **(8)**: lychee runs and reports its broken links, but never
   fails the run, whatever their number
 
@@ -260,11 +265,11 @@ Goal: MegaLinter green in CI, and the setup on `main`.
     The agent pushes what is left and watches CI **(2)**, fixes what is still red, and tells you when it is
     green **(3)**:
 
-    ![Claude Code pushes an empty commit to re-run the checks after MegaLinter's own fix commit, then reports MegaLinter green](../../_assets/annotated/agent/1-4-green.png)
+    ![Claude Code watches the run of its push, fixes the last cspell errors, then reports MegaLinter green with the errors still accepted](../../_assets/annotated/agent/1-4-green.png)
 
-    When MegaLinter fixed files during a CI run, it pushes them as a commit "[MegaLinter] Apply linters
-    fixes". GitHub runs no check on a commit pushed by a workflow, so the agent pushes an empty commit
-    after it: the checks run again on the fixed code.
+    If MegaLinter fixed files during a CI run, it pushes them as a commit "[MegaLinter] Apply linters
+    fixes". GitHub runs no check on a commit pushed by a workflow, so the agent then pushes an empty commit:
+    the checks run again on the fixed code.
 
 2. When the check is green **(4)**, open the pull request on GitHub and click **Merge pull request** **(5)**.
 
@@ -285,7 +290,7 @@ The pull request merged **(6)**, with a green **MegaLinter** check, and the Mega
 `DISABLE_ERRORS_LINTERS`, and the formatters such as markdownlint, whose errors MegaLinter does not block by
 default (`FORMATTERS_DISABLE_ERRORS`). Level 2 pays all of it back.
 
-![The Set up MegaLinter pull request, marked Merged](../../_assets/annotated/web/pr-setup-merged.png)
+![The setup pull request, marked Merged](../../_assets/annotated/web/pr-setup-merged.png)
 
 ![The MegaLinter comment on the pull request: Success with warnings, and jscpd with 1 error for a maximum of 2](../../_assets/annotated/web/pr-setup-success.png)
 

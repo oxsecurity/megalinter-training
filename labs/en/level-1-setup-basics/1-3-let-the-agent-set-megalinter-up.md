@@ -201,18 +201,20 @@ Goal: the setup on GitHub, with MegaLinter running on it.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Open a pull request with the setup. Tell me when the MegaLinter check has
-    finished, and do not fix anything yet.
+    Open a pull request with the setup files, without changing them. Tell me when
+    the MegaLinter check has finished. Do not fix the lint errors yet, and leave
+    my other changes uncommitted.
     ```
 
     The agent commits on a new branch **(2)** and opens the pull request **(3)**. A watcher sub-agent
-    follows the check, so the long CI logs stay out of your conversation:
+    follows the check, so the long CI logs stay out of your conversation. The files the first native run
+    fixed stay uncommitted in your clone: Lab 1.4 commits them with the other fixes.
 
-    ![Claude Code commits on a new branch, opens pull request 1, then hands the CI watch to the megalinter-watcher sub-agent](../../_assets/annotated/agent/1-3-pr.png)
+    ![Claude Code commits on a new branch, opens the pull request, then hands the CI watch to the megalinter-watcher sub-agent](../../_assets/annotated/agent/1-3-pr.png)
 
-    When the check ends, the agent reports it **(4)**, grouped by kind of finding:
+    When the check ends, the agent reports it **(4)**: each linter in error, its count, and what it found:
 
-    ![Claude Code reports that the MegaLinter check failed, with tables of security findings and code errors](../../_assets/annotated/agent/1-3-pr-report.png)
+    ![Claude Code reports that the MegaLinter check failed, with a table of the linters in error and what each found](../../_assets/annotated/agent/1-3-pr-report.png)
 
 #### Why
 
