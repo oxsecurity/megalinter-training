@@ -45,11 +45,14 @@ Goal: MegaLinter ignores `web/dist` and `web/vendor`, and nothing else.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Exclude web/dist and web/vendor from MegaLinter: generated and vendored code we do
-    not maintain. Keep web/src linted.
+    With the megalinter-setup skill, exclude web/dist and web/vendor from MegaLinter:
+    generated and vendored code we do not maintain. Keep web/src linted.
     ```
 
 #### Why
+
+The prompt names the skill: for a one-line change, an agent may edit `.mega-linter.yml` by hand and miss
+what the skill knows, such as which linters MegaLinter forwards the exclusions to.
 
 Two settings fit. `ADDITIONAL_EXCLUDED_DIRECTORIES` excludes folders by name, anywhere in the
 repository; `FILTER_REGEX_EXCLUDE` excludes paths matching a regular expression. Both reach the

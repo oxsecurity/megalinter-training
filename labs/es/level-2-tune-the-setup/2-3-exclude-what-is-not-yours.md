@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-3-exclude
   - annotated/agent/2-3-list
   - annotated/web/pr-teammate-exclude
-source_rev: bec594e8729c
+source_rev: "195c80d2d6c1"
 ---
 
 # Laboratorio 2.3 - Excluya lo que no es suyo
@@ -46,11 +46,14 @@ Objetivo: MegaLinter ignora `web/dist` y `web/vendor`, y nada más.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    Excluya web/dist y web/vendor de MegaLinter: código generado e incluido de terceros que
-    no mantenemos. Mantenga web/src analizado.
+    Con el skill megalinter-setup, excluya web/dist y web/vendor de MegaLinter: código
+    generado e incluido de terceros que no mantenemos. Mantenga web/src analizado.
     ```
 
 #### Por qué
+
+El prompt nombra el skill: para un cambio de una línea, un agente puede editar `.mega-linter.yml` a mano
+y pasar por alto lo que sabe el skill, como los linters a los que MegaLinter transmite las exclusiones.
 
 Hay dos ajustes que sirven. `ADDITIONAL_EXCLUDED_DIRECTORIES` excluye carpetas por nombre, en cualquier
 parte del repositorio; `FILTER_REGEX_EXCLUDE` excluye las rutas que coinciden con una expresión regular.

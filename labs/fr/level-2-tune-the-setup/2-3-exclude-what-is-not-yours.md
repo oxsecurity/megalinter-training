@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-3-exclude
   - annotated/agent/2-3-list
   - annotated/web/pr-teammate-exclude
-source_rev: bec594e8729c
+source_rev: "195c80d2d6c1"
 ---
 
 # Lab 2.3 - Excluez ce qui n'est pas à vous
@@ -47,11 +47,15 @@ Objectif : MegaLinter ignore `web/dist` et `web/vendor`, et rien d'autre.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Excluez web/dist et web/vendor de MegaLinter : du code généré et copié que nous ne
-    maintenons pas. Gardez web/src linté.
+    Avec le skill megalinter-setup, excluez web/dist et web/vendor de MegaLinter : du code
+    généré et copié que nous ne maintenons pas. Gardez web/src linté.
     ```
 
 #### Pourquoi
+
+Le prompt nomme le skill : pour un changement d'une ligne, un agent peut modifier `.mega-linter.yml` à la
+main et passer à côté de ce que sait le skill, comme les linters auxquels MegaLinter transmet les
+exclusions.
 
 Deux réglages conviennent. `ADDITIONAL_EXCLUDED_DIRECTORIES` exclut des dossiers par leur nom, n'importe
 où dans le dépôt ; `FILTER_REGEX_EXCLUDE` exclut les chemins qui correspondent à une expression
