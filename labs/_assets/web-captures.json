@@ -403,6 +403,57 @@
           "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]"
         }
       ]
+    },
+    "web/pr-teammate.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "clip": {
+        "x": 50,
+        "y": 112,
+        "width": 1300,
+        "height": 152
+      },
+      "pills": [
+        {
+          "n": 3,
+          "selector": "main h1 >> nth=0"
+        }
+      ],
+      "frozen": "Lab 2.1: the teammate pull request of the fork while it is open, before Lab 2.5 merges it"
+    },
+    "web/pr-teammate-error.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 9,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 10,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]"
+        }
+      ],
+      "frozen": "Lab 2.1 step 2: the first MegaLinter comment of the teammate pull request, before Lab 2.3 changes it",
+      "viewport": [
+        1440,
+        2000
+      ]
     }
   }
 }

@@ -14,6 +14,13 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
+screenshots:
+  - annotated/agent/2-1-teammate
+  - annotated/web/pr-teammate
+  - annotated/agent/2-1-sort
+  - annotated/agent/2-1-sort-security
+  - annotated/web/pr-teammate-error
+  - annotated/agent/2-1-plan
 ---
 
 # Lab 2.1 - The rest of the hackathon lands
@@ -43,12 +50,16 @@ Goal: Tomás's pull request open in your fork.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Open my teammates' pull request:
     npx -y github:oxsecurity/megalinter-training teammate 2.1
     ```
+
+    The agent runs the command and gives you the link of the pull request **(2)**:
+
+    ![Claude Code runs the teammate command, which pushes Tomás's branch and opens pull request 4](../../_assets/annotated/agent/2-1-teammate.png)
 
 #### Why
 
@@ -59,8 +70,10 @@ starts from your current `main`: a file you changed in Level 1, such as a depend
 
 #### You should now see
 
-A pull request "The rest of the hackathon: client, cache, infra, notifications" in your fork, with Tomás's
-message, and a MegaLinter check starting.
+A pull request "The rest of the hackathon: client, cache, infra, notifications" **(3)** in your fork, with
+Tomás's message, and a MegaLinter check starting.
+
+![The teammate pull request on GitHub, open from the hackathon/the-rest-of-patchwork branch](../../_assets/annotated/web/pr-teammate.png)
 
 ### 2. Read the verdict
 
@@ -68,14 +81,26 @@ Goal: understand what MegaLinter says about code you did not write.
 
 #### Do
 
-1. Wait for the MegaLinter check to finish, then send:
+1. Wait for the MegaLinter check to finish, then send **(4)**:
 
     ```text title="Ask your agent"
     Sort the MegaLinter findings of my teammates' pull request into four groups: files
     not to lint, settings that do not fit, real problems, and security. Change nothing.
     ```
 
-2. Open the pull request on GitHub and read the MegaLinter comment yourself.
+    A watcher sub-agent reads the CI logs, then the agent sorts every finding: the files not to lint
+    **(5)**, the settings that do not fit **(6)**:
+
+    ![Claude Code sorts the findings: the built bundle and the vendored library not to lint, then the settings that do not fit](../../_assets/annotated/agent/2-1-sort.png)
+
+    then the real problems **(7)** and the security findings **(8)**:
+
+    ![The real problems of the pull request, then the security group: two committed secrets, the workflow, unsafe YAML loading and vulnerable packages](../../_assets/annotated/agent/2-1-sort-security.png)
+
+2. Open the pull request on GitHub and read the MegaLinter comment yourself: **MegaLinter analysis: Error**
+   **(9)**, and a row per linter with its errors **(10)**.
+
+    ![The MegaLinter comment of the teammate pull request: a red verdict, and the errors of each linter, from actionlint to the repository scanners](../../_assets/annotated/web/pr-teammate-error.png)
 
 #### Why
 
@@ -96,7 +121,7 @@ Goal: a plan that maps to the next labs.
 
 #### Do
 
-1. Send:
+1. Send **(11)**:
 
     ```text title="Ask your agent"
     Check out my teammates' branch, and plan the work in three lines: what runs on my
@@ -110,13 +135,20 @@ security problems come last because they need decisions beyond the code.
 
 #### You should now see
 
-Your clone on the `hackathon/the-rest-of-patchwork` branch, and a three-line plan.
+Your clone on the `hackathon/the-rest-of-patchwork` branch **(12)**, shown in the VS Code status bar **(13)**,
+and a three-line plan **(14)**. The new folders of the branch (`infra`, `kubernetes`, `docs`) appear in the
+Explorer.
+
+![VS Code on the teammates' branch, with the new folders in the Explorer, beside the agent's three-line plan](../../_assets/annotated/agent/2-1-plan.png)
 
 ## If it goes wrong
 
 - **The command says the pull request is already open or merged**: nothing to do. If you closed it
   without merging, the command opens it again, from your current `main`
 - **The MegaLinter check does not start on the pull request**: Actions is off in your fork, see Lab 1.2
+- **TFLint fails with `401 Bad credentials`** and lints nothing: your MegaLinter image sends it the
+  hidden `GITHUB_TOKEN`, fixed in recent beta images. Do not unsecure the token for it: the next run of a
+  recent image downloads the TFLint plugins without one
 
 ## Check your work
 
