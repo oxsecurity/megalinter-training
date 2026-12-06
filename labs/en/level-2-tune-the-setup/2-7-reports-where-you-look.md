@@ -41,10 +41,8 @@ Goal: MegaLinter results in the Security tab.
 1. Send:
 
     ```text title="Ask your agent"
-    Use the megalinter-setup skill to turn on the SARIF reporter of MegaLinter and upload
-    the report to GitHub code scanning in our workflow, with the permission it needs, on
-    pushes to main and on pull requests. Open a pull request, watch it until it is green,
-    and tell me when to merge.
+    Send MegaLinter's findings to the GitHub Security tab. Open a pull request, and tell
+    me when it is green.
     ```
 
 2. Merge it.
@@ -85,9 +83,9 @@ Goal: see what reached it.
 
 #### Why
 
-Your `main` is green, so the list may be empty or show only findings of linters that do not block
-(`DISABLE_ERRORS_LINTERS`). That is the expected state of a clean repository. Each future finding
-appears here with its file, line and rule.
+Your `main` is green, so the list shows only the findings that do not block: the debt still accepted by a
+threshold, and the linters of `DISABLE_ERRORS_LINTERS`. That is the point: the debt is visible to the
+security team too, with its file, line and rule, and each finding you fix in a later lab closes its alert.
 
 #### You should now see
 
@@ -102,8 +100,7 @@ Goal: know what the pull request comment shows and when.
 1. Send:
 
     ```text title="Ask your agent"
-    Which MegaLinter reporters are active in our setup, and what does each one write?
-    Keep the defaults, just explain.
+    Which MegaLinter reporters are active here, and what does each one write?
     ```
 
 #### Why
@@ -113,7 +110,8 @@ files the tools that run after MegaLinter, SARIF the security team. Knowing them
 
 #### You should now see
 
-At least the console, the GitHub comment (one comment per pull request, updated on each run), the
+At least the console, the GitHub comment (one comment, updated on each run; the installer's workflow
+runs on `push` and on `pull_request`, and when both runs finish together, each may post its own), the
 file reports in `megalinter-reports/`, and SARIF.
 
 ## If it goes wrong
@@ -124,7 +122,7 @@ file reports in `megalinter-reports/`, and SARIF.
 ## Check your work
 
 ```text title="Ask your agent"
-Check my work on Lab 2.7 with the course CLI:
+Check my work on Lab 2.7:
 npx -y github:oxsecurity/megalinter-training check --lab 2.7
 ```
 

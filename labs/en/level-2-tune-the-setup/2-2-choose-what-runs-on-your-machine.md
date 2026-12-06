@@ -41,10 +41,12 @@ Goal: see which linters suit your machine now.
 1. Send:
 
     ```text title="Ask your agent"
-    Use the megalinter-setup skill to review NATIVE_LINTERS for the new files on this
-    branch. Run the native prerun, and show me three lists with their reasons: proposed
-    for my machine, left to CI, and not in the CI flavor.
+    Which linters should run on my machine, now that this branch brings new file types?
     ```
+
+2. The `megalinter-setup` skill runs the native prerun, then shows three lists, each linter with its
+   reason: proposed for your machine, left to CI, and not in the CI flavor. It asks you to confirm: go to
+   step 2 before answering.
 
 #### Why
 
@@ -75,18 +77,24 @@ Goal: `NATIVE_LINTERS` updated, the new linters installed.
 
 #### Do
 
-1. Send:
+1. Answer the skill:
+    - **The lists**: **accept the proposal**. Every scanner that reads the whole repository stays in CI
+    - **Pre-commit hooks**, if it offers them: **No hooks**. You add them in Lab 2.8
+
+    It writes `NATIVE_LINTERS`, installs the new linters and runs a native check.
+2. Send:
 
     ```text title="Ask your agent"
-    Apply the proposal: update NATIVE_LINTERS, install the new linters and run a native
-    check. Keep every scanner that reads the whole repository in CI only. Commit the
-    change on this branch.
+    Commit the change on this branch.
     ```
 
 #### Why
 
 `NATIVE_LINTERS` is an opt-in list: nothing runs natively unless it is listed. `all` would install and
 trust every linter of the flavor, which is slow and a security decision nobody should make by default.
+
+No threshold moves in this lab: `NATIVE_LINTERS` decides where a linter runs, not which errors it
+accepts. The thresholds of Lab 1.4 apply to native runs as they do in CI.
 
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
@@ -113,7 +121,7 @@ A commit changing `NATIVE_LINTERS`, and a native run that lists the linters it s
 The check reads the teammates' branch until it is merged.
 
 ```text title="Ask your agent"
-Check my work on Lab 2.2 with the course CLI:
+Check my work on Lab 2.2:
 npx -y github:oxsecurity/megalinter-training check --lab 2.2
 ```
 

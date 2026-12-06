@@ -28,7 +28,8 @@ Terraform and Kubernetes files, the notifications, a built bundle, a vendored ch
 release-notes workflow. "It works on my laptop. Can your MegaLinter setup take it from here?"
 
 In this level, you take over that pull request: Labs 2.2 to 2.5 happen on its branch, and it merges
-green at the end of Lab 2.5.
+green at the end of Lab 2.5. Along the way, you also pay back the debt you accepted in Lab 1.4: each lab
+says which threshold it lowers. A new finding never raises one.
 
 ## Before you start
 
@@ -45,18 +46,20 @@ Goal: Tomás's pull request open in your fork.
 1. Send:
 
     ```text title="Ask your agent"
-    Open the teammates' pull request for Lab 2.1 with the course CLI:
+    Open my teammates' pull request:
     npx -y github:oxsecurity/megalinter-training teammate 2.1
     ```
 
 #### Why
 
 The course plays your teammates: the command pushes their branch to your fork and opens the pull
-request, exactly as a colleague would. Your clone is not touched.
+request, exactly as a colleague would. Your clone is not touched. GitHub shows the pull request as
+opened by your account, since the course uses your login: the commit inside is Tomás's.
 
 #### You should now see
 
-A pull request "The rest of the hackathon" by Tomás in your fork, with a MegaLinter check starting.
+A pull request "The rest of the hackathon: client, cache, infra, notifications" in your fork, with Tomás's
+message, and a MegaLinter check starting.
 
 ### 2. Read the verdict
 
@@ -67,10 +70,8 @@ Goal: understand what MegaLinter says about code you did not write.
 1. Wait for the MegaLinter check to finish, then send:
 
     ```text title="Ask your agent"
-    Use the megalinter-check skill on the teammates' pull request. Sort the findings
-    into four groups: files we should not lint at all, settings that do not fit this
-    project, real problems in the code, and security problems (secrets, vulnerable
-    dependencies). Count them per group. Do not change anything.
+    Sort the MegaLinter findings of my teammates' pull request into four groups: files
+    not to lint, settings that do not fit, real problems, and security. Change nothing.
     ```
 
 2. Open the pull request on GitHub and read the MegaLinter comment yourself.
@@ -83,9 +84,10 @@ minified bundle or disabling a linter that found a real secret.
 
 #### You should now see
 
-Four groups: the built bundle and the vendored library (exclude); spelling of the team's names and a few
-rules (configure); Python, Terraform, Kubernetes and workflow problems (fix); a secret and vulnerable
-packages (security).
+Four groups, read from the CI run by the `megalinter-check` skill: the built bundle and the vendored
+library (exclude); spelling of the team's names and a few rules (configure); Python, Terraform,
+Kubernetes and workflow problems (fix); two secrets and vulnerable packages (security). The pull request
+runs MegaLinter twice, once for the push and once for the pull request: both find the same errors.
 
 ### 3. Plan the work
 
@@ -96,9 +98,8 @@ Goal: a plan that maps to the next labs.
 1. Send:
 
     ```text title="Ask your agent"
-    Check out the teammates' branch locally. We will work on it in this order: what runs
-    on my machine, exclusions, configuration and fixes, then secrets and dependencies.
-    Summarize the plan in three lines. Do not change anything yet.
+    Check out my teammates' branch, and plan the work in three lines: what runs on my
+    machine, exclusions, fixes and configuration, then security. Change nothing yet.
     ```
 
 #### Why
@@ -118,7 +119,7 @@ Your clone on the `hackathon/the-rest-of-patchwork` branch, and a three-line pla
 ## Check your work
 
 ```text title="Ask your agent"
-Check my work on Lab 2.1 with the course CLI:
+Check my work on Lab 2.1:
 npx -y github:oxsecurity/megalinter-training check --lab 2.1
 ```
 

@@ -9,7 +9,7 @@ depends_on:
   variables: [TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
-  linters: [PYTHON_BANDIT, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
+  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
   reporters: []
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
@@ -19,8 +19,8 @@ depends_on:
 # Lab 2.4 - Configure linters instead of disabling them
 
 The teammates' code has real problems in Python, Terraform, Kubernetes and a workflow, and a few
-findings that are wrong for this project. This lab handles each one the right way, and gives every
-exception a reason.
+findings that are wrong for this project. This lab handles each one the right way, gives every
+exception a reason, and pays back most of the debt you accepted in Lab 1.4.
 
 ## The situation
 
@@ -42,38 +42,48 @@ Goal: the code problems fixed, in every language.
 1. Send:
 
     ```text title="Ask your agent"
-    Use the megalinter-fix skill on this branch to fix the real problems: the request
-    without timeout, md5 and yaml.load in the cache, the unused Terraform variable, the
-    public S3 bucket, the privileged container and the replicas type in Kubernetes, the
-    unquoted variable and the template injection in the release-notes workflow, and the
-    Markdown list. Explain each fix in one line. Run the native check, then commit.
+    Fix the MegaLinter errors of this branch. Leave the secrets and the vulnerable
+    dependencies for later.
     ```
+
+2. The `megalinter-fix` skill fixes what is clearly real, then asks you about the rest: go to step 2
+   before answering.
 
 #### Why
 
-Each of these is a real risk or a real bug: an HTTP call that can hang forever, a YAML loader that runs
-code, a bucket anyone can read, a container with root on the node, a workflow input pasted into a shell.
-The fix-guide of each linter, loaded by the skill, says how to fix rather than silence.
+Each of these is a real risk or a real bug: an HTTP call without a timeout that can hang forever, an MD5
+cache key and a YAML loader that runs code (bandit), an unused Terraform variable (tflint), a bucket
+anyone can read and a container with root on the node (checkov), a number of replicas written as a
+string (kubeconform), a workflow input pasted into a shell (actionlint, zizmor). The fix guide of each
+linter, loaded by the skill, says how to fix rather than silence. The secrets and the dependencies wait
+for Lab 2.5: they need decisions beyond the code.
+
+One finding never reaches the error list: the Markdown list of `docs/hackathon.md`. `APPLY_FIXES` fixed it
+during the run, so the report counts it in the **Fixed** column, and your native run fixes it in your
+clone.
 
 #### You should now see
 
-A commit touching `api/patchwork/`, `infra/`, `kubernetes/`, `.github/workflows/release-notes.yml` and `docs/`.
+A commit touching `api/patchwork/`, `infra/`, `kubernetes/` and `.github/workflows/release-notes.yml`.
 
-### 2. Configure what does not fit
+### 2. Answer what is not a plain fix
 
-Goal: false positives handled by configuration, with a reason.
+Goal: false positives handled by configuration, each with a reason.
 
 #### Do
 
-1. Send:
-
-    ```text title="Ask your agent"
-    Two findings are false positives for this project. The team's names in
-    config/team.yml are not spelling mistakes: add them to the cspell dictionary of the
-    project. random.choice in github_client.py picks a backup reviewer, it is not used
-    for security: justify it where bandit reports it. Every suppression or setting must
-    say why, in a comment. Commit.
-    ```
+1. The skill asks you before it disables or skips anything. Answer:
+    - the team's names in `config/team.yml` (cspell): **add them to the project dictionary**
+    - `random.choice` in `github_client.py` (bandit B311): **justify it inline**. It picks a backup reviewer,
+      it is not security
+    - `import-error` on `yaml` and `requests` (pylint): **give pylint its own configuration file**, with a
+      comment: MegaLinter does not install the API's dependencies. Your own file also stops the `E0015
+      suggestion-mode` error of MegaLinter's default pylint configuration
+    - the hardening checks of checkov on the demo infrastructure (probes, resource limits, image digest...):
+      **fix** the cheap ones, **skip** the others with a reason (`checkov:skip=<ID>:<reason>`)
+    - tflint `Failed to install a plugin` with `401 Bad credentials`: **let tflint read the token**.
+      MegaLinter hides `GITHUB_TOKEN` from linters, so `tflint --init` can not download its plugins:
+      `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`, with a comment
 
 #### Why
 
@@ -83,10 +93,37 @@ inline suppression is local and visible to the reader of that line. Both are cor
 
 #### You should now see
 
-`.cspell.json` lists the names, and the line of `random.choice` carries a `# nosec B311` followed by a
-reason.
+`.cspell.json` lists the names, the line of `random.choice` carries a `# nosec B311` followed by a reason,
+and every checkov skip says why.
 
-### 3. Review every exception
+### 3. Pay back the debt of Level 1
+
+Goal: the thresholds of Lab 1.4 lowered, or gone.
+
+#### Do
+
+1. Send:
+
+    ```text title="Ask your agent"
+    Pay back the MegaLinter debt we accepted in Level 1: fix those errors, then remove
+    the thresholds.
+    ```
+
+#### Why
+
+The same skill, the same rules: the unused import and the `== None` of `app.py` (ruff, flake8), the `any`
+and the unused variable of `main.ts` (eslint), the heading of the README (markdownlint), the spelling
+mistakes (cspell). Each threshold removed is a linter that blocks again on its first error. A threshold
+you can not remove yet goes down to the new count plus one.
+
+Never raise a threshold for new code: Tomás's findings are fixed or justified, never added to the debt.
+
+#### You should now see
+
+Fewer `_DISABLE_ERRORS_IF_LESS_THAN` lines in `.mega-linter.yml`, and lower numbers on the ones left. Lab
+2.6 and the capstone remove the last ones.
+
+### 4. Review every exception
 
 Goal: no disable without a reason, anywhere.
 
@@ -95,11 +132,8 @@ Goal: no disable without a reason, anywhere.
 1. Send:
 
     ```text title="Ask your agent"
-    List every exception in this repository: DISABLE, DISABLE_LINTERS and
-    DISABLE_ERRORS_LINTERS entries in .mega-linter.yml, and every inline suppression in
-    the code (noqa, nosec, eslint-disable, shellcheck disable, checkov skip...). For each,
-    show the reason. Add a reason where one is missing, or remove the exception if the
-    problem can be fixed.
+    List every exception in this repository with its reason: disabled linters and
+    rules, thresholds, and inline suppressions. Fix the ones without a reason.
     ```
 
 #### Why
@@ -109,7 +143,8 @@ honest, and it is what the badge audit checks.
 
 #### You should now see
 
-A short list where every exception has a reason.
+A short list where every exception has a reason: `DISABLE`, `DISABLE_LINTERS`, `DISABLE_ERRORS_LINTERS`,
+the thresholds, and the inline suppressions (`noqa`, `nosec`, `eslint-disable`, `checkov:skip`...).
 
 ## If it goes wrong
 
@@ -117,14 +152,13 @@ A short list where every exception has a reason.
   Kubernetes fix often needs the `securityContext` and the resource limits together
 - **zizmor still reports the workflow**: the input must go through an environment variable, not be
   pasted with `${{ }}` inside `run:`
-- **tflint fails with `Failed to install a plugin` and `401 Bad credentials`**: MegaLinter hides
-  `GITHUB_TOKEN` from linters, so `tflint --init` sends a placeholder instead of the token. Ask your agent
-  to add `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]` to `.mega-linter.yml`
+- **The agent raises a threshold to make the branch green**: refuse. New findings are fixed or justified,
+  the thresholds only go down
 
 ## Check your work
 
 ```text title="Ask your agent"
-Check my work on Lab 2.4 with the course CLI:
+Check my work on Lab 2.4:
 npx -y github:oxsecurity/megalinter-training check --lab 2.4
 ```
 

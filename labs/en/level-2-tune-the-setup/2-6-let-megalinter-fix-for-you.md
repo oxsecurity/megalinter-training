@@ -41,9 +41,7 @@ Goal: know whether, when and how MegaLinter applies fixes.
 1. Send:
 
     ```text title="Ask your agent"
-    In our MegaLinter setup, is APPLY_FIXES on? Explain APPLY_FIXES, APPLY_FIXES_EVENT and
-    APPLY_FIXES_MODE as they are set in the workflow, and whether the checkout step allows
-    MegaLinter to push.
+    Does our MegaLinter setup apply fixes, and can it push them to a pull request?
     ```
 
 #### Why
@@ -55,8 +53,9 @@ how (`commit` pushes to the branch, `pull_request` opens a separate one). Pushin
 
 #### You should now see
 
-An answer naming the three values. If `APPLY_FIXES` is `none`, go on with step 2; otherwise skip to
-step 3.
+An answer naming the three values and the checkout setting. With the installer's `--fix` of Lab 1.3,
+they are usually already `all`, `pull_request` and `commit`, with `persist-credentials: true`: skip to
+step 3. If `APPLY_FIXES` is `none`, go on with step 2.
 
 ### 2. Turn fixes on
 
@@ -67,9 +66,8 @@ Goal: formatting fixes committed on pull requests.
 1. Send:
 
     ```text title="Ask your agent"
-    Use the megalinter-setup skill to turn on APPLY_FIXES for all linters, on pull
-    requests, in commit mode, including the checkout setting it needs. Open a pull
-    request with the change and watch it until it is green, then I will merge it.
+    Make MegaLinter commit its fixes to pull requests. Open a pull request with the
+    change, and tell me when it is green.
     ```
 
 2. Merge the pull request when it is green.
@@ -91,43 +89,63 @@ Goal: a fix commit made by MegaLinter, merged.
 1. Send:
 
     ```text title="Ask your agent"
-    On a new branch, add a small Python helper in api/patchwork/format.py that formats a
-    pull request title, written with inconsistent spacing, single quotes and one very
-    long line, on purpose. Do not run the formatters locally. Push it, open a pull request, and tell
-    me when MegaLinter has pushed a commit to it.
+    On a new branch, add a badly formatted Python helper in api/patchwork/format.py, on
+    purpose, without running the formatters. Open a pull request and watch it until it
+    is green.
     ```
 
-2. Open the pull request: a commit from MegaLinter appears, with the fixes.
-3. GitHub does not start workflows on a commit pushed by a workflow. Ask your agent to pull the branch
-   and push an empty commit, so MegaLinter checks the fixed code:
-
-    ```text title="Ask your agent"
-    Pull the fix commit MegaLinter pushed, then push an empty commit to start the checks
-    again, and watch them until they are green.
-    ```
-
-4. Merge the pull request.
+2. Open the pull request: MegaLinter pushes a commit "[MegaLinter] Apply linters fixes" with the fixes.
+   The agent, watching with the `megalinter-check` skill, pulls it and pushes it again as
+   "🤖 [MegaLinter] Apply linters fixes", so the checks run on the fixed code.
+3. Merge the pull request when it is green.
 
 #### Why
 
 The commit MegaLinter pushes uses the workflow's own token, and GitHub never lets that token start
-another workflow: it prevents loops. One more commit from you starts the check on the fixed code.
+another workflow: it prevents loops. Pushing the same commit again under your name starts the check. The
+skill amends its message with 🤖 and pushes it with `--force-with-lease`: the only case where the
+MegaLinter skills ever rewrite a commit, and only one MegaLinter made.
 
 #### You should now see
 
-In the merged pull request, a commit "[MegaLinter] Apply linters fixes" followed by your empty commit,
-and a green check.
+In the merged pull request, a commit "🤖 [MegaLinter] Apply linters fixes" authored by megalinter-bot, and
+a green check.
+
+### 4. Drop the thresholds of the formatters
+
+Goal: no threshold left on a linter that fixes its own findings.
+
+#### Do
+
+1. Send:
+
+    ```text title="Ask your agent"
+    Remove the MegaLinter thresholds of the linters that fix their own findings, in a
+    pull request.
+    ```
+
+#### Why
+
+With `APPLY_FIXES`, a formatter fixes what it finds before counting: black, shfmt, prettier, sqlfluff or
+markdownlint have nothing left to accept as debt. A threshold on them only hides the day a finding they
+can not fix appears.
+
+#### You should now see
+
+A pull request that removes the `_DISABLE_ERRORS_IF_LESS_THAN` lines of the formatters, or an answer
+saying none is left.
 
 ## If it goes wrong
 
 - **MegaLinter reports fixes but pushes nothing**: the checkout step still has
   `persist-credentials: false`, or the workflow lacks `contents: write`
 - **The bot commit and your next push conflict**: pull before you push, the bot changed the files
+- **The agent pushes an empty commit instead of the 🤖 commit**: that works too, it also starts the checks
 
 ## Check your work
 
 ```text title="Ask your agent"
-Check my work on Lab 2.6 with the course CLI:
+Check my work on Lab 2.6:
 npx -y github:oxsecurity/megalinter-training check --lab 2.6
 ```
 

@@ -42,43 +42,57 @@ Goal: a committed `.pre-commit-config.yaml` with the native MegaLinter hooks.
 1. Send:
 
     ```text title="Ask your agent"
-    Use the megalinter-setup skill to add the MegaLinter native pre-commit hooks to this
-    repository: lint the committed files on each commit, and run the full native check
-    on push. Install pre-commit with uv, install the hooks in my clone, and install the
-    native linters they need. Open a pull request with the configuration.
+    Add MegaLinter pre-commit hooks to this repository, in a pull request.
     ```
+
+2. The `megalinter-setup` skill asks when the hooks run. Answer **On commit and push**: the files of each
+   commit are linted on commit, and the full native check runs on push. It installs `pre-commit` with
+   `uv` when it is missing, then the hooks in your clone.
 
 #### Why
 
 `megalinter-native-incremental` lints the files of the commit with the linters of `NATIVE_LINTERS`,
-applies their fixes, and blocks the commit on an error. `megalinter-native-full` also runs the linters
-that scan the whole repository, on push. Both need no Docker. Each teammate runs `pre-commit install`
-once in their clone.
+applies their fixes, and blocks the commit on an error. `megalinter-native-full` runs the native check on
+the whole repository, on push. Both need no Docker. Each teammate runs `pre-commit install` once in their
+clone.
+
+Until a MegaLinter release ships these hooks (v11), the skill writes them as local hooks calling
+`mega-linter-runner@beta`, never `rev: main`, a reference that moves under you.
 
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
 ```text title="What the agent ran"
 uv tool install pre-commit
+pre-commit validate-config
 pre-commit install --hook-type pre-commit --hook-type pre-push
-npx mega-linter-runner@beta --install-linters
 ```
 
 ```yaml title="Config"
 repos:
-  - repo: https://github.com/oxsecurity/megalinter
-    rev: main # until v11 is released, then the v11 tag
+  - repo: local
     hooks:
       - id: megalinter-native-incremental
-        stages: [pre-commit]
+        name: MegaLinter native (files of the commit)
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning --filesonly
+        language: system
+        require_serial: true
+        stages:
+          - pre-commit
       - id: megalinter-native-full
-        stages: [pre-push]
+        name: MegaLinter native
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning
+        language: system
+        require_serial: true
+        stages:
+          - pre-push
 ```
 
 </details>
 
 #### You should now see
 
-A pull request adding `.pre-commit-config.yaml`, and `pre-commit` installed in your clone.
+A pull request adding `.pre-commit-config.yaml` (and `megalinter-reports/` in `.gitignore`), and the
+hooks installed in your clone.
 
 ### 2. Watch the hook refuse a bad commit
 
@@ -89,15 +103,18 @@ Goal: see the hook work, once, for real.
 1. Send:
 
     ```text title="Ask your agent"
-    On the branch of the pull request, add a shell script scripts/hello.sh that prints
-    its first argument without quotes (echo $1), and try to commit it. Show me what the hook says, then fix the
-    script and commit again.
+    Add a script scripts/hello.sh that runs echo $1, and commit it. Show me what the
+    hook says, then fix it and commit again.
     ```
 
 #### Why
 
 A hook you have never seen fail is a hook you do not trust. This one runs shellcheck on the new script
 and refuses the commit, in seconds, before anything reaches CI.
+
+The hook sees only the files of the commit. A new error in a linter that still has a threshold from Lab
+1.4 may stay under it there, and CI, which counts the whole repository, refuses it: one more reason to
+have paid the debt back.
 
 #### You should now see
 
@@ -119,13 +136,14 @@ Goal: the hooks configuration on `main`.
 
 - **The hook says a linter is not installed**: hooks can not ask questions, so the linters are installed
   beforehand. Ask your agent to run `--install-linters` again
-- **`rev: main` worries you**: it is right while v11 is in beta. Once v11 is released, pin the `v11`
-  tag. Lab 3.12 automates that kind of update
+- **The agent writes `rev: main`**: refuse, it is a moving reference. Until v11 is released, the hooks
+  are local hooks calling `mega-linter-runner@beta`; after it, they pin a release tag. Lab 3.12 automates
+  that kind of update
 
 ## Check your work
 
 ```text title="Ask your agent"
-Check my work on Lab 2.8 with the course CLI:
+Check my work on Lab 2.8:
 npx -y github:oxsecurity/megalinter-training check --lab 2.8
 ```
 

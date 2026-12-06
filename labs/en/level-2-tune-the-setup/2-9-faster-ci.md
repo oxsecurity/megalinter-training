@@ -41,9 +41,8 @@ Goal: `VALIDATE_ALL_CODEBASE` depends on the event.
 1. Send:
 
     ```text title="Ask your agent"
-    Change our MegaLinter workflow so that pull requests lint only the changed files and
-    pushes to main lint the whole repository, and make sure runs of an outdated commit
-    are cancelled. Explain what you changed. Open a pull request and watch it.
+    Make MegaLinter lint only the changed files on pull requests, and everything on
+    main. Open a pull request.
     ```
 
 2. Merge it when green.
@@ -53,7 +52,11 @@ Goal: `VALIDATE_ALL_CODEBASE` depends on the event.
 `VALIDATE_ALL_CODEBASE: false` lints the files of the diff, which needs the full git history
 (`fetch-depth: 0` on checkout). Linting everything on `main` catches what a diff can not see, such as a
 new rule in an updated linter. A `concurrency` group with `cancel-in-progress` stops the run of a commit
-you replaced.
+you replaced: the installer of Lab 1.3 already wrote it, so the agent only checks it is there.
+
+Thresholds count the errors of the files that were linted. On a pull request, that is the diff: a pull
+request adding an error to a linter that still has debt can pass, and `main`, which lints everything,
+turns red after the merge. That is why Lab 2.10 removes the last thresholds.
 
 <details markdown="1"><summary>Under the hood: what the agent changed</summary>
 
@@ -84,19 +87,18 @@ Goal: know whether a flavor would be faster.
 1. Send:
 
     ```text title="Ask your agent"
-    Look at the last MegaLinter report of main: is there a MegaLinter flavor that holds
-    every linter we use? Do not change anything, just tell me which one and what we
-    would gain.
+    Is there a smaller MegaLinter image for the linters we use? Change nothing.
     ```
 
 #### Why
 
 MegaLinter prints a flavor suggestion when a smaller image covers all your active linters. Patchwork
-uses many languages, so the answer may be "no official flavor fits". Lab 3.6 builds a custom one.
+uses many languages, so no official flavor fits: the log suggests a **custom flavor** instead, with the
+command that creates it. Lab 3.6 builds one.
 
 #### You should now see
 
-An answer naming a flavor, or saying none fits and why.
+An answer saying no official flavor fits, and pointing to the custom flavor suggestion of the log.
 
 ## If it goes wrong
 
@@ -105,7 +107,7 @@ An answer naming a flavor, or saying none fits and why.
 ## Check your work
 
 ```text title="Ask your agent"
-Check my work on Lab 2.9 with the course CLI:
+Check my work on Lab 2.9:
 npx -y github:oxsecurity/megalinter-training check --lab 2.9
 ```
 
