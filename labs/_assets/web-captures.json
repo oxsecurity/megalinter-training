@@ -205,7 +205,7 @@
       "frozen": "The fork already has a ruleset named main, so GitHub refuses the name in this form: rename it (gh api -X PUT repos/<fork>/rulesets/<id> -f name=main-gate) for the capture, then back to main"
     },
     "web/pr-mergebox-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/3",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
       "steps": [
         {
           "scrollTop": "[data-testid='mergebox-partial']"
@@ -227,7 +227,7 @@
           "selector": "button:has-text('Merge pull request')"
         }
       ],
-      "frozen": "Pull request #3 of the fork (branch readme-tests, a one-line README change) was opened for this capture and closed after it: reopen such a pull request to capture again"
+      "frozen": "Lab 1.4 step 5: the setup pull request of a fresh fork, green and not merged yet"
     },
     "web/pr-mergebox-red.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
@@ -281,7 +281,7 @@
           "xpath=//h2[contains(.,'MegaLinter analysis')]"
         ],
         "pad": 14,
-        "extend": 178,
+        "extend": 420,
         "x": 160,
         "width": 840
       },
@@ -289,6 +289,10 @@
         {
           "n": 7,
           "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 8,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='jscpd']]"
         }
       ]
     },
