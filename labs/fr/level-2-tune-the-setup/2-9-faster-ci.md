@@ -14,7 +14,11 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, flavors]
   hooks: []
-source_rev: 933eee0a5b86
+screenshots:
+  - annotated/agent/2-9-diff
+  - annotated/web/pr-diff-green
+  - annotated/agent/2-9-flavor
+source_rev: 3524079180e4
 ---
 
 # Lab 2.9 - Une CI plus rapide
@@ -41,14 +45,18 @@ Objectif : `VALIDATE_ALL_CODEBASE` dépend de l'événement.
 
 #### À faire
 
-1. Envoyez :
+1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
     Faites en sorte que MegaLinter n'analyse que les fichiers modifiés sur les pull requests,
     et tout sur main. Ouvrez une pull request.
     ```
 
-2. Mergez-la quand elle est au vert.
+2. Puis envoyez :
+
+    ```text title="Demandez à votre agent"
+    Surveillez la pull request jusqu'à ce qu'elle soit au vert, puis mergez-la.
+    ```
 
 #### Pourquoi
 
@@ -80,12 +88,21 @@ concurrency:
 
 #### Vous devriez maintenant voir
 
-L'exécution MegaLinter de la pull request ne liste que les linters concernés par ses fichiers, et prend
-moins de temps.
+Dans le workflow, l'agent conserve `fetch-depth: 0` **(2)** et écrit la nouvelle valeur de
+`VALIDATE_ALL_CODEBASE` **(3)**. L'agent l'explique **(4)** et prévient qu'une pull request ne signale
+plus les erreurs des fichiers qu'elle ne touche pas **(5)** : c'est l'exécution sur `main` qui les signale.
 
 **`VALIDATE_ALL_CODEBASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}`** :
 l'expression vaut `true` sur un push vers `main`, ce qui analyse tout le dépôt, et `false` partout
 ailleurs, ce qui n'analyse que les fichiers qui diffèrent de `main`.
+
+![VS Code affiche le workflow MegaLinter avec fetch-depth 0 et la nouvelle expression de VALIDATE_ALL_CODEBASE, à côté de l'explication de l'agent](../../_assets/annotated/agent/2-9-diff.png)
+
+Le commentaire MegaLinter de la pull request **(6)** ne liste que les linters concernés par ses fichiers :
+actionlint analyse le seul fichier de workflow modifié **(7)**. Les linters qui parcourent tout le dépôt,
+comme les scanners de sécurité, tournent toujours.
+
+![Le commentaire MegaLinter de la pull request : actionlint sur un fichier, les scanners du dépôt et les linters YAML](../../_assets/annotated/web/pr-diff-green.png)
 
 ### 2. Envisagez une image plus petite
 
@@ -93,7 +110,7 @@ Objectif : savoir si une flavor serait plus rapide.
 
 #### À faire
 
-1. Envoyez :
+1. Envoyez **(8)** :
 
     ```text title="Demandez à votre agent"
     Existe-t-il une image MegaLinter plus petite pour les linters que nous utilisons ? Ne
@@ -108,8 +125,11 @@ place une **flavor personnalisée**, avec la commande qui la crée. Le Lab 3.6 e
 
 #### Vous devriez maintenant voir
 
-Une réponse qui dit qu'aucune flavor officielle ne convient, et qui renvoie à la suggestion de flavor
-personnalisée du log.
+Le workflow lance l'image complète **(9)**. L'agent répond qu'aucune flavor officielle ne convient
+**(10)**, et renvoie à la suggestion de flavor personnalisée du log, avec sa commande **(11)** et son
+coût : un dépôt qui construit votre propre image **(12)**.
+
+![VS Code affiche l'étape MegaLinter du workflow, à côté de la réponse de l'agent sur les flavors](../../_assets/annotated/agent/2-9-flavor.png)
 
 ## En cas de problème
 

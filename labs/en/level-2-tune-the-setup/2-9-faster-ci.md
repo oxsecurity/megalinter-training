@@ -84,7 +84,7 @@ concurrency:
 
 #### You should now see
 
-In the workflow, `fetch-depth: 0` kept **(2)** and the new value of `VALIDATE_ALL_CODEBASE` **(3)**. The
+In the workflow, the agent keeps `fetch-depth: 0` **(2)** and writes the new value of `VALIDATE_ALL_CODEBASE` **(3)**. The
 agent explains it **(4)** and warns that a pull request no longer reports the errors of files it does not
 touch **(5)**: the run on `main` does.
 
