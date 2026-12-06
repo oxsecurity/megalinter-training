@@ -18,8 +18,8 @@ depends_on:
 
 # Lab 3.1 - One configuration for every repository
 
-Patchwork is about to have siblings: a CLI on GitLab and a legacy service. Copying the same settings
-into each repository means fixing every copy forever. This lab puts the shared settings in one place.
+Patchwork is about to have siblings: a command-line client and a legacy service. Copying the same
+settings into each repository means fixing every copy forever. This lab puts the shared settings in one place.
 
 ## The situation
 

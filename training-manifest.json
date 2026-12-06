@@ -703,9 +703,9 @@
       "id": "lab-3-2",
       "number": "3.2",
       "level": 3,
-      "title": "The CLI team is on GitLab: set MegaLinter up there",
+      "title": "A second repository on the shared configuration",
       "time": 45,
-      "file": "labs/en/level-3-platform-setup/3-2-set-megalinter-up-on-gitlab.md",
+      "file": "labs/en/level-3-platform-setup/3-2-a-second-repository-on-the-shared-configuration.md",
       "depends_on": {
         "variables": [
           "EXTENDS",
@@ -713,7 +713,8 @@
         ],
         "runner_options": [
           "--install",
-          "--setup-ci"
+          "--setup-ci",
+          "--flavor"
         ],
         "skills": [
           "megalinter-setup"
@@ -721,20 +722,22 @@
         "linters": [],
         "reporters": [],
         "ci": [
-          "gitLabCI"
+          "gitHubActions"
         ],
         "docs": [
-          "install-gitlab"
+          "install-github",
+          "flavors",
+          "config-variables"
         ],
         "hooks": []
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-2-set-megalinter-up-on-gitlab.md",
+          "file": "labs/fr/level-3-platform-setup/3-2-a-second-repository-on-the-shared-configuration.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-2-set-megalinter-up-on-gitlab.md",
+          "file": "labs/es/level-3-platform-setup/3-2-a-second-repository-on-the-shared-configuration.md",
           "status": "current"
         }
       }
@@ -743,14 +746,11 @@
       "id": "lab-3-3",
       "number": "3.3",
       "level": 3,
-      "title": "A green merge request on GitLab",
+      "title": "A required check on every repository",
       "time": 30,
-      "file": "labs/en/level-3-platform-setup/3-3-a-green-merge-request-on-gitlab.md",
+      "file": "labs/en/level-3-platform-setup/3-3-a-required-check-on-every-repository.md",
       "depends_on": {
-        "variables": [
-          "GITLAB_ACCESS_TOKEN_MEGALINTER",
-          "GITLAB_COMMENT_REPORTER"
-        ],
+        "variables": [],
         "runner_options": [],
         "skills": [
           "megalinter-check",
@@ -763,24 +763,24 @@
           "YAML_YAMLLINT"
         ],
         "reporters": [
-          "GitlabComment"
+          "GitHubComment"
         ],
         "ci": [
-          "gitLabCI"
+          "gitHubActions"
         ],
         "docs": [
-          "install-gitlab",
+          "install-github",
           "reporters"
         ],
         "hooks": []
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-3-a-green-merge-request-on-gitlab.md",
+          "file": "labs/fr/level-3-platform-setup/3-3-a-required-check-on-every-repository.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-3-a-green-merge-request-on-gitlab.md",
+          "file": "labs/es/level-3-platform-setup/3-3-a-required-check-on-every-repository.md",
           "status": "current"
         }
       }
@@ -1281,12 +1281,6 @@
       "GITHUB_COMMENT_REPORTER": [
         "lab-2-7"
       ],
-      "GITLAB_ACCESS_TOKEN_MEGALINTER": [
-        "lab-3-3"
-      ],
-      "GITLAB_COMMENT_REPORTER": [
-        "lab-3-3"
-      ],
       "GOOGLE_API_KEY": [
         "lab-3-8"
       ],
@@ -1362,6 +1356,9 @@
       ],
       "--fix": [
         "lab-2-6"
+      ],
+      "--flavor": [
+        "lab-3-2"
       ],
       "--install": [
         "lab-1-3",
@@ -1595,10 +1592,8 @@
         "lab-2-1",
         "lab-2-7",
         "lab-2-10",
+        "lab-3-3",
         "lab-3-8"
-      ],
-      "GitlabComment": [
-        "lab-3-3"
       ],
       "Sarif": [
         "lab-2-7"
@@ -1618,6 +1613,8 @@
         "lab-2-9",
         "lab-2-10",
         "lab-3-1",
+        "lab-3-2",
+        "lab-3-3",
         "lab-3-4",
         "lab-3-5",
         "lab-3-6",
@@ -1627,10 +1624,6 @@
         "lab-3-10",
         "lab-3-12",
         "lab-3-13"
-      ],
-      "gitLabCI": [
-        "lab-3-2",
-        "lab-3-3"
       ]
     },
     "docs": {
@@ -1673,6 +1666,7 @@
         "lab-1-4",
         "lab-2-9",
         "lab-3-1",
+        "lab-3-2",
         "lab-3-9"
       ],
       "config-variables-security": [
@@ -1685,6 +1679,7 @@
       "flavors": [
         "lab-1-3",
         "lab-2-9",
+        "lab-3-2",
         "lab-3-6"
       ],
       "install-agent-skills": [
@@ -1696,11 +1691,9 @@
       "install-github": [
         "lab-1-3",
         "lab-1-5",
-        "lab-3-9"
-      ],
-      "install-gitlab": [
         "lab-3-2",
-        "lab-3-3"
+        "lab-3-3",
+        "lab-3-9"
       ],
       "install-native": [
         "lab-1-1",

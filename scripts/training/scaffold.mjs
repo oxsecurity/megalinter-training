@@ -28,8 +28,8 @@ export async function scaffold(args) {
   git(["init", "-q", "-b", "main"], { cwd: folder });
   git(["add", "."], { cwd: folder });
   git(["-c", "user.name=Patchwork team (fictional)", "-c", "user.email=team@patchwork.invalid", "commit", "-q", "-m", `Import ${repo.name}`], { cwd: folder });
-  const host = repo.host === "gitlab" ? "GitLab.com" : "GitHub";
   console.log(`${files.length} files of ${repo.name} written to ${folder}, with a first commit on main.`);
-  console.log(`Next: create the public ${host} project ${repo.name} and push main to it.`);
+  console.log(`Next: create the public GitHub repository ${repo.name} under your account and push main to it:`);
+  console.log(`  gh repo create ${repo.name} --public --source "${folder}" --push`);
   return 0;
 }

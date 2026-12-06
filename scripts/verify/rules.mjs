@@ -166,14 +166,7 @@ export const rules = {
   },
 
   1.5: async (ev) => {
-    const rules = await ev.gh.request(`/repos/${ev.login}/megalinter-training/rules/branches/main`);
-    let required = (rules || [])
-      .filter((rule) => rule.type === "required_status_checks")
-      .flatMap((rule) => rule.parameters.required_status_checks.map((check) => check.context));
-    if (required.length === 0) {
-      const branch = await ev.gh.branch(ev.login, "megalinter-training", "main");
-      required = branch?.protection?.required_status_checks?.contexts || [];
-    }
+    const required = await ev.requiredChecks("patchwork", "main");
     if (!required.some((context) => /mega-?linter/i.test(context))) {
       return miss("main does not require the MegaLinter check: add a branch rule (ruleset) that requires it");
     }
@@ -380,48 +373,62 @@ export const rules = {
   },
 
   3.2: async (ev) => {
-    if (!ev.gitlabPath) {
-      return miss("Give the URL of your GitLab project (patchwork-cli) in the claim");
+    const cli = await ev.repo("cli");
+    if (!cli || cli.private) {
+      return miss(`No public repository ${ev.login}/${ev.repoName("cli")}: create it with the course scaffold and push it`);
     }
-    const project = await ev.gitlabProject();
-    if (!project || project.visibility !== "public") {
-      return miss(`No public GitLab project ${ev.gitlabPath}`);
+    // The setup is read on the default branch once merged, on the pull request of the setup before
+    const pulls = await ev.pulls("cli");
+    const refs = [cli.default_branch, ...pulls.filter((pull) => pull.state === "open").map((pull) => pull.head.sha)];
+    const expected = `raw.githubusercontent.com/${ev.login}/${ev.repoName("config")}/`.toLowerCase();
+    let setupRef = null;
+    let extendsShared = false;
+    for (const ref of refs) {
+      if (!(await ev.megalinterWorkflow("cli", ref))) {
+        continue;
+      }
+      setupRef = setupRef || ref;
+      const config = await ev.config("cli", ref);
+      if (config?.extendsUrls.some((url) => url.toLowerCase().includes(expected)) && config.broken.length === 0) {
+        extendsShared = true;
+        break;
+      }
     }
-    const branch = project.default_branch;
-    const ci = await ev.gitlabFile(".gitlab-ci.yml", branch);
-    if (!ci || !/megalinter/i.test(ci)) {
-      return miss(".gitlab-ci.yml does not run MegaLinter");
+    if (!setupRef) {
+      return miss(`No GitHub Actions workflow runs MegaLinter in ${ev.repoName("cli")}, on main or on an open pull request`);
     }
-    const config = (await ev.gitlabFile(".mega-linter.yml", branch)) || (await ev.gitlabFile(".megalinter.yml", branch));
-    return config ? pass(`MegaLinter runs in GitLab CI for ${ev.gitlabPath}`, project.created_at) : miss("No .mega-linter.yml in the GitLab project");
+    if (!extendsShared) {
+      return miss(`.mega-linter.yml of ${ev.repoName("cli")} does not EXTENDS a readable file of ${ev.repoName("config")}`);
+    }
+    let ran = Boolean(await ev.latestMainRun("cli"));
+    for (const pull of pulls) {
+      if (ran) {
+        break;
+      }
+      ran = (await ev.megalinterStatus("cli", pull.head.sha)) !== "none";
+    }
+    return ran
+      ? pass(`MegaLinter runs in GitHub Actions for ${ev.repoName("cli")}, on the shared configuration`, cli.created_at)
+      : miss(`MegaLinter has not run in ${ev.repoName("cli")} yet: push the setup and open its pull request`);
   },
 
   3.3: async (ev) => {
-    if (!ev.gitlabPath) {
-      return miss("Give the URL of your GitLab project in the claim");
+    const cli = await ev.repo("cli");
+    if (!cli) {
+      return miss(`No repository ${ev.login}/${ev.repoName("cli")}: do Lab 3.2 first`);
     }
-    const merged = (await ev.gl.mergeRequests(ev.gitlabPath, "merged")) || [];
-    if (merged.length === 0) {
-      return miss("No merged merge request on GitLab yet");
+    const required = await ev.requiredChecks("cli", cli.default_branch);
+    if (!required.some((context) => /mega-?linter/i.test(context))) {
+      return miss(`${cli.default_branch} of ${ev.repoName("cli")} does not require the MegaLinter check: add a ruleset that requires it`);
     }
-    const pipelines = (await ev.gl.pipelines(ev.gitlabPath)) || [];
-    const greenMr = merged.find((mr) => pipelines.some((pipeline) => pipeline.sha === mr.sha && pipeline.status === "success"));
-    if (!greenMr) {
-      return miss("No merged merge request has a successful pipeline");
+    const green = await ev.greenMergedPulls("cli");
+    if (green.length === 0) {
+      return miss(`No pull request of ${ev.repoName("cli")} was merged with a green MegaLinter check`);
     }
-    const project = await ev.gitlabProject();
-    const problems = [];
-    for (const seed of ev.universe.seededIssues.filter((item) => item.lab === "3.3" && item.marker)) {
-      const text = await ev.gitlabFile(seed.file, project.default_branch);
-      if (text === null) {
-        problems.push(`${seed.file} was removed: fix it instead`);
-      } else if (text.includes(seed.marker)) {
-        problems.push(`${seed.file} still holds the problem ${seed.linter} reports`);
-      }
-    }
+    const problems = await seedOutcomes(ev, "3.3", "cli", [cli.default_branch]);
     return problems.length
-      ? miss("The merge request is green, but the CLI findings are not fixed", problems)
-      : pass(`Merge request !${greenMr.iid} landed green on GitLab`, greenMr.merged_at);
+      ? miss("The pull request is green, but the CLI findings are not fixed", problems)
+      : pass(`Pull request #${green[0].number} landed green on ${ev.repoName("cli")}, behind the required MegaLinter check`, green[0].merged_at);
   },
 
   3.4: async (ev) => {

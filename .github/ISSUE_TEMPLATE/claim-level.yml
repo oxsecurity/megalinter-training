@@ -32,11 +32,6 @@ body:
       label: LinkedIn profile URL (optional)
       description: Adds an "Add to LinkedIn" link to your badge page.
       placeholder: https://www.linkedin.com/in/<you>
-  - type: input
-    id: gitlab
-    attributes:
-      label: GitLab project URL (Level 3)
-      placeholder: https://gitlab.com/<you>/megalinter-training-cli
   - type: checkboxes
     id: terms
     attributes:

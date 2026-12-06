@@ -2,7 +2,7 @@
 title: "Configure MegaLinter con su agente de programación"
 description: "Un curso práctico y gratuito: configure MegaLinter v11 con un agente de programación, en modo nativo y en CI, en tres niveles con una insignia cada uno."
 lang: es
-source_rev: 4de98c317695
+source_rev: dba9b812d130
 ---
 
 # Configure MegaLinter con su agente de programación
@@ -25,8 +25,8 @@ y sugiere quién debería revisar cada una. Ganó. Ahora tiene que poder mantene
 equipo del hackathon, le da su primera misión: configurar MegaLinter en él.
 
 En el Nivel 2, el resto del equipo sube las partes que nunca fusionó. En el Nivel 3, el equipo de Kwame
-mantiene el cliente de línea de comandos de Patchwork en GitLab, y el equipo de plataforma le pide que
-incorpore un servicio antiguo sin bloquear a nadie.
+mantiene el cliente de línea de comandos de Patchwork en su propio repositorio, y el equipo de plataforma
+le pide que incorpore un servicio antiguo sin bloquear a nadie.
 
 ## Los niveles
 
@@ -36,7 +36,7 @@ incorpore un servicio antiguo sin bloquear a nadie.
 
 - **Usted hace un fork de este curso en GitHub.** Su agente convierte el fork en el repositorio de
   Patchwork: allí es donde usted trabaja, en público, y es lo que lee la auditoría de las insignias
-- **Cada acción es una instrucción a su agente de programación**, o un clic en GitHub o GitLab. Usted lee
+- **Cada acción es una instrucción a su agente de programación**, o un clic en GitHub. Usted lee
   lo que propone el agente, lo acepta o lo corrige, y verifica el resultado. Los comandos solo aparecen
   en bloques plegados «Bajo el capó», para mostrar lo que ejecutó el agente
 - **Sirve cualquiera de cinco agentes**: Claude Code, Codex, GitHub Copilot, Gemini CLI o Cursor. Las
@@ -49,7 +49,7 @@ incorpore un servicio antiguo sin bloquear a nadie.
 
 ## Lo que necesita
 
-- Una cuenta gratuita de GitHub, y una cuenta gratuita de GitLab.com para el Nivel 3
+- Una cuenta gratuita de GitHub
 - Un agente de programación, con una cuenta. Algunos tienen un plan gratuito
 - Node.js, Git, la CLI de GitHub y `uv`: el [Laboratorio 1.1](level-1-setup-basics/1-1-install-your-tools.md) los instala
 - Alrededor de 1 hora para el Nivel 1, 4 horas para el Nivel 2 y 8 horas y media para el Nivel 3, a su propio ritmo

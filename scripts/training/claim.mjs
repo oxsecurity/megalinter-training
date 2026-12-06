@@ -1,14 +1,11 @@
 import { learner } from "./context.mjs";
 
-export function claimUrl(universe, { login, level, gitlab }) {
+export function claimUrl(universe, { login, level }) {
   const params = new URLSearchParams({
     template: "claim-level.yml",
     title: `Badge claim: level ${level} for ${login}`,
     fork: `https://github.com/${login}/megalinter-training`,
   });
-  if (gitlab) {
-    params.set("gitlab", gitlab);
-  }
   return `https://github.com/${universe.course.repo}/issues/new?${params.toString()}`;
 }
 
@@ -20,7 +17,7 @@ export async function claim(args) {
   }
   const badge = universe.levels.find((item) => item.level === level).badge;
   console.log(`To claim ${badge}, open this form, pick level ${level} in the list, and submit:`);
-  console.log(claimUrl(universe, { login, level, gitlab: args.gitlab }));
+  console.log(claimUrl(universe, { login, level }));
   console.log(`\nCheck first: npx -y github:${universe.course.repo} check --level ${level}`);
   return 0;
 }

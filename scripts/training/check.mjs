@@ -10,14 +10,14 @@ export async function check(args) {
   if (!universe.levels.some((item) => item.level === Number(level))) {
     throw new Error(`There is no level ${level}`);
   }
-  const report = await audit({ login, level, lab: args.lab, gitlabUrl: args.gitlab, local: true, hasTool });
+  const report = await audit({ login, level, lab: args.lab, local: true, hasTool });
   console.log(args.json ? JSON.stringify(report, null, 2) : formatReport(report, universe));
   return report.ok ? 0 : 1;
 }
 
 export async function status(args) {
   const { login, universe } = await learner();
-  const report = await audit({ login, level: 3, gitlabUrl: args.gitlab, local: true, hasTool });
+  const report = await audit({ login, level: 3, local: true, hasTool });
   if (args.json) {
     console.log(JSON.stringify(report, null, 2));
     return 0;

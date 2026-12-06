@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
   hooks: [megalinter-native-incremental]
-source_rev: 6605a4f3a4e0
+source_rev: e7322d07295d
 ---
 
 # Laboratorio 3.13 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
@@ -60,10 +60,10 @@ Los cinco puntos cumplidos, y en verde.
 
 ## Ha terminado el curso
 
-Usted configuró MegaLinter con un agente, lo ajustó y lo desplegó en varios repositorios de GitHub y
-GitLab: configuración compartida, su propia regla, su propia imagen, observabilidad, sugerencias de IA, un
-despliegue progresivo en código heredado, diagnóstico de problemas, instrucciones para agentes y
-actualizaciones.
+Usted configuró MegaLinter con un agente, lo ajustó y lo desplegó en varios repositorios:
+configuración compartida, comprobaciones obligatorias, su propia regla, su propia imagen,
+observabilidad, sugerencias de IA, un despliegue progresivo en código heredado, diagnóstico de
+problemas, instrucciones para agentes y actualizaciones.
 
 ## Si algo sale mal
 
@@ -76,14 +76,14 @@ actualizaciones.
 
 ```text title="Pídale a su agente"
 Verifique mi trabajo del Nivel 3 con la CLI del curso:
-npx -y github:oxsecurity/megalinter-training check --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+npx -y github:oxsecurity/megalinter-training check --level 3
 ```
 
 Luego reclame su insignia **MegaLinter Platform Engineer**:
 
 ```text title="Pídale a su agente"
 Deme el enlace para reclamar mi insignia del Nivel 3:
-npx -y github:oxsecurity/megalinter-training claim --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+npx -y github:oxsecurity/megalinter-training claim --level 3
 ```
 
 ## Para profundizar

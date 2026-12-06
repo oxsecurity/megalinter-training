@@ -19,6 +19,7 @@ import { breakConfig } from "../training/teammate.mjs";
 import { claimUrl } from "../training/claim.mjs";
 import { checkLab } from "../verify/check-lab-template.mjs";
 import { checkPills } from "../verify/check-pills.mjs";
+import { Evidence } from "../verify/evidence.mjs";
 import { labsOfLevel, rules } from "../verify/rules.mjs";
 
 const universe = readUniverse();
@@ -53,16 +54,18 @@ test("a claim is refused for another person's fork, the course itself and a bad 
   assert.equal(parseClaim({ body: body(linkedin), author: "ada", courseRepo: universe.course.repo }).ok, false);
   const good = { ...base, "LinkedIn profile URL (optional)": "https://www.linkedin.com/in/ada-l" };
   assert.equal(parseClaim({ body: body(good), author: "ada", courseRepo: universe.course.repo }).claim.linkedin, "https://www.linkedin.com/in/ada-l");
-  const level3 = { ...base, Level: "Level 3 - MegaLinter Platform Engineer" };
-  assert.equal(parseClaim({ body: body(level3), author: "ada", courseRepo: universe.course.repo }).ok, false);
-  assert.equal(
-    parseClaim({ body: body({ ...base, "GitLab project URL (Level 3)": "_No response_" }), author: "ada", courseRepo: universe.course.repo }).claim.gitlab,
-    null,
-  );
+});
+
+test("a Level 3 claim needs only the fork: the CLI repository is found under the same account", () => {
+  const level3 = { Level: "Level 3 - MegaLinter Platform Engineer", "Your fork": "https://github.com/ada/megalinter-training" };
+  const parsed = parseClaim({ body: body(level3), author: "ada", courseRepo: universe.course.repo });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.claim.level, 3);
+  assert.deepEqual(Object.keys(parsed.claim).sort(), ["fork", "level", "linkedin", "login"]);
 });
 
 test("a level 2 record holds levels 1 and 2 and keeps an earlier award", () => {
-  const claim = { login: "ada", level: 2, linkedin: null, gitlab: null };
+  const claim = { login: "ada", level: 2, linkedin: null };
   const report = {
     results: [
       { lab: "1.1", ok: true },
@@ -135,13 +138,94 @@ test("Lab 3.12 passes on a merged MegaLinter upgrade of the workflow", async () 
 });
 
 test("command line options keep an = inside their value", () => {
-  assert.equal(parseArgs(["--gitlab=https://gitlab.com/a/b?x=y"]).gitlab, "https://gitlab.com/a/b?x=y");
+  assert.equal(parseArgs(["--fork=https://github.com/a/b?x=y"]).fork, "https://github.com/a/b?x=y");
 });
 
 test("the claim link opens the form with the fork prefilled", () => {
   const url = new URL(claimUrl(universe, { login: "ada", level: 2 }));
   assert.equal(url.searchParams.get("template"), "claim-level.yml");
   assert.equal(url.searchParams.get("fork"), "https://github.com/ada/megalinter-training");
+  assert.deepEqual([...url.searchParams.keys()].sort(), ["fork", "template", "title"]);
+});
+
+test("the course has no GitLab path left: every repository is on GitHub", () => {
+  assert.ok(universe.repos.every((repo) => repo.host === "github"));
+  assert.equal(fs.existsSync(path.join(ROOT, "scripts", "lib", "gitlab.mjs")), false);
+  const form = fs.readFileSync(path.join(ROOT, ".github", "ISSUE_TEMPLATE", "claim-level.yml"), "utf8");
+  assert.doesNotMatch(form, /gitlab/i);
+});
+
+// A public GitHub, answering like the REST API: repositories, files per ref, pulls, checks, rules
+function fakeGitHub({ repos = {}, files = {}, pulls = {}, checks = {}, rules = {}, runs = {} }) {
+  const key = (name, ref, file) => `${name}@${ref}:${file}`;
+  return {
+    repo: async (owner, name) => repos[name] || null,
+    file: async (owner, name, file, ref) => files[key(name, ref, file)] ?? null,
+    tree: async (owner, name, ref) =>
+      Object.keys(files)
+        .filter((item) => item.startsWith(`${name}@${ref}:`))
+        .map((item) => item.slice(`${name}@${ref}:`.length)),
+    pulls: async (owner, name) => pulls[name] || [],
+    checkRuns: async (owner, name, sha) => checks[sha] || [],
+    workflowRuns: async (owner, name) => runs[name] || [],
+    branch: async () => null,
+    request: async (apiPath) => {
+      const match = /^\/repos\/[^/]+\/([^/]+)\/rules\/branches\/(.+)$/.exec(apiPath);
+      return match ? rules[`${match[1]}:${decodeURIComponent(match[2])}`] || [] : null;
+    },
+  };
+}
+
+const CLI = universe.repos.find((repo) => repo.id === "cli").name;
+const CONFIG = universe.repos.find((repo) => repo.id === "config").name;
+const SHARED = `https://raw.githubusercontent.com/ada/${CONFIG}/main/mega-linter-base.yml`;
+const WORKFLOW = "jobs:\n  megalinter:\n    name: MegaLinter\n    steps:\n      - uses: oxsecurity/megalinter/flavors/javascript@beta\n";
+const evidenceFor = (gh) => new Evidence({ login: "ada", gh, universe, fetchText: async (url) => (url === SHARED ? "APPLY_FIXES: all\n" : null) });
+const cliRepo = { name: CLI, private: false, default_branch: "main", created_at: "2026-12-01T10:00:00Z" };
+
+test("Lab 3.2 reads the setup on the open pull request of the CLI repository, extending the shared file", async () => {
+  const setup = {
+    [`${CLI}@abc:.github/workflows/mega-linter.yml`]: WORKFLOW,
+    [`${CLI}@abc:.mega-linter.yml`]: `EXTENDS: ${SHARED}\n`,
+  };
+  const pull = { number: 1, state: "open", head: { sha: "abc", ref: "megalinter" }, merged_at: null };
+  const failed = { abc: [{ name: "MegaLinter", status: "completed", conclusion: "failure" }] };
+  const ok = await rules["3.2"](evidenceFor(fakeGitHub({ repos: { [CLI]: cliRepo }, files: setup, pulls: { [CLI]: [pull] }, checks: failed })));
+  assert.equal(ok.ok, true, ok.message);
+
+  const local = { ...setup, [`${CLI}@abc:.mega-linter.yml`]: "APPLY_FIXES: all\n" };
+  const noExtends = await rules["3.2"](evidenceFor(fakeGitHub({ repos: { [CLI]: cliRepo }, files: local, pulls: { [CLI]: [pull] }, checks: failed })));
+  assert.equal(noExtends.ok, false);
+  assert.match(noExtends.message, /EXTENDS/);
+
+  const notRun = await rules["3.2"](evidenceFor(fakeGitHub({ repos: { [CLI]: cliRepo }, files: setup, pulls: { [CLI]: [pull] } })));
+  assert.equal(notRun.ok, false);
+
+  const privateRepo = await rules["3.2"](evidenceFor(fakeGitHub({ repos: { [CLI]: { ...cliRepo, private: true } } })));
+  assert.equal(privateRepo.ok, false);
+});
+
+test("Lab 3.3 needs the MegaLinter check required by a rule, a green merged pull request and the CLI findings fixed", async () => {
+  const merged = { number: 2, state: "closed", head: { sha: "def", ref: "megalinter" }, merged_at: "2026-12-02T10:00:00Z" };
+  const green = { def: [{ name: "MegaLinter", status: "completed", conclusion: "success" }] };
+  const required = { [`${CLI}:main`]: [{ type: "required_status_checks", parameters: { required_status_checks: [{ context: "MegaLinter" }] } }] };
+  const fixed = Object.fromEntries(universe.seededIssues.filter((seed) => seed.lab === "3.3").map((seed) => [`${CLI}@main:${seed.file}`, "// fixed\n"]));
+  const world = { repos: { [CLI]: cliRepo }, files: fixed, pulls: { [CLI]: [merged] }, checks: green, rules: required };
+  const ok = await rules["3.3"](evidenceFor(fakeGitHub(world)));
+  assert.equal(ok.ok, true, ok.message);
+  assert.equal(ok.time, merged.merged_at);
+
+  const unprotected = await rules["3.3"](evidenceFor(fakeGitHub({ ...world, rules: {} })));
+  assert.equal(unprotected.ok, false);
+  assert.match(unprotected.message, /require/);
+
+  const red = await rules["3.3"](evidenceFor(fakeGitHub({ ...world, checks: { def: [{ name: "MegaLinter", status: "completed", conclusion: "failure" }] } })));
+  assert.equal(red.ok, false);
+
+  const seed = universe.seededIssues.find((item) => item.lab === "3.3" && item.marker);
+  const unfixed = await rules["3.3"](evidenceFor(fakeGitHub({ ...world, files: { ...fixed, [`${CLI}@main:${seed.file}`]: `${seed.marker}\n` } })));
+  assert.equal(unfixed.ok, false);
+  assert.match(unfixed.details.join("\n"), new RegExp(seed.file.replace(/[.]/g, "\\.")));
 });
 
 test("the lab template check finds a missing part", () => {

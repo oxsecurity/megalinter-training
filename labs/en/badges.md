@@ -34,8 +34,7 @@ another agent all pass.
     ```
 
 2. Ask your agent for the claim link (`claim --level 1`), open it, **pick the level in the list**, and
-   submit. Add your LinkedIn profile URL to get an "Add to profile" link. For Level 3, add the URL of
-   your GitLab project.
+   submit. Add your LinkedIn profile URL to get an "Add to profile" link.
 3. The audit comments the issue. When it passes, your badge page is published and the issue is closed.
    When it does not, the comment names the lab to go back to: fix it, then edit the issue to run the
    audit again.

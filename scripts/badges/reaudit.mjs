@@ -13,7 +13,7 @@ if (isMain(import.meta.url)) {
   for (const record of readRecords()) {
     const level = Math.max(...Object.keys(record.levels || {}).map(Number));
     if (!Number.isFinite(level)) continue;
-    const report = await audit({ login: record.login, level, gitlabUrl: record.gitlab || undefined });
+    const report = await audit({ login: record.login, level });
     console.log(`${report.ok ? "✅" : "❌"} ${record.login} level ${level}`);
     if (!report.ok) {
       lost++;

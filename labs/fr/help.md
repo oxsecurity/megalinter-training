@@ -2,7 +2,7 @@
 title: "Aide"
 description: "Que faire quand un lab ne se déroule pas comme prévu : les causes habituelles, comment recommencer, et où poser vos questions."
 lang: fr
-source_rev: a95ad74428a4
+source_rev: cd4bdc1679fb
 ---
 
 # Aide
@@ -19,8 +19,8 @@ source_rev: a95ad74428a4
   cela aide le prochain apprenant
 - **Une vérification échoue alors que le travail semble fait** : lisez le message, il indique ce qui a été
   cherché et où. La plupart des vérifications lisent la branche `main` : mergez d'abord
-- **Une limite d'un service gratuit** : GitLab.com gratuit offre 400 minutes de calcul par mois, la clé
-  Google AI Studio a un quota par minute. Attendez, puis réessayez
+- **Une limite d'un service gratuit** : la clé Google AI Studio a un quota par minute. Attendez, puis
+  réessayez
 
 ## Recommencer
 

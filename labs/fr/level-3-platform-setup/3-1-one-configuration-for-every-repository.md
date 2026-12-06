@@ -14,14 +14,14 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, config-file]
   hooks: []
-source_rev: e63197a1a27c
+source_rev: 3c740acab0e7
 ---
 
 # Lab 3.1 - Une seule configuration pour tous les dépôts
 
-Patchwork va bientôt avoir des petits frères : une CLI sur GitLab et un service legacy. Copier les mêmes
-réglages dans chaque dépôt, c'est corriger chaque copie pour toujours. Ce lab met les réglages partagés
-au même endroit.
+Patchwork va bientôt avoir des petits frères : un client en ligne de commande et un service legacy.
+Copier les mêmes réglages dans chaque dépôt, c'est corriger chaque copie pour toujours. Ce lab met les
+réglages partagés au même endroit.
 
 ## La situation
 

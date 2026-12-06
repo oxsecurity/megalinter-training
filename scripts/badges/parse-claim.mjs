@@ -4,12 +4,10 @@ export const LABELS = {
   level: "Level",
   fork: "Your fork",
   linkedin: "LinkedIn profile URL (optional)",
-  gitlab: "GitLab project URL (Level 3)",
 };
 
 const LINKEDIN = /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9_-]{3,100}\/?$/;
 const GITHUB_REPO = /^https:\/\/github\.com\/([A-Za-z0-9-]{1,39})\/([A-Za-z0-9._-]{1,100}?)(\.git)?\/?$/;
-const GITLAB_PROJECT = /^https:\/\/gitlab\.com\/([A-Za-z0-9_.-]+(\/[A-Za-z0-9_.-]+)+?)(\.git)?\/?$/;
 
 function sections(body) {
   const out = {};
@@ -46,13 +44,9 @@ export function parseClaim({ body, author, courseRepo }) {
   const linkedin = (fields[LABELS.linkedin] || "").trim();
   if (linkedin && !LINKEDIN.test(linkedin)) errors.push(`"${LABELS.linkedin}" must look like https://www.linkedin.com/in/your-name`);
 
-  const gitlab = (fields[LABELS.gitlab] || "").trim();
-  if (gitlab && !GITLAB_PROJECT.test(gitlab)) errors.push(`"${LABELS.gitlab}" must look like https://gitlab.com/you/megalinter-training-cli`);
-  if (level === 3 && !gitlab) errors.push(`Level 3 needs "${LABELS.gitlab}"`);
-
   return {
     ok: errors.length === 0,
     errors,
-    claim: { login: String(author), level, fork, linkedin: linkedin || null, gitlab: gitlab || null },
+    claim: { login: String(author), level, fork, linkedin: linkedin || null },
   };
 }

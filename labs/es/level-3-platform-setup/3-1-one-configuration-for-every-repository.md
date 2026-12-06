@@ -14,14 +14,14 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, config-file]
   hooks: []
-source_rev: e63197a1a27c
+source_rev: 3c740acab0e7
 ---
 
 # Laboratorio 3.1 - Una configuración para todos los repositorios
 
-Patchwork va a tener hermanos: una CLI en GitLab y un servicio heredado. Copiar los mismos ajustes
-en cada repositorio obliga a corregir cada copia para siempre. Este laboratorio reúne los ajustes
-compartidos en un solo lugar.
+Patchwork va a tener hermanos: un cliente de línea de comandos y un servicio heredado. Copiar los
+mismos ajustes en cada repositorio obliga a corregir cada copia para siempre. Este laboratorio reúne los
+ajustes compartidos en un solo lugar.
 
 ## La situación
 
