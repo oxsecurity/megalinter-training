@@ -409,11 +409,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-4-configure-instead-of-disabling.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-4-configure-instead-of-disabling.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -452,11 +452,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-5-secrets-and-vulnerable-dependencies.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-5-secrets-and-vulnerable-dependencies.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },

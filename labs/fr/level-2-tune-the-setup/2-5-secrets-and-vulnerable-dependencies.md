@@ -14,7 +14,12 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables-security]
   hooks: []
-source_rev: cf67e5e77497
+screenshots:
+  - annotated/agent/2-5-secrets
+  - annotated/agent/2-5-deps
+  - annotated/web/pr-teammate-green
+  - annotated/web/pr-teammate-mergebox
+source_rev: 2138ad0d9164
 ---
 
 # Lab 2.5 - Secrets et dépendances vulnérables
@@ -42,7 +47,7 @@ Objectif : plus aucun secret dans le code.
 
 #### À faire
 
-1. Envoyez :
+1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
     Retirez les secrets que MegaLinter a trouvés sur cette branche : lisez-les depuis des
@@ -62,8 +67,12 @@ la même raison.
 
 #### Vous devriez maintenant voir
 
-`os.environ` dans `github_client.py`, plus de mot de passe dans `notifications.yml`, et deux variables
-documentées.
+La clé de `github_client.py` disparue **(2)**, lue depuis `os.environ` à la place **(3)**, plus de mot de
+passe dans `notifications.yml`, et les deux variables documentées dans le README **(4)**. L'agent vous
+rappelle que les anciens commits contiennent toujours les secrets **(5)** : dans la vraie vie,
+révoquez-les.
+
+![VS Code montre le diff de github_client.py, la clé écrite en dur remplacée par une variable d'environnement, à côté du tableau de l'agent qui liste les deux secrets](../../_assets/annotated/agent/2-5-secrets.png)
 
 ### 2. Mettez à jour les paquets vulnérables
 
@@ -71,7 +80,7 @@ Objectif : aucune dépendance avec une vulnérabilité connue.
 
 #### À faire
 
-1. Envoyez :
+1. Envoyez **(6)** :
 
     ```text title="Demandez à votre agent"
     Mettez à jour les dépendances vulnérables trouvées par MegaLinter, et vérifiez que l'API
@@ -86,8 +95,11 @@ idéalement une date d'expiration.
 
 #### Vous devriez maintenant voir
 
-`PyYAML`, `Jinja2`, `lodash` et `axios` dans des versions corrigées, les épinglages corrigés au Niveau 1
-conservés, et `web/package-lock.json` mis à jour.
+`PyYAML`, `Jinja2`, `lodash` et `axios` dans des versions corrigées **(7)** **(8)**, les épinglages
+corrigés au Niveau 1 conservés, et `web/package-lock.json` mis à jour. L'agent montre comment il a vérifié
+que l'API fonctionne toujours **(9)** :
+
+![VS Code montre le diff de requirements.txt avec PyYAML et Jinja2 mis à jour, à côté du tableau de l'agent qui liste les mises à jour et ses vérifications](../../_assets/annotated/agent/2-5-deps.png)
 
 ### 3. Mergez la pull request des coéquipiers
 
@@ -101,7 +113,13 @@ Objectif : tout le hackathon sur `main`, au vert.
     Poussez, et dites-moi quand MegaLinter est au vert sur la pull request de mes coéquipiers.
     ```
 
-2. Mergez la pull request sur GitHub.
+2. Quand l'agent dit que MegaLinter est au vert **(10)**, ouvrez la pull request sur GitHub : toutes les
+   vérifications sont passées **(11)**. Cliquez sur **Merge pull request** **(12)**, puis sur
+   **Confirm merge**.
+
+    ![Le commentaire MegaLinter de la pull request des coéquipiers : Success with warnings](../../_assets/annotated/web/pr-teammate-green.png)
+
+    ![Le bloc de merge de la pull request des coéquipiers : All checks have passed, et le bouton Merge pull request](../../_assets/annotated/web/pr-teammate-mergebox.png)
 
 #### Pourquoi
 
@@ -111,13 +129,18 @@ comme aux Labs 2.3 et 2.4 : exclure, corriger, ou configurer avec une raison, ja
 
 #### Vous devriez maintenant voir
 
-La pull request de Tomás mergée, avec un check **MegaLinter** au vert.
+La pull request de Tomás mergée, avec un check **MegaLinter** au vert. L'avertissement restant est le
+lien cassé du README signalé par lychee : le Lab 1.4 l'a accepté pour de bon, un site web peut casser sans
+aucun changement de votre code.
 
 ## En cas de problème
 
 - **Une vulnérabilité n'a pas encore de version corrigée** : demandez à votre agent d'ignorer ce seul
   identifiant dans le fichier d'exclusions du scanner, avec un commentaire donnant la raison et une date
   pour revérifier
+- **Le run local ne trouve pas les vulnérabilités** : la base de vulnérabilités d'un scanner natif peut
+  être ancienne. L'agent lit alors les résultats du dernier run de CI, et le run de CI suivant confirme la
+  mise à jour
 - **La push protection de GitHub bloque un push** : elle a trouvé un vrai motif de secret. Retirez le
   secret du commit avant de pousser ; la clé du cours est conçue pour ne jamais la déclencher
 

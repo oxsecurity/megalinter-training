@@ -111,7 +111,7 @@ inline suppression is local and visible to the reader of that line. Both are cor
 
 #### You should now see
 
-`.mega-linter.yml` gives tflint its token **(10)** and pylint the libraries of the API **(11)**, each with
+`.mega-linter.yml` drops the thresholds of Lab 1.4 **(9)** (step 3), gives tflint its token **(10)** and pylint the libraries of the API **(11)**, each with
 a comment, and the agent says why **(12)**:
 
 ![VS Code shows the diff of .mega-linter.yml: the thresholds removed, the tflint token and the pylint pre-command added, beside the agent's report](../../_assets/annotated/agent/2-4-config.png)
@@ -139,7 +139,7 @@ Goal: the thresholds of Lab 1.4 gone.
 #### Do
 
 1. Look at `.mega-linter.yml`: step 1 fixed the errors the thresholds accepted too, so the agent removed
-   the five `_DISABLE_ERRORS_IF_LESS_THAN` lines **(9)**. If some are left, send:
+   the five `_DISABLE_ERRORS_IF_LESS_THAN` lines. If some are left, send:
 
     ```text title="Ask your agent"
     Pay back the MegaLinter debt we accepted in Level 1: fix those errors, then remove
