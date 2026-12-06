@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [plugins]
   hooks: []
-source_rev: 6dc18c5f49c9
+source_rev: d0315008c3b0
 ---
 
 # Lab 3.4 - Votre propre règle sous forme de plugin MegaLinter
@@ -43,12 +43,9 @@ Objectif : un descripteur de plugin dans le dépôt de configuration.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Lisez https://megalinter.io/latest/plugins/ et écrivez un plugin MegaLinter dans mon
-    dépôt megalinter-training-config, dans un dossier mega-linter-plugin-hackathon,
-    avec un linter qui échoue sur toute ligne contenant HACKATHON-TODO dans les fichiers Python,
-    TypeScript, JavaScript, shell et Markdown. Utilisez un outil disponible dans l'image MegaLinter
-    (awk ou grep), signalez chaque problème avec son fichier et sa ligne, et respectez toutes les
-    exigences de la page des plugins : SARIF, native_install, examples, linter_url. Poussez-le.
+    En suivant https://megalinter.io/latest/plugins/ et chaque exigence de cette page,
+    écrivez dans megalinter-training-config un plugin mega-linter-plugin-hackathon dont le
+    linter signale chaque ligne HACKATHON-TODO avec grep. Poussez-le.
     ```
 
 #### Pourquoi
@@ -71,9 +68,8 @@ Objectif : le plugin tourne sur Patchwork.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Ajoutez l'URL raw du descripteur du plugin à PLUGINS dans le mega-linter-base.yml partagé,
-    et poussez-le. Puis, sur une nouvelle branche de Patchwork, poussez un commit vide, ouvrez une
-    pull request, et montrez-moi ce que signale le nouveau linter.
+    Ajoutez le plugin à PLUGINS dans le mega-linter-base.yml partagé, puis ouvrez une pull
+    request sur Patchwork et montrez-moi ce qu'il signale.
     ```
 
 #### Pourquoi
@@ -94,8 +90,8 @@ Objectif : plus aucun raccourci du hackathon.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Sur cette branche, traitez réellement chaque HACKATHON-TODO (ou transformez-le en issue
-    suivie dans mon fork et retirez le commentaire). Surveillez la pull request jusqu'à ce qu'elle soit au vert.
+    Résolvez chaque HACKATHON-TODO sur cette branche, pour de vrai ou en issue suivie de
+    mon fork, et mettez la pull request au vert.
     ```
 
 2. Mergez-la.

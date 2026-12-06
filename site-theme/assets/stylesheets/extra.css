@@ -351,7 +351,7 @@ html .md-footer-meta.md-typeset a:hover {
   margin: 0 0 1.6rem;
   padding: 2.4rem 2.4rem 2rem;
   border-radius: 1.2rem;
-  background: var(--ml-gradient);
+  background: linear-gradient(118deg, #1c37ed 0%, #4e46ef 35%, #9164f0 70%, #b65fe0 100%);
   color: #fff;
   box-shadow: 0 1rem 2.5rem rgb(63 17 247 / 18%);
 }
@@ -657,7 +657,7 @@ html .md-footer-meta.md-typeset a:hover {
   --ml-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>');
 
   border: 0;
-  background: var(--ml-gradient);
+  background: linear-gradient(118deg, #1c37ed 0%, #4e46ef 35%, #9164f0 70%, #b65fe0 100%);
   color: #fff;
 }
 
@@ -953,7 +953,7 @@ html .md-footer-meta.md-typeset a:hover {
   margin: 0.8rem 0;
   padding: 2px;
   border-radius: 0.8rem;
-  background: var(--ml-gradient);
+  background: linear-gradient(118deg, #1c37ed 0%, #4e46ef 35%, #9164f0 70%, #b65fe0 100%);
   box-shadow: 0 0.5rem 1.4rem rgb(63 17 247 / 14%);
 }
 
@@ -1365,4 +1365,30 @@ body.ml-lightbox-open {
     display: block;
     overflow-x: auto;
   }
+}
+
+/* "Work in progress" banner above the header (site-theme/overrides/main.html) */
+.md-banner {
+  background: linear-gradient(118deg, #1c37ed 0%, #4e46ef 35%, #9164f0 70%, #b65fe0 100%);
+  color: #fff;
+}
+
+.course-wip-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.course-wip-banner__label {
+  padding: 0.1rem 0.6rem;
+  border-radius: 1rem;
+  background: #c6f43c;
+  color: #061c37;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }

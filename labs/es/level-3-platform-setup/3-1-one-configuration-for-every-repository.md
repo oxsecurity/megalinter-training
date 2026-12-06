@@ -14,14 +14,14 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, config-file]
   hooks: []
-source_rev: e63197a1a27c
+source_rev: 24a5e56b6f68
 ---
 
 # Laboratorio 3.1 - Una configuración para todos los repositorios
 
-Patchwork va a tener hermanos: una CLI en GitLab y un servicio heredado. Copiar los mismos ajustes
-en cada repositorio obliga a corregir cada copia para siempre. Este laboratorio reúne los ajustes
-compartidos en un solo lugar.
+Patchwork va a tener hermanos: un cliente de línea de comandos y un servicio heredado. Copiar los
+mismos ajustes en cada repositorio obliga a corregir cada copia para siempre. Este laboratorio reúne los
+ajustes compartidos en un solo lugar.
 
 ## La situación
 
@@ -44,13 +44,14 @@ Objetivo: un repositorio público `megalinter-training-config` que contenga los 
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Cree un repositorio público de GitHub llamado megalinter-training-config en mi cuenta.
-    Revise nuestro .mega-linter.yml y traslade a un archivo mega-linter-base.yml de ese
-    repositorio los ajustes que todos los repositorios de Patchwork deben compartir: reporters,
-    aplicación de correcciones, los comentarios y motivos de nuestras decisiones, y las
-    exclusiones de las carpetas generadas y de terceros. Deje en Patchwork lo que solo aplica
-    a Patchwork. Haga push a main.
+    Cree un repositorio público de GitHub megalinter-training-config, y mueva a su
+    mega-linter-base.yml los ajustes de nuestro .mega-linter.yml que todos los repositorios
+    de Patchwork deben compartir.
     ```
+
+2. Si su agente pregunta qué compartir: los reporters, `APPLY_FIXES`, las exclusiones de las carpetas
+   generadas y de terceros, y los comentarios que dan sus razones. Lo que solo concierne a Patchwork se
+   queda allí.
 
 #### Por qué
 
@@ -72,10 +73,8 @@ Objetivo: Patchwork lee los ajustes compartidos.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En una nueva rama de Patchwork, haga que .mega-linter.yml extienda la URL raw de
-    mega-linter-base.yml en megalinter-training-config, y quite los ajustes que ahora
-    son compartidos. Ejecute una verificación nativa para confirmar que los resultados no
-    cambiaron, luego abra una pull request y sígala hasta que esté en verde.
+    Haga que Patchwork extienda el mega-linter-base.yml compartido en lugar de repetirlo, y
+    ponga la pull request en verde.
     ```
 
 2. Fusiónela.

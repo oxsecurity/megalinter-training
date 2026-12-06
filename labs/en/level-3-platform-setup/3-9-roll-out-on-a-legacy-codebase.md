@@ -43,10 +43,9 @@ Goal: `megalinter-training-legacy` on GitHub with the reviewer-stats code.
 1. Send:
 
     ```text title="Ask your agent"
-    In a new folder next to my Patchwork clone, write the legacy project with the course
-    CLI: npx -y github:oxsecurity/megalinter-training scaffold legacy megalinter-training-legacy
-    Then create a public GitHub repository megalinter-training-legacy under my account
-    and push it.
+    Next to my Patchwork clone, scaffold the legacy project with the course CLI
+    (npx -y github:oxsecurity/megalinter-training scaffold legacy megalinter-training-legacy)
+    and publish it as a public GitHub repository.
     ```
 
 #### You should now see
@@ -62,16 +61,17 @@ Goal: MegaLinter on, nothing blocking yet, new code held to the standard.
 1. Send:
 
     ```text title="Ask your agent"
-    In megalinter-training-legacy, use the megalinter-setup skill to set MegaLinter up in
-    GitHub Actions with the beta version, extending our shared mega-linter-base.yml. Then
-    configure a progressive rollout: pull requests lint only their changed files, pushes
-    to main lint the whole repository, and
-    every linter that has errors on the current code goes into DISABLE_ERRORS_LINTERS
-    with a comment "legacy debt, remove when fixed". Open a pull request, make it green,
-    and tell me before merging.
+    Set MegaLinter up on megalinter-training-legacy with the beta version, extending our
+    shared mega-linter-base.yml, as a progressive rollout: pull requests lint their changes,
+    main lints everything, and the linters failing today go to DISABLE_ERRORS_LINTERS as
+    "legacy debt, remove when fixed".
     ```
 
-2. Merge it.
+2. The `megalinter-setup` skill asks you:
+    - **Where MegaLinter runs**: **CI only**. The native hooks come with the capstone, Lab 3.13
+    - **Create a pull request or run MegaLinter locally**: **Create a pull request**
+
+3. Merge it when it is green.
 
 #### Why
 
@@ -94,9 +94,8 @@ Goal: the list one entry shorter.
 1. Send:
 
     ```text title="Ask your agent"
-    In megalinter-training-legacy, pick the linter of DISABLE_ERRORS_LINTERS with the
-    fewest errors, fix all of them on a new branch, remove it from the list, and open a
-    pull request. Watch it until it is green.
+    On megalinter-training-legacy, fix the linter of DISABLE_ERRORS_LINTERS with the fewest
+    errors, take it off the list, and get the pull request green.
     ```
 
 2. Merge it.

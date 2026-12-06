@@ -14,7 +14,7 @@ coding agent, natively on your machine and in CI, then tune it and roll it out a
 | 3. Platform setup |   13 | about 8 h 30 | MegaLinter Platform Engineer |
 
 Works with Claude Code, Codex, GitHub Copilot, Gemini CLI and Cursor. Free accounts are enough:
-GitHub, and GitLab.com, Grafana Cloud and Google AI Studio for Level 3.
+GitHub, and Grafana Cloud and Google AI Studio for Level 3.
 
 > The story is set at OX Security, the company that publishes MegaLinter. The hackathon, the team,
 > Patchwork and its code are fictional, and the problems in the practice code are deliberate.
@@ -23,7 +23,7 @@ GitHub, and GitLab.com, Grafana Cloud and Google AI Studio for Level 3.
 
 1. Fork this repository, then follow [Lab 1.2](https://oxsecurity.github.io/megalinter-training/level-1-setup-basics/1-2-fork-and-meet-patchwork/):
    your agent turns the fork into the Patchwork repository and keeps the course on a `course` branch
-2. Every step is a prompt for your agent, or a click in GitHub or GitLab
+2. Every step is a prompt for your agent, or a click in GitHub
 3. Each lab ends with a check, and each level with a badge you claim through an issue. A badge records
    the state of your repositories: it is not a certification
 

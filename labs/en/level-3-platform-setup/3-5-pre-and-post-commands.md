@@ -43,10 +43,9 @@ Goal: mypy sees the real types of the dependencies.
 1. Send:
 
     ```text title="Ask your agent"
-    Read https://megalinter.io/latest/config-precommands/ and add to Patchwork's
-    .mega-linter.yml a PRE_COMMANDS entry that installs api/requirements.txt and the type
-    stubs of requests and PyYAML into the Python environment mypy uses, so mypy checks
-    them. Explain where it runs and which options you chose.
+    Following https://megalinter.io/latest/config-precommands/, make mypy see the types of
+    the API dependencies (api/requirements.txt, and the stubs of requests and PyYAML) with
+    a PRE_COMMANDS entry. Explain where it runs.
     ```
 
 #### Why
@@ -68,9 +67,8 @@ Goal: something useful after the linters ran.
 1. Send:
 
     ```text title="Ask your agent"
-    Add a POST_COMMANDS entry that prints a one-line summary of the run, such as the
-    number of files in megalinter-reports. Open a pull request with both changes and
-    watch it until it is green.
+    Add a POST_COMMANDS entry printing a one-line summary of the run, and get both changes
+    green in a pull request.
     ```
 
 2. Merge it.

@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-version]
   hooks: [megalinter-native-incremental]
-source_rev: b30c6bbb83ac
+source_rev: 1f5b06019a1c
 ---
 
 # Lab 3.12 - Gardez MegaLinter à jour
@@ -44,8 +44,8 @@ Objectif : une pull request chaque fois que MegaLinter (et les autres actions) s
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Configurez Dependabot dans Patchwork pour GitHub Actions, chaque semaine, afin que l'action
-    MegaLinter et les autres actions reçoivent des pull requests de mise à jour. Ouvrez une pull request.
+    Faites proposer par Dependabot des mises à jour hebdomadaires des GitHub Actions de
+    Patchwork, MegaLinter compris, dans une pull request.
     ```
 
 2. Mergez-la.
@@ -70,14 +70,17 @@ Objectif : une pull request de mise à niveau, faite par le skill.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-setup en mode mise à niveau sur Patchwork : amenez le workflow, la
-    configuration, les hooks pre-commit et les skills MegaLinter à la dernière version de ce que nous
-    utilisons, en gardant nos personnalisations. Ouvrez une pull request avec MegaLinter dans son
-    titre, et surveillez-la
-    jusqu'à ce qu'elle soit au vert.
+    Mettez MegaLinter à niveau sur Patchwork, dans une pull request dont le titre nomme
+    MegaLinter.
     ```
 
-2. Mergez-la.
+2. Le skill `megalinter-setup` s'exécute en mode upgrade, et peut vous demander :
+    - **Comment les skills MegaLinter ont été installés** : **en plugin**, au Lab 1.1, sauf si vous les
+      avez commités au Lab 3.11
+    - **Une de vos personnalisations entre en conflit avec le nouveau modèle** : gardez la vôtre
+    - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
+
+3. Mergez-la quand elle est au vert.
 
 #### Pourquoi
 

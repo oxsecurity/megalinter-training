@@ -2,7 +2,7 @@
 title: "Badges"
 description: "Un badge par niveau, décerné par un audit automatique de vos dépôts publics."
 lang: fr
-source_rev: 1cbfc9ec78dd
+source_rev: 2cb66532a222
 ---
 
 # Badges
@@ -36,7 +36,6 @@ web ou utiliser un autre agent : tout est accepté.
 
 2. Demandez à votre agent le lien de demande (`claim --level 1`), ouvrez-le, **choisissez le niveau dans la
    liste**, et envoyez. Ajoutez l'URL de votre profil LinkedIn pour obtenir un lien « Add to profile ».
-   Pour le Niveau 3, ajoutez l'URL de votre projet GitLab.
 3. L'audit commente l'issue. Quand il réussit, votre page de badge est publiée et l'issue est fermée.
    Sinon, le commentaire indique le lab à reprendre : corrigez-le, puis modifiez l'issue pour relancer
    l'audit.

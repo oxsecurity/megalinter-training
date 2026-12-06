@@ -23,7 +23,6 @@ export function updateRecord(previous, { claim, report, issueUrl, date, universe
   record.login = claim.login;
   record.issuer = universe.course.issuer;
   if (claim.linkedin) record.linkedin = claim.linkedin;
-  if (claim.gitlab) record.gitlab = claim.gitlab;
   for (let level = 1; level <= claim.level; level++) {
     if (record.levels[level]) continue;
     record.levels[level] = {
@@ -51,7 +50,7 @@ export async function processClaim({ body, author, issueUrl, date = new Date().t
     };
   }
   const { claim } = parsed;
-  const report = await audit({ login: claim.login, level: claim.level, gitlabUrl: claim.gitlab, claim: true });
+  const report = await audit({ login: claim.login, level: claim.level, claim: true });
   const badge = universe.levels.find((l) => l.level === claim.level).badge;
   const lines = [`Audit of **${badge}** for @${claim.login}:`, "", formatReport(report, universe), ""];
   if (!report.ok) {

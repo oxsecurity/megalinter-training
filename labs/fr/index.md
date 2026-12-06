@@ -2,7 +2,7 @@
 title: "Mettez MegaLinter en place avec votre agent de code"
 description: "Un cours pratique gratuit : mettez MegaLinter v11 en place avec un agent de code, en natif et en CI, en trois niveaux avec un badge chacun."
 lang: fr
-source_rev: 4de98c317695
+source_rev: dba9b812d130
 ---
 
 # Mettez MegaLinter en place avec votre agent de code
@@ -25,8 +25,8 @@ devrait relire chacune d'elles. Il a gagné. Il doit maintenant devenir maintena
 l'équipe du hackathon, vous confie votre première mission : y mettre MegaLinter en place.
 
 Au Niveau 2, le reste de l'équipe pousse les parties qu'elle n'a jamais mergées. Au Niveau 3, l'équipe de
-Kwame maintient le client en ligne de commande de Patchwork sur GitLab, et l'équipe plateforme vous demande
-d'intégrer un vieux service sans bloquer personne.
+Kwame maintient le client en ligne de commande de Patchwork dans son propre dépôt, et l'équipe plateforme
+vous demande d'intégrer un vieux service sans bloquer personne.
 
 ## Les niveaux
 
@@ -36,7 +36,7 @@ d'intégrer un vieux service sans bloquer personne.
 
 - **Vous forkez ce cours sur GitHub.** Votre agent transforme le fork en dépôt Patchwork : c'est là que
   vous travaillez, en public, et c'est ce que lit l'audit des badges
-- **Chaque action est un prompt à votre agent de code**, ou un clic dans GitHub ou GitLab. Vous lisez ce
+- **Chaque action est un prompt à votre agent de code**, ou un clic dans GitHub. Vous lisez ce
   que l'agent propose, vous l'acceptez ou le corrigez, et vous vérifiez le résultat. Les commandes
   n'apparaissent que dans des blocs repliés « Sous le capot », pour montrer ce que l'agent a lancé
 - **N'importe lequel de cinq agents convient** : Claude Code, Codex, GitHub Copilot, Gemini CLI ou Cursor.
@@ -50,7 +50,7 @@ d'intégrer un vieux service sans bloquer personne.
 
 ## Ce qu'il vous faut
 
-- Un compte GitHub gratuit, et un compte GitLab.com gratuit pour le Niveau 3
+- Un compte GitHub gratuit
 - Un agent de code, avec un compte. Certains ont une offre gratuite
 - Node.js, Git, la CLI GitHub et `uv` : le [Lab 1.1](level-1-setup-basics/1-1-install-your-tools.md) les installe
 - Environ 1 heure pour le Niveau 1, 4 heures pour le Niveau 2, 8 heures 30 pour le Niveau 3, à votre rythme

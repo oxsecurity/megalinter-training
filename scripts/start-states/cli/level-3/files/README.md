@@ -3,7 +3,7 @@
 > **Fictional story and code.** The practice project of the free
 > [MegaLinter training](https://oxsecurity.github.io/megalinter-training/), Level 3.
 
-The command-line client of Patchwork, kept on GitLab by the team of Kwame.
+The command-line client of Patchwork, kept in its own repository by the team of Kwame.
 It prints the pull requests waiting for you, in your terminal.
 ## Usage
 

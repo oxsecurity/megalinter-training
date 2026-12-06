@@ -20,7 +20,7 @@ const HELP = `MegaLinter training, the course CLI
                            Write a Level 3 project into a new folder
   claim --level <N>        Open the badge claim form
 
-Options: --gitlab <project url> (Level 3), --json
+Options: --json
 `;
 
 const commands = { init, check, status, teammate, scaffold, claim };

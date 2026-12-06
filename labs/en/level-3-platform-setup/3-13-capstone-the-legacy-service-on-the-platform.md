@@ -59,9 +59,9 @@ All five points true, and green.
 
 ## You finished the course
 
-You set MegaLinter up with an agent, tuned it, and rolled it out across repositories on GitHub and
-GitLab: shared configuration, your own rule, your own image, observability, AI suggestions, a legacy
-rollout, troubleshooting, agent instructions and updates.
+You set MegaLinter up with an agent, tuned it, and rolled it out across repositories: shared
+configuration, required checks, your own rule, your own image, observability, AI suggestions, a
+legacy rollout, troubleshooting, agent instructions and updates.
 
 ## If it goes wrong
 
@@ -74,14 +74,14 @@ rollout, troubleshooting, agent instructions and updates.
 
 ```text title="Ask your agent"
 Check my work on Level 3 with the course CLI:
-npx -y github:oxsecurity/megalinter-training check --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+npx -y github:oxsecurity/megalinter-training check --level 3
 ```
 
 Then claim your **MegaLinter Platform Engineer** badge:
 
 ```text title="Ask your agent"
 Give me the link to claim my Level 3 badge:
-npx -y github:oxsecurity/megalinter-training claim --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+npx -y github:oxsecurity/megalinter-training claim --level 3
 ```
 
 ## Go deeper

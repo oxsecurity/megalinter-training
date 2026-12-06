@@ -47,7 +47,7 @@
       {
         "id": "kwame",
         "name": "Kwame",
-        "role": "Keeps the command-line client on GitLab, in another office"
+        "role": "Keeps the command-line client in its own repository, in another office"
       },
       {
         "id": "ravi",
@@ -130,10 +130,10 @@
     {
       "id": "cli",
       "name": "megalinter-training-cli",
-      "host": "gitlab",
+      "host": "github",
       "kind": "scaffold",
       "level": 3,
-      "description": "patchwork-cli, the command-line client kept on GitLab"
+      "description": "patchwork-cli, the command-line client, in its own repository"
     }
   ],
   "startStates": [
@@ -345,16 +345,16 @@
         },
         {
           "lab": 2,
-          "slug": "3-2-set-megalinter-up-on-gitlab",
-          "title": "The CLI team is on GitLab: set MegaLinter up there",
-          "description": "Bring the Patchwork command-line client to GitLab.com and let your agent set MegaLinter up in GitLab CI.",
+          "slug": "3-2-a-second-repository-on-the-shared-configuration",
+          "title": "A second repository on the shared configuration",
+          "description": "Bring the Patchwork command-line client into its own repository and let your agent set MegaLinter up there, on the shared configuration.",
           "time": 45
         },
         {
           "lab": 3,
-          "slug": "3-3-a-green-merge-request-on-gitlab",
-          "title": "A green merge request on GitLab",
-          "description": "Fix the CLI findings through a merge request, with MegaLinter results in the merge request.",
+          "slug": "3-3-a-required-check-on-every-repository",
+          "title": "A required check on every repository",
+          "description": "Let your agent require the MegaLinter check with a ruleset, then land the CLI fixes through a green pull request.",
           "time": 30
         },
         {
@@ -428,7 +428,7 @@
           "time": 60
         }
       ],
-      "learn": "Share one configuration, add GitLab, write a plugin, build a custom flavor, observability, roll out on a legacy codebase"
+      "learn": "Share one configuration across repositories, write a plugin, build a custom flavor, observability, roll out on a legacy codebase"
     }
   ],
   "seededIssues": [

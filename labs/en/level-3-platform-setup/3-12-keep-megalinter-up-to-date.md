@@ -42,8 +42,8 @@ Goal: a pull request each time MegaLinter (and the other actions) has a new vers
 1. Send:
 
     ```text title="Ask your agent"
-    Configure Dependabot in Patchwork for GitHub Actions, weekly, so the MegaLinter action
-    and the other actions get update pull requests. Open a pull request.
+    Have Dependabot propose weekly updates of Patchwork's GitHub Actions, MegaLinter
+    included, in a pull request.
     ```
 
 2. Merge it.
@@ -68,14 +68,16 @@ Goal: an upgrade pull request, made by the skill.
 1. Send:
 
     ```text title="Ask your agent"
-    Use the megalinter-setup skill in upgrade mode on Patchwork: bring the workflow, the
-    configuration, the pre-commit hooks and the MegaLinter skills to the latest version of
-    what we use, keeping our customizations. Open a pull request with MegaLinter in its
-    title, and watch it
-    until it is green.
+    Upgrade MegaLinter on Patchwork, in a pull request whose title names MegaLinter.
     ```
 
-2. Merge it.
+2. The `megalinter-setup` skill runs in upgrade mode, and may ask you:
+    - **How the MegaLinter skills were installed**: **as a plugin**, in Lab 1.1, unless you committed
+      them in Lab 3.11
+    - **A customization of yours conflicts with the new template**: keep yours
+    - **Create a pull request or run MegaLinter locally**: **Create a pull request**
+
+3. Merge it when it is green.
 
 #### Why
 

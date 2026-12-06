@@ -1,7 +1,13 @@
 # Changelog
 
-## 2026-12-06
+## Unreleased
 
+- Level 3 runs entirely on GitHub: no GitLab account is needed any more. The Patchwork command-line
+  client is a second repository of your GitHub account, `megalinter-training-cli`
+- Lab 3.2 is now **A second repository on the shared configuration** (new page address), and Lab 3.3
+  **A required check on every repository**: your agent writes the ruleset that makes the MegaLinter
+  check required, through the GitHub API
+- The Level 3 check, the claim command and the claim form no longer ask for a GitLab project URL
 - Levels 1 and 2 prompts are short, natural requests: the labs say what to answer when the MegaLinter
   skills ask a question
 - Lab 1.4 reaches a green baseline without fixing everything: what can not wait is fixed, the rest is
@@ -13,6 +19,7 @@
 
 ## 2026-12-05
 
+- A **Work in progress** banner above the header of every page, in each language, until the course is released
 - First release: 28 labs in 3 levels, in English, French and Spanish, with a badge per level
 - Teaches MegaLinter v11 (its beta until v11 is released) with Claude Code, Codex, GitHub Copilot,
   Gemini CLI or Cursor

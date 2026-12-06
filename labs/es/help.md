@@ -2,7 +2,7 @@
 title: "Ayuda"
 description: "Qué hacer cuando un laboratorio no sale como está escrito: las causas habituales, cómo volver a empezar y dónde preguntar."
 lang: es
-source_rev: a95ad74428a4
+source_rev: cd4bdc1679fb
 ---
 
 # Ayuda
@@ -19,8 +19,8 @@ source_rev: a95ad74428a4
   ayuda al siguiente participante
 - **Una verificación falla aunque el trabajo parece hecho**: lea el mensaje, indica qué se buscó y
   dónde. La mayoría de las verificaciones leen la rama `main`: fusione primero
-- **Un límite de un servicio gratuito**: GitLab.com gratuito tiene 400 minutos de cómputo al mes, la clave
-  de Google AI Studio tiene una cuota por minuto. Espere y vuelva a intentarlo
+- **Un límite de un servicio gratuito**: la clave de Google AI Studio tiene una cuota por minuto. Espere
+  y vuelva a intentarlo
 
 ## Volver a empezar
 

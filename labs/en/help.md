@@ -16,8 +16,7 @@ lang: en
   mind. If you are not sure, say so on the lab page (comments at the bottom): it helps the next learner
 - **A check fails although the work looks done**: read the message, it names what was looked for and
   where. Most checks read the `main` branch: merge first
-- **A free service limit**: GitLab.com free has 400 compute minutes a month, the Google AI Studio key
-  has a quota per minute. Wait, then retry
+- **A free service limit**: the Google AI Studio key has a quota per minute. Wait, then retry
 
 ## Start over
 

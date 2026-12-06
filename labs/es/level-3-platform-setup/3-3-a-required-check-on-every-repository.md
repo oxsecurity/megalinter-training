@@ -1,0 +1,154 @@
+---
+id: lab-3-3
+title: "Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio"
+description: "Deje que su agente haga obligatoria la comprobación MegaLinter con un ruleset, y luego integre las correcciones de la CLI con una pull request en verde."
+level: 3
+lab: 3
+lang: es
+depends_on:
+  variables: []
+  runner_options: []
+  skills: [megalinter-check, megalinter-fix]
+  linters: [JAVASCRIPT_ES, JAVASCRIPT_STANDARD, MARKDOWN_MARKDOWNLINT, YAML_YAMLLINT]
+  reporters: [GitHubComment]
+  ci: [gitHubActions]
+  docs: [install-github, reporters]
+  hooks: []
+source_rev: 032fceb9b8e4
+---
+
+# Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio
+
+En el Laboratorio 1.5 creó un ruleset con clics, para un repositorio. Una plataforma tiene muchos, y la
+regla debe ser la misma en todos: este laboratorio hace que su agente la escriba con la API de GitHub, y
+luego integra las correcciones de la CLI detrás de ella.
+
+## La situación
+
+Kwame quiere que la CLI mantenga el nivel de Patchwork sin que nadie tenga que vigilarlo: "Si MegaLinter
+está en rojo, nadie fusiona, ni siquiera yo." El equipo de plataforma quiere la misma regla en cada
+repositorio, escrita una vez y aplicada de la misma forma.
+
+## Antes de empezar
+
+- El Laboratorio 3.2 está terminado: la pull request de la configuración está abierta y su comprobación
+  MegaLinter está en rojo
+
+## Pasos
+
+### 1. Haga obligatoria la comprobación MegaLinter, como código
+
+Objetivo: `main` de `megalinter-training-cli` exige la comprobación MegaLinter, mediante un ruleset.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Exija la comprobación MegaLinter en main de megalinter-training-cli con un ruleset
+    creado mediante la API de GitHub, y guarde su JSON como rulesets/main.json en
+    megalinter-training-config.
+    ```
+
+#### Por qué
+
+Un ruleset es JSON: lo que hizo con clics en el Laboratorio 1.5 puede escribirse una vez, guardarse con
+la configuración compartida y aplicarse a cada repositorio con una sola llamada a la API. En una
+organización de GitHub, un ruleset de organización puede incluso abarcar todos los repositorios a la vez.
+La comprobación se encuentra por su nombre, `MegaLinter`, el nombre del job del workflow que escribió el
+instalador.
+
+<details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
+
+```json title="Config"
+{
+  "name": "main",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "required_status_checks": [{ "context": "MegaLinter" }]
+      }
+    }
+  ]
+}
+```
+
+```text title="Lo que ejecutó el agente"
+gh api --method POST repos/<you>/megalinter-training-cli/rulesets --input rulesets/main.json
+gh api repos/<you>/megalinter-training-cli/rules/branches/main
+```
+
+</details>
+
+#### Lo que debería ver ahora
+
+En `megalinter-training-cli`, **Settings**, **Rulesets** muestra `main` como Active, y el cuadro de
+fusión de la pull request de la configuración muestra la comprobación **MegaLinter** como **Required**.
+
+### 2. Corrija los hallazgos
+
+Objetivo: una comprobación MegaLinter en verde en la pull request.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Ponga en verde la pull request de configuración de megalinter-training-cli.
+    ```
+
+2. La skill `megalinter-check` lee la comprobación fallida y luego `megalinter-fix` corrige los
+   hallazgos. Le preguntan:
+    - **Desactivar un linter o una regla**: **no**, corríjalo. Una excepción solo es aceptable con su
+      razón en un comentario
+    - **Subir las correcciones**: **sí**
+
+#### Por qué
+
+Los hallazgos de la CLI son los habituales: una variable sin usar, un nombre no definido, formato, una
+clave YAML duplicada, Markdown. El workflow del instalador da a MegaLinter el derecho de comentar las
+pull requests con el propio token del job, así que su resumen llega a la pull request sin ningún secreto
+que crear.
+
+#### Lo que debería ver ahora
+
+Una comprobación **MegaLinter** en verde, y un comentario de MegaLinter en la pull request.
+
+### 3. Fusione
+
+Objetivo: la CLI con la configuración compartida, detrás de la comprobación obligatoria.
+
+#### Qué hacer
+
+1. Fusione la pull request.
+
+#### Lo que debería ver ahora
+
+La pull request fusionada, con una comprobación **MegaLinter** en verde marcada como **Required**.
+
+## Si algo sale mal
+
+- **El ruleset está creado pero el botón de fusión sigue en verde con una comprobación en rojo**: el
+  nombre de la comprobación exigida no coincide con el nombre del job. Pídale a su agente que compare el
+  ruleset con los nombres de las comprobaciones de la pull request
+- **La API responde 403 o 404**: el token de la CLI de GitHub no tiene el scope `repo`, o el repositorio
+  no es suyo. Pídale a su agente que renueve el inicio de sesión de la CLI de GitHub con el scope `repo`
+- **Ningún comentario de MegaLinter en la pull request**: el workflow perdió su permiso
+  `pull-requests: write`. Pídale a su agente que lo compare con el workflow del instalador
+
+## Verifique su trabajo
+
+```text title="Pídale a su agente"
+Verifique mi trabajo en el Laboratorio 3.3 con la CLI del curso:
+npx -y github:oxsecurity/megalinter-training check --lab 3.3
+```
+
+## Para profundizar
+
+- [Acerca de los rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+- [Reporters](https://megalinter.io/latest/reporters/), incluido el reporter de comentarios de GitHub

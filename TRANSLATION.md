@@ -14,7 +14,7 @@ structure, not the words.
    `lang`
 3. Translate the prose, the headings and the prompts of the "Ask your agent" blocks. Never translate
    commands, code, variable names, linter keys, paths, URLs, skill names, product names, badge names,
-   and the labels of GitHub, GitLab and Grafana screens
+   and the labels of GitHub and Grafana screens
 4. Run `node scripts/i18n/stamp-source-rev.mjs labs/<locale>/<page>.md`: it records which English
    version the page translates
 5. Run `node scripts/i18n/check-structure.mjs` and `node scripts/i18n/check-translations.mjs`

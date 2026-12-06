@@ -80,6 +80,9 @@ i18n:
     language_name: English
     hero_eyebrow: Hands-on course · MegaLinter v11
     hero_by: A free course by
+    wip_banner:
+      label: Work in progress
+      text: The course is still being written and tested. Labs, screenshots and badges may change.
     level: Level
     labs: Labs
     lab: Lab
@@ -108,6 +111,9 @@ i18n:
     language_name: Français
     hero_eyebrow: Formation pratique · MegaLinter v11
     hero_by: Une formation gratuite de
+    wip_banner:
+      label: En cours de réalisation
+      text: La formation est encore en cours d'écriture et de test. Les labs, les captures et les badges peuvent changer.
     level: Niveau
     labs: Labs
     lab: Lab
@@ -136,6 +142,9 @@ i18n:
     language_name: Español
     hero_eyebrow: Curso práctico · MegaLinter v11
     hero_by: Un curso gratuito de
+    wip_banner:
+      label: En construcción
+      text: El curso todavía se está escribiendo y probando. Los laboratorios, las capturas y las insignias pueden cambiar.
     level: Nivel
     labs: Labs
     lab: Lab

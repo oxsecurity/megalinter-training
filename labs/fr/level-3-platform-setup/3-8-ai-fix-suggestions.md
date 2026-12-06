@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [llm-advisor, llm-providers]
   hooks: []
-source_rev: 2b80e96ab5d2
+source_rev: e9eb01a3efeb
 ---
 
 # Lab 3.8 - Suggestions de correction par IA dans les commentaires de pull request
@@ -63,9 +63,9 @@ Objectif : des suggestions par IA dans le commentaire MegaLinter de la pull requ
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Lisez https://megalinter.io/latest/llm-advisor/ et activez le LLM advisor dans notre
-    configuration MegaLinter avec le provider google et un modèle Gemini rapide, en passant
-    GOOGLE_API_KEY depuis les secrets du dépôt à l'étape MegaLinter. Ne mergez rien pour l'instant.
+    En suivant https://megalinter.io/latest/llm-advisor/, activez le LLM advisor sur
+    Patchwork avec un modèle Gemini rapide et notre secret GOOGLE_API_KEY. Ne mergez rien
+    pour l'instant.
     ```
 
 #### Pourquoi
@@ -87,9 +87,8 @@ Objectif : un commentaire de pull request avec des suggestions par IA.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Sur la même branche, ajoutez une erreur volontaire que MegaLinter signalera (par exemple une
-    fonction Python avec une variable inutilisée), poussez, ouvrez une pull request et prévenez-moi
-    quand le commentaire MegaLinter est publié.
+    Sur cette branche, ajoutez une variable inutilisée volontaire dans l'API et ouvrez une
+    pull request. Dites-moi quand le commentaire de MegaLinter est publié.
     ```
 
 2. Lisez le commentaire : sous les erreurs, une section **AI-Powered Fix Suggestions**.

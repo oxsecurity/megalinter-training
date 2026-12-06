@@ -58,9 +58,8 @@ Goal: the causes, named, before any change.
 1. Send:
 
     ```text title="Ask your agent"
-    Use the megalinter-check skill on Kwame's pull request. MegaLinter fails: find every
-    cause in the configuration change, explain each one, and tell me what Kwame probably
-    meant. Do not change anything yet.
+    Why does MegaLinter fail on Kwame's pull request? Name every cause and what Kwame
+    probably meant. Change nothing yet.
     ```
 
 #### Why
@@ -83,8 +82,7 @@ Goal: Kwame's pull request green, or replaced by a working one.
    Kwame meant to share or drop that line. Then:
 
     ```text title="Ask your agent"
-    Repair the configuration on Kwame's branch as we decided, push, and watch the pull
-    request until it is green.
+    Repair Kwame's branch as we decided, and get it green.
     ```
 
 2. Merge it.

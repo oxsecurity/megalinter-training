@@ -41,12 +41,9 @@ Goal: a plugin descriptor in the configuration repository.
 1. Send:
 
     ```text title="Ask your agent"
-    Read https://megalinter.io/latest/plugins/ and write a MegaLinter plugin in my
-    megalinter-training-config repository, in a folder mega-linter-plugin-hackathon,
-    with a linter that fails on any line containing HACKATHON-TODO in Python, TypeScript,
-    JavaScript, shell and Markdown files. Use a tool available in the MegaLinter image
-    (awk or grep), report each finding with its file and line, and meet every requirement
-    of the plugin page: SARIF, native_install, examples, linter_url. Push it.
+    Following https://megalinter.io/latest/plugins/ and every requirement of that page,
+    write in megalinter-training-config a plugin mega-linter-plugin-hackathon whose linter
+    reports each HACKATHON-TODO line with grep. Push it.
     ```
 
 #### Why
@@ -69,9 +66,8 @@ Goal: the plugin runs on Patchwork.
 1. Send:
 
     ```text title="Ask your agent"
-    Add the raw URL of the plugin descriptor to PLUGINS in the shared mega-linter-base.yml,
-    and push it. Then, on a new Patchwork branch, push an empty commit and open a pull
-    request, and show me what the new linter reports.
+    List the plugin in PLUGINS of the shared mega-linter-base.yml, then open a Patchwork
+    pull request and show me what it reports.
     ```
 
 #### Why
@@ -92,8 +88,8 @@ Goal: no hackathon shortcut left.
 1. Send:
 
     ```text title="Ask your agent"
-    On that branch, resolve every HACKATHON-TODO for real (or turn it into a tracked
-    issue in my fork and remove the comment). Watch the pull request until it is green.
+    Resolve every HACKATHON-TODO on that branch, for real or as a tracked issue of my fork,
+    and get the pull request green.
     ```
 
 2. Merge it.

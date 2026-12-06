@@ -1,5 +1,4 @@
 import { GitHub } from "../lib/github.mjs";
-import { GitLab, parseGitLabUrl } from "../lib/gitlab.mjs";
 import { CONFIG_FILES, resolveConfig } from "../lib/megalinter-config.mjs";
 import { readUniverse } from "../lib/util.mjs";
 
@@ -7,12 +6,10 @@ const MEGALINTER_CHECK = /mega-?linter/i;
 
 // Everything the rules read, fetched once per audit. Only public data, never anything executed.
 export class Evidence {
-  constructor({ login, gitlabUrl, gh = new GitHub(), gl = new GitLab(), universe = readUniverse(), fetchText } = {}) {
+  constructor({ login, gh = new GitHub(), universe = readUniverse(), fetchText } = {}) {
     this.login = login;
     this.universe = universe;
     this.gh = gh;
-    this.gl = gl;
-    this.gitlabPath = parseGitLabUrl(gitlabUrl);
     this.memo = new Map();
     this.fetchText =
       fetchText ||
@@ -163,11 +160,18 @@ export class Evidence {
     );
   }
 
-  gitlabProject() {
-    return this.once("gl:project", () => (this.gitlabPath ? this.gl.project(this.gitlabPath) : null));
-  }
-
-  gitlabFile(filePath, ref) {
-    return this.once(`gl:file:${ref}:${filePath}`, () => this.gl.file(this.gitlabPath, filePath, ref));
+  // The checks a branch rule (ruleset or classic protection) requires on a branch
+  requiredChecks(id = "patchwork", branch = "main") {
+    return this.once(`required:${id}:${branch}`, async () => {
+      const rules = await this.gh.request(`/repos/${this.login}/${this.repoName(id)}/rules/branches/${encodeURIComponent(branch)}`);
+      const required = (rules || [])
+        .filter((rule) => rule.type === "required_status_checks")
+        .flatMap((rule) => rule.parameters.required_status_checks.map((check) => check.context));
+      if (required.length > 0) {
+        return required;
+      }
+      const protection = await this.gh.branch(this.login, this.repoName(id), branch);
+      return protection?.protection?.required_status_checks?.contexts || [];
+    });
   }
 }

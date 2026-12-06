@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [observability]
   hooks: []
-source_rev: 84a70ac5a3eb
+source_rev: 5616fcd50b79
 ---
 
 # Laboratorio 3.7 - Observabilidad con Grafana Cloud
@@ -57,9 +57,9 @@ MegaLinter envía una línea de log por linter a Loki y métricas a Prometheus. 
 Dos URL, dos usuarios, un access policy token, un service account token y la URL de su Grafana
 (`https://<stack>.grafana.net`), el `GRAFANA_URL` del paso 3.
 
-### 2. Añada los secretos y active el reporter
+### 2. Añada los secretos
 
-Objetivo: cada ejecución de Patchwork llega a Grafana.
+Objetivo: los seis secretos del reporter API en su fork.
 
 #### Qué hacer
 
@@ -67,45 +67,49 @@ Objetivo: cada ejecución de Patchwork llega a Grafana.
    repositorio `API_REPORTER_URL`, `API_REPORTER_BASIC_AUTH_USERNAME`, `API_REPORTER_BASIC_AUTH_PASSWORD`
    (Loki), `API_REPORTER_METRICS_URL`, `API_REPORTER_METRICS_BASIC_AUTH_USERNAME`,
    `API_REPORTER_METRICS_BASIC_AUTH_PASSWORD` (Prometheus). Las dos contraseñas son el access policy token.
-2. Envíe:
-
-    ```text title="Pídale a su agente"
-    Use la skill megalinter-setup para activar el reporter API para Grafana en nuestra
-    configuración de MegaLinter: API_REPORTER true, proveedor grafana, y pase los seis secretos
-    API_REPORTER al paso de MegaLinter del workflow. Abra una pull request, vigílela hasta
-    que esté en verde, y luego yo la fusionaré.
-    ```
-
-3. Fusiónela.
 
 #### Por qué
 
-Los secretos se quedan en GitHub, el workflow se los pasa a MegaLinter como variables de entorno, y no se
-hace commit de nada secreto. La plantilla del workflow ya contiene esas líneas, comentadas.
+Los secretos se quedan en GitHub: el workflow se los pasa a MegaLinter como variables de entorno, y no se
+hace commit de nada secreto.
 
 #### Lo que debería ver ahora
 
-El workflow pasa los seis secretos; el log de MegaLinter indica que el reporter API envió sus datos.
+Los seis secretos `API_REPORTER_` en los secretos del repositorio.
 
-### 3. Suba los dashboards
+### 3. Active el reporter y suba los dashboards
 
-Objetivo: los dashboards de MegaLinter en su Grafana.
+Objetivo: cada ejecución de Patchwork llega a Grafana, y los dashboards de MegaLinter están en su
+Grafana.
 
 #### Qué hacer
 
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Suba los dashboards de MegaLinter a mi instancia de Grafana Cloud con
-    mega-linter-runner --upload-dashboards grafana. Le daré GRAFANA_URL y
-    GRAFANA_TOKEN como variables de entorno solo para este comando: nunca los escriba en un archivo.
+    Envíe los resultados de MegaLinter de Patchwork a Grafana Cloud, dashboards incluidos.
+    Los seis secretos API_REPORTER están en el repositorio.
     ```
 
-2. Abra Grafana, luego **Dashboards**, luego la carpeta **MegaLinter**.
+2. La skill `megalinter-setup` puede preguntarle:
+    - **Qué plataforma de observabilidad**: **Grafana**
+    - **`GRAFANA_URL` y `GRAFANA_TOKEN`**: péguelos. La skill los usa para subir los dashboards, nunca en
+      un archivo
+    - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
+3. Fusione la pull request cuando esté en verde, luego abra Grafana, **Dashboards**, y la carpeta
+   **MegaLinter**.
+
+#### Por qué
+
+La skill sube los dashboards con el runner, configura `API_REPORTER` y su proveedor en
+`.mega-linter.yml`, y pasa los secretos al paso de MegaLinter: la plantilla del workflow ya contiene
+esas líneas, comentadas.
 
 #### Lo que debería ver ahora
 
-El dashboard general con el repositorio de su fork, su puntuación de salud y la ejecución que acaba de fusionar.
+El workflow pasa los seis secretos, el log de MegaLinter indica que el reporter API envió sus datos, y
+el dashboard general muestra el repositorio de su fork, su puntuación de salud y la ejecución que acaba
+de fusionar.
 
 ## Si algo sale mal
 

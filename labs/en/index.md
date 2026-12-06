@@ -24,8 +24,8 @@ review each of them. It won. Now it has to become maintainable, and Maya, who le
 gives you your first mission: set MegaLinter up on it.
 
 In Level 2, the rest of the team pushes the parts they never merged. In Level 3, Kwame's team keeps the
-Patchwork command-line client on GitLab, and the platform team asks you to bring an old service in
-without blocking anyone.
+Patchwork command-line client in its own repository, and the platform team asks you to bring an old
+service in without blocking anyone.
 
 ## The levels
 
@@ -35,7 +35,7 @@ without blocking anyone.
 
 - **You fork this course on GitHub.** Your agent turns the fork into the Patchwork repository: that is
   where you work, in public, and what the badge audit reads
-- **Every action is a prompt to your coding agent**, or a click in GitHub or GitLab. You read what the
+- **Every action is a prompt to your coding agent**, or a click in GitHub. You read what the
   agent proposes, accept or correct it, and check the result. Commands appear only in folded "Under the
   hood" blocks, to show what the agent ran
 - **Any of five agents works**: Claude Code, Codex, GitHub Copilot, Gemini CLI or Cursor. The prompts are
@@ -48,7 +48,7 @@ without blocking anyone.
 
 ## What you need
 
-- A free GitHub account, and a free GitLab.com account for Level 3
+- A free GitHub account
 - One coding agent, with an account. Some have a free tier
 - Node.js, Git, the GitHub CLI and `uv`: [Lab 1.1](level-1-setup-basics/1-1-install-your-tools.md) installs them
 - About 1 hour for Level 1, 4 hours for Level 2, 8 hours 30 for Level 3, at your own pace

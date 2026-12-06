@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Audits the public repositories of a learner for a level (and every level before it).
-//   node scripts/verify/audit.mjs --login <github-login> --level 2 [--gitlab <url>] [--lab 2.4] [--json] [--claim]
+//   node scripts/verify/audit.mjs --login <github-login> --level 2 [--lab 2.4] [--json] [--claim]
 import { pathToFileURL } from "node:url";
 import { parseArgs, readUniverse } from "../lib/util.mjs";
 import { Evidence } from "./evidence.mjs";
 import { labsOfLevel, rules } from "./rules.mjs";
 
-export async function audit({ login, level, lab, gitlabUrl, claim = false, local = false, hasTool, evidence }) {
+export async function audit({ login, level, lab, claim = false, local = false, hasTool, evidence }) {
   const universe = readUniverse();
-  const ev = evidence || new Evidence({ login, gitlabUrl, universe });
+  const ev = evidence || new Evidence({ login, universe });
   const labs = lab ? [String(lab)] : universe.levels.filter((item) => item.level <= Number(level)).flatMap((item) => labsOfLevel(universe, item.level));
   const results = [];
   for (const number of labs) {
@@ -59,11 +59,11 @@ export function formatReport(report, universe = readUniverse()) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = parseArgs(process.argv.slice(2));
   if (!args.login || (!args.level && !args.lab)) {
-    console.error("Usage: audit.mjs --login <github-login> --level <1|2|3> [--lab N.M] [--gitlab <url>] [--json] [--claim]");
+    console.error("Usage: audit.mjs --login <github-login> --level <1|2|3> [--lab N.M] [--json] [--claim]");
     process.exit(2);
   }
   const level = args.level || String(args.lab).split(".")[0];
-  const report = await audit({ login: args.login, level, lab: args.lab, gitlabUrl: args.gitlab, claim: Boolean(args.claim) });
+  const report = await audit({ login: args.login, level, lab: args.lab, claim: Boolean(args.claim) });
   console.log(args.json ? JSON.stringify(report, null, 2) : formatReport(report));
   process.exit(report.ok ? 0 : 1);
 }

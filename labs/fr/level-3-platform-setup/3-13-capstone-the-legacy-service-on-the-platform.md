@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
   hooks: [megalinter-native-incremental]
-source_rev: 6605a4f3a4e0
+source_rev: e7322d07295d
 ---
 
 # Lab 3.13 - Défi final : le service historique sur toute la configuration plateforme
@@ -62,7 +62,7 @@ Les cinq points vrais, et au vert.
 ## Vous avez terminé le cours
 
 Vous avez installé MegaLinter avec un agent, vous l'avez ajusté, et vous l'avez déployé sur plusieurs
-dépôts sur GitHub et GitLab : configuration partagée, votre propre règle, votre propre image,
+dépôts : configuration partagée, checks obligatoires, votre propre règle, votre propre image,
 observabilité, suggestions par IA, déploiement progressif sur du code historique, dépannage,
 instructions pour les agents et mises à jour.
 
@@ -77,14 +77,14 @@ instructions pour les agents et mises à jour.
 
 ```text title="Demandez à votre agent"
 Vérifiez mon travail sur le Niveau 3 avec la CLI du cours :
-npx -y github:oxsecurity/megalinter-training check --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+npx -y github:oxsecurity/megalinter-training check --level 3
 ```
 
 Puis réclamez votre badge **MegaLinter Platform Engineer** :
 
 ```text title="Demandez à votre agent"
 Donnez-moi le lien pour réclamer mon badge du Niveau 3 :
-npx -y github:oxsecurity/megalinter-training claim --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+npx -y github:oxsecurity/megalinter-training claim --level 3
 ```
 
 ## Pour aller plus loin

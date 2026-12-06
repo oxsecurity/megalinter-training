@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-file, config-linters]
   hooks: []
-source_rev: 2c451a7cdd40
+source_rev: 1cbaded4bd58
 ---
 
 # Laboratorio 3.10 - Diagnostique una configuración rota
@@ -60,9 +60,8 @@ Objetivo: las causas, identificadas, antes de cualquier cambio.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Use la skill megalinter-check en la pull request de Kwame. MegaLinter falla: encuentre cada
-    causa en el cambio de configuración, explique cada una y dígame qué quería hacer probablemente
-    Kwame. No cambie nada todavía.
+    ¿Por qué falla MegaLinter en la pull request de Kwame? Nombre cada causa y lo que
+    Kwame probablemente quería hacer. No cambie nada todavía.
     ```
 
 #### Por qué
@@ -85,8 +84,7 @@ Objetivo: la pull request de Kwame en verde, o sustituida por una que funcione.
    que Kwame quería compartir o elimine esa línea. Luego:
 
     ```text title="Pídale a su agente"
-    Repare la configuración en la rama de Kwame tal como decidimos, haga push y vigile la pull
-    request hasta que esté en verde.
+    Repare la rama de Kwame como decidimos, y póngala en verde.
     ```
 
 2. Fusiónela.

@@ -233,6 +233,8 @@ export function prepareLocale(universe, siteConfig, locale, records, stale) {
     extra: {
       ...base.extra,
       comments_title: t.comments,
+      // The "work in progress" banner above the header (site-theme/overrides/main.html), until the course is released
+      wip_banner: t.wip_banner,
       // The links of the header, as on megalinter.io (site-theme/overrides/partials/header.html)
       header_links: [
         ...universe.levels.map((level) => ({ name: `${t.level} ${level.level}`, link: `${level.slug}/` })),

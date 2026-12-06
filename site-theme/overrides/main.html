@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{# Shown above the header on every page while the course is being built (course-site.yml i18n wip_banner) #}
+{% block announce %}
+    {% if config.extra.wip_banner %}
+        <div class="course-wip-banner">
+            <span class="course-wip-banner__label">{{ config.extra.wip_banner.label }}</span>
+            <span>{{ config.extra.wip_banner.text }}</span>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -2,7 +2,7 @@
 title: "Insignias"
 description: "Una insignia por nivel, otorgada por una auditoría automática de sus repositorios públicos."
 lang: es
-source_rev: 1cbfc9ec78dd
+source_rev: 2cb66532a222
 ---
 
 # Insignias
@@ -35,8 +35,7 @@ web o usar otro agente: todo es válido.
     ```
 
 2. Pida a su agente el enlace de reclamación (`claim --level 1`), ábralo, **elija el nivel en la lista** y
-   envíelo. Añada la URL de su perfil de LinkedIn para obtener un enlace "Add to profile". Para el Nivel 3,
-   añada la URL de su proyecto de GitLab.
+   envíelo. Añada la URL de su perfil de LinkedIn para obtener un enlace "Add to profile".
 3. La auditoría comenta el issue. Cuando pasa, se publica la página de su insignia y se cierra el issue.
    Cuando no pasa, el comentario indica el laboratorio al que debe volver: corríjalo y luego edite el issue
    para ejecutar de nuevo la auditoría.
