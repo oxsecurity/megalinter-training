@@ -781,6 +781,90 @@
         }
       ],
       "frozen": "Lab 2.9 step 1: the MegaLinter comment of the pull request that lints only the changed files"
+    },
+    "web/pr-go-errors.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/10",
+      "viewport": [
+        1440,
+        2000
+      ],
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='golangci-lint']])[1]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='revive']])[1]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='osv-scanner']])[1]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 1,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 2,
+          "selector": "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='golangci-lint']])[1]"
+        },
+        {
+          "n": 3,
+          "selector": "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='revive']])[1]"
+        },
+        {
+          "n": 4,
+          "selector": "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='osv-scanner']])[1]"
+        }
+      ],
+      "frozen": "Lab 2.10 step 1: the first MegaLinter comment of Ravi's Go pull request"
+    },
+    "web/pr-go-green.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/10",
+      "viewport": [
+        1440,
+        2000
+      ],
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='golangci-lint']])[1]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='revive']])[1]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 9,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 10,
+          "selectors": [
+            "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='golangci-lint']])[1]",
+            "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='revive']])[1]"
+          ]
+        }
+      ],
+      "frozen": "Lab 2.10 step 2: the green MegaLinter comment of Ravi's Go pull request"
     }
   }
 }

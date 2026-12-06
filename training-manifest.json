@@ -661,11 +661,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-10-capstone-a-new-language.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-10-capstone-a-new-language.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
