@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-1-sort-security
   - annotated/web/pr-teammate-error
   - annotated/agent/2-1-plan
-source_rev: 5a8dd6e123af
+source_rev: "1f30094eb960"
 ---
 
 # Lab 2.1 - Le reste du hackathon arrive
@@ -62,7 +62,7 @@ Objectif : la pull request de Tomás ouverte dans votre fork.
 
     L'agent lance la commande et vous donne le lien de la pull request **(2)** :
 
-    ![Claude Code lance la commande teammate, qui pousse la branche de Tomás et ouvre la pull request 4](../../_assets/annotated/agent/2-1-teammate.png)
+    ![Claude Code lance la commande teammate, qui pousse la branche de Tomás et ouvre la pull request](../../_assets/annotated/agent/2-1-teammate.png)
 
 #### Pourquoi
 

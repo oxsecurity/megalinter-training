@@ -59,7 +59,7 @@ Goal: Tomás's pull request open in your fork.
 
     The agent runs the command and gives you the link of the pull request **(2)**:
 
-    ![Claude Code runs the teammate command, which pushes Tomás's branch and opens pull request 4](../../_assets/annotated/agent/2-1-teammate.png)
+    ![Claude Code runs the teammate command, which pushes Tomás's branch and opens the pull request](../../_assets/annotated/agent/2-1-teammate.png)
 
 #### Why
 
