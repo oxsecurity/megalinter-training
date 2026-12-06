@@ -16,13 +16,17 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/1-3-setup
+  - annotated/agent/1-3-workflow-triggers
+  - annotated/agent/1-3-workflow-step
   - annotated/agent/1-3-native
   - annotated/agent/1-3-lychee
+  - annotated/agent/1-3-native-config
   - annotated/agent/1-3-walkthrough
   - annotated/agent/1-3-pr
+  - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: c17f60765040
+source_rev: 9b8cae911c15
 ---
 
 # Lab 1.3 - Laissez votre agent mettre MegaLinter en place
@@ -91,32 +95,38 @@ fait utiliser la beta. `--prerun` analyse le dépôt sans lancer de linter, et p
 De nouveaux fichiers dans votre clone **(4)** : `.github/workflows/mega-linter.yml`, `.mega-linter.yml`, et
 généralement `.cspell.json` et `.jscpd.json`.
 
-Les clés de `.mega-linter.yml` :
+Ouvrez `.mega-linter.yml` à côté de l'agent. Ses clés :
 
-- **`MEGALINTER_FLAVOR: all`** : l'image MegaLinter qu'utilisent les exécutions locales et les agents de
+- **`MEGALINTER_FLAVOR: all`** **(5)** : l'image MegaLinter qu'utilisent les exécutions locales et les agents de
   code ; `all` contient tous les linters
-- **`MEGALINTER_VERSION: beta`** : la version de MegaLinter des exécutions locales, ici la beta de la v11
-- **`APPLY_FIXES: all`** : chaque linter capable de corriger ses résultats (formateurs, ruff, eslint...)
+- **`MEGALINTER_VERSION: beta`** **(6)** : la version de MegaLinter des exécutions locales, ici la beta de la v11
+- **`APPLY_FIXES: all`** **(7)** : chaque linter capable de corriger ses résultats (formateurs, ruff, eslint...)
   les corrige pendant l'exécution ; `none` se contente de les signaler
-- **`SHOW_ELAPSED_TIME: true`** : le rapport indique le temps pris par chaque linter
+- **`SHOW_ELAPSED_TIME: true`** **(8)** : le rapport indique le temps pris par chaque linter
+
+![VS Code : les nouveaux fichiers dans l'Explorateur, .mega-linter.yml ouvert avec ses clés, et Claude Code qui charge la skill megalinter-setup et lance l'installateur avec la beta](../../_assets/annotated/agent/1-3-setup.png)
 
 Les clés de `.github/workflows/mega-linter.yml` :
 
-- **`on: push` et `pull_request`** : MegaLinter tourne à chaque push, et sur chaque pull request vers
+- **`on: push` et `pull_request`** **(9)** : MegaLinter tourne à chaque push, et sur chaque pull request vers
   `main`
-- **`APPLY_FIXES_EVENT: pull_request`** : en CI, les corrections ne sont appliquées que sur les pull
+- **`APPLY_FIXES_EVENT: pull_request`** **(10)** : en CI, les corrections ne sont appliquées que sur les pull
   requests
-- **`APPLY_FIXES_MODE: commit`** : ces corrections sont commitées sur la branche de la pull request ; avec
+- **`APPLY_FIXES_MODE: commit`** **(11)** : ces corrections sont commitées sur la branche de la pull request ; avec
   `pull_request`, elles arriveraient dans une pull request séparée
-- **`VALIDATE_ALL_CODEBASE: true`** : chaque exécution analyse tout le dépôt, pas seulement les fichiers
-  modifiés. Le Lab 2.9 le change
-- **`concurrency` avec `cancel-in-progress: true`** : un nouveau push annule l'exécution du commit qu'il
-  remplace
+- **`concurrency` avec `cancel-in-progress: true`** **(12)** : un nouveau push annule l'exécution du
+  commit qu'il remplace
+
+![Le workflow dans VS Code : les déclencheurs push et pull_request, APPLY_FIXES_EVENT, APPLY_FIXES_MODE et concurrency](../../_assets/annotated/agent/1-3-workflow-triggers.png)
+
+- **`VALIDATE_ALL_CODEBASE: true`** **(13)**, dans l'étape MegaLinter : chaque exécution analyse tout le
+  dépôt, pas seulement les fichiers modifiés. Le Lab 2.9 le change
+
+![L'étape MegaLinter du workflow dans VS Code : uses oxsecurity/megalinter@beta, et VALIDATE_ALL_CODEBASE: true](../../_assets/annotated/agent/1-3-workflow-step.png)
 
 `.cspell.json` contient les mots que cspell accepte et les chemins qu'il ignore, `.jscpd.json` le seuil de
 copier-coller de jscpd et les chemins qu'il ignore.
 
-![Claude Code charge le skill megalinter-setup, lance l'installeur avec la release beta, puis liste les fichiers créés](../../_assets/annotated/agent/1-3-setup.png)
 
 ### 2. Décidez de ce qui tourne sur votre machine
 
@@ -127,7 +137,7 @@ Objectif : une courte liste de linters rapides dans `NATIVE_LINTERS`.
 1. L'agent montre les linters proposés pour votre machine et ceux laissés à la CI, chacun avec une raison
    **(1)**, et pose la question des hooks de pré-commit **(2)**. Lisez les deux listes.
 
-    ![Claude Code montre un tableau : les linters proposés en natif, ceux laissés à la CI et pourquoi, puis les choix de hooks](../../_assets/annotated/agent/1-3-native.png)
+    ![Claude Code pose deux questions : les linters proposés en natif et ceux laissés à la CI, puis les hooks](../../_assets/annotated/agent/1-3-native.png)
 2. Acceptez la proposition. Si vous voulez comprendre une raison, demandez **(3)** :
 
     ```text title="Demandez à votre agent"
@@ -147,15 +157,17 @@ attend. Vous ajusterez cette liste au Lab 2.2.
 
 #### Vous devriez maintenant voir
 
-`.mega-linter.yml` contient une liste `NATIVE_LINTERS`, et l'agent rapporte une première exécution native,
-avec des erreurs : c'est normal, le Lab 1.4 s'en occupe.
+`.mega-linter.yml` contient une liste `NATIVE_LINTERS` **(5)**, et l'agent rapporte une première exécution
+native, avec des erreurs : c'est normal, le Lab 1.4 s'en occupe.
+
+![La liste NATIVE_LINTERS à la fin de .mega-linter.yml dans VS Code](../../_assets/annotated/agent/1-3-native-config.png)
 
 **`NATIVE_LINTERS`** liste des clés de linters, comme `PYTHON_RUFF` ou `BASH_SHELLCHECK` : les linters
 que `mega-linter-runner --native` exécute sur votre machine, sans Docker. La CI ignore cette liste et
 continue de lancer tous les linters actifs. Une clé de linter est toujours `<DESCRIPTOR>_<LINTER>`, le nom
 qu'affiche le rapport, et le préfixe de chaque variable qui concerne ce linter.
 
-Quelques fichiers sont aussi déjà modifiés (`git status` les liste) : `APPLY_FIXES: all` laisse les
+Quelques fichiers peuvent aussi être déjà modifiés (`git status` les liste) : `APPLY_FIXES: all` laisse les
 formateurs et ruff corriger ce qu'ils peuvent pendant cette première exécution, comme un import inutilisé
 ou une virgule finale. Gardez ces modifications : ce sont de vraies corrections, et le Lab 1.4 les
 commite avec les autres.
@@ -198,10 +210,14 @@ Objectif : la configuration sur GitHub, avec MegaLinter qui tourne dessus.
     terminée, et ne corrigez rien pour l'instant.
     ```
 
-    L'agent commite **(2)**, ouvre la pull request **(3)**, attend la vérification et en rend compte
-    **(4)** :
+    L'agent commite sur une nouvelle branche **(2)** et ouvre la pull request **(3)**. Un sous-agent
+    surveille la vérification, pour que les longs logs de CI restent hors de votre conversation :
 
-    ![Claude Code commite, pousse, ouvre la pull request 1, puis indique que les deux exécutions de MegaLinter ont échoué](../../_assets/annotated/agent/1-3-pr.png)
+    ![Claude Code commite sur une nouvelle branche, ouvre la pull request 1, puis confie la surveillance de la CI au sous-agent megalinter-watcher](../../_assets/annotated/agent/1-3-pr.png)
+
+    Quand la vérification se termine, l'agent en rend compte **(4)**, par type de résultat :
+
+    ![Claude Code indique que la vérification MegaLinter a échoué, avec des tableaux des problèmes de sécurité et des erreurs de code](../../_assets/annotated/agent/1-3-pr-report.png)
 
 #### Pourquoi
 
