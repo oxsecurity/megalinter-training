@@ -16,10 +16,14 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/1-3-setup
+  - annotated/agent/1-3-workflow-triggers
+  - annotated/agent/1-3-workflow-step
   - annotated/agent/1-3-native
   - annotated/agent/1-3-lychee
+  - annotated/agent/1-3-native-config
   - annotated/agent/1-3-walkthrough
   - annotated/agent/1-3-pr
+  - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
 ---
@@ -90,29 +94,35 @@ which linters suit your machine.
 New files in your clone **(4)**: `.github/workflows/mega-linter.yml`, `.mega-linter.yml`, and usually
 `.cspell.json` and `.jscpd.json`.
 
-The keys of `.mega-linter.yml`:
+Open `.mega-linter.yml` beside the agent. Its keys:
 
-- **`MEGALINTER_FLAVOR: all`**: the MegaLinter image that local runs and coding agents use; `all` holds
+- **`MEGALINTER_FLAVOR: all`** **(5)**: the MegaLinter image that local runs and coding agents use; `all` holds
   every linter
-- **`MEGALINTER_VERSION: beta`**: the MegaLinter version of local runs, here the beta of v11
-- **`APPLY_FIXES: all`**: every linter that can fix its findings (formatters, ruff, eslint...) fixes them
+- **`MEGALINTER_VERSION: beta`** **(6)**: the MegaLinter version of local runs, here the beta of v11
+- **`APPLY_FIXES: all`** **(7)**: every linter that can fix its findings (formatters, ruff, eslint...) fixes them
   during the run; `none` only reports
-- **`SHOW_ELAPSED_TIME: true`**: the report shows how long each linter took
+- **`SHOW_ELAPSED_TIME: true`** **(8)**: the report shows how long each linter took
+
+![VS Code: the new files in the Explorer, .mega-linter.yml open with its keys, and Claude Code loading the megalinter-setup skill and running the installer with the beta release](../../_assets/annotated/agent/1-3-setup.png)
 
 The keys of `.github/workflows/mega-linter.yml`:
 
-- **`on: push` and `pull_request`**: MegaLinter runs on every push, and on every pull request to `main`
-- **`APPLY_FIXES_EVENT: pull_request`**: in CI, fixes are applied on pull requests only
-- **`APPLY_FIXES_MODE: commit`**: those fixes are committed to the branch of the pull request; with
+- **`on: push` and `pull_request`** **(9)**: MegaLinter runs on every push, and on every pull request to `main`
+- **`APPLY_FIXES_EVENT: pull_request`** **(10)**: in CI, fixes are applied on pull requests only
+- **`APPLY_FIXES_MODE: commit`** **(11)**: those fixes are committed to the branch of the pull request; with
   `pull_request`, they would come in a separate pull request
-- **`VALIDATE_ALL_CODEBASE: true`**: every run lints the whole repository, not only the changed files.
-  Lab 2.9 changes it
-- **`concurrency` with `cancel-in-progress: true`**: a new push cancels the run of the commit it replaces
+- **`concurrency` with `cancel-in-progress: true`** **(12)**: a new push cancels the run of the commit it
+  replaces
+
+![The workflow in VS Code: the push and pull_request triggers, APPLY_FIXES_EVENT, APPLY_FIXES_MODE and concurrency](../../_assets/annotated/agent/1-3-workflow-triggers.png)
+
+- **`VALIDATE_ALL_CODEBASE: true`** **(13)**, in the MegaLinter step: every run lints the whole repository,
+  not only the changed files. Lab 2.9 changes it
+
+![The MegaLinter step of the workflow in VS Code: uses oxsecurity/megalinter@beta, and VALIDATE_ALL_CODEBASE: true](../../_assets/annotated/agent/1-3-workflow-step.png)
 
 `.cspell.json` holds the words cspell accepts and the paths it skips, `.jscpd.json` the copy-paste
 threshold of jscpd and the paths it skips.
-
-![Claude Code loads the megalinter-setup skill, runs the installer with the beta release, then lists the files it created](../../_assets/annotated/agent/1-3-setup.png)
 
 ### 2. Decide what runs on your machine
 
@@ -123,7 +133,7 @@ Goal: a short list of fast linters in `NATIVE_LINTERS`.
 1. The agent shows the linters proposed for your machine and the ones left to CI, each with a reason
    **(1)**, and asks about pre-commit hooks **(2)**. Read both lists.
 
-    ![Claude Code shows a table: the linters proposed to run natively, the ones left to CI and why, then the hook choices](../../_assets/annotated/agent/1-3-native.png)
+    ![Claude Code asks two questions: the linters proposed to run natively and the ones left to CI, then the hooks](../../_assets/annotated/agent/1-3-native.png)
 2. Accept the proposal. If you want to understand one reason, ask **(3)**:
 
     ```text title="Ask your agent"
@@ -143,17 +153,19 @@ Lab 2.2.
 
 #### You should now see
 
-`.mega-linter.yml` contains a `NATIVE_LINTERS` list, and the agent reports a first native run, with
-errors: that is expected, Lab 1.4 deals with them.
+`.mega-linter.yml` contains a `NATIVE_LINTERS` list **(5)**, and the agent reports a first native run,
+with errors: that is expected, Lab 1.4 deals with them.
+
+![The NATIVE_LINTERS list at the end of .mega-linter.yml in VS Code](../../_assets/annotated/agent/1-3-native-config.png)
 
 **`NATIVE_LINTERS`** lists linter keys, such as `PYTHON_RUFF` or `BASH_SHELLCHECK`: the linters that
 `mega-linter-runner --native` runs on your machine, without Docker. CI ignores this list and keeps running
 every active linter. A linter key is always `<DESCRIPTOR>_<LINTER>`, the name the report shows, and the
 prefix of every variable about that linter.
 
-A few files are also already modified (`git status` lists them): `APPLY_FIXES: all` lets the formatters
-and ruff fix what they can during that first run, such as an unused import or a trailing comma. Keep
-these changes: they are real fixes, and Lab 1.4 commits them with the others.
+A few files may also be modified already (`git status` lists them): `APPLY_FIXES: all` lets the
+formatters and ruff fix what they can during that first run, such as an unused import or a trailing comma.
+Keep these changes: they are real fixes, and Lab 1.4 commits them with the others.
 
 ### 3. Read what was written
 
@@ -193,10 +205,14 @@ Goal: the setup on GitHub, with MegaLinter running on it.
     finished, and do not fix anything yet.
     ```
 
-    The agent commits **(2)**, opens the pull request **(3)**, waits for the check and reports it
-    **(4)**:
+    The agent commits on a new branch **(2)** and opens the pull request **(3)**. A watcher sub-agent
+    follows the check, so the long CI logs stay out of your conversation:
 
-    ![Claude Code commits, pushes, opens pull request 1, then reports that both MegaLinter runs failed](../../_assets/annotated/agent/1-3-pr.png)
+    ![Claude Code commits on a new branch, opens pull request 1, then hands the CI watch to the megalinter-watcher sub-agent](../../_assets/annotated/agent/1-3-pr.png)
+
+    When the check ends, the agent reports it **(4)**, grouped by kind of finding:
+
+    ![Claude Code reports that the MegaLinter check failed, with tables of security findings and code errors](../../_assets/annotated/agent/1-3-pr-report.png)
 
 #### Why
 
