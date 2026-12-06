@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: a8deed089e87
+source_rev: "dd62e807934e"
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -81,13 +81,16 @@ GitHub **(6)**:
 
 ![VS Code muestra el diff de github_client.py con el nuevo timeout, junto al informe del agente con las correcciones por lenguaje](../../_assets/annotated/agent/2-4-fixes.png)
 
+Aquí el agente también cambió `random.choice` por `secrets.choice`: eso solo silencia a bandit. El paso 2
+lo restablece, con su motivo.
+
 ### 2. Responda a lo que no es una simple corrección
 
 Objetivo: los falsos positivos tratados mediante configuración, cada uno con un motivo.
 
 #### Qué hacer
 
-1. La skill le pregunta antes de desactivar u omitir nada **(7)**. Para la infraestructura de
+1. La skill le pregunta antes de desactivar u omitir nada, o enumera lo que espera su decisión **(7)**. Para la infraestructura de
    demostración, responda:
     - el bucket público de `infra/terraform/main.tf`: **hacerlo privado y endurecerlo** **(8)**, y omitir
       los controles que necesitan una segunda región, con un motivo
@@ -96,7 +99,7 @@ Objetivo: los falsos positivos tratados mediante configuración, cada uno con un
     - las probes del deployment: **omitirlas con un motivo**, la API ejecuta un comando puntual sin
       servidor que sondear
 
-    ![Claude Code pregunta cómo tratar el bucket S3 público señalado por checkov, y recomienda hacerlo privado](../../_assets/annotated/agent/2-4-question.png)
+    ![Claude Code enumera lo que espera su decisión: los imports de pylint, los hallazgos de checkov que quedan en el bucket, los valores que adivinó para el despliegue](../../_assets/annotated/agent/2-4-question.png)
 
 2. La skill resuelve los demás casos por sí misma, o le pregunta por ellos. Las respuestas correctas:
     - los nombres del equipo en `config/team.yml` (cspell): **añadirlos al diccionario del proyecto**
@@ -104,8 +107,6 @@ Objetivo: los falsos positivos tratados mediante configuración, cada uno con un
       reserva, no es seguridad
     - `import-error` en `yaml` y `requests` (pylint): **instalarlos para pylint**, con un comentario:
       MegaLinter no instala las dependencias de la API
-    - tflint `Failed to install a plugin` con `401 Bad credentials`: **dejar que tflint lea el token**.
-      MegaLinter oculta `GITHUB_TOKEN` a los linters, así que `tflint --init` no puede descargar sus plugins
     - la variable `environment` sin usar (tflint): **eliminarla**
 
 #### Por qué
@@ -117,10 +118,10 @@ el Nivel 1.
 
 #### Lo que debería ver ahora
 
-`.mega-linter.yml` retira los umbrales del Lab 1.4 **(9)** (paso 3), le da a tflint su token **(10)** y a pylint las bibliotecas de la API **(11)**, cada
-uno con un comentario, y el agente explica por qué **(12)**:
+`.mega-linter.yml` retira los umbrales del Lab 1.4 **(9)** (paso 3) e instala las bibliotecas de la API
+para pylint, con un comentario que dice por qué **(10)** y el comando **(11)**. El agente lo explica **(12)**:
 
-![VS Code muestra el diff de .mega-linter.yml: los umbrales eliminados, el token de tflint y el pre-comando de pylint añadidos, junto al informe del agente](../../_assets/annotated/agent/2-4-config.png)
+![VS Code muestra el diff de .mega-linter.yml: los umbrales eliminados y el pre-comando de pylint añadido, junto al informe del agente](../../_assets/annotated/agent/2-4-config.png)
 
 `.cspell.json` lista los nombres, la línea de `random.choice` lleva un `# nosec B311` seguido de un
 motivo, y cada omisión de checkov dice por qué.
@@ -131,14 +132,12 @@ Las claves que hay que leer:
   repositorio
 - **`# nosec B311`** al final de la línea, seguido de su motivo: bandit omite la comprobación B311 solo en
   esa línea
-- **`PYTHON_PYLINT_PRE_COMMANDS`**: un comando que MegaLinter ejecuta antes de pylint. Con
-  `venv: pylint`, instala `requests` y `PyYAML` donde se ejecuta pylint, para que pylint pueda leer los
+- **`PYTHON_PYLINT_PRE_COMMANDS`**: un comando que MegaLinter ejecuta antes de pylint. En la imagen de
+  MegaLinter, pylint tiene su propio entorno virtual: el comando instala allí `requests` y `PyYAML`, con el
+  `pip` de ese entorno (`/venvs/pylint/bin/pip`) o con `venv: pylint`, para que pylint pueda leer los
   módulos que importa la API
 - **`# checkov:skip=<ID>:<reason>`** en el recurso: checkov omite esa comprobación solo en ese recurso, e
   imprime el motivo en su informe
-- **`TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`**: MegaLinter oculta los secretos del
-  entorno a todos los linters; esto entrega `GITHUB_TOKEN` solo a tflint, para que `tflint --init` pueda
-  descargar sus plugins. `<LINTER_KEY>_UNSECURED_ENV_VARIABLES` funciona igual para cualquier linter
 
 ### 3. Salde la deuda del Nivel 1
 
@@ -217,16 +216,17 @@ Objetivo: las correcciones en la pull request de Tomás, y la ejecución de CI q
 
 2. El agente sigue el job de MegaLinter de la pull request. La CI ejecuta todos los linters, incluidos los
    que su máquina no ejecuta: cuando uno informa de algo nuevo, el agente lo corrige o le pregunta
-   **(16)**. Trivy, por ejemplo, informa del mismo tag de imagen que checkov: responda de la misma manera,
-   con un motivo **(17)**
+   **(16)**. Checkov, por ejemplo, encuentra más que reforzar en el bucket una vez que es privado:
+   responda como en el paso 2, con un motivo para cada excepción **(17)**. Trivy también puede preguntarle
+   por sus propias comprobaciones: responda de la misma manera
 
-    ![Claude Code pregunta cómo tratar tres configuraciones incorrectas señaladas por trivy, dos de ellas ya decididas para checkov](../../_assets/annotated/agent/2-4-trivy.png)
+    ![Claude Code informa de lo que la ejecución de CI encontró más allá de la nativa, pylint, cspell y devskim, y pregunta cómo tratar otros cinco hallazgos de checkov](../../_assets/annotated/agent/2-4-trivy.png)
 
 #### Por qué
 
 Su ejecución nativa solo cubre los linters de `NATIVE_LINTERS`. La CI es la comprobación completa: una
-corrección a menudo permite a un linter ver más allá (tflint, una vez que tiene su token, encuentra la
-variable sin usar), y un segundo escáner puede informar de lo que ya informó el primero.
+corrección a menudo permite a un linter ver más allá (checkov encuentra más que reforzar una vez que el
+bucket es privado), y un segundo escáner puede informar de lo que ya informó el primero.
 
 #### Lo que debería ver ahora
 
@@ -239,6 +239,14 @@ escrita en el código, que se va con la clave.
 
 ## Si algo sale mal
 
+- **TFLint falla con `Failed to install a plugin` y `401 Bad credentials`**: MegaLinter oculta
+  `GITHUB_TOKEN` a los linters, así que `tflint --init` descarga sus plugins sin autenticación y puede
+  alcanzar el límite de la API de GitHub. Pida al agente que deje a tflint leer el token:
+  **`TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`** se lo entrega solo a tflint.
+  `<LINTER_KEY>_UNSECURED_ENV_VARIABLES` funciona igual para cualquier linter
+- **La comprobación dice que `docs/hackathon.md` todavía tiene el problema MD030**: el agente descartó la
+  corrección de su ejecución nativa junto con los cambios de fin de línea de otros archivos. Pídale que
+  conserve las correcciones hechas por MegaLinter
 - **El agente cambia `random.choice` por `secrets.choice`, o le encuentra un uso a la variable sin usar**:
   ambas cosas solo silencian el linter, y la verificación de este laboratorio lo señala. Pida
   `# nosec B311` con su motivo, y que se elimine la variable
