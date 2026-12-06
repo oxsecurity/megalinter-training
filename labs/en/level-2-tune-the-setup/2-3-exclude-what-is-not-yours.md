@@ -14,6 +14,10 @@ depends_on:
   ci: []
   docs: [config-filtering]
   hooks: []
+screenshots:
+  - annotated/agent/2-3-exclude
+  - annotated/agent/2-3-list
+  - annotated/web/pr-teammate-exclude
 ---
 
 # Lab 2.3 - Exclude what is not yours
@@ -38,7 +42,7 @@ Goal: MegaLinter ignores `web/dist` and `web/vendor`, and nothing else.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Exclude web/dist and web/vendor from MegaLinter: generated and vendored code we do
@@ -57,8 +61,11 @@ own debt: excluding `api/` would turn the ruff threshold of Lab 1.4 green by hid
 
 #### You should now see
 
-`.mega-linter.yml` with one of the two settings and a comment saying why, and a native run without
-findings in `web/dist` or `web/vendor`.
+`.mega-linter.yml` with one of the two settings **(3)** and a comment saying why **(2)**. The agent explains
+that MegaLinter also forwards the two folders to the linters that scan the whole project, such as jscpd, so
+their own ignore files stay as they are **(4)**:
+
+![VS Code shows the diff of .mega-linter.yml: a comment and FILTER_REGEX_EXCLUDE (web/dist/|web/vendor/), beside the agent's explanation](../../_assets/annotated/agent/2-3-exclude.png)
 
 The key, one of the two:
 
@@ -66,7 +73,9 @@ The key, one of the two:
   names, at any depth, on top of its default list (`node_modules`, `.git`...). `EXCLUDED_DIRECTORIES`
   would replace that default list
 - **`FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)`**: MegaLinter skips every file whose path matches the
-  regular expression, for every linter. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` does the same for one linter
+  regular expression, for every linter. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` does the same for one linter.
+  Keep it a plain list of folder paths written with `/`, on Windows too: MegaLinter reads the folders from
+  it to forward them
 
 ### 2. Prove your own code is still linted
 
@@ -74,7 +83,7 @@ Goal: be sure the exclusion did not go too far.
 
 #### Do
 
-1. Send:
+1. Send **(5)**:
 
     ```text title="Ask your agent"
     List which files of web/ MegaLinter lints now, and which it excludes.
@@ -87,8 +96,10 @@ know is to look at what is still linted.
 
 #### You should now see
 
-`web/src/main.ts`, `web/src/api.ts` and `web/src/drafts.ts` linted; `web/dist/` and `web/vendor/`
-excluded.
+`web/src/main.ts`, `web/src/api.ts` and `web/src/drafts.ts` linted **(6)**; `web/dist/` and `web/vendor/`
+excluded **(7)**.
+
+![Claude Code lists the six files of web/ still linted, and the two excluded by FILTER_REGEX_EXCLUDE](../../_assets/annotated/agent/2-3-list.png)
 
 ### 3. Commit
 
@@ -104,7 +115,10 @@ Goal: the exclusion on the teammates' branch.
 
 #### You should now see
 
-A new commit on Tomás's pull request, and a shorter MegaLinter comment on its next run.
+A new commit on Tomás's pull request, and a shorter MegaLinter comment on its next run: ESLint **(8)** and
+StandardJS **(9)** now lint a single file, `eslint.config.js`, without errors.
+
+![The MegaLinter comment after the exclusion: the JavaScript linters lint one file and find no error](../../_assets/annotated/web/pr-teammate-exclude.png)
 
 ## If it goes wrong
 
@@ -112,6 +126,9 @@ A new commit on Tomás's pull request, and a shorter MegaLinter comment on its n
   them instead
 - **The agent adds the folders to `.gitignore`**: the files are already committed, so `.gitignore` changes
   nothing for them. Ask for a MegaLinter setting
+- **The agent writes a complex regular expression**, with `[\\/]` for Windows or groups such as
+  `web/(dist|vendor)/`: MegaLinter matches paths written with `/` on every system. Ask for the plain form
+  `(web/dist/|web/vendor/)`, which MegaLinter forwards to the scanners of the whole repository
 
 ## Check your work
 

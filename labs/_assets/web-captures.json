@@ -454,6 +454,41 @@
         1440,
         2000
       ]
+    },
+    "web/pr-teammate-exclude.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "viewport": [
+        1440,
+        2000
+      ],
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='kubeconform']]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 8,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[contains(.,'JAVASCRIPT') and .//a[normalize-space()='eslint']]"
+        },
+        {
+          "n": 9,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[contains(.,'JAVASCRIPT') and .//a[normalize-space()='standard']]"
+        }
+      ],
+      "frozen": "Lab 2.3 step 3: the MegaLinter comment of the teammate pull request after the exclusion, before Lab 2.4 changes it"
     }
   }
 }
