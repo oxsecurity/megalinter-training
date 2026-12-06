@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-proposal-ci
   - annotated/agent/2-2-config
-source_rev: 5da0d009283e
+source_rev: "04b85ee48ba7"
 ---
 
 # Laboratorio 2.2 - Elija lo que se ejecuta en su máquina
@@ -47,17 +47,19 @@ Objetivo: ver qué linters convienen ahora a su máquina.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    ¿Qué linters deberían ejecutarse en mi máquina, ahora que esta rama trae nuevos tipos de archivo?
+    ¿Qué linters debería ejecutar MegaLinter en mi máquina, ahora que esta rama trae nuevos tipos de
+    archivo?
     ```
 
 2. La skill `megalinter-setup` ejecuta el prerun nativo y luego propone, cada linter con su motivo, los
-   linters que añadir a su máquina **(2)**, los que quitar **(3)**:
+   linters que añadir a su máquina **(2)**, y luego qué pasa con los que ya están en la lista **(3)**: un
+   linter que resultó demasiado lento en su última ejecución sale de la lista:
 
-    ![Claude Code propone añadir KUBERNETES_KUBECONFORM y TERRAFORM_TERRAFORM_FMT a NATIVE_LINTERS, y quitar JAVASCRIPT_STANDARD, que es lento](../../_assets/annotated/agent/2-2-proposal.png)
+    ![Claude Code propone añadir KUBERNETES_KUBECONFORM y TERRAFORM_TERRAFORM_FMT a NATIVE_LINTERS, y mantiene los linters que ya están en la lista](../../_assets/annotated/agent/2-2-proposal.png)
 
     y los linters que se dejan a la CI **(4)**:
 
-    ![Los linters que se dejan a la CI: TFLint y los escáneres del repositorio leen todo el repositorio, v8r, cspell y jscpd son lentos](../../_assets/annotated/agent/2-2-proposal-ci.png)
+    ![Los linters que se dejan a la CI: cspell, lychee, v8r y los verificadores de tipos son lentos, TFLint, jscpd y los escáneres del repositorio leen todo el repositorio](../../_assets/annotated/agent/2-2-proposal-ci.png)
 
     Le pregunta si puede continuar: vaya al paso 2 antes de responder.
 
@@ -81,8 +83,8 @@ activo con `recommended`, `reason`, `in_flavor` y `measured_seconds`.
 #### Lo que debería ver ahora
 
 Nuevos candidatos para los nuevos tipos de archivo, como `KUBERNETES_KUBECONFORM` y
-`TERRAFORM_TERRAFORM_FMT`, un linter que resultó demasiado lento en su última ejecución, como
-`JAVASCRIPT_STANDARD`, y en la lista de la CI `TERRAFORM_TFLINT`, `REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`,
+`TERRAFORM_TERRAFORM_FMT`, quizá un linter que quitar porque resultó demasiado lento en su última
+ejecución, y en la lista de la CI `TERRAFORM_TFLINT`, `REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`,
 `SPELL_CSPELL` y `COPYPASTE_JSCPD`. La skill también puede sugerir excluir el código compilado y el código
 incluido en el repositorio: ese es el siguiente laboratorio.
 
@@ -102,12 +104,12 @@ Objetivo: `NATIVE_LINTERS` actualizado y los nuevos linters instalados.
     pre-commit, responda **Sin hooks**: los añade en el Laboratorio 2.8.
 
     Escribe `NATIVE_LINTERS`, instala los nuevos linters y ejecuta una verificación nativa. En
-    `.mega-linter.yml`, `JAVASCRIPT_STANDARD` sale de la lista **(5)**, y `KUBERNETES_KUBECONFORM` **(6)** y
-    `TERRAFORM_TERRAFORM_FMT` **(7)** entran en ella. La ejecución nativa también aplica las correcciones de
-    los formateadores (`APPLY_FIXES: all`) a los archivos de los compañeros de equipo, y las deja sin commit
-    para que usted las revise **(8)**:
+    `.mega-linter.yml`, `KUBERNETES_KUBECONFORM` **(5)** y `TERRAFORM_TERRAFORM_FMT` **(6)** entran en la
+    lista. El agente resume lo que encontró la primera ejecución nativa **(7)**. La ejecución también aplica
+    las correcciones de los formateadores (`APPLY_FIXES: all`) a los archivos de los compañeros de equipo,
+    y las deja sin commit para que usted las revise **(8)**:
 
-    ![VS Code muestra el diff de .mega-linter.yml: un linter quitado de NATIVE_LINTERS, dos añadidos, junto al informe de la primera ejecución nativa](../../_assets/annotated/agent/2-2-config.png)
+    ![VS Code muestra el diff de .mega-linter.yml: dos linters añadidos a NATIVE_LINTERS, junto al informe de la primera ejecución nativa](../../_assets/annotated/agent/2-2-config.png)
 
 2. Envíe:
 

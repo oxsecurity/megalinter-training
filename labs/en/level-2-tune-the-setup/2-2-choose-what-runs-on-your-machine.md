@@ -45,17 +45,19 @@ Goal: see which linters suit your machine now.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Which linters should run on my machine, now that this branch brings new file types?
+    Which linters should MegaLinter run on my machine, now that this branch brings new file
+    types?
     ```
 
 2. The `megalinter-setup` skill runs the native prerun, then proposes, each linter with its reason, the
-   linters to add to your machine **(2)**, the ones to remove **(3)**:
+   linters to add to your machine **(2)**, then what happens to the ones already listed **(3)**: a linter
+   that measured too slow on your last run leaves the list:
 
-    ![Claude Code proposes to add KUBERNETES_KUBECONFORM and TERRAFORM_TERRAFORM_FMT to NATIVE_LINTERS, and to remove the slow JAVASCRIPT_STANDARD](../../_assets/annotated/agent/2-2-proposal.png)
+    ![Claude Code proposes to add KUBERNETES_KUBECONFORM and TERRAFORM_TERRAFORM_FMT to NATIVE_LINTERS, and keeps the linters already listed](../../_assets/annotated/agent/2-2-proposal.png)
 
     and the linters left to CI **(4)**:
 
-    ![The linters left to CI: TFLint and the repository scanners read the whole repository, v8r, cspell and jscpd are slow](../../_assets/annotated/agent/2-2-proposal-ci.png)
+    ![The linters left to CI: cspell, lychee, v8r and the type checkers are slow, TFLint, jscpd and the repository scanners read the whole repository](../../_assets/annotated/agent/2-2-proposal-ci.png)
 
     It asks whether to go ahead: go to step 2 before answering.
 
@@ -78,8 +80,8 @@ active linter with `recommended`, `reason`, `in_flavor` and `measured_seconds`.
 
 #### You should now see
 
-New candidates for the new file types, such as `KUBERNETES_KUBECONFORM` and `TERRAFORM_TERRAFORM_FMT`, a
-linter that measured too slow on your last run, such as `JAVASCRIPT_STANDARD`, and in the CI list
+New candidates for the new file types, such as `KUBERNETES_KUBECONFORM` and `TERRAFORM_TERRAFORM_FMT`,
+maybe a linter to remove because it measured too slow on your last run, and in the CI list
 `TERRAFORM_TFLINT`, `REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`, `SPELL_CSPELL` and `COPYPASTE_JSCPD`. The skill
 may also suggest excluding the built and vendored code: that is the next lab.
 
@@ -99,11 +101,12 @@ Goal: `NATIVE_LINTERS` updated, the new linters installed.
     answer **No hooks**: you add them in Lab 2.8.
 
     It writes `NATIVE_LINTERS`, installs the new linters and runs a native check. In
-    `.mega-linter.yml`, `JAVASCRIPT_STANDARD` leaves the list **(5)**, `KUBERNETES_KUBECONFORM` **(6)** and
-    `TERRAFORM_TERRAFORM_FMT` **(7)** join it. The native run also applies the fixes of the formatters
-    (`APPLY_FIXES: all`) to the teammates' files, and leaves them uncommitted for you to review **(8)**:
+    `.mega-linter.yml`, `KUBERNETES_KUBECONFORM` **(5)** and `TERRAFORM_TERRAFORM_FMT` **(6)** join the list.
+    The agent reports what the first native run found **(7)**. The run also applies the fixes of the
+    formatters (`APPLY_FIXES: all`) to the teammates' files, and leaves them uncommitted for you to review
+    **(8)**:
 
-    ![VS Code shows the diff of .mega-linter.yml: one linter removed from NATIVE_LINTERS, two added, beside the report of the first native run](../../_assets/annotated/agent/2-2-config.png)
+    ![VS Code shows the diff of .mega-linter.yml: two linters added to NATIVE_LINTERS, beside the report of the first native run](../../_assets/annotated/agent/2-2-config.png)
 
 2. Send:
 

@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-proposal-ci
   - annotated/agent/2-2-config
-source_rev: 5da0d009283e
+source_rev: "04b85ee48ba7"
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -47,18 +47,19 @@ Objectif : voir quels linters conviennent maintenant à votre machine.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Quels linters devraient tourner sur ma machine, maintenant que cette branche apporte de
-    nouveaux types de fichiers ?
+    Quels linters MegaLinter devrait-il lancer sur ma machine, maintenant que cette branche apporte
+    de nouveaux types de fichiers ?
     ```
 
 2. Le skill `megalinter-setup` lance le prerun natif, puis propose, chaque linter avec sa raison, les
-   linters à ajouter sur votre machine **(2)**, ceux à retirer **(3)** :
+   linters à ajouter sur votre machine **(2)**, puis ce que deviennent ceux déjà listés **(3)** : un linter
+   mesuré trop lent lors de votre dernier run quitte la liste :
 
-    ![Claude Code propose d'ajouter KUBERNETES_KUBECONFORM et TERRAFORM_TERRAFORM_FMT à NATIVE_LINTERS, et de retirer JAVASCRIPT_STANDARD, trop lent](../../_assets/annotated/agent/2-2-proposal.png)
+    ![Claude Code propose d'ajouter KUBERNETES_KUBECONFORM et TERRAFORM_TERRAFORM_FMT à NATIVE_LINTERS, et garde les linters déjà listés](../../_assets/annotated/agent/2-2-proposal.png)
 
     et les linters laissés à la CI **(4)** :
 
-    ![Les linters laissés à la CI : TFLint et les scanners du dépôt lisent tout le dépôt, v8r, cspell et jscpd sont lents](../../_assets/annotated/agent/2-2-proposal-ci.png)
+    ![Les linters laissés à la CI : cspell, lychee, v8r et les vérificateurs de types sont lents, TFLint, jscpd et les scanners du dépôt lisent tout le dépôt](../../_assets/annotated/agent/2-2-proposal-ci.png)
 
     Il vous demande s'il peut continuer : passez à l'étape 2 avant de répondre.
 
@@ -82,8 +83,8 @@ linter actif avec `recommended`, `reason`, `in_flavor` et `measured_seconds`.
 #### Vous devriez maintenant voir
 
 De nouveaux candidats pour les nouveaux types de fichiers, comme `KUBERNETES_KUBECONFORM` et
-`TERRAFORM_TERRAFORM_FMT`, un linter mesuré trop lent lors de votre dernier run, comme
-`JAVASCRIPT_STANDARD`, et dans la liste de la CI `TERRAFORM_TFLINT`, `REPOSITORY_TRIVY`,
+`TERRAFORM_TERRAFORM_FMT`, peut-être un linter à retirer car mesuré trop lent lors de votre dernier run,
+et dans la liste de la CI `TERRAFORM_TFLINT`, `REPOSITORY_TRIVY`,
 `REPOSITORY_CHECKOV`, `SPELL_CSPELL` et `COPYPASTE_JSCPD`. Le skill peut aussi proposer d'exclure le code
 compilé et le code copié dans le dépôt : c'est le lab suivant.
 
@@ -103,12 +104,12 @@ Objectif : `NATIVE_LINTERS` mis à jour, les nouveaux linters installés.
     **Pas de hooks** : vous les ajoutez au Lab 2.8.
 
     Il écrit `NATIVE_LINTERS`, installe les nouveaux linters et lance un check natif. Dans
-    `.mega-linter.yml`, `JAVASCRIPT_STANDARD` quitte la liste **(5)**, `KUBERNETES_KUBECONFORM` **(6)** et
-    `TERRAFORM_TERRAFORM_FMT` **(7)** y entrent. Le run natif applique aussi les corrections des formateurs
-    (`APPLY_FIXES: all`) aux fichiers des coéquipiers, et les laisse non commitées pour que vous les
-    relisiez **(8)** :
+    `.mega-linter.yml`, `KUBERNETES_KUBECONFORM` **(5)** et `TERRAFORM_TERRAFORM_FMT` **(6)** entrent dans la
+    liste. L'agent résume ce qu'a trouvé le premier run natif **(7)**. Le run applique aussi les corrections
+    des formateurs (`APPLY_FIXES: all`) aux fichiers des coéquipiers, et les laisse non commitées pour que
+    vous les relisiez **(8)** :
 
-    ![VS Code montre le diff de .mega-linter.yml : un linter retiré de NATIVE_LINTERS, deux ajoutés, à côté du rapport du premier run natif](../../_assets/annotated/agent/2-2-config.png)
+    ![VS Code montre le diff de .mega-linter.yml : deux linters ajoutés à NATIVE_LINTERS, à côté du rapport du premier run natif](../../_assets/annotated/agent/2-2-config.png)
 
 2. Envoyez :
 
