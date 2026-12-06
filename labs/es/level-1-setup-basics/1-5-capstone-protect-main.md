@@ -18,12 +18,13 @@ screenshots:
   - annotated/web/rulesets
   - annotated/web/ruleset-new
   - annotated/web/ruleset-checks
+  - annotated/agent/1-5-feature-native
   - annotated/agent/1-5-feature
   - annotated/web/pr-feature-merged
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-5-claim
   - annotated/web/claim-form
-source_rev: 53a5eb7be560
+source_rev: d8eec3fd5b3b
 ---
 
 # Laboratorio 1.5 - Proyecto final: proteja main y entregue una funcionalidad en verde
@@ -88,10 +89,15 @@ Objetivo: una funcionalidad fusionada mediante una pull request en verde.
     con un test. Entréguelo en una pull request, y avíseme cuando MegaLinter esté en verde.
     ```
 
-    El agente escribe el cambio y su test, ejecuta la comprobación nativa con un subagente **(2)**, abre la
-    pull request **(3)** y vigila la CI hasta que esté en verde **(4)**:
+    El agente escribe el cambio y su test, y luego ejecuta la comprobación nativa con un subagente de
+    ejecución **(2)**:
 
-    ![Claude Code añade el número de revisores y un test, ejecuta la comprobación nativa, abre la pull request 2 y anuncia la CI en verde](../../_assets/annotated/agent/1-5-feature.png)
+    ![Claude Code escribe el cambio y sus tests, y luego ejecuta MegaLinter en nativo con un subagente de ejecución](../../_assets/annotated/agent/1-5-feature-native.png)
+
+    Abre la pull request, y un subagente de vigilancia sigue la CI hasta que el agente la anuncia en verde
+    **(3)**, con la deuda aceptada sin cambios **(4)**:
+
+    ![VS Code muestra el nuevo parámetro count de scoring.py junto al informe de Claude Code: MegaLinter en verde en la pull request 2, la deuda sin cambios](../../_assets/annotated/agent/1-5-feature.png)
 
 2. Cuando la comprobación esté en verde, fusione la pull request.
 
