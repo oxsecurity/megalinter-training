@@ -14,7 +14,11 @@ depends_on:
   ci: []
   docs: [config-filtering]
   hooks: []
-source_rev: d2109e95b519
+screenshots:
+  - annotated/agent/2-3-exclude
+  - annotated/agent/2-3-list
+  - annotated/web/pr-teammate-exclude
+source_rev: bec594e8729c
 ---
 
 # Lab 2.3 - Excluez ce qui n'est pas à vous
@@ -40,7 +44,7 @@ Objectif : MegaLinter ignore `web/dist` et `web/vendor`, et rien d'autre.
 
 #### À faire
 
-1. Envoyez :
+1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
     Excluez web/dist et web/vendor de MegaLinter : du code généré et copié que nous ne
@@ -61,8 +65,11 @@ en cachant le code qu'il mesure.
 
 #### Vous devriez maintenant voir
 
-`.mega-linter.yml` avec l'un des deux réglages et un commentaire qui explique pourquoi, et un run natif
-sans résultat dans `web/dist` ni `web/vendor`.
+`.mega-linter.yml` avec l'un des deux réglages **(3)** et un commentaire qui explique pourquoi **(2)**.
+L'agent explique que MegaLinter transmet aussi les deux dossiers aux linters qui scannent tout le projet,
+comme jscpd, si bien que leurs propres fichiers d'exclusion restent tels quels **(4)** :
+
+![VS Code montre le diff de .mega-linter.yml : un commentaire et FILTER_REGEX_EXCLUDE (web/dist/|web/vendor/), à côté de l'explication de l'agent](../../_assets/annotated/agent/2-3-exclude.png)
 
 La clé, l'une des deux :
 
@@ -71,7 +78,8 @@ La clé, l'une des deux :
   `EXCLUDED_DIRECTORIES` remplacerait cette liste par défaut
 - **`FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)`** : MegaLinter ignore chaque fichier dont le chemin
   correspond à l'expression régulière, pour tous les linters. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` fait la
-  même chose pour un seul linter
+  même chose pour un seul linter. Gardez-la sous forme d'une simple liste de chemins de dossiers écrits
+  avec `/`, sous Windows aussi : MegaLinter y lit les dossiers pour les transmettre
 
 ### 2. Prouvez que votre propre code est toujours linté
 
@@ -79,7 +87,7 @@ Objectif : être sûr que l'exclusion n'est pas allée trop loin.
 
 #### À faire
 
-1. Envoyez :
+1. Envoyez **(5)** :
 
     ```text title="Demandez à votre agent"
     Listez les fichiers de web/ que MegaLinter linte maintenant, et ceux qu'il exclut.
@@ -92,8 +100,10 @@ le savoir est de regarder ce qui est encore linté.
 
 #### Vous devriez maintenant voir
 
-`web/src/main.ts`, `web/src/api.ts` et `web/src/drafts.ts` lintés ; `web/dist/` et `web/vendor/`
-exclus.
+`web/src/main.ts`, `web/src/api.ts` et `web/src/drafts.ts` lintés **(6)** ; `web/dist/` et `web/vendor/`
+exclus **(7)**.
+
+![Claude Code liste les six fichiers de web/ toujours lintés, et les deux exclus par FILTER_REGEX_EXCLUDE](../../_assets/annotated/agent/2-3-list.png)
 
 ### 3. Commitez
 
@@ -110,7 +120,10 @@ Objectif : l'exclusion sur la branche des coéquipiers.
 #### Vous devriez maintenant voir
 
 Un nouveau commit sur la pull request de Tomás, et un commentaire MegaLinter plus court à son prochain
-run.
+run : ESLint **(8)** et StandardJS **(9)** ne lintent plus qu'un seul fichier, `eslint.config.js`, sans
+erreur.
+
+![Le commentaire MegaLinter après l'exclusion : les linters JavaScript lintent un seul fichier et ne trouvent aucune erreur](../../_assets/annotated/web/pr-teammate-exclude.png)
 
 ## En cas de problème
 
@@ -118,6 +131,9 @@ run.
   les exclure à la place
 - **L'agent ajoute les dossiers à `.gitignore`** : les fichiers sont déjà commités, donc `.gitignore` ne
   change rien pour eux. Demandez un réglage MegaLinter
+- **L'agent écrit une expression régulière complexe**, avec `[\\/]` pour Windows ou des groupes comme
+  `web/(dist|vendor)/` : MegaLinter compare des chemins écrits avec `/` sur tous les systèmes. Demandez la
+  forme simple `(web/dist/|web/vendor/)`, que MegaLinter transmet aux scanners de tout le dépôt
 
 ## Vérifiez votre travail
 

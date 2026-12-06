@@ -14,7 +14,14 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: 3fcb102daa9b
+screenshots:
+  - annotated/agent/2-1-teammate
+  - annotated/web/pr-teammate
+  - annotated/agent/2-1-sort
+  - annotated/agent/2-1-sort-security
+  - annotated/web/pr-teammate-error
+  - annotated/agent/2-1-plan
+source_rev: 5a8dd6e123af
 ---
 
 # Laboratorio 2.1 - Llega el resto del hackathon
@@ -46,12 +53,16 @@ Objetivo: la pull request de Tomás abierta en su fork.
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
     Abra la pull request de mis compañeros de equipo:
     npx -y github:oxsecurity/megalinter-training teammate 2.1
     ```
+
+    El agente ejecuta el comando y le da el enlace de la pull request **(2)**:
+
+    ![Claude Code ejecuta el comando teammate, que envía la rama de Tomás y abre la pull request 4](../../_assets/annotated/agent/2-1-teammate.png)
 
 #### Por qué
 
@@ -62,8 +73,10 @@ Nivel 1, como la versión fijada de una dependencia, conserva su cambio.
 
 #### Lo que debería ver ahora
 
-Una pull request "The rest of the hackathon: client, cache, infra, notifications" en su fork, con el
-mensaje de Tomás, y una comprobación de MegaLinter que empieza.
+Una pull request "The rest of the hackathon: client, cache, infra, notifications" **(3)** en su fork, con
+el mensaje de Tomás, y una comprobación de MegaLinter que empieza.
+
+![La pull request de los compañeros de equipo en GitHub, abierta desde la rama hackathon/the-rest-of-patchwork](../../_assets/annotated/web/pr-teammate.png)
 
 ### 2. Lea el veredicto
 
@@ -71,7 +84,7 @@ Objetivo: entender lo que MegaLinter dice de un código que usted no escribió.
 
 #### Qué hacer
 
-1. Espere a que termine la comprobación de MegaLinter y luego envíe:
+1. Espere a que termine la comprobación de MegaLinter y luego envíe **(4)**:
 
     ```text title="Pídale a su agente"
     Clasifique los hallazgos de MegaLinter de la pull request de mis compañeros de equipo en
@@ -79,7 +92,19 @@ Objetivo: entender lo que MegaLinter dice de un código que usted no escribió.
     seguridad. No cambie nada.
     ```
 
-2. Abra la pull request en GitHub y lea usted mismo el comentario de MegaLinter.
+    Un subagente vigilante lee los logs de la CI, y luego el agente clasifica cada hallazgo: los archivos
+    que no analizar **(5)**, los ajustes que no encajan **(6)**:
+
+    ![Claude Code clasifica los hallazgos: el bundle compilado y la librería incluida que no analizar, y luego los ajustes que no encajan](../../_assets/annotated/agent/2-1-sort.png)
+
+    y luego los problemas reales **(7)** y los hallazgos de seguridad **(8)**:
+
+    ![Los problemas reales de la pull request, y luego el grupo de seguridad: dos secretos en commits, el workflow, una carga de YAML insegura y paquetes vulnerables](../../_assets/annotated/agent/2-1-sort-security.png)
+
+2. Abra la pull request en GitHub y lea usted mismo el comentario de MegaLinter: **MegaLinter analysis:
+   Error** **(9)**, y una fila por linter con sus errores **(10)**.
+
+    ![El comentario de MegaLinter de la pull request de los compañeros: un veredicto rojo, y los errores de cada linter, de actionlint a los escáneres del repositorio](../../_assets/annotated/web/pr-teammate-error.png)
 
 #### Por qué
 
@@ -102,7 +127,7 @@ Objetivo: un plan que corresponda a los siguientes laboratorios.
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(11)**:
 
     ```text title="Pídale a su agente"
     Haga checkout de la rama de mis compañeros de equipo, y planifique el trabajo en tres
@@ -118,7 +143,11 @@ código.
 
 #### Lo que debería ver ahora
 
-Su clon en la rama `hackathon/the-rest-of-patchwork`, y un plan de tres líneas.
+Su clon en la rama `hackathon/the-rest-of-patchwork` **(12)**, que se muestra en la barra de estado de
+VS Code **(13)**, y un plan de tres líneas **(14)**. Las nuevas carpetas de la rama (`infra`, `kubernetes`,
+`docs`) aparecen en el Explorador.
+
+![VS Code en la rama de los compañeros de equipo, con las nuevas carpetas en el Explorador, junto al plan de tres líneas del agente](../../_assets/annotated/agent/2-1-plan.png)
 
 ## Si algo sale mal
 
@@ -126,6 +155,8 @@ Su clon en la rama `hackathon/the-rest-of-patchwork`, y un plan de tres líneas.
   sin fusionarla, el comando la abre de nuevo, a partir de su `main` actual
 - **La comprobación de MegaLinter no empieza en la pull request**: Actions está desactivado en su fork,
   vea el Laboratorio 1.2
+- **TFLint falla con `401 Bad credentials`** y no analiza nada: MegaLinter oculta `GITHUB_TOKEN` a los
+  linters, y `tflint --init` no puede descargar sus plugins. El Lab 2.4 le entrega el token a TFLint
 
 ## Verifique su trabajo
 
