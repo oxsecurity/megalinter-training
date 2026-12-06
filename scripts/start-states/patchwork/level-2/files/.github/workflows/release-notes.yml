@@ -7,6 +7,7 @@ on:
       version:
         description: Version to describe
         required: true
+        type: string
 
 jobs:
   notes:

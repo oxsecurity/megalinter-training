@@ -1,4 +1,4 @@
-"""Reads the open pull requests from the code host. Written by Aiko during the hackathon night."""
+"""Reads the open pull requests from the code host. Written by Aiko on the hackathon night."""
 import random
 
 import requests

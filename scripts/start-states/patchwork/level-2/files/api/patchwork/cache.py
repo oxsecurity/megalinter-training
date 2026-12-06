@@ -4,7 +4,7 @@ import time
 
 import yaml
 
-_CACHE = {}
+_CACHE: dict[str, tuple[float, list]] = {}
 
 
 def cache_key(repo, author):
