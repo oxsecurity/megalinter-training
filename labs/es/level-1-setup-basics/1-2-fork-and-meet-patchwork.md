@@ -17,12 +17,13 @@ depends_on:
 screenshots:
   - annotated/web/fork-create
   - annotated/web/fork-home
+  - annotated/web/fork-actions-banner
   - annotated/web/fork-actions
   - annotated/agent/1-2-init
   - annotated/web/fork-after-init
   - annotated/agent/1-2-tour
   - annotated/agent/1-2-check
-source_rev: 5e2f113b0df5
+source_rev: 18f32a9d6168
 ---
 
 # Laboratorio 1.2 - Haga un fork del curso y conozca Patchwork
@@ -74,7 +75,9 @@ Objetivo: permitir que los workflows se ejecuten en su fork.
 #### Qué hacer
 
 1. En su fork, abra la pestaña **Actions** **(1)**.
-2. Haga clic en **I understand my workflows, go ahead and enable them**.
+2. Haga clic en **I understand my workflows, go ahead and enable them** **(2)**.
+
+    ![La pestaña Actions de un fork nuevo: los workflows no se ejecutan, y el botón I understand my workflows, go ahead and enable them](../../_assets/annotated/web/fork-actions-banner.png)
 
 #### Por qué
 
@@ -83,7 +86,7 @@ puede hacerlo por usted. MegaLinter se ejecuta en GitHub Actions a partir del La
 
 #### Lo que debería ver ahora
 
-La pestaña Actions **(1)** muestra los workflows **(2)** en lugar del aviso.
+La pestaña Actions muestra los workflows del curso **(3)** en lugar del aviso.
 
 ![La pestaña Actions del fork, con el workflow MegaLinter en la barra lateral](../../_assets/annotated/web/fork-actions.png)
 
@@ -101,10 +104,10 @@ Objetivo: una rama `main` que contenga solo Patchwork, con el curso apartado.
     y ejecute el init del curso: npx -y github:oxsecurity/megalinter-training init
     ```
 
-    El agente encuentra su fork, lo clona **(2)** y ejecuta `init`. Si Actions sigue desactivado, `init` lo
-    indica y espera el botón del paso 2 **(3)**:
+    El agente encuentra su fork, lo clona **(2)** y ejecuta `init` **(3)**. Si Actions sigue desactivado,
+    `init` lo indica y espera el botón del paso 2:
 
-    ![Claude Code clona el fork y ejecuta init, que espera a que Actions esté activado](../../_assets/annotated/agent/1-2-init.png)
+    ![Claude Code en VS Code clona el fork, ejecuta init en el clon y resume las ramas main y course](../../_assets/annotated/agent/1-2-init.png)
 
 3. Si el agente pide ejecutar comandos `git`, `gh` o `npx`, acepte: es lo que necesita.
 

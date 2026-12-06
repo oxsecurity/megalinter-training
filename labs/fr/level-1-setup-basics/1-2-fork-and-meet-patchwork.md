@@ -17,12 +17,13 @@ depends_on:
 screenshots:
   - annotated/web/fork-create
   - annotated/web/fork-home
+  - annotated/web/fork-actions-banner
   - annotated/web/fork-actions
   - annotated/agent/1-2-init
   - annotated/web/fork-after-init
   - annotated/agent/1-2-tour
   - annotated/agent/1-2-check
-source_rev: 5e2f113b0df5
+source_rev: 18f32a9d6168
 ---
 
 # Lab 1.2 - Forkez la formation et découvrez Patchwork
@@ -74,7 +75,9 @@ Objectif : permettre aux workflows de s'exécuter dans votre fork.
 #### À faire
 
 1. Dans votre fork, ouvrez l'onglet **Actions** **(1)**.
-2. Cliquez sur **I understand my workflows, go ahead and enable them**.
+2. Cliquez sur **I understand my workflows, go ahead and enable them** **(2)**.
+
+    ![L'onglet Actions d'un nouveau fork : les workflows ne s'exécutent pas, et le bouton I understand my workflows, go ahead and enable them](../../_assets/annotated/web/fork-actions-banner.png)
 
 #### Pourquoi
 
@@ -83,7 +86,7 @@ aucune commande ne peut le faire à votre place. MegaLinter tourne dans GitHub A
 
 #### Vous devriez maintenant voir
 
-L'onglet Actions **(1)** liste des workflows **(2)** au lieu de l'avertissement.
+L'onglet Actions liste les workflows du cours **(3)** au lieu de l'avertissement.
 
 ![L'onglet Actions du fork, avec le workflow MegaLinter dans la barre latérale](../../_assets/annotated/web/fork-actions.png)
 
@@ -101,10 +104,10 @@ Objectif : une branche `main` qui contient Patchwork seul, et le cours mis de c�
     et lancez l'init du cours : npx -y github:oxsecurity/megalinter-training init
     ```
 
-    L'agent trouve votre fork, le clone **(2)** et lance `init`. Si Actions est encore désactivé, `init` le
-    dit et attend le bouton de l'étape 2 **(3)** :
+    L'agent trouve votre fork, le clone **(2)** et lance `init` **(3)**. Si Actions est encore désactivé,
+    `init` le dit et attend le bouton de l'étape 2 :
 
-    ![Claude Code clone le fork et lance init, qui attend qu'Actions soit activé](../../_assets/annotated/agent/1-2-init.png)
+    ![Claude Code dans VS Code clone le fork, lance init dans le clone, puis résume les branches main et course](../../_assets/annotated/agent/1-2-init.png)
 
 3. Si l'agent demande à lancer des commandes `git`, `gh` ou `npx`, acceptez : c'est ce dont il a besoin.
 
