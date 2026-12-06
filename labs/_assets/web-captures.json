@@ -902,6 +902,42 @@
         }
       ],
       "frozen": "Lab 2.7 step 2: the code scanning alerts sent by MegaLinter"
+    },
+    "web/claim-form-2.png": {
+      "url": "https://github.com/oxsecurity/megalinter-training/issues/new?template=claim-level.yml&title=Badge+claim%3A+level+2+for+your-login&fork=https%3A%2F%2Fgithub.com%2F{{FORK_OWNER}}%2Fmegalinter-training",
+      "steps": [
+        {
+          "click": "button:has-text('None')"
+        },
+        {
+          "click": "[role=option]:has-text('2'), [role=menuitemradio]:has-text('2')"
+        }
+      ],
+      "clip": {
+        "x": 50,
+        "y": 112,
+        "width": 1030,
+        "height": 700
+      },
+      "pills": [
+        {
+          "n": 13,
+          "selector": "xpath=//*[normalize-space(text())='Level']/following::button[1]"
+        },
+        {
+          "n": 14,
+          "selector": "input[placeholder*='linkedin']"
+        },
+        {
+          "n": 15,
+          "selector": "xpath=//label[contains(.,'I understand that a badge')]"
+        },
+        {
+          "n": 16,
+          "selector": "button:has-text('Create'):visible >> nth=-1"
+        }
+      ],
+      "frozen": "Lab 2.10: the claim form with Level 2 picked"
     }
   }
 }

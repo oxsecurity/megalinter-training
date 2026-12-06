@@ -18,7 +18,9 @@ screenshots:
   - annotated/web/pr-go-errors
   - annotated/agent/2-10-fixes
   - annotated/web/pr-go-green
-source_rev: b5691c8e102d
+  - annotated/agent/2-10-claim
+  - annotated/web/claim-form-2
+source_rev: "c920405a6fd3"
 ---
 
 # Laboratorio 2.10 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
@@ -139,12 +141,23 @@ Verifique mi trabajo del Nivel 2:
 npx -y github:oxsecurity/megalinter-training check --level 2
 ```
 
-Después, reclame su insignia **MegaLinter Setup Expert**:
+Cuando todos los laboratorios pasen, reclame su insignia **MegaLinter Setup Expert** **(11)**:
 
 ```text title="Pídale a su agente"
 Deme el enlace para reclamar mi insignia del Nivel 2:
 npx -y github:oxsecurity/megalinter-training claim --level 2
 ```
+
+El agente le da el enlace del formulario de reclamación **(12)**:
+
+![Claude Code ejecuta el comando claim, que muestra el enlace del formulario de reclamación del Nivel 2](../../_assets/annotated/agent/2-10-claim.png)
+
+Abra el enlace, elija **Level 2** **(13)** en la lista (una reclamación del Nivel 2 verifica también el
+Nivel 1), añada la URL de su perfil de LinkedIn **(14)** si quiere la insignia en él, marque la casilla bajo
+**About the badge** **(15)**, y haga clic en **Create** **(16)**. La auditoría responde en el issue en
+pocos minutos.
+
+![El formulario de reclamación de insignia en GitHub con Level 2 elegido: la lista de niveles, su fork, la URL de LinkedIn, la casilla About the badge y Create](../../_assets/annotated/web/claim-form-2.png)
 
 ## Para profundizar
 

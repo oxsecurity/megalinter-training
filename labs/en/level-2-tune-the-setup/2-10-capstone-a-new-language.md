@@ -18,6 +18,8 @@ screenshots:
   - annotated/web/pr-go-errors
   - annotated/agent/2-10-fixes
   - annotated/web/pr-go-green
+  - annotated/agent/2-10-claim
+  - annotated/web/claim-form-2
 ---
 
 # Lab 2.10 - Capstone: a teammate adds a new language
@@ -133,12 +135,22 @@ Check my work on Level 2:
 npx -y github:oxsecurity/megalinter-training check --level 2
 ```
 
-Then claim your **MegaLinter Setup Expert** badge:
+When every lab passes, claim your **MegaLinter Setup Expert** badge **(11)**:
 
 ```text title="Ask your agent"
 Give me the link to claim my Level 2 badge:
 npx -y github:oxsecurity/megalinter-training claim --level 2
 ```
+
+The agent gives you the link of the claim form **(12)**:
+
+![Claude Code runs the claim command, which prints the link of the claim form for Level 2](../../_assets/annotated/agent/2-10-claim.png)
+
+Open the link, pick **Level 2** **(13)** in the list (a Level 2 claim also checks Level 1), add your LinkedIn
+profile URL **(14)** if you want the badge on it, tick the box under **About the badge** **(15)**, and click
+**Create** **(16)**. The audit answers in the issue within a few minutes.
+
+![The badge claim form on GitHub with Level 2 picked: the level list, your fork, the LinkedIn URL, the About the badge box and Create](../../_assets/annotated/web/claim-form-2.png)
 
 ## Go deeper
 
