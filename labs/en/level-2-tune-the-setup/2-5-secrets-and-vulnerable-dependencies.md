@@ -14,6 +14,11 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables-security]
   hooks: []
+screenshots:
+  - annotated/agent/2-5-secrets
+  - annotated/agent/2-5-deps
+  - annotated/web/pr-teammate-green
+  - annotated/web/pr-teammate-mergebox
 ---
 
 # Lab 2.5 - Secrets and vulnerable dependencies
@@ -40,7 +45,7 @@ Goal: no secret left in the code.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Remove the secrets MegaLinter found on this branch: read them from environment
@@ -58,7 +63,11 @@ accepted as debt. Lab 1.4 fixed its security findings the same day, for the same
 
 #### You should now see
 
-`os.environ` in `github_client.py`, no password in `notifications.yml`, and two variables documented.
+The key of `github_client.py` gone **(2)**, read from `os.environ` instead **(3)**, no password in
+`notifications.yml`, and the two variables documented in the README **(4)**. The agent reminds you that the
+old commits still hold the secrets **(5)**: in real life, revoke them.
+
+![VS Code shows the diff of github_client.py, the hard-coded key replaced by an environment variable, beside the agent's table of the two secrets](../../_assets/annotated/agent/2-5-secrets.png)
 
 ### 2. Upgrade the vulnerable packages
 
@@ -66,7 +75,7 @@ Goal: no dependency with a known vulnerability.
 
 #### Do
 
-1. Send:
+1. Send **(6)**:
 
     ```text title="Ask your agent"
     Upgrade the vulnerable dependencies MegaLinter found, and check the API still works.
@@ -79,8 +88,10 @@ vulnerable code is provably unreachable, and then it needs a reason and ideally 
 
 #### You should now see
 
-`PyYAML`, `Jinja2`, `lodash` and `axios` at fixed versions, the pins you fixed in Level 1 kept, and
-`web/package-lock.json` updated.
+`PyYAML`, `Jinja2`, `lodash` and `axios` at fixed versions **(7)** **(8)**, the pins you fixed in Level 1
+kept, and `web/package-lock.json` updated. The agent shows how it checked that the API still works **(9)**:
+
+![VS Code shows the diff of requirements.txt with PyYAML and Jinja2 upgraded, beside the agent's table of the upgrades and its checks](../../_assets/annotated/agent/2-5-deps.png)
 
 ### 3. Merge the teammates' pull request
 
@@ -94,7 +105,12 @@ Goal: the whole hackathon on `main`, green.
     Push, and tell me when MegaLinter is green on my teammates' pull request.
     ```
 
-2. Merge the pull request on GitHub.
+2. When the agent says MegaLinter is green **(10)**, open the pull request on GitHub: all checks have
+   passed **(11)**. Click **Merge pull request** **(12)**, then **Confirm merge**.
+
+    ![The MegaLinter comment of the teammate pull request: Success with warnings](../../_assets/annotated/web/pr-teammate-green.png)
+
+    ![The merge box of the teammate pull request: all checks have passed, and the Merge pull request button](../../_assets/annotated/web/pr-teammate-mergebox.png)
 
 #### Why
 
@@ -104,12 +120,16 @@ way Labs 2.3 and 2.4 did: exclude, fix, or configure with a reason, never a high
 
 #### You should now see
 
-Tomás's pull request merged, with a green **MegaLinter** check.
+Tomás's pull request merged, with a green **MegaLinter** check. The warning left is lychee's broken link
+in the README: Lab 1.4 accepted it for good, a website can break without any change of your code.
 
 ## If it goes wrong
 
 - **A vulnerability has no fixed version yet**: ask your agent to ignore that one identifier in the
   scanner's ignore file, with a comment giving the reason and a date to look again
+- **The local run does not find the vulnerabilities**: the vulnerability database of a native scanner can
+  be old. The agent reads the findings of the last CI run instead, and the next CI run confirms the
+  upgrade
 - **GitHub push protection blocks a push**: it found a real secret pattern. Remove the secret from the
   commit before pushing; the course key is designed never to trigger it
 

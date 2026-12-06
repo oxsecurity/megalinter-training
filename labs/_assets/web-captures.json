@@ -536,6 +536,74 @@
         }
       ],
       "frozen": "Lab 2.4 step 5: the MegaLinter comment of the teammate pull request after the fixes, before Lab 2.5 changes it"
+    },
+    "web/pr-teammate-green.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "viewport": [
+        1440,
+        2000
+      ],
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='bash-exec']]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 10,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        }
+      ],
+      "frozen": "Lab 2.5 step 3: the green MegaLinter comment of the teammate pull request, before it is merged"
+    },
+    "web/pr-teammate-mergebox.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "steps": [
+        {
+          "wait": "[data-testid='mergebox-partial']"
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] li:has-text('Socket Security')"
+        },
+        {
+          "setText": [
+            "[data-testid='mergebox-partial'] p:has-text('successful checks')",
+            "2 successful checks"
+          ]
+        },
+        {
+          "scrollTop": "[data-testid='mergebox-partial']"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "[data-testid='mergebox-partial']"
+        ],
+        "pad": 6
+      },
+      "pills": [
+        {
+          "n": 11,
+          "selector": "h3:has-text('All checks have passed')"
+        },
+        {
+          "n": 12,
+          "selector": "button:has-text('Merge pull request')"
+        }
+      ],
+      "frozen": "Lab 2.5 step 3: the teammate pull request, green and not merged yet"
     }
   }
 }
