@@ -746,6 +746,41 @@
         }
       ],
       "frozen": "Lab 2.8 step 3: the MegaLinter comment of the hooks pull request"
+    },
+    "web/pr-diff-green.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/9",
+      "viewport": [
+        1440,
+        2000
+      ],
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr)[last()]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 6,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 7,
+          "selector": "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='actionlint']])[1]"
+        }
+      ],
+      "frozen": "Lab 2.9 step 1: the MegaLinter comment of the pull request that lints only the changed files"
     }
   }
 }

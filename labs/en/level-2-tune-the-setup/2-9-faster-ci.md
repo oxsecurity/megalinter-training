@@ -14,6 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, flavors]
   hooks: []
+screenshots:
+  - annotated/agent/2-9-diff
+  - annotated/web/pr-diff-green
+  - annotated/agent/2-9-flavor
 ---
 
 # Lab 2.9 - Faster CI
@@ -38,14 +42,18 @@ Goal: `VALIDATE_ALL_CODEBASE` depends on the event.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Make MegaLinter lint only the changed files on pull requests, and everything on
     main. Open a pull request.
     ```
 
-2. Merge it when green.
+2. Then send:
+
+    ```text title="Ask your agent"
+    Watch the pull request until it is green, then merge it.
+    ```
 
 #### Why
 
@@ -76,11 +84,21 @@ concurrency:
 
 #### You should now see
 
-The pull request's MegaLinter run lists only the linters concerned by its files, and takes less time.
+In the workflow, `fetch-depth: 0` kept **(2)** and the new value of `VALIDATE_ALL_CODEBASE` **(3)**. The
+agent explains it **(4)** and warns that a pull request no longer reports the errors of files it does not
+touch **(5)**: the run on `main` does.
 
 **`VALIDATE_ALL_CODEBASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}`**: the
 expression is `true` on a push to `main`, which lints the whole repository, and `false` everywhere else,
 which lints only the files that differ from `main`.
+
+![VS Code shows the MegaLinter workflow with fetch-depth 0 and the new VALIDATE_ALL_CODEBASE expression, beside the agent's explanation](../../_assets/annotated/agent/2-9-diff.png)
+
+The pull request's MegaLinter comment **(6)** lists only the linters concerned by its files: actionlint
+lints the one workflow file changed **(7)**. The linters that scan the whole repository, such as the
+security scanners, still run.
+
+![The MegaLinter comment of the pull request: actionlint on one file, the repository scanners, and the YAML linters](../../_assets/annotated/web/pr-diff-green.png)
 
 ### 2. Consider a smaller image
 
@@ -88,7 +106,7 @@ Goal: know whether a flavor would be faster.
 
 #### Do
 
-1. Send:
+1. Send **(8)**:
 
     ```text title="Ask your agent"
     Is there a smaller MegaLinter image for the linters we use? Change nothing.
@@ -102,7 +120,11 @@ command that creates it. Lab 3.6 builds one.
 
 #### You should now see
 
-An answer saying no official flavor fits, and pointing to the custom flavor suggestion of the log.
+The workflow runs the full image **(9)**. The agent answers that no official flavor fits **(10)**, and
+points to the custom flavor suggestion of the log, with its command **(11)** and its cost: a repository
+building your own image **(12)**.
+
+![VS Code shows the MegaLinter step of the workflow, beside the agent's answer about flavors](../../_assets/annotated/agent/2-9-flavor.png)
 
 ## If it goes wrong
 
