@@ -14,6 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-apply-fixes]
   hooks: []
+screenshots:
+  - annotated/agent/2-6-check
+  - annotated/web/pr-fix-commits
+  - annotated/agent/2-6-none
 ---
 
 # Lab 2.6 - Let MegaLinter fix for you
@@ -38,7 +42,7 @@ Goal: know whether, when and how MegaLinter applies fixes.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Does our MegaLinter setup apply fixes, and can it push them to a pull request?
@@ -53,9 +57,12 @@ how (`commit` pushes to the branch, `pull_request` opens a separate one). Pushin
 
 #### You should now see
 
-An answer naming the three values and the checkout setting. With the installer's `--fix` of Lab 1.3,
-they are usually already `all`, `pull_request` and `commit`, with `persist-credentials: true`: skip to
-step 3. If `APPLY_FIXES` is `none`, go on with step 2.
+An answer naming the three values **(2)**, the permissions and the checkout setting **(3)**, read from the
+workflow: `contents: write` **(4)** and `persist-credentials: true` **(5)**. With the installer's `--fix` of
+Lab 1.3, they are usually already `all`, `pull_request` and `commit`: skip to step 3. If `APPLY_FIXES` is
+`none`, go on with step 2.
+
+![VS Code shows the MegaLinter workflow with its permissions and checkout step, beside the agent's table of the fix settings](../../_assets/annotated/agent/2-6-check.png)
 
 ### 2. Turn fixes on
 
@@ -103,22 +110,25 @@ Goal: a fix commit made by MegaLinter, merged.
     is green.
     ```
 
-2. Open the pull request: MegaLinter pushes a commit "[MegaLinter] Apply linters fixes" with the fixes.
-   The agent, watching with the `megalinter-check` skill, pulls it and pushes it again as
-   "🤖 [MegaLinter] Apply linters fixes", so the checks run on the fixed code.
+2. Open the pull request, tab **Commits**: after your commit **(6)**, MegaLinter pushes a commit
+   "[MegaLinter] Apply linters fixes" with the fixes **(7)**. No check runs on it. The agent, watching with
+   the `megalinter-check` skill, pulls it and pushes an empty commit **(8)**, so the checks run on the
+   fixed code.
+
+    ![The commits of the pull request: the badly formatted helper, MegaLinter's fix commit without checks, and the empty commit with its passing checks](../../_assets/annotated/web/pr-fix-commits.png)
+
 3. Merge the pull request when it is green.
 
 #### Why
 
 The commit MegaLinter pushes uses the workflow's own token, and GitHub never lets that token start
-another workflow: it prevents loops. Pushing the same commit again under your name starts the check. The
-skill amends its message with 🤖 and pushes it with `--force-with-lease`: the only case where the
-MegaLinter skills ever rewrite a commit, and only one MegaLinter made.
+another workflow: it prevents loops. A push under your name starts the checks: the skill pushes an empty
+commit, and never rewrites the commit MegaLinter made.
 
 #### You should now see
 
-In the merged pull request, a commit "🤖 [MegaLinter] Apply linters fixes" authored by megalinter-bot, and
-a green check.
+In the merged pull request, a commit "[MegaLinter] Apply linters fixes" committed by megalinter-bot, and
+a green check on the commit after it.
 
 ### 4. Drop the thresholds of the formatters
 
@@ -142,7 +152,9 @@ can not fix appears.
 #### You should now see
 
 A pull request that removes the `_DISABLE_ERRORS_IF_LESS_THAN` lines of the formatters, or an answer
-saying none is left.
+saying none is left **(9)**: Lab 2.4 removed them all **(10)**.
+
+![Claude Code answers that no threshold is left, all removed by the fixes of Lab 2.4](../../_assets/annotated/agent/2-6-none.png)
 
 **`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`** removed, for example: markdownlint fixes what it
 can before it counts, so a finding it can not fix fails the run at once.
@@ -152,7 +164,8 @@ can before it counts, so a finding it can not fix fails the run at once.
 - **MegaLinter reports fixes but pushes nothing**: the checkout step still has
   `persist-credentials: false`, or the workflow lacks `contents: write`
 - **The bot commit and your next push conflict**: pull before you push, the bot changed the files
-- **The agent pushes an empty commit instead of the 🤖 commit**: that works too, it also starts the checks
+- **No check ran on the fix commit, and the agent says nothing**: push an empty commit yourself
+  (`git commit --allow-empty`), or run the workflow again from the **Actions** tab
 
 ## Check your work
 
