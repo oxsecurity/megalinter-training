@@ -24,7 +24,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-5-claim
   - annotated/web/claim-form
-source_rev: d8eec3fd5b3b
+source_rev: "1e0cb78b286a"
 ---
 
 # Laboratorio 1.5 - Proyecto final: proteja main y entregue una funcionalidad en verde
@@ -86,7 +86,8 @@ Objetivo: una funcionalidad fusionada mediante una pull request en verde.
 
     ```text title="Pídale a su agente"
     Haga que la API de Patchwork acepte un número opcional de revisores que sugerir (3 por defecto),
-    con un test. Entréguelo en una pull request, y avíseme cuando MegaLinter esté en verde.
+    con un test. Compruébelo con MegaLinter en mi máquina, entréguelo en una pull request, y avíseme
+    cuando MegaLinter esté en verde.
     ```
 
     El agente escribe el cambio y su test, y luego ejecuta la comprobación nativa con un subagente de
@@ -97,7 +98,7 @@ Objetivo: una funcionalidad fusionada mediante una pull request en verde.
     Abre la pull request, y un subagente de vigilancia sigue la CI hasta que el agente la anuncia en verde
     **(3)**, con la deuda aceptada sin cambios **(4)**:
 
-    ![VS Code muestra el nuevo parámetro count de scoring.py junto al informe de Claude Code: MegaLinter en verde en la pull request 2, la deuda sin cambios](../../_assets/annotated/agent/1-5-feature.png)
+    ![VS Code muestra el nuevo parámetro count de scoring.py junto al informe de Claude Code: MegaLinter en verde en la pull request, la deuda sin cambios](../../_assets/annotated/agent/1-5-feature.png)
 
 2. Cuando la comprobación esté en verde, fusione la pull request.
 

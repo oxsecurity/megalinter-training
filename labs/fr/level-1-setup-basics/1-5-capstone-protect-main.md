@@ -24,7 +24,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-5-claim
   - annotated/web/claim-form
-source_rev: d8eec3fd5b3b
+source_rev: "1e0cb78b286a"
 ---
 
 # Lab 1.5 - Défi final : protégez main et livrez une fonctionnalité au vert
@@ -88,7 +88,8 @@ Objectif : une fonctionnalité mergée via une pull request au vert.
 
     ```text title="Demandez à votre agent"
     Faites en sorte que l'API Patchwork accepte un nombre optionnel de relecteurs à suggérer (3 par
-    défaut), avec un test. Livrez-le dans une pull request, et dites-moi quand MegaLinter est au vert.
+    défaut), avec un test. Vérifiez-le avec MegaLinter sur ma machine, livrez-le dans une pull request,
+    et dites-moi quand MegaLinter est au vert.
     ```
 
     L'agent écrit la modification et son test, puis lance la vérification native avec un sous-agent
@@ -99,7 +100,7 @@ Objectif : une fonctionnalité mergée via une pull request au vert.
     Il ouvre la pull request, et un sous-agent de surveillance suit la CI jusqu'à ce que l'agent l'annonce
     au vert **(3)**, avec la dette acceptée inchangée **(4)** :
 
-    ![VS Code montre le nouveau paramètre count de scoring.py à côté du rapport de Claude Code : MegaLinter au vert sur la pull request 2, la dette inchangée](../../_assets/annotated/agent/1-5-feature.png)
+    ![VS Code montre le nouveau paramètre count de scoring.py à côté du rapport de Claude Code : MegaLinter au vert sur la pull request, la dette inchangée](../../_assets/annotated/agent/1-5-feature.png)
 
 2. Quand la vérification est verte, mergez la pull request.
 

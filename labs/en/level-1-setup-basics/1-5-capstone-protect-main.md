@@ -85,7 +85,8 @@ Goal: a feature merged through a green pull request.
 
     ```text title="Ask your agent"
     Let the Patchwork API accept an optional number of reviewers to suggest (default 3),
-    with a test. Ship it in a pull request, and tell me when MegaLinter is green.
+    with a test. Check it with MegaLinter on my machine, ship it in a pull request, and
+    tell me when MegaLinter is green.
     ```
 
     The agent writes the change and its test, then runs the native check through a runner sub-agent
@@ -96,7 +97,7 @@ Goal: a feature merged through a green pull request.
     It opens the pull request, and a watcher sub-agent follows CI until the agent reports it green **(3)**,
     with the accepted debt unchanged **(4)**:
 
-    ![VS Code shows the new count parameter of scoring.py beside Claude Code's report: MegaLinter green on pull request 2, the debt unchanged](../../_assets/annotated/agent/1-5-feature.png)
+    ![VS Code shows the new count parameter of scoring.py beside Claude Code's report: MegaLinter green on the pull request, the debt unchanged](../../_assets/annotated/agent/1-5-feature.png)
 
 2. When the check is green, merge the pull request.
 
