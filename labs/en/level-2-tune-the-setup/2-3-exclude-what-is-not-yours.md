@@ -60,6 +60,14 @@ own debt: excluding `api/` would turn the ruff threshold of Lab 1.4 green by hid
 `.mega-linter.yml` with one of the two settings and a comment saying why, and a native run without
 findings in `web/dist` or `web/vendor`.
 
+The key, one of the two:
+
+- **`ADDITIONAL_EXCLUDED_DIRECTORIES: [dist, vendor]`**: MegaLinter skips every folder with one of these
+  names, at any depth, on top of its default list (`node_modules`, `.git`...). `EXCLUDED_DIRECTORIES`
+  would replace that default list
+- **`FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)`**: MegaLinter skips every file whose path matches the
+  regular expression, for every linter. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` does the same for one linter
+
 ### 2. Prove your own code is still linted
 
 Goal: be sure the exclusion did not go too far.

@@ -90,6 +90,28 @@ which linters suit your machine.
 New files in your clone **(4)**: `.github/workflows/mega-linter.yml`, `.mega-linter.yml`, and usually
 `.cspell.json` and `.jscpd.json`.
 
+The keys of `.mega-linter.yml`:
+
+- **`MEGALINTER_FLAVOR: all`**: the MegaLinter image that local runs and coding agents use; `all` holds
+  every linter
+- **`MEGALINTER_VERSION: beta`**: the MegaLinter version of local runs, here the beta of v11
+- **`APPLY_FIXES: all`**: every linter that can fix its findings (formatters, ruff, eslint...) fixes them
+  during the run; `none` only reports
+- **`SHOW_ELAPSED_TIME: true`**: the report shows how long each linter took
+
+The keys of `.github/workflows/mega-linter.yml`:
+
+- **`on: push` and `pull_request`**: MegaLinter runs on every push, and on every pull request to `main`
+- **`APPLY_FIXES_EVENT: pull_request`**: in CI, fixes are applied on pull requests only
+- **`APPLY_FIXES_MODE: commit`**: those fixes are committed to the branch of the pull request; with
+  `pull_request`, they would come in a separate pull request
+- **`VALIDATE_ALL_CODEBASE: true`**: every run lints the whole repository, not only the changed files.
+  Lab 2.9 changes it
+- **`concurrency` with `cancel-in-progress: true`**: a new push cancels the run of the commit it replaces
+
+`.cspell.json` holds the words cspell accepts and the paths it skips, `.jscpd.json` the copy-paste
+threshold of jscpd and the paths it skips.
+
 ![Claude Code loads the megalinter-setup skill, runs the installer with the beta release, then lists the files it created](../../_assets/annotated/agent/1-3-setup.png)
 
 ### 2. Decide what runs on your machine
@@ -123,6 +145,11 @@ Lab 2.2.
 
 `.mega-linter.yml` contains a `NATIVE_LINTERS` list, and the agent reports a first native run, with
 errors: that is expected, Lab 1.4 deals with them.
+
+**`NATIVE_LINTERS`** lists linter keys, such as `PYTHON_RUFF` or `BASH_SHELLCHECK`: the linters that
+`mega-linter-runner --native` runs on your machine, without Docker. CI ignores this list and keeps running
+every active linter. A linter key is always `<DESCRIPTOR>_<LINTER>`, the name the report shows, and the
+prefix of every variable about that linter.
 
 A few files are also already modified (`git status` lists them): `APPLY_FIXES: all` lets the formatters
 and ruff fix what they can during that first run, such as an unused import or a trailing comma. Keep

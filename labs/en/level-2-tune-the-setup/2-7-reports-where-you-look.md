@@ -73,6 +73,14 @@ permissions:
 
 The workflow sets `SARIF_REPORTER: true` (or `.mega-linter.yml` does) and has an upload step.
 
+The keys to read:
+
+- **`SARIF_REPORTER: true`**: MegaLinter writes `megalinter-reports/megalinter-report.sarif`, every finding
+  of every linter in SARIF, the format GitHub code scanning reads
+- **`github/codeql-action/upload-sarif`**: the step that sends that file to the Security tab, with
+  `if: always()` so that a red run sends its findings too
+- **`security-events: write`** in the job's `permissions`: lets the step send them
+
 ### 2. Read the Security tab
 
 Goal: see what reached it.

@@ -94,6 +94,19 @@ repos:
 A pull request adding `.pre-commit-config.yaml` (and `megalinter-reports/` in `.gitignore`), and the
 hooks installed in your clone.
 
+The keys to read:
+
+- **`repo: local`**: the hooks run commands of your machine, written in this file, instead of hooks
+  downloaded from a repository at a `rev`
+- **`entry: npx --yes mega-linter-runner@beta --native --fix ...`**: the command each hook runs. `--native`
+  runs the linters of `NATIVE_LINTERS` without Docker, `--fix` applies their fixes
+- **`--filesonly`**, in the first hook only: skips the linters that scan the whole repository, so a commit
+  is checked in seconds. pre-commit passes the files of the commit to the command
+- **`stages: [pre-commit]`** and **`stages: [pre-push]`**: when each hook runs, on `git commit` or on
+  `git push`
+- **`require_serial: true`**: pre-commit runs MegaLinter once with every file, instead of several runs in
+  parallel
+
 ### 2. Watch the hook refuse a bad commit
 
 Goal: see the hook work, once, for real.

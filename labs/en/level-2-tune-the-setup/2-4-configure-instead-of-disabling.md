@@ -96,6 +96,19 @@ inline suppression is local and visible to the reader of that line. Both are cor
 `.cspell.json` lists the names, the line of `random.choice` carries a `# nosec B311` followed by a reason,
 and every checkov skip says why.
 
+The keys to read:
+
+- **`"words": [...]`** in `.cspell.json`: cspell accepts these words in every file of the repository
+- **`# nosec B311`** at the end of the line, followed by its reason: bandit skips check B311 on that line
+  only
+- **`disable = import-error`** in `.pylintrc`: pylint no longer reports the modules it can not import.
+  MegaLinter uses your `.pylintrc` instead of its default one as soon as the file exists at the root
+- **`# checkov:skip=<ID>:<reason>`** in the resource: checkov skips that check on that resource only,
+  and prints the reason in its report
+- **`TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`**: MegaLinter hides the secrets of the
+  environment from every linter; this hands `GITHUB_TOKEN` to tflint alone, so that `tflint --init` can
+  download its plugins. `<LINTER_KEY>_UNSECURED_ENV_VARIABLES` works the same way for any linter
+
 ### 3. Pay back the debt of Level 1
 
 Goal: the thresholds of Lab 1.4 lowered, or gone.
@@ -122,6 +135,13 @@ Never raise a threshold for new code: Tomás's findings are fixed or justified, 
 
 Fewer `_DISABLE_ERRORS_IF_LESS_THAN` lines in `.mega-linter.yml`, and lower numbers on the ones left. Lab
 2.6 and the capstone remove the last ones.
+
+The keys to read:
+
+- **`PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN`** removed: one ruff error fails the run again. Each line
+  removed is debt paid
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2`**, for example, lowered from a higher number: eslint's
+  last error does not fail the run, a second one does. A threshold only goes down
 
 ### 4. Review every exception
 

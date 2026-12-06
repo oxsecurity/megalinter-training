@@ -80,6 +80,15 @@ Goal: formatting fixes committed on pull requests.
 
 `APPLY_FIXES: all` and `APPLY_FIXES_MODE: commit` in the workflow, merged on `main`.
 
+The keys of the workflow:
+
+- **`APPLY_FIXES: all`**: every linter that can fix its findings fixes them during the CI run
+- **`APPLY_FIXES_EVENT: pull_request`**: fixes are applied on pull requests, never on a push to `main`
+- **`APPLY_FIXES_MODE: commit`**: MegaLinter commits the fixes to the branch of the pull request
+- **`persist-credentials: true`** on the checkout step: keeps the token in the clone, so MegaLinter can
+  push that commit
+- **`contents: write`** in the job's `permissions`: lets that token push to the repository
+
 ### 3. Watch MegaLinter fix a pull request
 
 Goal: a fix commit made by MegaLinter, merged.
@@ -134,6 +143,9 @@ can not fix appears.
 
 A pull request that removes the `_DISABLE_ERRORS_IF_LESS_THAN` lines of the formatters, or an answer
 saying none is left.
+
+**`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`** removed, for example: markdownlint fixes what it
+can before it counts, so a finding it can not fix fails the run at once.
 
 ## If it goes wrong
 

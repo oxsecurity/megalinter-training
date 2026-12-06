@@ -78,6 +78,13 @@ found.
 
 Ravi's pull request merged, with a green **MegaLinter** check, and Go linters in `NATIVE_LINTERS`.
 
+The keys to read:
+
+- **`GO_GOLANGCI_LINT`** (and `GO_REVIVE` if it is active) added to `NATIVE_LINTERS`: Go is checked on
+  your machine too
+- **`.golangci.yml`**, if the agent configures golangci-lint: each rule it turns off, with a comment
+- no **`GO_..._DISABLE_ERRORS_IF_LESS_THAN`**, and fewer or no thresholds left from Lab 1.4
+
 ## You finished Level 2
 
 You tuned what runs where, excluded what is not yours, configured instead of disabling, handled

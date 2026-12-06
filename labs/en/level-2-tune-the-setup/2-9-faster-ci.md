@@ -78,6 +78,10 @@ concurrency:
 
 The pull request's MegaLinter run lists only the linters concerned by its files, and takes less time.
 
+**`VALIDATE_ALL_CODEBASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}`**: the
+expression is `true` on a push to `main`, which lints the whole repository, and `false` everywhere else,
+which lints only the files that differ from `main`.
+
 ### 2. Consider a smaller image
 
 Goal: know whether a flavor would be faster.

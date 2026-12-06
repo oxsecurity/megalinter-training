@@ -109,6 +109,10 @@ npx mega-linter-runner@beta --native-setup TERRAFORM_TFLINT KUBERNETES_KUBECONFO
 A commit changing `NATIVE_LINTERS`, and a native run that lists the linters it skipped
 ("not listed in NATIVE_LINTERS").
 
+**`NATIVE_LINTERS`** gains the keys of the new fast linters, such as `TERRAFORM_TFLINT` or
+`KUBERNETES_KUBECONFORM`: from now on, native runs use them too. The linters left to CI, such as
+`REPOSITORY_TRIVY`, are not in the list: they still run in CI, on every pull request.
+
 ## If it goes wrong
 
 - **A linter fails to install natively**: ask your agent to run the doctor (`--doctor`). If the tool is

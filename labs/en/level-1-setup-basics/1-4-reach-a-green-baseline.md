@@ -138,6 +138,14 @@ audit checks that every disable has a reason.
 with a comment. The tests still contain their `assert`s. A finding that turns out to be real is fixed
 instead **(3)**.
 
+The keys to read:
+
+- **`assert_used.skips: ["*/tests/*"]`** in `.bandit.yml`: bandit no longer reports `assert` (B101) in the
+  tests folders. Every other bandit check still runs there, and B101 still runs on the application code.
+  MegaLinter finds `.bandit.yml` by its name at the root of the repository
+- **`ignored: [DL3008]`** in `.hadolint.yaml`, if the agent justifies a hadolint finding instead of fixing
+  it: hadolint no longer asks to pin the versions of `apt-get` packages, in every Dockerfile
+
 ![Claude Code configures bandit for the tests folder with a comment, and finds the hadolint findings were real and already fixed](../../_assets/annotated/agent/1-4-justify.png)
 
 ### 4. Accept the rest as debt
@@ -189,6 +197,16 @@ The linters and numbers depend on what is left in your repository.
 
 `.mega-linter.yml` with one threshold per linter still in error, each with a comment, and no linter in
 `DISABLE_LINTERS`.
+
+The keys to read:
+
+- **`PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3`**: ruff's 2 current errors do not fail the run, a 3rd
+  does. Every threshold has this form, `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`, set to the current count
+  plus one
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN`** and **`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`**:
+  the same, for eslint and markdownlint, with their own counts
+- **`DISABLE_ERRORS_LINTERS: [SPELL_LYCHEE]`**: lychee runs and reports its broken links, but never fails
+  the run, whatever their number
 
 ### 5. Merge a green pull request
 
