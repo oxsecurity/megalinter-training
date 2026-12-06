@@ -14,7 +14,11 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-apply-fixes]
   hooks: []
-source_rev: ee09628fe84a
+screenshots:
+  - annotated/agent/2-6-check
+  - annotated/web/pr-fix-commits
+  - annotated/agent/2-6-none
+source_rev: a3f4933f437c
 ---
 
 # Laboratorio 2.6 - Deje que MegaLinter corrija por usted
@@ -40,7 +44,7 @@ Objetivo: saber si MegaLinter aplica correcciones, cuándo y cómo.
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
     ¿Nuestra configuración de MegaLinter aplica correcciones, y puede hacer push de ellas
@@ -56,9 +60,12 @@ Hacer push necesita `persist-credentials: true` en el paso de checkout.
 
 #### Lo que debería ver ahora
 
-Una respuesta que nombra los tres valores y el ajuste de checkout. Con el `--fix` del instalador del
-Laboratorio 1.3, normalmente ya valen `all`, `pull_request` y `commit`, con `persist-credentials: true`:
-pase directamente al paso 3. Si `APPLY_FIXES` vale `none`, continúe con el paso 2.
+Una respuesta que nombra los tres valores **(2)**, los permisos y el ajuste de checkout **(3)**, leídos en
+el workflow: `contents: write` **(4)** y `persist-credentials: true` **(5)**. Con el `--fix` del
+instalador del Laboratorio 1.3, normalmente ya valen `all`, `pull_request` y `commit`: pase directamente
+al paso 3. Si `APPLY_FIXES` vale `none`, continúe con el paso 2.
+
+![VS Code muestra el workflow de MegaLinter con sus permisos y su paso de checkout, junto a la tabla de los ajustes de corrección que da el agente](../../_assets/annotated/agent/2-6-check.png)
 
 ### 2. Active las correcciones
 
@@ -109,23 +116,25 @@ Objetivo: un commit de corrección hecho por MegaLinter, fusionado.
     vigílela hasta que esté en verde.
     ```
 
-2. Abra la pull request: MegaLinter hace push de un commit "[MegaLinter] Apply linters fixes" con las
-   correcciones. El agente, que vigila con la skill `megalinter-check`, lo trae y vuelve a hacer push de él
-   como "🤖 [MegaLinter] Apply linters fixes", para que las comprobaciones se ejecuten sobre el código
-   corregido.
+2. Abra la pull request, pestaña **Commits**: después de su commit **(6)**, MegaLinter hace push de un
+   commit "[MegaLinter] Apply linters fixes" con las correcciones **(7)**. Ninguna comprobación se ejecuta
+   sobre él. El agente, que vigila con la skill `megalinter-check`, lo trae y hace push de un commit vacío
+   **(8)**, para que las comprobaciones se ejecuten sobre el código corregido.
+
+    ![Los commits de la pull request: el helper mal formateado, el commit de corrección de MegaLinter sin comprobaciones, y el commit vacío con sus comprobaciones superadas](../../_assets/annotated/web/pr-fix-commits.png)
+
 3. Fusione la pull request cuando esté en verde.
 
 #### Por qué
 
 El commit del que MegaLinter hace push usa el token propio del workflow, y GitHub nunca permite que ese
-token inicie otro workflow: así evita los bucles. Volver a hacer push del mismo commit a su nombre inicia
-la comprobación. La skill modifica su mensaje con 🤖 y hace push con `--force-with-lease`: el único caso
-en que las skills de MegaLinter reescriben un commit, y solo uno que hizo MegaLinter.
+token inicie otro workflow: así evita los bucles. Un push a su nombre inicia las comprobaciones: la skill
+hace push de un commit vacío, y nunca reescribe el commit que hizo MegaLinter.
 
 #### Lo que debería ver ahora
 
-En la pull request fusionada, un commit "🤖 [MegaLinter] Apply linters fixes" cuyo autor es
-megalinter-bot, y una comprobación en verde.
+En la pull request fusionada, un commit "[MegaLinter] Apply linters fixes" confirmado por megalinter-bot,
+y una comprobación en verde en el commit siguiente.
 
 ### 4. Elimine los umbrales de los formateadores
 
@@ -149,7 +158,9 @@ en que aparece un hallazgo que no pueden corregir.
 #### Lo que debería ver ahora
 
 Una pull request que elimina las líneas `_DISABLE_ERRORS_IF_LESS_THAN` de los formateadores, o una
-respuesta que indica que no queda ninguna.
+respuesta que indica que no queda ninguna **(9)**: el Laboratorio 2.4 los eliminó todos **(10)**.
+
+![Claude Code responde que no queda ningún umbral, todos eliminados por las correcciones del Laboratorio 2.4](../../_assets/annotated/agent/2-6-none.png)
 
 **`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`** eliminado, por ejemplo: markdownlint corrige lo
 que puede antes de contar, así que un hallazgo que no puede corregir hace fallar la ejecución de
@@ -161,8 +172,9 @@ inmediato.
   `persist-credentials: false`, o al workflow le falta `contents: write`
 - **El commit del bot y su siguiente push entran en conflicto**: traiga los cambios antes de hacer push,
   el bot modificó los archivos
-- **El agente hace push de un commit vacío en lugar del commit 🤖**: también funciona, también inicia las
-  comprobaciones
+- **Ninguna comprobación se ejecutó sobre el commit de corrección, y el agente no dice nada**: haga push
+  usted mismo de un commit vacío (`git commit --allow-empty`), o vuelva a ejecutar el workflow desde la
+  pestaña **Actions**
 
 ## Verifique su trabajo
 

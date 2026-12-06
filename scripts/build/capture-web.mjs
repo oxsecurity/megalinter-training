@@ -10,7 +10,7 @@
 // the picture (steps: click, fill, type, check, press, hover, scroll, scrollTop, wait), the area kept
 // (clip: selectors whose boxes are joined, with a margin "pad" ("padTop" above) and extra height below "extend", or a
 // rectangle), and the elements the pills point at
-// (pills: n and a Playwright selector, place "left" for a wide box; variants: other sets of pills on
+// (pills: n and a Playwright selector, or selectors whose boxes are joined, such as the rows of a diff, place "left" for a wide box; variants: other sets of pills on
 // the same picture, for another step). The picture is written to
 // labs/_assets/web/<name>.png and the pills to annotations.json, then scripts/build/annotate.mjs draws
 // them.
@@ -105,8 +105,8 @@ async function capture(page, name, entry) {
   const box = await area(page, entry.clip);
   const pills = [];
   for (const pill of entry.pills || []) {
-    const target = await page.locator(pill.selector).first().boundingBox();
-    if (!target) throw new Error(`${name}: pill ${pill.n}, "${pill.selector}" is not on the page`);
+    const target = await pillTarget(page, pill);
+    if (!target) throw new Error(`${name}: pill ${pill.n}, "${pill.selector || pill.selectors}" is not on the page`);
     pills.push(pillFromBox(pill.n, target, box, pill.place));
   }
   // The same picture marked up again for another step: name#variant
@@ -114,8 +114,8 @@ async function capture(page, name, entry) {
   for (const [variant, list] of Object.entries(entry.variants || {})) {
     variants[variant] = [];
     for (const pill of list) {
-      const target = await page.locator(pill.selector).first().boundingBox();
-      if (!target) throw new Error(`${name}#${variant}: pill ${pill.n}, "${pill.selector}" is not on the page`);
+      const target = await pillTarget(page, pill);
+      if (!target) throw new Error(`${name}#${variant}: pill ${pill.n}, "${pill.selector || pill.selectors}" is not on the page`);
       variants[variant].push(pillFromBox(pill.n, target, box, pill.place));
     }
   }
@@ -150,4 +150,19 @@ if (isMain(import.meta.url)) {
     console.error(error.message || error);
     process.exit(1);
   });
+}
+
+// The box a pill points at: one element, or the boxes of several joined (the rows of a diff)
+async function pillTarget(page, pill) {
+  const boxes = [];
+  for (const selector of pill.selectors || [pill.selector]) {
+    const found = await page.locator(selector).first().boundingBox();
+    if (!found) return null;
+    boxes.push(found);
+  }
+  const x = Math.min(...boxes.map((b) => b.x));
+  const y = Math.min(...boxes.map((b) => b.y));
+  const right = Math.max(...boxes.map((b) => b.x + b.width));
+  const bottom = Math.max(...boxes.map((b) => b.y + b.height));
+  return { x, y, width: right - x, height: bottom - y };
 }
