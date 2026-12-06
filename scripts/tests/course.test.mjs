@@ -408,6 +408,18 @@ const DEBT =
 const LYCHEE = "# lychee depends on websites we do not control: it reports, it does not block\nDISABLE_ERRORS_LINTERS:\n  - SPELL_LYCHEE\n";
 const setupMerged = { number: 2, state: "closed", merged_at: "2026-12-01T10:00:00Z", head: { sha: "s", ref: "megalinter" } };
 
+test("Lab 1.4 keeps the findings of formatters, non-blocking unless FORMATTERS_DISABLE_ERRORS is false", async () => {
+  const markdown = (seed) => seed.linter === "MARKDOWN_MARKDOWNLINT";
+  const ok = await rules["1.4"](patchworkEvidence({ configText: LYCHEE, files: seededFiles(["1.4"], markdown), pulls: [setupMerged] }));
+  assert.equal(ok.ok, true, JSON.stringify(ok.details));
+  const blocking = await rules["1.4"](
+    patchworkEvidence({ configText: `FORMATTERS_DISABLE_ERRORS: false
+${LYCHEE}`, files: seededFiles(["1.4"], markdown), pulls: [setupMerged] }),
+  );
+  assert.equal(blocking.ok, false);
+  assert.match(blocking.details.join("\n"), /README\.md/);
+});
+
 test("Lab 1.4 accepts thresholds and lychee as debt, their fix seeds left in the code", async () => {
   const inDebt = (seed) => ["PYTHON_RUFF", "PYTHON_FLAKE8", "TYPESCRIPT_ES", "SPELL_LYCHEE"].includes(seed.linter);
   const ok = await rules["1.4"](patchworkEvidence({ configText: DEBT + LYCHEE, files: seededFiles(["1.4"], inDebt), pulls: [setupMerged] }));

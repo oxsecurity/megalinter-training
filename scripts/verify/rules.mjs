@@ -95,13 +95,20 @@ export function debtEntries(config) {
 
 const covers = (key, linter) => key === "*" || linter === key || linter.startsWith(`${key}_`);
 
-// Lab 1.4: the linters whose remaining errors are accepted as debt that can not grow: their fix seeds may stay
+// The seeded linters MegaLinter runs as formatters (is_formatter in their descriptor): their errors do not
+// block unless FORMATTERS_DISABLE_ERRORS is false, so a green Lab 1.4 can keep them (⚠️ in the report)
+const FORMATTER_LINTERS = ["MARKDOWN_MARKDOWNLINT", "BASH_SHFMT", "PYTHON_BLACK"];
+
+// Lab 1.4: the linters whose remaining errors are accepted as debt that can not grow, or do not block at
+// all: their fix seeds may stay. The end of Level 2 pays them back
 function acceptedDebt(config) {
-  return new Set(
-    debtEntries(config)
-      .map((entry) => entry.key)
-      .filter((key) => !SECURITY_LINTERS.some((linter) => covers(key, linter))),
-  );
+  const keys = debtEntries(config)
+    .map((entry) => entry.key)
+    .filter((key) => !SECURITY_LINTERS.some((linter) => covers(key, linter)));
+  if (!/^false$/i.test(String(config?.FORMATTERS_DISABLE_ERRORS))) {
+    keys.push(...FORMATTER_LINTERS);
+  }
+  return new Set(keys);
 }
 
 async function readFirst(ev, repo, filePath, refs) {
