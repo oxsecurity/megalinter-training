@@ -14,6 +14,10 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: []
+screenshots:
+  - annotated/agent/2-2-proposal
+  - annotated/agent/2-2-proposal-ci
+  - annotated/agent/2-2-config
 ---
 
 # Lab 2.2 - Choose what runs on your machine
@@ -38,15 +42,22 @@ Goal: see which linters suit your machine now.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Which linters should run on my machine, now that this branch brings new file types?
     ```
 
-2. The `megalinter-setup` skill runs the native prerun, then shows three lists, each linter with its
-   reason: proposed for your machine, left to CI, and not in the CI flavor. It asks you to confirm: go to
-   step 2 before answering.
+2. The `megalinter-setup` skill runs the native prerun, then proposes, each linter with its reason, the
+   linters to add to your machine **(2)**, the ones to remove **(3)**:
+
+    ![Claude Code proposes to add KUBERNETES_KUBECONFORM and TERRAFORM_TERRAFORM_FMT to NATIVE_LINTERS, and to remove the slow JAVASCRIPT_STANDARD](../../_assets/annotated/agent/2-2-proposal.png)
+
+    and the linters left to CI **(4)**:
+
+    ![The linters left to CI: TFLint and the repository scanners read the whole repository, v8r, cspell and jscpd are slow](../../_assets/annotated/agent/2-2-proposal-ci.png)
+
+    It asks whether to go ahead: go to step 2 before answering.
 
 #### Why
 
@@ -67,9 +78,10 @@ active linter with `recommended`, `reason`, `in_flavor` and `measured_seconds`.
 
 #### You should now see
 
-New candidates such as `TERRAFORM_TFLINT`, `KUBERNETES_KUBECONFORM` or `ACTION_ACTIONLINT`, and in the CI
-list `REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`, `SPELL_LYCHEE`, `COPYPASTE_JSCPD`. The third list is often
-empty: it names the linters your CI image does not contain.
+New candidates for the new file types, such as `KUBERNETES_KUBECONFORM` and `TERRAFORM_TERRAFORM_FMT`, a
+linter that measured too slow on your last run, such as `JAVASCRIPT_STANDARD`, and in the CI list
+`TERRAFORM_TFLINT`, `REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`, `SPELL_CSPELL` and `COPYPASTE_JSCPD`. The skill
+may also suggest excluding the built and vendored code: that is the next lab.
 
 ### 2. Apply it
 
@@ -77,11 +89,22 @@ Goal: `NATIVE_LINTERS` updated, the new linters installed.
 
 #### Do
 
-1. Answer the skill:
-    - **The lists**: **accept the proposal**. Every scanner that reads the whole repository stays in CI
-    - **Pre-commit hooks**, if it offers them: **No hooks**. You add them in Lab 2.8
+1. Accept the proposal, and keep the exclusions for Lab 2.3:
 
-    It writes `NATIVE_LINTERS`, installs the new linters and runs a native check.
+    ```text title="Ask your agent"
+    Apply the linter list. Leave the exclusions for later.
+    ```
+
+    Every scanner that reads the whole repository stays in CI. If the skill offers pre-commit hooks,
+    answer **No hooks**: you add them in Lab 2.8.
+
+    It writes `NATIVE_LINTERS`, installs the new linters and runs a native check. In
+    `.mega-linter.yml`, `JAVASCRIPT_STANDARD` leaves the list **(5)**, `KUBERNETES_KUBECONFORM` **(6)** and
+    `TERRAFORM_TERRAFORM_FMT` **(7)** join it. The native run also applies the fixes of the formatters
+    (`APPLY_FIXES: all`) to the teammates' files, and leaves them uncommitted for you to review **(8)**:
+
+    ![VS Code shows the diff of .mega-linter.yml: one linter removed from NATIVE_LINTERS, two added, beside the report of the first native run](../../_assets/annotated/agent/2-2-config.png)
+
 2. Send:
 
     ```text title="Ask your agent"
@@ -109,9 +132,9 @@ npx mega-linter-runner@beta --native-setup TERRAFORM_TFLINT KUBERNETES_KUBECONFO
 A commit changing `NATIVE_LINTERS`, and a native run that lists the linters it skipped
 ("not listed in NATIVE_LINTERS").
 
-**`NATIVE_LINTERS`** gains the keys of the new fast linters, such as `TERRAFORM_TFLINT` or
-`KUBERNETES_KUBECONFORM`: from now on, native runs use them too. The linters left to CI, such as
-`REPOSITORY_TRIVY`, are not in the list: they still run in CI, on every pull request.
+**`NATIVE_LINTERS`** gains the keys of the new fast linters, such as `KUBERNETES_KUBECONFORM` or
+`TERRAFORM_TERRAFORM_FMT`: from now on, native runs use them too. The linters left to CI, such as
+`TERRAFORM_TFLINT` or `REPOSITORY_TRIVY`, are not in the list: they still run in CI, on every pull request.
 
 ## If it goes wrong
 
@@ -119,6 +142,9 @@ A commit changing `NATIVE_LINTERS`, and a native run that lists the linters it s
   not available for your platform, leave it to CI: that is a valid outcome
 - **The native run takes more than a minute**: a slow linter slipped into the list. Ask which linter
   took the longest, and move it to CI
+- **On Windows, `git status` lists many files as modified after a native run**, with no change in
+  `git diff`: a formatter wrote LF line endings in a checkout that uses CRLF (`core.autocrlf`). The content
+  is the same, so nothing goes into a commit. Ask your agent to restore those files if they bother you
 
 ## Check your work
 
