@@ -83,11 +83,8 @@ Goal: a feature merged through a green pull request.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    On a new branch, let the Patchwork API accept an optional number of reviewers to
-    suggest (default 3) in handle_request and suggest_reviewers, with a test. Run the
-    MegaLinter native check before committing, fix what it reports, then push and open
-    a pull request. Watch the MegaLinter check with the megalinter-check skill until it
-    is green.
+    Let the Patchwork API accept an optional number of reviewers to suggest (default 3),
+    with a test. Ship it in a pull request, and tell me when MegaLinter is green.
     ```
 
     The agent writes the change and its test, runs the native check through a runner sub-agent **(2)**,
@@ -100,7 +97,8 @@ Goal: a feature merged through a green pull request.
 #### Why
 
 This is the loop you will use every day: the agent writes, the native check answers in seconds, CI
-confirms with every linter, the ruleset makes sure nothing skips the last step.
+confirms with every linter, the ruleset makes sure nothing skips the last step. The debt you accepted in
+Lab 1.4 can not grow either: one more error in a linter with a threshold fails the check.
 
 #### You should now see
 
@@ -114,7 +112,8 @@ The pull request merged **(5)** with a green **MegaLinter** check. On a red chec
 ## You finished Level 1
 
 You set MegaLinter up in CI and natively with your agent, reached a green baseline without hiding
-anything, and made MegaLinter the gate of `main`.
+anything, accepted the rest as debt that can not grow, and made MegaLinter the gate of `main`. Level 2
+pays that debt back.
 
 ## If it goes wrong
 
@@ -126,7 +125,7 @@ anything, and made MegaLinter the gate of `main`.
 ## Check your work
 
 ```text title="Ask your agent"
-Check my work on Level 1 with the course CLI:
+Check my work on Level 1:
 npx -y github:oxsecurity/megalinter-training check --level 1
 ```
 

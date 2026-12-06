@@ -90,6 +90,15 @@ test("a disable needs a reason of two words or more", () => {
   assert.ok(unjustifiedDisables("DISABLE_LINTERS:\n- PYTHON_BANDIT\n").length > 0);
 });
 
+test("accepted debt needs a reason, one comment covers a block of thresholds", () => {
+  assert.deepEqual(unjustifiedDisables("PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3\n"), ["PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3"]);
+  const block = "# Accepted debt of Lab 1.4, paid back in Level 2\nPYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3\nTYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2\n";
+  assert.equal(unjustifiedDisables(block).length, 0);
+  // A threshold of 1 accepts no error: nothing to justify
+  assert.equal(unjustifiedDisables("PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 1\n").length, 0);
+  assert.ok(unjustifiedDisables("DISABLE_ERRORS_LINTERS:\n  - SPELL_LYCHEE\n").length > 0);
+});
+
 test("an inline suppression needs a reason", () => {
   assert.equal(unjustifiedSuppressions("a.py", "x = random.choice(r)  # nosec B311\n").length, 1);
   assert.equal(unjustifiedSuppressions("a.py", "x = random.choice(r)  # nosec B311 picks a backup reviewer, not security\n").length, 0);

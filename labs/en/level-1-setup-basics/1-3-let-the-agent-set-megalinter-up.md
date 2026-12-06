@@ -51,18 +51,19 @@ Goal: MegaLinter in CI and on your machine, from one request.
 1. Send this to your agent **(1)**:
 
     ```text title="Ask your agent"
-    Use the megalinter-setup skill to set MegaLinter up on this repository, both in CI
-    (GitHub Actions) and natively on my machine. Use the beta version of MegaLinter,
-    because I am learning v11. Work on a new branch called setup-megalinter, and do
-    not push anything yet.
+    Set MegaLinter up on this repository, with the beta version: I am learning v11.
     ```
 
-2. The skill **(2)** analyzes the repository, then runs the installer **(3)**. It may ask you questions:
-    - **Where MegaLinter runs**: CI and native
-    - **Flavor**: accept what it proposes. For a repository mixing this many languages it is usually
-      `all` or `cupcake`
+2. The `megalinter-setup` skill **(2)** analyzes the repository, then runs the installer **(3)**. It asks
+   you questions. Answer:
+    - **Where MegaLinter runs**: **CI and native (recommended)**
     - **Which linters run natively**: go to step 2 before answering
-    - **Pre-commit hooks**: answer "no hooks for now". You set them up in Lab 2.8
+    - **Pre-commit hooks**: **No hooks**. You set them up in Lab 2.8
+    - **How to see MegaLinter in action**, its last question: **not yet**. You read the files in step 3,
+      then open the pull request in step 4
+
+    It picks the flavor from what it found: for a repository mixing this many languages, `all`. It never
+    commits or pushes without asking you.
 
 #### Why
 
@@ -136,8 +137,7 @@ Goal: know your setup, line by line.
 1. Ask **(1)**:
 
     ```text title="Ask your agent"
-    Walk me through .mega-linter.yml and the GitHub Actions workflow you created:
-    what each setting does, and which MegaLinter version and flavor the CI will use.
+    Walk me through the files you created. Which MegaLinter version will CI use?
     ```
 
 #### Why
@@ -162,8 +162,8 @@ Goal: the setup on GitHub, with MegaLinter running on it.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Commit the setup on the setup-megalinter branch, push it and open a pull request
-    to main. Then tell me when the MegaLinter check has finished, without fixing anything.
+    Open a pull request with the setup. Tell me when the MegaLinter check has
+    finished, and do not fix anything yet.
     ```
 
     The agent commits **(2)**, opens the pull request **(3)**, waits for the check and reports it
@@ -199,7 +199,7 @@ MegaLinter **(5)** listing the linters that found errors **(6)**.
 The check reads your `main` branch: merge first in Lab 1.4, or run it now to see what is missing.
 
 ```text title="Ask your agent"
-Check my work on Lab 1.3 with the course CLI:
+Check my work on Lab 1.3:
 npx -y github:oxsecurity/megalinter-training check --lab 1.3
 ```
 

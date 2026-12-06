@@ -55,7 +55,8 @@ export function unjustifiedDisables(text) {
     return [];
   }
   const lines = text.replace(/\r\n/g, "\n").split("\n");
-  const keys = /^(DISABLE|DISABLE_LINTERS|DISABLE_ERRORS_LINTERS|[A-Z0-9_]+_DISABLE_ERRORS)\s*:\s*(.*)$/;
+  const keys = /^(DISABLE|DISABLE_LINTERS|DISABLE_ERRORS_LINTERS|[A-Z0-9_]+_DISABLE_ERRORS(?:_IF_LESS_THAN)?)\s*:\s*(.*)$/;
+  const threshold = /^[A-Z0-9_]+_DISABLE_ERRORS_IF_LESS_THAN\s*:/;
   const missing = [];
   const words = (text) => text.trim().split(/\s+/).filter(Boolean).length;
   const hasReason = (index) => {
@@ -72,6 +73,17 @@ export function unjustifiedDisables(text) {
       continue;
     }
     const inline = match[2].replace(/#.*$/, "").trim();
+    // Accepted debt: a threshold above 1 lets errors pass. One comment above a block of thresholds justifies the block
+    if (/_IF_LESS_THAN$/.test(match[1])) {
+      let first = i;
+      while (first > 0 && threshold.test(lines[first - 1]) && lines[first - 1].indexOf("#") < 0) {
+        first--;
+      }
+      if (Number(inline) > 1 && !hasReason(i) && !hasReason(first)) {
+        missing.push(`${match[1]}: ${inline}`);
+      }
+      continue;
+    }
     if (/_DISABLE_ERRORS$/.test(match[1])) {
       if (/^true$/i.test(inline) && !hasReason(i)) {
         missing.push(`${match[1]}: true`);

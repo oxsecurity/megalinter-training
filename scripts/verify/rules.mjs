@@ -23,10 +23,14 @@ function seedsFor(ev, lab) {
 }
 
 // fix seeds: the seeded snippet is gone, the file is still there. justify seeds: the code was kept.
-async function seedOutcomes(ev, lab, repo = "patchwork", refs = ["main"]) {
+// debt: linter keys whose errors are accepted (Lab 1.4), their fix seeds may stay
+async function seedOutcomes(ev, lab, repo = "patchwork", refs = ["main"], debt = new Set()) {
   const problems = [];
   for (const seed of seedsFor(ev, lab)) {
     if (!seed.marker && !seed.keep) {
+      continue;
+    }
+    if (seed.kind === "fix" && debt.has(seed.linter)) {
       continue;
     }
     const text = await readFirst(ev, repo, seed.file, refs);
@@ -39,6 +43,21 @@ async function seedOutcomes(ev, lab, repo = "patchwork", refs = ["main"]) {
     }
   }
   return problems;
+}
+
+// Lab 1.4: the linters whose remaining errors are accepted as debt that can not grow, with a threshold
+// (<KEY>_DISABLE_ERRORS_IF_LESS_THAN above 1) or listed in DISABLE_ERRORS_LINTERS. Security is never debt
+const NEVER_DEBT = ["PYTHON_BANDIT"];
+function acceptedDebt(config) {
+  const debt = new Set(asList(config?.DISABLE_ERRORS_LINTERS));
+  for (const [key, value] of Object.entries(config || {})) {
+    const match = key.match(/^([A-Z0-9_]+)_DISABLE_ERRORS_IF_LESS_THAN$/);
+    if (match && Number(value) > 1) {
+      debt.add(match[1]);
+    }
+  }
+  NEVER_DEBT.forEach((key) => debt.delete(key));
+  return debt;
 }
 
 async function readFirst(ev, repo, filePath, refs) {
@@ -156,11 +175,11 @@ export const rules = {
     if (green.length === 0) {
       return miss("No merged pull request with a green MegaLinter check yet");
     }
-    const problems = [...(await seedOutcomes(ev, "1.4"))];
     const config = await ev.config("patchwork", "main");
+    const problems = [...(await seedOutcomes(ev, "1.4", "patchwork", ["main"], acceptedDebt(config?.config)))];
     problems.push(...unjustifiedDisables(config?.text).map((item) => `.mega-linter.yml: ${item} has no reason in a comment`));
     if (problems.length) {
-      return miss("The baseline is green, but not by fixing what was real", problems);
+      return miss("The baseline is green, but not by fixing what was dangerous or accepting the rest as debt", problems);
     }
     return pass(`Green baseline merged in pull request #${green[green.length - 1].number}`, green[green.length - 1].merged_at);
   },

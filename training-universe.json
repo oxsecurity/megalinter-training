@@ -234,7 +234,7 @@
           "lab": 4,
           "slug": "1-4-reach-a-green-baseline",
           "title": "Read the report and reach a green baseline",
-          "description": "Read the first MegaLinter report with your agent, fix what is real, justify what is not, and merge a green pull request.",
+          "description": "Read the first MegaLinter report with your agent, fix what can not wait, accept the rest as debt that can not grow, and merge a green pull request.",
           "time": 15
         },
         {
