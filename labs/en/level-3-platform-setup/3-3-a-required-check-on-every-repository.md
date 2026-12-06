@@ -43,11 +43,9 @@ Goal: `main` of `megalinter-training-cli` requires the MegaLinter check, through
 1. Send:
 
     ```text title="Ask your agent"
-    In megalinter-training-cli, create with the GitHub CLI an active branch ruleset named
-    main, targeting the default branch, that requires the MegaLinter status check, like
-    the one of my Patchwork fork. Save the ruleset JSON in my megalinter-training-config
-    repository as rulesets/main.json, so any new repository gets the same rule. Show me
-    the rules that now apply to main in both repositories.
+    Require the MegaLinter check on main of megalinter-training-cli with a ruleset created
+    through the GitHub API, and save its JSON as rulesets/main.json in
+    megalinter-training-config.
     ```
 
 #### Why
@@ -98,10 +96,13 @@ Goal: a green MegaLinter check on the pull request.
 1. Send:
 
     ```text title="Ask your agent"
-    In megalinter-training-cli, use the megalinter-check skill on the pull request of the
-    setup, then the megalinter-fix skill to fix the findings on its branch: no disabled
-    linter, every exception justified. Push and watch the MegaLinter check until it is green.
+    Make the setup pull request of megalinter-training-cli green.
     ```
+
+2. The `megalinter-check` skill reads the failed check, then `megalinter-fix` fixes the findings. They
+   ask you:
+    - **Disable a linter or a rule**: **no**, fix it. An exception is fine only with its reason in a comment
+    - **Push the fixes**: **yes**
 
 #### Why
 

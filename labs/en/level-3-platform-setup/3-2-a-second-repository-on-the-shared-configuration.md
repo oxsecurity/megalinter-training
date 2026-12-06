@@ -43,10 +43,9 @@ Goal: `megalinter-training-cli` on GitHub, with the CLI code.
 1. Send:
 
     ```text title="Ask your agent"
-    In a new folder next to my Patchwork clone, write the CLI project with the course
-    CLI: npx -y github:oxsecurity/megalinter-training scaffold cli megalinter-training-cli
-    Then create a public GitHub repository megalinter-training-cli under my account
-    and push it.
+    Next to my Patchwork clone, scaffold the CLI project with the course CLI
+    (npx -y github:oxsecurity/megalinter-training scaffold cli megalinter-training-cli)
+    and publish it as a public GitHub repository.
     ```
 
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
@@ -71,19 +70,20 @@ Goal: a GitHub Actions workflow running MegaLinter on the CLI, extending the sha
 1. Send:
 
     ```text title="Ask your agent"
-    In megalinter-training-cli, use the megalinter-setup skill to set MegaLinter up in
-    GitHub Actions only (no native mode for this project), with the beta version and the
-    smallest flavor that covers the languages of the project. Make its .mega-linter.yml
-    extend the raw URL of our shared mega-linter-base.yml, and keep in it only what is
-    specific to the CLI. Commit to a new branch, push, and open a pull request. Tell me
-    the result of the MegaLinter check, without fixing anything.
+    Set MegaLinter up on megalinter-training-cli with the beta version, extending our
+    shared mega-linter-base.yml. Do not fix the findings yet.
     ```
+
+2. The `megalinter-setup` skill analyzes the project, then asks you:
+    - **Where MegaLinter runs**: **CI only**. Kwame's team wants no native linters on this project
+    - **Create a pull request or run MegaLinter locally**: **Create a pull request**
 
 #### Why
 
-The installer writes the workflow and a starting `.mega-linter.yml`; the agent then replaces the
-shared settings with `EXTENDS`. MegaLinter reads the shared file over HTTPS at the start of each run,
-so a change in `megalinter-training-config` reaches every repository at its next run, with no pull
+The skill picks the flavor from the languages of the project, runs the installer, then replaces the
+shared settings of the starting `.mega-linter.yml` with `EXTENDS`. You only gave what it can not guess:
+the version, and the file to extend. MegaLinter reads the shared file over HTTPS at the start of each
+run, so a change in `megalinter-training-config` reaches every repository at its next run, with no pull
 request in each of them. A flavor is a smaller MegaLinter image holding the linters of a few languages:
 the `javascript` flavor starts faster than the full image and still runs the YAML and Markdown linters.
 
@@ -114,9 +114,8 @@ Goal: you know which settings the CLI gets from the shared file, and which are i
 1. Send:
 
     ```text title="Ask your agent"
-    For megalinter-training-cli, list the MegaLinter settings that apply to it: which
-    come from mega-linter-base.yml, which are set in its own .mega-linter.yml, and which
-    local value replaces a shared one. Change nothing.
+    Which MegaLinter settings of megalinter-training-cli come from mega-linter-base.yml,
+    and which are its own? Change nothing.
     ```
 
 #### Why

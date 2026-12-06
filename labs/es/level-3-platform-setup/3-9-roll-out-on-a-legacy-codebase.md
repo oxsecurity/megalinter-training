@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, config-variables]
   hooks: []
-source_rev: 6b00cfffefff
+source_rev: 36a34793634e
 ---
 
 # Laboratorio 3.9 - Despliegue en un código heredado sin bloquear al equipo
@@ -45,10 +45,9 @@ Objetivo: `megalinter-training-legacy` en GitHub con el código de reviewer-stat
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En una carpeta nueva junto a mi clon de Patchwork, escriba el proyecto heredado con la
-    CLI del curso: npx -y github:oxsecurity/megalinter-training scaffold legacy megalinter-training-legacy
-    Luego cree un repositorio público de GitHub megalinter-training-legacy en mi cuenta
-    y haga push.
+    Junto a mi clon de Patchwork, genere el proyecto heredado con la CLI del curso
+    (npx -y github:oxsecurity/megalinter-training scaffold legacy megalinter-training-legacy)
+    y publíquelo como repositorio público de GitHub.
     ```
 
 #### Lo que debería ver ahora
@@ -64,16 +63,18 @@ Objetivo: MegaLinter activo, nada bloqueante todavía, el código nuevo cumple e
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En megalinter-training-legacy, use la skill megalinter-setup para configurar MegaLinter en
-    GitHub Actions con la versión beta, extendiendo nuestro mega-linter-base.yml compartido. Luego
-    configure un despliegue progresivo: las pull requests analizan solo sus archivos modificados, los push
-    a main analizan todo el repositorio, y
-    cada linter que tenga errores en el código actual pasa a DISABLE_ERRORS_LINTERS
-    con un comentario "legacy debt, remove when fixed". Abra una pull request, déjela en verde,
-    y avíseme antes de fusionarla.
+    Configure MegaLinter en megalinter-training-legacy con la versión beta, extendiendo
+    nuestro mega-linter-base.yml compartido, como despliegue progresivo: las pull requests
+    analizan sus cambios, main analiza todo, y los linters que fallan hoy van a
+    DISABLE_ERRORS_LINTERS como "legacy debt, remove when fixed".
     ```
 
-2. Fusiónela.
+2. La skill `megalinter-setup` le pregunta:
+    - **Dónde se ejecuta MegaLinter**: **Solo CI**. Los hooks nativos llegan con el proyecto final,
+      Laboratorio 3.13
+    - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
+
+3. Fusiónela cuando esté en verde.
 
 #### Por qué
 
@@ -96,9 +97,8 @@ Objetivo: la lista con una entrada menos.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En megalinter-training-legacy, elija el linter de DISABLE_ERRORS_LINTERS con
-    menos errores, corríjalos todos en una rama nueva, quítelo de la lista y abra una
-    pull request. Vigílela hasta que esté en verde.
+    En megalinter-training-legacy, corrija el linter de DISABLE_ERRORS_LINTERS con menos
+    errores, quítelo de la lista, y ponga la pull request en verde.
     ```
 
 2. Fusiónela.

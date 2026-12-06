@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, reporters]
   hooks: []
-source_rev: 880d969b39b3
+source_rev: 032fceb9b8e4
 ---
 
 # Lab 3.3 - Un check obligatoire sur chaque dépôt
@@ -44,11 +44,9 @@ Objectif : `main` de `megalinter-training-cli` exige le check MegaLinter, par un
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Dans megalinter-training-cli, créez avec la CLI GitHub un ruleset de branche actif nommé
-    main, qui cible la branche par défaut et exige le status check MegaLinter, comme celui
-    de mon fork de Patchwork. Enregistrez le JSON du ruleset dans mon dépôt
-    megalinter-training-config sous rulesets/main.json, pour que tout nouveau dépôt reçoive
-    la même règle. Montrez-moi les règles qui s'appliquent maintenant à main dans les deux dépôts.
+    Exigez le check MegaLinter sur main de megalinter-training-cli avec un ruleset créé
+    via l'API GitHub, et enregistrez son JSON sous rulesets/main.json dans
+    megalinter-training-config.
     ```
 
 #### Pourquoi
@@ -99,11 +97,14 @@ Objectif : un check MegaLinter au vert sur la pull request.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Dans megalinter-training-cli, utilisez le skill megalinter-check sur la pull request de
-    l'installation, puis le skill megalinter-fix pour corriger les problèmes sur sa branche :
-    aucun linter désactivé, chaque exception justifiée. Poussez et surveillez le check
-    MegaLinter jusqu'à ce qu'il soit au vert.
+    Mettez au vert la pull request d'installation de megalinter-training-cli.
     ```
+
+2. Le skill `megalinter-check` lit le check en échec, puis `megalinter-fix` corrige les problèmes. Ils
+   vous demandent :
+    - **Désactiver un linter ou une règle** : **non**, corrigez. Une exception n'est acceptable qu'avec
+      sa raison en commentaire
+    - **Pousser les corrections** : **oui**
 
 #### Pourquoi
 

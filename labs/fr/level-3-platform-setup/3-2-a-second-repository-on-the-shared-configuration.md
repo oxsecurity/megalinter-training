@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, flavors, config-variables]
   hooks: []
-source_rev: 86866ff69bc5
+source_rev: d6fb2eb608fd
 ---
 
 # Lab 3.2 - Un second dépôt sur la configuration partagée
@@ -45,9 +45,9 @@ Objectif : `megalinter-training-cli` sur GitHub, avec le code de la CLI.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Dans un nouveau dossier à côté de mon clone de Patchwork, écrivez le projet CLI avec la CLI
-    du cours : npx -y github:oxsecurity/megalinter-training scaffold cli megalinter-training-cli
-    Puis créez un dépôt GitHub public megalinter-training-cli sous mon compte et poussez-le.
+    À côté de mon clone de Patchwork, générez le projet CLI avec la CLI du cours
+    (npx -y github:oxsecurity/megalinter-training scaffold cli megalinter-training-cli)
+    et publiez-le comme dépôt GitHub public.
     ```
 
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
@@ -72,22 +72,24 @@ Objectif : un workflow GitHub Actions qui lance MegaLinter sur la CLI et étend 
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Dans megalinter-training-cli, utilisez le skill megalinter-setup pour installer MegaLinter
-    dans GitHub Actions uniquement (pas de mode natif pour ce projet), avec la version beta et
-    la plus petite flavor qui couvre les langages du projet. Faites étendre à son
-    .mega-linter.yml l'URL brute de notre mega-linter-base.yml partagé, et n'y gardez que ce
-    qui est propre à la CLI. Commitez sur une nouvelle branche, poussez, et ouvrez une pull
-    request. Donnez-moi le résultat du check MegaLinter, sans rien corriger.
+    Installez MegaLinter sur megalinter-training-cli avec la version beta, en étendant notre
+    mega-linter-base.yml partagé. Ne corrigez pas encore les problèmes.
     ```
+
+2. Le skill `megalinter-setup` analyse le projet, puis vous demande :
+    - **Où MegaLinter tourne** : **CI uniquement**. L'équipe de Kwame ne veut pas de linters natifs sur
+      ce projet
+    - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
 
 #### Pourquoi
 
-L'installeur écrit le workflow et un premier `.mega-linter.yml` ; l'agent remplace ensuite les
-réglages partagés par `EXTENDS`. MegaLinter lit le fichier partagé en HTTPS au début de chaque
-exécution, donc un changement dans `megalinter-training-config` atteint chaque dépôt à sa prochaine
-exécution, sans pull request dans chacun d'eux. Une flavor est une image MegaLinter plus petite qui
-contient les linters de quelques langages : la flavor `javascript` démarre plus vite que l'image
-complète et lance quand même les linters YAML et Markdown.
+Le skill choisit la flavor d'après les langages du projet, lance l'installeur, puis remplace les
+réglages partagés du premier `.mega-linter.yml` par `EXTENDS`. Vous n'avez donné que ce qu'il ne peut
+pas deviner : la version, et le fichier à étendre. MegaLinter lit le fichier partagé en HTTPS au début
+de chaque exécution, donc un changement dans `megalinter-training-config` atteint chaque dépôt à sa
+prochaine exécution, sans pull request dans chacun d'eux. Une flavor est une image MegaLinter plus
+petite qui contient les linters de quelques langages : la flavor `javascript` démarre plus vite que
+l'image complète et lance quand même les linters YAML et Markdown.
 
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé et écrit</summary>
 
@@ -116,9 +118,8 @@ Objectif : vous savez quels réglages la CLI reçoit du fichier partagé, et les
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Pour megalinter-training-cli, listez les réglages MegaLinter qui s'y appliquent : ceux
-    qui viennent de mega-linter-base.yml, ceux qui sont définis dans son propre
-    .mega-linter.yml, et les valeurs locales qui remplacent une valeur partagée. Ne changez rien.
+    Quels réglages MegaLinter de megalinter-training-cli viennent de mega-linter-base.yml,
+    et lesquels sont les siens ? Ne changez rien.
     ```
 
 #### Pourquoi

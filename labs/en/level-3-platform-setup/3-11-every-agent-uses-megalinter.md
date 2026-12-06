@@ -41,11 +41,9 @@ Goal: a file every agent reads, telling it to use MegaLinter.
 1. Send:
 
     ```text title="Ask your agent"
-    Write an AGENTS.md at the root of Patchwork for every coding agent: how to run the
-    MegaLinter native check before committing, that CI runs more linters, that a disable
-    always needs a reason, and to use the MegaLinter skills to check and fix. Keep it
-    short. If our agent reads another file by default (CLAUDE.md, GEMINI.md,
-    .github/copilot-instructions.md), make that file point to AGENTS.md.
+    Write a short AGENTS.md telling every coding agent to check its work on Patchwork with
+    MegaLinter before committing, and never to disable a rule without a reason. Make our
+    agent's own instructions file point to it.
     ```
 
 #### Why
@@ -66,10 +64,9 @@ Goal: every agent can load the MegaLinter skills, even without the plugin.
 1. Send:
 
     ```text title="Ask your agent"
-    Read https://megalinter.io/latest/install-agent-skills/ and make the MegaLinter skills
-    available to every agent working on this repository: commit them in the project, or
-    enable the plugin for the project where the agent supports it. Then open a pull
-    request with this and AGENTS.md, and watch it until it is green.
+    Make the MegaLinter skills available to every agent working on Patchwork
+    (https://megalinter.io/latest/install-agent-skills/), and get a pull request with this
+    and AGENTS.md green.
     ```
 
 2. Merge it.

@@ -61,9 +61,8 @@ Goal: AI suggestions in the MegaLinter pull request comment.
 1. Send:
 
     ```text title="Ask your agent"
-    Read https://megalinter.io/latest/llm-advisor/ and turn on the LLM advisor in our
-    MegaLinter setup with the google provider and a fast Gemini model, passing
-    GOOGLE_API_KEY from the repository secrets to the MegaLinter step. Merge nothing yet.
+    Following https://megalinter.io/latest/llm-advisor/, turn on the LLM advisor on
+    Patchwork with a fast Gemini model and our GOOGLE_API_KEY secret. Merge nothing yet.
     ```
 
 #### Why
@@ -84,9 +83,8 @@ Goal: a pull request comment with AI suggestions.
 1. Send:
 
     ```text title="Ask your agent"
-    On the same branch, add a deliberate error MegaLinter will report (for example a
-    Python function with an unused variable), push, open a pull request and tell me when
-    the MegaLinter comment is posted.
+    On that branch, add a deliberate unused variable to the API and open a pull request.
+    Tell me when the MegaLinter comment is posted.
     ```
 
 2. Read the comment: below the errors, a section **AI-Powered Fix Suggestions**.

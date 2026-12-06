@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, reporters]
   hooks: []
-source_rev: 880d969b39b3
+source_rev: 032fceb9b8e4
 ---
 
 # Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio
@@ -45,11 +45,9 @@ Objetivo: `main` de `megalinter-training-cli` exige la comprobación MegaLinter,
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En megalinter-training-cli, cree con la CLI de GitHub un ruleset de rama activo llamado
-    main, dirigido a la rama por defecto, que exija el status check MegaLinter, como el de
-    mi fork de Patchwork. Guarde el JSON del ruleset en mi repositorio
-    megalinter-training-config como rulesets/main.json, para que cualquier repositorio nuevo
-    reciba la misma regla. Muéstreme las reglas que ahora se aplican a main en ambos repositorios.
+    Exija la comprobación MegaLinter en main de megalinter-training-cli con un ruleset
+    creado mediante la API de GitHub, y guarde su JSON como rulesets/main.json en
+    megalinter-training-config.
     ```
 
 #### Por qué
@@ -101,11 +99,14 @@ Objetivo: una comprobación MegaLinter en verde en la pull request.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En megalinter-training-cli, use la skill megalinter-check en la pull request de la
-    configuración, y luego la skill megalinter-fix para corregir los hallazgos en su rama:
-    ningún linter desactivado, cada excepción justificada. Suba los cambios y siga la
-    comprobación MegaLinter hasta que esté en verde.
+    Ponga en verde la pull request de configuración de megalinter-training-cli.
     ```
+
+2. La skill `megalinter-check` lee la comprobación fallida y luego `megalinter-fix` corrige los
+   hallazgos. Le preguntan:
+    - **Desactivar un linter o una regla**: **no**, corríjalo. Una excepción solo es aceptable con su
+      razón en un comentario
+    - **Subir las correcciones**: **sí**
 
 #### Por qué
 

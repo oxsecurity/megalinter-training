@@ -42,11 +42,14 @@ Goal: `megalinter-custom-flavor-patchwork` with the flavor definition and its bu
 1. Send:
 
     ```text title="Ask your agent"
-    Use the megalinter-setup skill to create a MegaLinter custom flavor: create a public
-    repository megalinter-custom-flavor-patchwork under my account, clone it next to my
-    Patchwork clone, and run the custom flavor setup in it with the linters that
-    Patchwork's last MegaLinter report shows as active, plus the Go linters. Push it.
+    Create a custom MegaLinter flavor for Patchwork, in a new repository next to my
+    Patchwork clone.
     ```
+
+2. The `megalinter-setup` skill looks for a flavor you already own, then asks you:
+    - **Owner and name of the repository**: your account, `megalinter-custom-flavor-patchwork`
+    - **Linters to embed**, if it does not take them from MegaLinter's suggestions: the linters active
+      in Patchwork's last MegaLinter run, plus the Go linters
 
 #### Why
 
@@ -97,9 +100,7 @@ Goal: Patchwork's CI runs your flavor.
 1. Send:
 
     ```text title="Ask your agent"
-    Switch Patchwork's MegaLinter workflow to my custom flavor, following the "Use a
-    custom flavor" section of https://megalinter.io/latest/custom-flavors/. Open a pull
-    request and watch it until it is green.
+    Make Patchwork's CI use my custom flavor, and get the pull request green.
     ```
 
 2. Merge it, then compare the duration of the MegaLinter job with an older run.

@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, config-file]
   hooks: []
-source_rev: 3c740acab0e7
+source_rev: 24a5e56b6f68
 ---
 
 # Lab 3.1 - Une seule configuration pour tous les dépôts
@@ -44,12 +44,14 @@ Objectif : un dépôt public `megalinter-training-config` qui contient les régl
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Créez un dépôt GitHub public nommé megalinter-training-config sous mon compte.
-    Regardez notre .mega-linter.yml et déplacez dans un fichier mega-linter-base.yml de ce
-    dépôt les réglages que tous les dépôts Patchwork doivent partager : reporters, application
-    des corrections, commentaires et raisons de nos décisions, et exclusions des dossiers
-    générés et vendorisés. Gardez dans Patchwork ce qui ne concerne que Patchwork. Poussez-le sur main.
+    Créez un dépôt GitHub public megalinter-training-config, et déplacez dans son
+    mega-linter-base.yml les réglages de notre .mega-linter.yml que tous les dépôts de
+    Patchwork doivent partager.
     ```
+
+2. Si votre agent demande quoi partager : les reporters, `APPLY_FIXES`, les exclusions des dossiers
+   générés et vendorisés, et les commentaires qui en donnent les raisons. Ce qui ne concerne que
+   Patchwork y reste.
 
 #### Pourquoi
 
@@ -71,10 +73,8 @@ Objectif : Patchwork lit les réglages partagés.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Sur une nouvelle branche de Patchwork, faites étendre à .mega-linter.yml l'URL raw de
-    mega-linter-base.yml dans megalinter-training-config, et retirez les réglages qui sont
-    maintenant partagés. Lancez une vérification native pour confirmer que les résultats
-    n'ont pas changé, puis ouvrez une pull request et surveillez-la jusqu'à ce qu'elle soit au vert.
+    Faites étendre à Patchwork le mega-linter-base.yml partagé au lieu de le répéter, et
+    mettez la pull request au vert.
     ```
 
 2. Mergez-la.

@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-precommands, config-postcommands]
   hooks: []
-source_rev: 68ef320dc2f2
+source_rev: 8327b0a75c5f
 ---
 
 # Lab 3.5 - Commandes avant et après
@@ -44,10 +44,9 @@ Objectif : mypy voit les vrais types des dépendances.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Lisez https://megalinter.io/latest/config-precommands/ et ajoutez au .mega-linter.yml
-    de Patchwork une entrée PRE_COMMANDS qui installe api/requirements.txt et les stubs de types
-    de requests et PyYAML dans l'environnement Python qu'utilise mypy, pour que mypy les
-    vérifie. Expliquez où elle tourne et quelles options vous avez choisies.
+    En suivant https://megalinter.io/latest/config-precommands/, faites voir à mypy les types
+    des dépendances de l'API (api/requirements.txt, et les stubs de requests et PyYAML) avec
+    une entrée PRE_COMMANDS. Expliquez où elle s'exécute.
     ```
 
 #### Pourquoi
@@ -69,9 +68,8 @@ Objectif : quelque chose d'utile une fois les linters passés.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Ajoutez une entrée POST_COMMANDS qui affiche un résumé d'une ligne de l'exécution, comme le
-    nombre de fichiers dans megalinter-reports. Ouvrez une pull request avec les deux changements
-    et surveillez-la jusqu'à ce qu'elle soit au vert.
+    Ajoutez une entrée POST_COMMANDS qui affiche un résumé d'une ligne de l'exécution, et
+    mettez les deux changements au vert dans une pull request.
     ```
 
 2. Mergez-la.

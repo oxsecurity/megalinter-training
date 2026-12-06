@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [install-agent-skills, agent-plugins, agentic-engineering]
   hooks: []
-source_rev: 8c83b6f3cd70
+source_rev: 0925b7f2b0b2
 ---
 
 # Laboratorio 3.11 - Todos los agentes del equipo usan MegaLinter
@@ -42,11 +42,9 @@ Objetivo: un archivo que todo agente lee y que le indica usar MegaLinter.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Escriba un AGENTS.md en la raíz de Patchwork para todos los agentes de programación: cómo ejecutar
-    la verificación nativa de MegaLinter antes de hacer commit, que la CI ejecuta más linters, que una
-    desactivación siempre necesita un motivo, y que usen las skills de MegaLinter para verificar y
-    corregir. Que sea breve. Si nuestro agente lee otro archivo por defecto (CLAUDE.md, GEMINI.md,
-    .github/copilot-instructions.md), haga que ese archivo apunte a AGENTS.md.
+    Escriba un AGENTS.md corto que pida a todo agente de programación verificar su trabajo
+    en Patchwork con MegaLinter antes de hacer commit, y no desactivar nunca una regla sin
+    una razón. Haga que el archivo de instrucciones propio de nuestro agente apunte a él.
     ```
 
 #### Por qué
@@ -67,10 +65,9 @@ Objetivo: todo agente puede cargar las skills de MegaLinter, incluso sin el plug
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Lea https://megalinter.io/latest/install-agent-skills/ y haga que las skills de MegaLinter
-    estén disponibles para todos los agentes que trabajan en este repositorio: haga commit de ellas
-    en el proyecto, o active el plugin para el proyecto donde el agente lo permita. Luego abra una
-    pull request con esto y AGENTS.md, y vigílela hasta que esté en verde.
+    Ponga las skills de MegaLinter a disposición de todos los agentes que trabajan en
+    Patchwork (https://megalinter.io/latest/install-agent-skills/), y ponga en verde una
+    pull request con esto y AGENTS.md.
     ```
 
 2. Fusiónela.

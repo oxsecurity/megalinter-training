@@ -19,7 +19,8 @@ depends_on:
 # Lab 3.1 - One configuration for every repository
 
 Patchwork is about to have siblings: a command-line client and a legacy service. Copying the same
-settings into each repository means fixing every copy forever. This lab puts the shared settings in one place.
+settings into each repository means fixing every copy forever. This lab puts the shared settings in
+one place.
 
 ## The situation
 
@@ -42,12 +43,13 @@ Goal: a public `megalinter-training-config` repository holding the shared settin
 1. Send:
 
     ```text title="Ask your agent"
-    Create a public GitHub repository named megalinter-training-config under my account.
-    Look at our .mega-linter.yml and move into a file mega-linter-base.yml of that
-    repository the settings every Patchwork repository should share: reporters, apply
-    fixes, the comments and reasons of our decisions, and the exclusions of generated and
-    vendored folders. Keep in Patchwork what only applies to Patchwork. Push it to main.
+    Create a public GitHub repository megalinter-training-config, and move into its
+    mega-linter-base.yml the settings of our .mega-linter.yml that every Patchwork
+    repository should share.
     ```
+
+2. If your agent asks what to share: the reporters, `APPLY_FIXES`, the exclusions of generated and
+   vendored folders, and the comments that give their reasons. What only applies to Patchwork stays there.
 
 #### Why
 
@@ -68,10 +70,8 @@ Goal: Patchwork reads the shared settings.
 1. Send:
 
     ```text title="Ask your agent"
-    On a new branch of Patchwork, make .mega-linter.yml extend the raw URL of
-    mega-linter-base.yml in megalinter-training-config, and remove the settings that are
-    now shared. Run a native check to confirm nothing changed in the results, then open a
-    pull request and watch it until it is green.
+    Make Patchwork extend the shared mega-linter-base.yml instead of repeating it, and get
+    the pull request green.
     ```
 
 2. Merge it.

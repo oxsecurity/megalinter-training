@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-file, config-linters]
   hooks: []
-source_rev: 2c451a7cdd40
+source_rev: 1cbaded4bd58
 ---
 
 # Lab 3.10 - Dépannez une configuration cassée
@@ -61,9 +61,8 @@ Objectif : les causes, nommées, avant toute modification.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-check sur la pull request de Kwame. MegaLinter échoue : trouvez
-    chaque cause dans la modification de configuration, expliquez chacune, et dites-moi ce que Kwame
-    voulait probablement faire. Ne modifiez rien pour l'instant.
+    Pourquoi MegaLinter échoue-t-il sur la pull request de Kwame ? Nommez chaque cause et
+    ce que Kwame voulait probablement faire. Ne changez rien pour l'instant.
     ```
 
 #### Pourquoi
@@ -87,8 +86,7 @@ Objectif : la pull request de Kwame au vert, ou remplacée par une pull request 
    configuration ruff que Kwame voulait partager, soit supprimez cette ligne. Puis :
 
     ```text title="Demandez à votre agent"
-    Réparez la configuration sur la branche de Kwame comme nous l'avons décidé, poussez, et
-    surveillez la pull request jusqu'à ce qu'elle soit au vert.
+    Réparez la branche de Kwame comme nous l'avons décidé, et mettez-la au vert.
     ```
 
 2. Mergez-la.

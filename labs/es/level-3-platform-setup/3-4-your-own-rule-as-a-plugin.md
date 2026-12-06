@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [plugins]
   hooks: []
-source_rev: 6dc18c5f49c9
+source_rev: d0315008c3b0
 ---
 
 # Laboratorio 3.4 - Su propia regla como plugin de MegaLinter
@@ -42,12 +42,9 @@ Objetivo: un descriptor de plugin en el repositorio de configuración.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Lea https://megalinter.io/latest/plugins/ y escriba un plugin de MegaLinter en mi
-    repositorio megalinter-training-config, en una carpeta mega-linter-plugin-hackathon,
-    con un linter que falle en cualquier línea que contenga HACKATHON-TODO en archivos Python,
-    TypeScript, JavaScript, shell y Markdown. Use una herramienta disponible en la imagen de
-    MegaLinter (awk o grep), informe cada hallazgo con su archivo y su línea, y cumpla todos
-    los requisitos de la página de plugins: SARIF, native_install, examples, linter_url. Haga push.
+    Siguiendo https://megalinter.io/latest/plugins/ y cada requisito de esa página,
+    escriba en megalinter-training-config un plugin mega-linter-plugin-hackathon cuyo linter
+    señale cada línea HACKATHON-TODO con grep. Súbalo.
     ```
 
 #### Por qué
@@ -70,9 +67,8 @@ Objetivo: el plugin se ejecuta en Patchwork.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Añada la URL raw del descriptor del plugin a PLUGINS en el mega-linter-base.yml compartido
-    y haga push. Luego, en una nueva rama de Patchwork, haga push de un commit vacío, abra una
-    pull request y muéstreme lo que informa el nuevo linter.
+    Añada el plugin a PLUGINS en el mega-linter-base.yml compartido, luego abra una pull
+    request en Patchwork y muéstreme lo que señala.
     ```
 
 #### Por qué
@@ -93,8 +89,8 @@ Objetivo: no queda ningún atajo del hackathon.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En esa rama, resuelva de verdad cada HACKATHON-TODO (o conviértalo en un issue con
-    seguimiento en mi fork y quite el comentario). Siga la pull request hasta que esté en verde.
+    Resuelva cada HACKATHON-TODO en esa rama, de verdad o como issue registrado en mi
+    fork, y ponga la pull request en verde.
     ```
 
 2. Fusiónela.

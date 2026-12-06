@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [custom-flavors, flavors]
   hooks: []
-source_rev: 4143273fb3ce
+source_rev: 393baba924b2
 ---
 
 # Lab 3.6 - Une flavor personnalisée sur ghcr.io
@@ -45,11 +45,14 @@ Objectif : `megalinter-custom-flavor-patchwork` avec la définition de la flavor
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-setup pour créer une flavor personnalisée MegaLinter : créez un
-    dépôt public megalinter-custom-flavor-patchwork sous mon compte, clonez-le à côté de mon
-    clone de Patchwork, et lancez-y l'installation de flavor personnalisée avec les linters que
-    le dernier rapport MegaLinter de Patchwork montre comme actifs, plus les linters Go. Poussez-le.
+    Créez une flavor personnalisée de MegaLinter pour Patchwork, dans un nouveau dépôt à
+    côté de mon clone de Patchwork.
     ```
+
+2. Le skill `megalinter-setup` cherche une flavor que vous possédez déjà, puis vous demande :
+    - **Propriétaire et nom du dépôt** : votre compte, `megalinter-custom-flavor-patchwork`
+    - **Linters à embarquer**, s'il ne les prend pas dans les suggestions de MegaLinter : les linters
+      actifs lors de la dernière exécution de MegaLinter sur Patchwork, plus les linters Go
 
 #### Pourquoi
 
@@ -100,9 +103,8 @@ Objectif : la CI de Patchwork lance votre flavor.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Passez le workflow MegaLinter de Patchwork à ma flavor personnalisée, en suivant la section
-    "Use a custom flavor" de https://megalinter.io/latest/custom-flavors/. Ouvrez une pull
-    request et surveillez-la jusqu'à ce qu'elle soit au vert.
+    Faites utiliser ma flavor personnalisée par la CI de Patchwork, et mettez la pull
+    request au vert.
     ```
 
 2. Mergez-la, puis comparez la durée du job MegaLinter avec celle d'une exécution plus ancienne.
