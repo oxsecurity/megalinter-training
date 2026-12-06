@@ -14,7 +14,9 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: c39e208edcad
+screenshots:
+  - annotated/web/pr-sarif-files
+source_rev: "1cfa1e29d496"
 ---
 
 # Laboratorio 2.7 - Informes donde usted mira
@@ -74,15 +76,18 @@ permissions:
 
 #### Lo que debería ver ahora
 
-El workflow define `SARIF_REPORTER: true` (o lo hace `.mega-linter.yml`) y tiene un paso de subida.
+El workflow define `SARIF_REPORTER: true` (o lo hace `.mega-linter.yml`) y tiene un paso de subida. En la
+pestaña **Files changed** de la pull request:
+
+![Los archivos modificados por la pull request: el permiso security-events y el paso de subida en el workflow, SARIF_REPORTER en .mega-linter.yml](../../_assets/annotated/web/pr-sarif-files.png)
 
 Las claves que hay que leer:
 
-- **`SARIF_REPORTER: true`**: MegaLinter escribe `megalinter-reports/megalinter-report.sarif`, todos los
-  hallazgos de todos los linters en SARIF, el formato que lee el code scanning de GitHub
-- **`github/codeql-action/upload-sarif`**: el paso que envía ese archivo a la pestaña Security, con
-  `if: always()` para que una ejecución en rojo también envíe sus hallazgos
-- **`security-events: write`** en los `permissions` del job: permite al paso enviarlos
+- **`SARIF_REPORTER: true`** **(3)**: MegaLinter escribe `megalinter-reports/megalinter-report.sarif`,
+  todos los hallazgos de todos los linters en SARIF, el formato que lee el code scanning de GitHub
+- **`github/codeql-action/upload-sarif`** **(2)**: el paso que envía ese archivo a la pestaña Security,
+  con `if: success() || failure()` para que una ejecución en rojo también envíe sus hallazgos
+- **`security-events: write`** **(1)** en los `permissions` del job: permite al paso enviarlos
 
 ### 2. Lea la pestaña Security
 
@@ -130,6 +135,10 @@ la vez, cada una puede publicar el suyo), los informes en archivo en `megalinter
 ## Si algo sale mal
 
 - **"Resource not accessible by integration" al subir**: al job le falta `security-events: write`
+- **"No more than 25 items are allowed"** al subir: GitHub acepta como máximo 25 ejecuciones SARIF en
+  una misma subida, y las versiones de MegaLinter anteriores a la corrección de
+  [#9784](https://github.com/oxsecurity/megalinter/pull/9784) escribían una ejecución por linter. Use
+  la imagen beta, que escribe una sola ejecución **MegaLinter**
 - **"Code scanning is not enabled"**: su fork es privado. El curso lo necesita público
 
 ## Verifique su trabajo

@@ -14,7 +14,9 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: c39e208edcad
+screenshots:
+  - annotated/web/pr-sarif-files
+source_rev: "1cfa1e29d496"
 ---
 
 # Lab 2.7 - Des rapports là où vous regardez
@@ -75,14 +77,17 @@ permissions:
 #### Vous devriez maintenant voir
 
 Le workflow définit `SARIF_REPORTER: true` (ou `.mega-linter.yml` le fait) et contient une étape d'envoi.
+Dans l'onglet **Files changed** de la pull request :
+
+![Les fichiers modifiés par la pull request : la permission security-events et l'étape d'envoi dans le workflow, SARIF_REPORTER dans .mega-linter.yml](../../_assets/annotated/web/pr-sarif-files.png)
 
 Les clés à lire :
 
-- **`SARIF_REPORTER: true`** : MegaLinter écrit `megalinter-reports/megalinter-report.sarif`, chaque
-  résultat de chaque linter en SARIF, le format que lit le code scanning de GitHub
-- **`github/codeql-action/upload-sarif`** : l'étape qui envoie ce fichier dans l'onglet Security, avec
-  `if: always()` pour qu'une exécution en rouge envoie aussi ses résultats
-- **`security-events: write`** dans les `permissions` du job : autorise l'étape à les envoyer
+- **`SARIF_REPORTER: true`** **(3)** : MegaLinter écrit `megalinter-reports/megalinter-report.sarif`,
+  chaque résultat de chaque linter en SARIF, le format que lit le code scanning de GitHub
+- **`github/codeql-action/upload-sarif`** **(2)** : l'étape qui envoie ce fichier dans l'onglet Security,
+  avec `if: success() || failure()` pour qu'une exécution en rouge envoie aussi ses résultats
+- **`security-events: write`** **(1)** dans les `permissions` du job : autorise l'étape à les envoyer
 
 ### 2. Lisez l'onglet Security
 
@@ -130,6 +135,10 @@ chacune peut publier le sien), les rapports fichiers dans `megalinter-reports/`,
 ## En cas de problème
 
 - **"Resource not accessible by integration" lors de l'envoi** : il manque `security-events: write` au job
+- **"No more than 25 items are allowed"** lors de l'envoi : GitHub accepte au plus 25 exécutions SARIF
+  dans un même envoi, et les versions de MegaLinter antérieures à la correction de
+  [#9784](https://github.com/oxsecurity/megalinter/pull/9784) écrivaient une exécution par linter.
+  Utilisez l'image beta, qui écrit une seule exécution **MegaLinter**
 - **"Code scanning is not enabled"** : votre fork est privé. Le cours a besoin qu'il soit public
 
 ## Vérifiez votre travail
