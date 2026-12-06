@@ -865,6 +865,43 @@
         }
       ],
       "frozen": "Lab 2.10 step 2: the green MegaLinter comment of Ravi's Go pull request"
+    },
+    "web/code-scanning.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/security/code-scanning",
+      "viewport": [
+        1440,
+        1400
+      ],
+      "steps": [
+        {
+          "wait": 3000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "main"
+        ],
+        "pad": 0
+      },
+      "pills": [
+        {
+          "n": 4,
+          "selector": "xpath=(//button[.//*[normalize-space()='Tool'] or normalize-space()='Tool'])[1]"
+        },
+        {
+          "n": 5,
+          "selector": "xpath=(//a[contains(normalize-space(),'Rejected status code: 404')])[1]"
+        },
+        {
+          "n": 6,
+          "selector": "xpath=(//*[contains(normalize-space(),'Detected by') and .//*[contains(.,'MegaLinter')] and not(.//*[contains(normalize-space(),'Detected by')])])[1]"
+        },
+        {
+          "n": 7,
+          "selector": "xpath=(//a[contains(normalize-space(),'Ensure the S3 bucket has access logging enabled')])[1]"
+        }
+      ],
+      "frozen": "Lab 2.7 step 2: the code scanning alerts sent by MegaLinter"
     }
   }
 }

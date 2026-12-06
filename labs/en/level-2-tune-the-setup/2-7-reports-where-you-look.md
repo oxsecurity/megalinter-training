@@ -16,6 +16,8 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/web/pr-sarif-files
+  - annotated/web/code-scanning
+  - annotated/agent/2-7-reporters
 ---
 
 # Lab 2.7 - Reports where you look
@@ -102,7 +104,19 @@ security team too, with its file, line and rule, and each finding you fix in a l
 
 #### You should now see
 
-The code scanning page with **MegaLinter** among the tools, under **Tool**.
+The code scanning page lists the findings MegaLinter sent from `main`:
+
+![The code scanning alerts of main, all detected by MegaLinter: a broken link, YAML warnings and infrastructure checks](../../_assets/annotated/web/code-scanning.png)
+
+The keys to read:
+
+- **Tool** **(4)**: one tool, **MegaLinter**. Every linter's findings arrive in a single upload, and the rule
+  of each alert starts with the linter key (`SPELL_LYCHEE/broken-link`, `REPOSITORY_CHECKOV/CKV_AWS_18`)
+- **The broken link** **(5)**: an **Error**, yet `main` is green. lychee is in `DISABLE_ERRORS_LINTERS`: it
+  reports without blocking, and the Security tab keeps the finding in sight
+- **Detected by MegaLinter** **(6)**, with the file and the line of the finding
+- **The infrastructure checks** **(7)**: checkov warnings on `infra/terraform/main.tf`, which do not block
+  either. Open one to read the rule, its help and the line
 
 ### 3. Read the pull request comment settings
 
@@ -123,9 +137,22 @@ files the tools that run after MegaLinter, SARIF the security team. Knowing them
 
 #### You should now see
 
-At least the console, the GitHub comment (one comment, updated on each run; the installer's workflow
-runs on `push` and on `pull_request`, and when both runs finish together, each may post its own), the
-file reports in `megalinter-reports/`, and SARIF.
+The agent lists the reporters that ran in the last CI run, and what each one writes:
+
+![The agent's answer: a table of the active reporters, beside .mega-linter.yml open on SARIF_REPORTER](../../_assets/annotated/agent/2-7-reporters.png)
+
+The keys to read:
+
+- **Your question** **(8)**
+- **Console** **(9)**: the results of each linter and the summary table, in the job log
+- **SARIF** **(10)**: one file per linter, merged into `megalinter-reports/megalinter-report.sarif`, the file
+  the workflow uploads to the Security tab. It is on because of **`SARIF_REPORTER: true`** **(12)**
+- **GitHub comment** **(11)**: the results table on the pull request, one comment updated on each run. The
+  installer's workflow runs on `push` and on `pull_request`: when both runs finish together, each may post
+  its own
+
+The answer also names the file reports of `megalinter-reports/` (text logs, the Markdown summary shown as
+the job summary, the IDE configuration) and the reporters that stay off (e-mail, API, JSON).
 
 ## If it goes wrong
 
@@ -134,6 +161,10 @@ file reports in `megalinter-reports/`, and SARIF.
   and MegaLinter versions before the fix of
   [#9784](https://github.com/oxsecurity/megalinter/pull/9784) wrote one run per linter. Use the beta
   image, which writes a single **MegaLinter** run
+- **No zizmor alert in the Security tab**, and `[Sarif] ERROR: there is no SARIF output file found` for
+  ACTION_ZIZMOR in the log: with `APPLY_FIXES`, `zizmor --fix` prints a message inside its SARIF, and
+  MegaLinter dropped it. Fixed by [#9786](https://github.com/oxsecurity/megalinter/pull/9786): use the beta
+  image once it is merged. The other linters' findings are not affected
 - **"Code scanning is not enabled"**: your fork is private. The course needs it public
 
 ## Check your work
