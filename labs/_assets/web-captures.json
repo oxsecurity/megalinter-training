@@ -56,12 +56,8 @@
       },
       "pills": [
         {
-          "n": 1,
-          "selector": "xpath=//nav//a[@href='/{{FORK_OWNER}}/megalinter-training/actions']"
-        },
-        {
-          "n": 2,
-          "selector": "a[href$='/actions/workflows/mega-linter.yml']"
+          "n": 3,
+          "selector": "a[href$='/actions/workflows/lint.yml']"
         }
       ]
     },

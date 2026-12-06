@@ -69,11 +69,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-setup-basics/1-2-fork-and-meet-patchwork.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-1-setup-basics/1-2-fork-and-meet-patchwork.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },

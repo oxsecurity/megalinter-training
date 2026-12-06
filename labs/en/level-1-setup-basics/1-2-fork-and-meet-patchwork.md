@@ -17,6 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/fork-create
   - annotated/web/fork-home
+  - annotated/web/fork-actions-banner
   - annotated/web/fork-actions
   - annotated/agent/1-2-init
   - annotated/web/fork-after-init
@@ -71,7 +72,9 @@ Goal: let workflows run in your fork.
 #### Do
 
 1. In your fork, open the **Actions** tab **(1)**.
-2. Click **I understand my workflows, go ahead and enable them**.
+2. Click **I understand my workflows, go ahead and enable them** **(2)**.
+
+    ![The Actions tab of a new fork: workflows are not run, and the button I understand my workflows, go ahead and enable them](../../_assets/annotated/web/fork-actions-banner.png)
 
 #### Why
 
@@ -80,7 +83,7 @@ you. MegaLinter runs in GitHub Actions from Lab 1.3 on.
 
 #### You should now see
 
-The Actions tab **(1)** lists workflows **(2)** instead of the warning.
+The Actions tab lists the course workflows **(3)** instead of the warning.
 
 ![The Actions tab of the fork, with the MegaLinter workflow listed in the sidebar](../../_assets/annotated/web/fork-actions.png)
 
@@ -98,10 +101,10 @@ Goal: a `main` branch that holds Patchwork alone, and the course moved aside.
     and run the course init: npx -y github:oxsecurity/megalinter-training init
     ```
 
-    The agent finds your fork, clones it **(2)** and runs `init`. If Actions is still off, `init` says so
-    and waits for the button of step 2 **(3)**:
+    The agent finds your fork, clones it **(2)** and runs `init` **(3)**. If Actions is still off, `init`
+    says so and waits for the button of step 2:
 
-    ![Claude Code clones the fork and runs init, which waits for Actions to be turned on](../../_assets/annotated/agent/1-2-init.png)
+    ![Claude Code in VS Code clones the fork, runs init in the clone, then sums up the main and course branches](../../_assets/annotated/agent/1-2-init.png)
 
 3. If the agent asks to run `git`, `gh` or `npx` commands, accept: that is what it needs.
 
