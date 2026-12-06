@@ -662,6 +662,90 @@
         }
       ],
       "frozen": "Lab 2.6 step 3: the commits of the formatting pull request, before it is merged"
+    },
+    "web/pr-sarif-files.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/6/files",
+      "viewport": [
+        1440,
+        1600
+      ],
+      "steps": [
+        {
+          "wait": "text=SARIF_REPORTER"
+        },
+        {
+          "wait": 2000
+        },
+        {
+          "setText": [
+            "xpath=(//a[contains(@href,'/checks')]//*[normalize-space(text())='4'])[1]",
+            "2"
+          ]
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "h1",
+          "text=SARIF_REPORTER: true"
+        ],
+        "pad": 16,
+        "extend": 40
+      },
+      "pills": [
+        {
+          "n": 1,
+          "selectors": [
+            "text=# Upload the SARIF report to the GitHub Security tab",
+            "text=security-events: write"
+          ]
+        },
+        {
+          "n": 2,
+          "selectors": [
+            "text=# Send MegaLinter findings to the GitHub Security tab",
+            "text=sarif_file: megalinter-reports/megalinter-report.sarif"
+          ]
+        },
+        {
+          "n": 3,
+          "selectors": [
+            "text=# Write megalinter-reports/megalinter-report.sarif",
+            "text=SARIF_REPORTER: true"
+          ]
+        }
+      ],
+      "frozen": "Lab 2.7 step 1: the files of the SARIF pull request"
+    },
+    "web/pr-hooks-green.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/8",
+      "viewport": [
+        1440,
+        2000
+      ],
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='bash-exec']]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 9,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        }
+      ],
+      "frozen": "Lab 2.8 step 3: the MegaLinter comment of the hooks pull request"
     }
   }
 }

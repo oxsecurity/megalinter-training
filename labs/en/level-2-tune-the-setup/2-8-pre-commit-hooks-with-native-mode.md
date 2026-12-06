@@ -14,6 +14,10 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: [megalinter-native-incremental, megalinter-native-full]
+screenshots:
+  - annotated/agent/2-8-hooks
+  - annotated/agent/2-8-refused
+  - annotated/web/pr-hooks-green
 ---
 
 # Lab 2.8 - Pre-commit hooks with native mode
@@ -39,22 +43,22 @@ Goal: a committed `.pre-commit-config.yaml` with the native MegaLinter hooks.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Add MegaLinter pre-commit hooks to this repository, in a pull request.
+    Add MegaLinter pre-commit hooks to this repository, on commit and on push, in a pull request.
     ```
 
-2. The `megalinter-setup` skill asks when the hooks run. Answer **On commit and push**: the files of each
-   commit are linted on commit, and the full native check runs on push. It installs `pre-commit` with
-   `uv` when it is missing, then the hooks in your clone.
+2. The `megalinter-setup` skill installs `pre-commit` with `uv` when it is missing, then the hooks in your
+   clone. Without "on commit and on push" in your prompt, it asks when the hooks run: answer
+   **On commit and push**.
 
 #### Why
 
 `megalinter-native-incremental` lints the files of the commit with the linters of `NATIVE_LINTERS`,
-applies their fixes, and blocks the commit on an error. `megalinter-native-full` runs the native check on
-the whole repository, on push. Both need no Docker. Each teammate runs `pre-commit install` once in their
-clone.
+applies their fixes, and blocks the commit on an error. `megalinter-native-full` runs on push: it lints the
+files of the push, and also runs the linters that scan the whole repository, such as the secret scanners.
+Both need no Docker. Each teammate runs `pre-commit install` once in their clone.
 
 Until a MegaLinter release ships these hooks (v11), the skill writes them as local hooks calling
 `mega-linter-runner@beta`, never `rev: main`, a reference that moves under you.
@@ -92,20 +96,23 @@ repos:
 #### You should now see
 
 A pull request adding `.pre-commit-config.yaml` (and `megalinter-reports/` in `.gitignore`), and the
-hooks installed in your clone.
+hooks installed in your clone. The agent sums them up **(7)** and gives the command each teammate runs once
+**(8)**.
 
 The keys to read:
 
-- **`repo: local`**: the hooks run commands of your machine, written in this file, instead of hooks
-  downloaded from a repository at a `rev`
-- **`entry: npx --yes mega-linter-runner@beta --native --fix ...`**: the command each hook runs. `--native`
-  runs the linters of `NATIVE_LINTERS` without Docker, `--fix` applies their fixes
-- **`--filesonly`**, in the first hook only: skips the linters that scan the whole repository, so a commit
-  is checked in seconds. pre-commit passes the files of the commit to the command
-- **`stages: [pre-commit]`** and **`stages: [pre-push]`**: when each hook runs, on `git commit` or on
-  `git push`
-- **`require_serial: true`**: pre-commit runs MegaLinter once with every file, instead of several runs in
-  parallel
+- **`repo: local`** **(2)**: the hooks run commands of your machine, written in this file, instead of
+  hooks downloaded from a repository at a `rev`
+- **`entry: npx --yes mega-linter-runner@beta --native --fix ...`** **(3)**: the command each hook runs.
+  `--native` runs the linters of `NATIVE_LINTERS` without Docker, `--fix` applies their fixes
+- **`--filesonly`**, at the end of the first `entry`: skips the linters that scan the whole repository, so
+  a commit is checked in seconds. pre-commit passes the files of the commit to the command
+- **`require_serial: true`** **(4)**: pre-commit runs MegaLinter once with every file, instead of several
+  runs in parallel
+- **`stages: [pre-commit]`** **(5)** and **`stages: [pre-push]`** **(6)**: when each hook runs, on
+  `git commit` or on `git push`
+
+![VS Code shows .pre-commit-config.yaml with its two hooks, beside the agent's summary of when each runs](../../_assets/annotated/agent/2-8-hooks.png)
 
 ### 2. Watch the hook refuse a bad commit
 
@@ -113,7 +120,7 @@ Goal: see the hook work, once, for real.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Add a script scripts/hello.sh that runs echo $1, and commit it. Show me what the
@@ -131,7 +138,10 @@ have paid the debt back.
 
 #### You should now see
 
-A first commit refused with a shellcheck finding, then a second commit accepted.
+A first commit refused with a shellcheck finding **(2)**: MegaLinter found an error **(3)**. The agent
+quotes the argument **(4)**, and the second commit passes the hook **(5)**.
+
+![VS Code shows scripts/hello.sh with the quoted argument, beside the shellcheck finding that refused the first commit](../../_assets/annotated/agent/2-8-refused.png)
 
 ### 3. Merge
 
@@ -139,16 +149,30 @@ Goal: the hooks configuration on `main`.
 
 #### Do
 
-1. Ask your agent to push, watch the pull request until it is green, then merge it.
+1. Send:
+
+    ```text title="Ask your agent"
+    Push, watch the pull request until it is green, then merge it.
+    ```
+
+    The push hook runs first, then the CI of the pull request.
 
 #### You should now see
 
-`.pre-commit-config.yaml` on `main`.
+The MegaLinter comment of the pull request **(9)**, then `.pre-commit-config.yaml` on `main`.
+
+![The MegaLinter comment of the hooks pull request](../../_assets/annotated/web/pr-hooks-green.png)
 
 ## If it goes wrong
 
 - **The hook says a linter is not installed**: hooks can not ask questions, so the linters are installed
   beforehand. Ask your agent to run `--install-linters` again
+- **A linter fails on your machine and passes in CI**, such as ty that can not find `requests`, or ESLint
+  that can not load the packages `eslint.config.js` requires: the Docker image has them, your machine
+  does not. Ask your agent to keep that linter in CI only, out of `NATIVE_LINTERS`. Commands of
+  `PRE_COMMANDS` do not help: native mode skips the commands of the repository unless you trust it
+- **cspell blocks the pull request on `filesonly`**: the word is an option of `mega-linter-runner`. The
+  agent adds it to the words of `.cspell.json`
 - **The agent writes `rev: main`**: refuse, it is a moving reference. Until v11 is released, the hooks
   are local hooks calling `mega-linter-runner@beta`; after it, they pin a release tag. Lab 3.12 automates
   that kind of update
