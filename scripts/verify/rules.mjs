@@ -16,6 +16,9 @@ const SLOW_OR_WHOLE_REPOSITORY = [
   "COPYPASTE_JSCPD",
   "KUBERNETES_KUBESCAPE",
 ];
+// The commit MegaLinter pushes with APPLY_FIXES_MODE: commit, also once the megalinter-check skill re-pushed
+// it from the learner's clone with a prefix ("🤖 [MegaLinter] Apply linters fixes"), whoever its author is
+export const AUTO_FIX_COMMIT = /^[^\w[]*\[MegaLinter\]\s*Apply linters/iu;
 const TEXT_FILE = /\.(py|ts|js|mjs|cjs|go|sh|ya?ml|json|md|tf|sql|toml|cfg|ini)$|(^|\/)(Dockerfile|\.[\w-]+rc)$/;
 
 function seedsFor(ev, lab) {
@@ -30,7 +33,7 @@ async function seedOutcomes(ev, lab, repo = "patchwork", refs = ["main"], debt =
     if (!seed.marker && !seed.keep) {
       continue;
     }
-    if (seed.kind === "fix" && debt.has(seed.linter)) {
+    if (seed.kind === "fix" && [...debt].some((key) => covers(key, seed.linter))) {
       continue;
     }
     const text = await readFirst(ev, repo, seed.file, refs);
@@ -45,19 +48,60 @@ async function seedOutcomes(ev, lab, repo = "patchwork", refs = ["main"], debt =
   return problems;
 }
 
-// Lab 1.4: the linters whose remaining errors are accepted as debt that can not grow, with a threshold
-// (<KEY>_DISABLE_ERRORS_IF_LESS_THAN above 1) or listed in DISABLE_ERRORS_LINTERS. Security is never debt
-const NEVER_DEBT = ["PYTHON_BANDIT"];
-function acceptedDebt(config) {
-  const debt = new Set(asList(config?.DISABLE_ERRORS_LINTERS));
-  for (const [key, value] of Object.entries(config || {})) {
-    const match = key.match(/^([A-Z0-9_]+)_DISABLE_ERRORS_IF_LESS_THAN$/);
-    if (match && Number(value) > 1) {
-      debt.add(match[1]);
+// Security findings are fixed the same day, never accepted as debt: secrets, vulnerable dependencies,
+// infrastructure and workflow security, insecure code
+const SECURITY_LINTERS = [
+  "PYTHON_BANDIT",
+  "REPOSITORY_BETTERLEAKS",
+  "REPOSITORY_GITLEAKS",
+  "REPOSITORY_KINGFISHER",
+  "REPOSITORY_SECRETLINT",
+  "REPOSITORY_TRUFFLEHOG",
+  "REPOSITORY_TRIVY",
+  "REPOSITORY_GRYPE",
+  "REPOSITORY_OSV_SCANNER",
+  "REPOSITORY_CHECKOV",
+  "REPOSITORY_KICS",
+  "REPOSITORY_DEVSKIM",
+  "REPOSITORY_SEMGREP",
+  "KUBERNETES_KUBESCAPE",
+  "ACTION_ZIZMOR",
+];
+// Lab 1.4 keeps one kind of linter in DISABLE_ERRORS_LINTERS for good: one whose count changes without
+// any change of the code. Level 2 pays back every other debt
+const DEBT_KEPT_AFTER_LEVEL_2 = ["SPELL_LYCHEE"];
+
+// The errors a configuration accepts, as MegaLinter reads it (megalinter/Linter.py): a linter's
+// <LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN above 1, DISABLE_ERRORS_LINTERS, <LINTER_KEY or DESCRIPTOR>_DISABLE_ERRORS: true,
+// and DISABLE_ERRORS: true for every linter ("*")
+export function debtEntries(config) {
+  const entries = asList(config?.DISABLE_ERRORS_LINTERS).map((key) => ({ key, setting: `DISABLE_ERRORS_LINTERS: ${key}` }));
+  if (/^true$/i.test(String(config?.DISABLE_ERRORS))) {
+    entries.push({ key: "*", setting: "DISABLE_ERRORS: true" });
+  }
+  for (const [name, value] of Object.entries(config || {})) {
+    // A threshold exists for linters only (DESCRIPTOR_LINTER), not for a whole descriptor
+    const threshold = name.match(/^([A-Z0-9]+_[A-Z0-9_]+)_DISABLE_ERRORS_IF_LESS_THAN$/);
+    if (threshold && Number(value) > 1) {
+      entries.push({ key: threshold[1], setting: `${name}: ${value}` });
+    }
+    const disabled = name.match(/^([A-Z0-9_]+)_DISABLE_ERRORS$/);
+    if (disabled && /^true$/i.test(String(value))) {
+      entries.push({ key: disabled[1], setting: `${name}: true` });
     }
   }
-  NEVER_DEBT.forEach((key) => debt.delete(key));
-  return debt;
+  return entries;
+}
+
+const covers = (key, linter) => key === "*" || linter === key || linter.startsWith(`${key}_`);
+
+// Lab 1.4: the linters whose remaining errors are accepted as debt that can not grow: their fix seeds may stay
+function acceptedDebt(config) {
+  return new Set(
+    debtEntries(config)
+      .map((entry) => entry.key)
+      .filter((key) => !SECURITY_LINTERS.some((linter) => covers(key, linter))),
+  );
 }
 
 async function readFirst(ev, repo, filePath, refs) {
@@ -177,6 +221,9 @@ export const rules = {
     }
     const config = await ev.config("patchwork", "main");
     const problems = [...(await seedOutcomes(ev, "1.4", "patchwork", ["main"], acceptedDebt(config?.config)))];
+    for (const entry of debtEntries(config?.config).filter((item) => SECURITY_LINTERS.some((linter) => covers(item.key, linter)))) {
+      problems.push(`.mega-linter.yml: ${entry.setting} accepts security findings: fix them today, never accept them as debt`);
+    }
     problems.push(...unjustifiedDisables(config?.text).map((item) => `.mega-linter.yml: ${item} has no reason in a comment`));
     if (problems.length) {
       return miss("The baseline is green, but not by fixing what was dangerous or accepting the rest as debt", problems);
@@ -290,7 +337,7 @@ export const rules = {
     for (const pull of await ev.pulls()) {
       const commits = await ev.pullCommits("patchwork", pull.number);
       const botCommit = commits.find(
-        (commit) => /^\[MegaLinter\] Apply linters/i.test(commit.commit.message) || /^(megalinter-bot|github-actions\[bot\])$/.test(commit.author?.login || ""),
+        (commit) => AUTO_FIX_COMMIT.test(commit.commit.message) || /^(megalinter-bot|github-actions\[bot\])$/.test(commit.author?.login || ""),
       );
       if (botCommit) {
         return pass(`MegaLinter committed fixes to pull request #${pull.number}`, botCommit.commit.author?.date);
@@ -328,18 +375,36 @@ export const rules = {
     } catch {
       return miss(".pre-commit-config.yaml is not valid YAML");
     }
-    const repo = (data?.repos || []).find((entry) => /github\.com\/oxsecurity\/megalinter/.test(entry.repo || ""));
-    if (!repo) {
-      return miss("No hook from https://github.com/oxsecurity/megalinter");
-    }
-    const ids = (repo.hooks || []).map((hook) => hook.id);
-    if (!ids.some((id) => /^megalinter-native-/.test(id))) {
+    // Two forms: the hooks of a MegaLinter release (repo + rev), or, until a release ships them, local
+    // hooks running mega-linter-runner --native, as the megalinter-setup skill writes them
+    const hooks = (Array.isArray(data?.repos) ? data.repos : []).flatMap((repo) => (repo?.hooks || []).map((hook) => ({ repo, hook })));
+    const native = hooks.filter(({ hook }) => /^megalinter-native-/.test(String(hook?.id || "")));
+    if (native.length === 0) {
+      const ids = hooks.map(({ hook }) => hook?.id).filter(Boolean);
       return miss("Use the native hooks (megalinter-native-incremental, megalinter-native-full), they need no Docker", ids);
     }
-    if (!repo.rev) {
-      return miss("The hook has no rev: pin the MegaLinter version");
+    const problems = [];
+    const forms = new Set();
+    for (const { repo, hook } of native) {
+      if (repo.repo === "local") {
+        const command = [hook.entry, ...(Array.isArray(hook.args) ? hook.args : [])].join(" ");
+        if (!/mega-linter-runner/.test(command) || !/(^|\s)--native(\s|$)/.test(command)) {
+          problems.push(`${hook.id}: a local hook must run mega-linter-runner --native (entry: ${hook.entry || "none"})`);
+        }
+        forms.add("run mega-linter-runner --native as local hooks");
+      } else if (/^https:\/\/github\.com\/oxsecurity\/megalinter(\.git)?\/?$/.test(String(repo.repo || ""))) {
+        if (!repo.rev) {
+          problems.push(`${hook.id}: the hook has no rev, pin a MegaLinter release`);
+        } else if (/^(main|master|HEAD|beta|latest)$/.test(String(repo.rev))) {
+          problems.push(`${hook.id}: rev ${repo.rev} moves under you, pin a MegaLinter release tag`);
+        }
+        forms.add(`are pinned at ${repo.rev}`);
+      } else {
+        problems.push(`${hook.id} comes from ${repo.repo}, not from https://github.com/oxsecurity/megalinter or a local hook`);
+      }
     }
-    return pass(`Native hooks ${ids.join(", ")} pinned at ${repo.rev}`);
+    const ids = [...new Set(native.map(({ hook }) => hook.id))].join(", ");
+    return problems.length ? miss("The MegaLinter native hooks are not set up right", problems) : pass(`Native hooks ${ids} ${[...forms].join(", ")}`);
   },
 
   2.9: async (ev) => {
@@ -369,7 +434,16 @@ export const rules = {
     const disabled = [...asList(config?.config?.DISABLE_LINTERS), ...asList(config?.config?.DISABLE)];
     const hiddenGo = disabled.filter((key) => key === "GO" || key.startsWith("GO_"));
     const problems = [...(await seedOutcomes(ev, "2.10")), ...hiddenGo.map((key) => `${key} is disabled: Go is linted, not hidden`)];
-    return problems.length ? miss("The Go service landed, but not clean", problems) : pass(`The Go notifier landed green in #${pull.number}`, pull.merged_at);
+    // The end of Level 2: the debt of Lab 1.4 is paid back, its findings fixed
+    const debt = debtEntries(config?.config);
+    for (const entry of debt.filter((item) => !DEBT_KEPT_AFTER_LEVEL_2.includes(item.key))) {
+      problems.push(`.mega-linter.yml: ${entry.setting} is debt left: fix those errors, then remove it`);
+    }
+    const kept = new Set(debt.map((entry) => entry.key).filter((key) => DEBT_KEPT_AFTER_LEVEL_2.includes(key)));
+    problems.push(...(await seedOutcomes(ev, "1.4", "patchwork", ["main"], kept)));
+    return problems.length
+      ? miss("The Go service landed, but the setup is not clean yet", problems)
+      : pass(`The Go notifier landed green in #${pull.number}, and the debt of Level 1 is paid back`, pull.merged_at);
   },
 
   3.1: async (ev) => {

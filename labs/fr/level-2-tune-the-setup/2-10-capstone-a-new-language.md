@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters]
   hooks: [megalinter-native-incremental]
-source_rev: 8a4e4c184d2b
+source_rev: 6fc93cea0159
 ---
 
 # Lab 2.10 - Défi final : un coéquipier ajoute un nouveau langage
@@ -65,9 +65,10 @@ Objectif : le service Go mergé avec une vérification au vert, sans problème c
     - les linters Go assez rapides tournent sur votre machine (`NATIVE_LINTERS`), pour que le hook du
       Lab 2.8 couvre aussi le Go
     - aucun résultat Go n'est accepté comme une dette : aucun seuil pour un linter Go
-    - les derniers seuils du Lab 1.4 ont disparu, ou chacun de ceux qui restent a sa raison et le nombre
-      d'erreurs actuel plus un (les résultats hadolint et jscpd du Niveau 1 sont de bons candidats à
-      terminer maintenant)
+    - la dette du Lab 1.4 est remboursée : plus aucun `_DISABLE_ERRORS_IF_LESS_THAN`, et les résultats
+      qu'elle acceptait sont corrigés (les résultats hadolint et jscpd du Niveau 1 sont de bons candidats à
+      terminer maintenant). Seul `SPELL_LYCHEE` peut rester dans `DISABLE_ERRORS_LINTERS`, avec sa raison :
+      son nombre d'erreurs change sans que votre code change
     - la vérification MegaLinter est au vert et la pull request est mergée
 
 #### Pourquoi
@@ -89,7 +90,8 @@ Les clés à lire :
   sur votre machine
 - **`.golangci.yml`**, si l'agent configure golangci-lint : chaque règle qu'il désactive, avec un
   commentaire
-- aucun **`GO_..._DISABLE_ERRORS_IF_LESS_THAN`**, et moins de seuils, voire aucun, hérités du Lab 1.4
+- plus aucun **`_DISABLE_ERRORS_IF_LESS_THAN`**, pour Go ni pour un autre linter : la première erreur de
+  chaque linter, sauf lychee, fait de nouveau échouer l'exécution
 
 ## Vous avez terminé le Niveau 2
 

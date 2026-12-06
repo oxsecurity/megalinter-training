@@ -63,8 +63,10 @@ Goal: the Go service merged with a green check, no problem hidden.
     - the Go linters that are fast enough run on your machine (`NATIVE_LINTERS`), so the hook of
       Lab 2.8 covers Go too
     - no Go finding is accepted as debt: no threshold for a Go linter
-    - the last thresholds of Lab 1.4 are gone, or each one left has its reason and the current count plus
-      one (the hadolint and jscpd findings of Level 1 are good candidates to finish now)
+    - the debt of Lab 1.4 is paid back: no `_DISABLE_ERRORS_IF_LESS_THAN` left, and the findings it
+      accepted are fixed (the hadolint and jscpd findings of Level 1 are good candidates to finish now).
+      Only `SPELL_LYCHEE` may stay in `DISABLE_ERRORS_LINTERS`, with its reason: its count changes without
+      any change of your code
     - the MegaLinter check is green and the pull request is merged
 
 #### Why
@@ -83,7 +85,8 @@ The keys to read:
 - **`GO_GOLANGCI_LINT`** (and `GO_REVIVE` if it is active) added to `NATIVE_LINTERS`: Go is checked on
   your machine too
 - **`.golangci.yml`**, if the agent configures golangci-lint: each rule it turns off, with a comment
-- no **`GO_..._DISABLE_ERRORS_IF_LESS_THAN`**, and fewer or no thresholds left from Lab 1.4
+- no **`_DISABLE_ERRORS_IF_LESS_THAN`** left, for Go or any other linter: the first error of every linter
+  but lychee fails the run again
 
 ## You finished Level 2
 

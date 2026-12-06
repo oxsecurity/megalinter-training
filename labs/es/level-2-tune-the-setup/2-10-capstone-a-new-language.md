@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters]
   hooks: [megalinter-native-incremental]
-source_rev: 8a4e4c184d2b
+source_rev: 6fc93cea0159
 ---
 
 # Laboratorio 2.10 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
@@ -65,9 +65,10 @@ Objetivo: el servicio Go fusionado con una comprobación en verde, sin ningún p
     - los linters de Go que son lo bastante rápidos se ejecutan en su máquina (`NATIVE_LINTERS`), de
       modo que el hook del Laboratorio 2.8 también cubre Go
     - ningún hallazgo de Go se acepta como deuda: ningún umbral para un linter de Go
-    - los últimos umbrales del Laboratorio 1.4 han desaparecido, o cada uno que queda tiene su motivo y el
-      recuento actual más uno (los hallazgos de hadolint y jscpd del Nivel 1 son buenos candidatos para
-      terminarlos ahora)
+    - la deuda del Laboratorio 1.4 está saldada: no queda ningún `_DISABLE_ERRORS_IF_LESS_THAN`, y los
+      hallazgos que aceptaba están corregidos (los hallazgos de hadolint y jscpd del Nivel 1 son buenos
+      candidatos para terminarlos ahora). Solo `SPELL_LYCHEE` puede quedar en `DISABLE_ERRORS_LINTERS`, con
+      su motivo: su recuento cambia sin ningún cambio en su código
     - la comprobación de MegaLinter está en verde y la pull request está fusionada
 
 #### Por qué
@@ -87,7 +88,8 @@ Las claves que hay que leer:
 - **`GO_GOLANGCI_LINT`** (y `GO_REVIVE` si está activo) añadido a `NATIVE_LINTERS`: Go también se
   comprueba en su máquina
 - **`.golangci.yml`**, si el agente configura golangci-lint: cada regla que desactiva, con un comentario
-- ningún **`GO_..._DISABLE_ERRORS_IF_LESS_THAN`**, y menos umbrales o ninguno que quede del Laboratorio 1.4
+- no queda ningún **`_DISABLE_ERRORS_IF_LESS_THAN`**, ni para Go ni para otro linter: el primer error de
+  cada linter, salvo lychee, vuelve a hacer fallar la ejecución
 
 ## Ha terminado el Nivel 2
 

@@ -168,6 +168,8 @@ Goal: the remaining findings written down, and unable to grow.
       your code, such as `SPELL_LYCHEE` (a website can go down any day), with a comment
     - **Refuse**: `DISABLE_LINTERS` or `DISABLE`. They hide the linter: its findings disappear from the
       report, and nobody pays that debt back
+    - **Refuse**: any debt on a security linter (bandit, checkov, zizmor, the secret and dependency
+      scanners). A security finding is fixed today, never accepted: the badge audit refuses it
 
 #### Why
 

@@ -12,15 +12,16 @@ import { annotatedName, pillFromBox } from "../build/annotate.mjs";
 import { leaks, markdown, readSessions } from "../build/render-transcript.mjs";
 import { linkedinUrl } from "../build/site.mjs";
 import { compare } from "../i18n/check-structure.mjs";
-import { asList, isExcluded, isV11OrLater, megalinterActionRef, unjustifiedDisables, unjustifiedSuppressions } from "../lib/megalinter-config.mjs";
+import { asList, isExcluded, isV11OrLater, megalinterActionRef, parseConfig, unjustifiedDisables, unjustifiedSuppressions } from "../lib/megalinter-config.mjs";
 import { PILL_PALETTE, pillCss } from "../lib/pills.mjs";
 import { ROOT, allLabs, parseArgs, readUniverse, splitFrontMatter } from "../lib/util.mjs";
-import { breakConfig } from "../training/teammate.mjs";
+import { pullOfBranch } from "../lib/github.mjs";
+import { breakConfig, mergeLayerFile, mergeRequirements, teammateFiles } from "../training/teammate.mjs";
 import { claimUrl } from "../training/claim.mjs";
 import { checkLab } from "../verify/check-lab-template.mjs";
 import { checkPills } from "../verify/check-pills.mjs";
 import { Evidence } from "../verify/evidence.mjs";
-import { labsOfLevel, rules } from "../verify/rules.mjs";
+import { AUTO_FIX_COMMIT, debtEntries, labsOfLevel, rules } from "../verify/rules.mjs";
 
 const universe = readUniverse();
 const body = (fields) =>
@@ -370,4 +371,251 @@ test("an agent session excerpt never shows a local path, an e-mail or an attribu
   assert.equal(leaks("x", { blocks: [{ type: "output", text: "C:\\Users\\someone\\repo" }] }).length, 1);
   assert.equal(leaks("x", { blocks: [{ type: "answer", text: "write to jane.doe@company.io" }] }).length, 1);
   assert.match(markdown("| a | b |\n|---|---|\n| `x` | **y** |"), /<table/);
+});
+
+// The learner's Patchwork, as the rules read it: each seed of the labs fixed, except the ones listed
+function seededFiles(labs, left = () => false) {
+  const files = {};
+  for (const seed of universe.seededIssues.filter((item) => labs.includes(item.lab))) {
+    files[seed.file] = files[seed.file] || "# fixed\n";
+    if (seed.keep) {
+      files[seed.file] += `${seed.keep}\n`;
+    }
+    if (seed.marker && left(seed)) {
+      files[seed.file] += `${seed.marker}\n`;
+    }
+  }
+  return files;
+}
+
+function patchworkEvidence({ configText = "", files = {}, pulls = [], commits = {}, workflow = "", status = "success" }) {
+  return {
+    universe,
+    login: "ada",
+    file: async (repo, filePath) => files[filePath] ?? null,
+    config: async () => (configText ? { config: parseConfig(configText), text: configText, extendsUrls: [], broken: [] } : null),
+    megalinterWorkflow: async () => (workflow ? { path: ".github/workflows/mega-linter.yml", text: workflow } : null),
+    pulls: async () => pulls,
+    pullCommits: async (repo, number) => commits[number] || [],
+    greenMergedPulls: async () => pulls.filter((pull) => pull.merged_at),
+    megalinterStatus: async () => status,
+    teammatePull: async (lab) => pullOfBranch(pulls, universe.teammates[lab].branch),
+  };
+}
+
+const DEBT =
+  "# Accepted debt of Lab 1.4, paid back in Level 2\nPYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3\nPYTHON_FLAKE8_DISABLE_ERRORS_IF_LESS_THAN: 2\nTYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3\n";
+const LYCHEE = "# lychee depends on websites we do not control: it reports, it does not block\nDISABLE_ERRORS_LINTERS:\n  - SPELL_LYCHEE\n";
+const setupMerged = { number: 2, state: "closed", merged_at: "2026-12-01T10:00:00Z", head: { sha: "s", ref: "megalinter" } };
+
+test("Lab 1.4 accepts thresholds and lychee as debt, their fix seeds left in the code", async () => {
+  const inDebt = (seed) => ["PYTHON_RUFF", "PYTHON_FLAKE8", "TYPESCRIPT_ES", "SPELL_LYCHEE"].includes(seed.linter);
+  const ok = await rules["1.4"](patchworkEvidence({ configText: DEBT + LYCHEE, files: seededFiles(["1.4"], inDebt), pulls: [setupMerged] }));
+  assert.equal(ok.ok, true, JSON.stringify(ok.details));
+  const noDebt = await rules["1.4"](patchworkEvidence({ configText: "APPLY_FIXES: all\n", files: seededFiles(["1.4"], inDebt), pulls: [setupMerged] }));
+  assert.equal(noDebt.ok, false);
+  assert.match(noDebt.details.join("\n"), /api\/patchwork\/app\.py/);
+  // DISABLE_ERRORS of a descriptor covers its linters
+  const descriptor = await rules["1.4"](
+    patchworkEvidence({
+      configText: `# TypeScript debt of Lab 1.4, paid back in Level 2\nTYPESCRIPT_DISABLE_ERRORS: true\n${LYCHEE}`,
+      files: seededFiles(["1.4"], (seed) => ["TYPESCRIPT_ES", "SPELL_LYCHEE"].includes(seed.linter)),
+      pulls: [setupMerged],
+    }),
+  );
+  assert.equal(descriptor.ok, true, JSON.stringify(descriptor.details));
+});
+
+test("Lab 1.4 never accepts a security linter as debt", async () => {
+  for (const security of [
+    "# bandit debt of Lab 1.4, paid back later\nPYTHON_BANDIT_DISABLE_ERRORS_IF_LESS_THAN: 2\n",
+    "# scanners report only, for now\nDISABLE_ERRORS_LINTERS:\n  - REPOSITORY_TRIVY\n",
+    "REPOSITORY_BETTERLEAKS_DISABLE_ERRORS: true # the key is a fake one\n",
+    "# all scanners report only, for now\nREPOSITORY_DISABLE_ERRORS: true\n",
+    "# Python reports only, for now\nPYTHON_DISABLE_ERRORS: true\n",
+    "# nothing blocks, for now\nDISABLE_ERRORS: true\n",
+  ]) {
+    const result = await rules["1.4"](patchworkEvidence({ configText: security, files: seededFiles(["1.4"]), pulls: [setupMerged] }));
+    assert.equal(result.ok, false, security);
+    assert.match(result.details.join("\n"), /security findings/);
+  }
+  // The bandit fix seed is checked even when bandit is wrongly in debt
+  const left = await rules["1.4"](
+    patchworkEvidence({
+      configText: "# bandit debt\nPYTHON_BANDIT_DISABLE_ERRORS_IF_LESS_THAN: 2\n",
+      files: seededFiles(["1.4"], (seed) => seed.linter === "PYTHON_BANDIT"),
+      pulls: [setupMerged],
+    }),
+  );
+  assert.match(left.details.join("\n"), /db\.py still holds/);
+});
+
+test("Lab 1.5 still passes with the debt of Lab 1.4 in the configuration", async () => {
+  const ev = {
+    requiredChecks: async () => ["MegaLinter"],
+    greenMergedPulls: async () => [setupMerged, { ...setupMerged, number: 3 }],
+    config: async () => ({ config: parseConfig(DEBT + LYCHEE), text: DEBT + LYCHEE }),
+  };
+  assert.equal((await rules["1.5"](ev)).ok, true);
+});
+
+test("the debt of a configuration: thresholds above 1, DISABLE_ERRORS_LINTERS, <KEY>_DISABLE_ERRORS", () => {
+  // A threshold of 1 accepts no error, and a descriptor has no threshold in MegaLinter
+  const config = parseConfig(
+    `${DEBT}PYTHON_BLACK_DISABLE_ERRORS_IF_LESS_THAN: 1\nPYTHON_DISABLE_ERRORS_IF_LESS_THAN: 9\nBASH_SHFMT_DISABLE_ERRORS: true\n${LYCHEE}`,
+  );
+  assert.deepEqual(
+    debtEntries(config)
+      .map((entry) => entry.key)
+      .sort(),
+    ["BASH_SHFMT", "PYTHON_FLAKE8", "PYTHON_RUFF", "SPELL_LYCHEE", "TYPESCRIPT_ES"],
+  );
+});
+
+const notifier = { number: 9, state: "closed", merged_at: "2026-12-06T10:00:00Z", head: { sha: "go", ref: universe.teammates["2.10"].branch } };
+const level2Done = (configText, left) =>
+  patchworkEvidence({ configText, files: { ...seededFiles(["1.4"], left), ...seededFiles(["2.10"]) }, pulls: [notifier, setupMerged] });
+
+test("Lab 2.10 needs the debt of Lab 1.4 paid back, lychee alone may stay", async () => {
+  const clean = await rules["2.10"](level2Done(`APPLY_FIXES: all\n${LYCHEE}`, (seed) => seed.linter === "SPELL_LYCHEE"));
+  assert.equal(clean.ok, true, JSON.stringify(clean.details));
+  assert.equal((await rules["2.10"](level2Done("APPLY_FIXES: all\n"))).ok, true);
+
+  const thresholds = await rules["2.10"](level2Done(DEBT + LYCHEE));
+  assert.equal(thresholds.ok, false);
+  assert.match(thresholds.details.join("\n"), /PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3 is debt left/);
+  assert.match(thresholds.details.join("\n"), /TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3/);
+
+  const go = await rules["2.10"](level2Done("# Go debt\nGO_REVIVE_DISABLE_ERRORS_IF_LESS_THAN: 4\n"));
+  assert.match(go.details.join("\n"), /GO_REVIVE_DISABLE_ERRORS_IF_LESS_THAN/);
+
+  const otherLinter = await rules["2.10"](level2Done("# reports only\nDISABLE_ERRORS_LINTERS:\n  - DOCKERFILE_HADOLINT\n"));
+  assert.match(otherLinter.details.join("\n"), /DISABLE_ERRORS_LINTERS: DOCKERFILE_HADOLINT is debt left/);
+
+  // No threshold left, but a Level 1 finding still in the code
+  const unfixed = await rules["2.10"](level2Done("APPLY_FIXES: all\n", (seed) => seed.id === "p1-hadolint-latest"));
+  assert.equal(unfixed.ok, false);
+  assert.match(unfixed.details.join("\n"), /api\/Dockerfile still holds/);
+});
+
+test("Lab 2.6 finds the fix commit, re-pushed with the 🤖 prefix under the learner's name", async () => {
+  const pull = { number: 4, state: "open", head: { sha: "f", ref: "format" } };
+  const commit = (message, login) => ({ commit: { message, author: { date: "2026-12-06T10:00:00Z" } }, author: { login } });
+  const run = (message, login = "ada") =>
+    rules["2.6"](
+      patchworkEvidence({ configText: "APPLY_FIXES: all\n", pulls: [pull], commits: { 4: [commit("Add a helper", "ada"), commit(message, login)] } }),
+    );
+  assert.equal((await run("🤖 [MegaLinter] Apply linters fixes")).ok, true);
+  assert.equal((await run("[MegaLinter] Apply linters fixes")).ok, true);
+  assert.equal((await run("Fix formatting")).ok, false);
+  assert.equal((await run("Fix formatting", "megalinter-bot")).ok, true);
+  assert.match("🤖 [MegaLinter] Apply linters automatic fixes", AUTO_FIX_COMMIT);
+  assert.doesNotMatch("Revert [MegaLinter] Apply linters fixes", AUTO_FIX_COMMIT);
+});
+
+const SKILL_LOCAL_HOOKS = `repos:
+  - repo: local
+    hooks:
+      - id: megalinter-native-incremental
+        name: MegaLinter native (files of the commit)
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning --filesonly
+        language: system
+        require_serial: true
+        stages:
+          - pre-commit
+      - id: megalinter-native-full
+        name: MegaLinter native
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning
+        language: system
+        require_serial: true
+        stages:
+          - pre-push
+`;
+const RELEASE_HOOKS = `repos:
+  - repo: https://github.com/oxsecurity/megalinter
+    rev: v11.0.0
+    hooks:
+      - id: megalinter-native-incremental
+        stages:
+          - pre-commit
+`;
+
+test("Lab 2.8 accepts the local hooks of the setup skill and the hooks of a release", async () => {
+  const check = (text) => rules["2.8"](patchworkEvidence({ files: { ".pre-commit-config.yaml": text } }));
+  const local = await check(SKILL_LOCAL_HOOKS);
+  assert.equal(local.ok, true, JSON.stringify(local.details));
+  assert.match(local.message, /megalinter-native-incremental, megalinter-native-full/);
+  assert.equal((await check(RELEASE_HOOKS)).ok, true);
+  // The other hooks of the file do not matter
+  assert.equal(
+    (
+      await check(
+        `${SKILL_LOCAL_HOOKS}  - repo: https://github.com/pre-commit/pre-commit-hooks\n    rev: v5.0.0\n    hooks:\n      - id: trailing-whitespace\n`,
+      )
+    ).ok,
+    true,
+  );
+
+  assert.equal((await check(RELEASE_HOOKS.replace("v11.0.0", "main"))).ok, false);
+  assert.equal((await check(RELEASE_HOOKS.replace("    rev: v11.0.0\n", ""))).ok, false);
+  assert.equal((await check(SKILL_LOCAL_HOOKS.replaceAll(" --native ", " "))).ok, false);
+  assert.equal((await check(SKILL_LOCAL_HOOKS.replaceAll("megalinter-native-", "lint-"))).ok, false);
+  assert.equal((await check(RELEASE_HOOKS.replace("oxsecurity/megalinter", "someone/megalinter-fork"))).ok, false);
+  assert.equal((await rules["2.8"](patchworkEvidence({}))).ok, false);
+});
+
+test("a teammate's pull request closed without merging is gone, an open or merged one counts", () => {
+  const branch = "hackathon/the-rest-of-patchwork";
+  const closed = { number: 5, state: "closed", merged_at: null, head: { ref: branch } };
+  const reopened = { number: 8, state: "open", merged_at: null, head: { ref: branch } };
+  const merged = { number: 6, state: "closed", merged_at: "2026-12-06T10:00:00Z", head: { ref: branch } };
+  assert.equal(pullOfBranch([closed], branch), null);
+  assert.equal(pullOfBranch([reopened, closed], branch).number, 8);
+  assert.equal(pullOfBranch([closed, merged], branch).number, 6);
+  assert.equal(pullOfBranch([{ ...reopened, head: { ref: "other" } }], branch), null);
+});
+
+test("a teammate's requirements keep the pins the learner changed", () => {
+  const base = "requests==2.32.4\n";
+  const learner = "requests==2.32.5\ncertifi==2025.8.3\nidna==3.10\n";
+  const teammate = "requests==2.32.4\nPyYAML==5.3\nJinja2==2.10\n";
+  assert.equal(mergeRequirements(base, learner, teammate), "requests==2.32.5\ncertifi==2025.8.3\nidna==3.10\nPyYAML==5.3\nJinja2==2.10\n");
+  // A pin the learner left as it was takes the teammate's version; one the learner already has stays
+  assert.equal(
+    mergeRequirements("requests==2.31.0\nflask==3.0\n", "flask==3.0\nrequests==2.31.0\npyyaml==6.0.2\n", "requests==2.32.4\nflask==3.0\nPyYAML==5.3\n"),
+    "flask==3.0\nrequests==2.32.4\npyyaml==6.0.2\n",
+  );
+});
+
+test("a teammate's layer is applied as a patch on the learner's main", async () => {
+  const level1 = universe.startStates.find((state) => state.id === "patchwork-1");
+  assert.ok(level1.layers.includes("patchwork/level-1"));
+  const learnerMain = {
+    "api/requirements.txt": "requests==2.32.5\ncertifi==2025.8.3\nidna==3.10\n",
+    "web/package.json": fs
+      .readFileSync(path.join(ROOT, "scripts/start-states/patchwork/level-1/files/web/package.json"), "utf8")
+      .replace(/\r\n/g, "\n")
+      .replace('"typescript": "5.9.3"', '"typescript": "6.0.2"'),
+  };
+  const files = await teammateFiles(universe, "patchwork/level-2", async (filePath) => learnerMain[filePath] ?? null);
+  assert.equal(files["api/requirements.txt"], "requests==2.32.5\ncertifi==2025.8.3\nidna==3.10\nPyYAML==5.3\nJinja2==2.10\n");
+  const web = JSON.parse(files["web/package.json"]);
+  assert.equal(web.devDependencies.typescript, "6.0.2");
+  assert.deepEqual(web.dependencies, { axios: "0.21.1", lodash: "4.17.15" });
+  assert.equal(web.version, "0.2.0");
+  // The files the layer adds are written as they are, the seeds with them
+  for (const seed of universe.seededIssues.filter((item) => item.lab === "2.5" || item.lab === "2.4")) {
+    if (seed.marker) {
+      assert.ok((files[seed.file] || "").replace(/\r\n/g, "\n").includes(seed.marker), `${seed.id} in ${seed.file}`);
+    }
+  }
+  // Nothing outside the layer is touched
+  assert.ok(Object.keys(files).every((file) => fs.existsSync(path.join(ROOT, "scripts/start-states/patchwork/level-2/files", file))));
+});
+
+test("a file the learner did not touch takes the teammate's version, one the teammate did not change keeps the learner's", () => {
+  assert.equal(mergeLayerFile("a.txt", "one\n", "one\n", "two\n"), "two\n");
+  assert.equal(mergeLayerFile("a.txt", "one\n", "mine\n", "one\n"), null);
+  assert.equal(mergeLayerFile("a.txt", null, null, "new\n"), "new\n");
+  assert.equal(mergeLayerFile("a.txt", "a\nb\nc\nd\ne\n", "A\nb\nc\nd\ne\n", "a\nb\nc\nd\nE\n"), "A\nb\nc\nd\nE\n");
 });

@@ -22,7 +22,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: d1e01f5ae123
+source_rev: 39fee7c1e908
 ---
 
 # Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert
@@ -176,6 +176,9 @@ Objectif : les résultats restants notés, et incapables de grossir.
       commentaire
     - **Refusez** : `DISABLE_LINTERS` ou `DISABLE`. Ils cachent le linter : ses résultats disparaissent du
       rapport, et personne ne rembourse cette dette
+    - **Refusez** : toute dette sur un linter de sécurité (bandit, checkov, zizmor, les scanners de secrets
+      et de dépendances). Un résultat de sécurité se corrige aujourd'hui, il ne s'accepte jamais : l'audit
+      du badge le refuse
 
 #### Pourquoi
 

@@ -16,6 +16,13 @@
 - Lab 2.6 follows the MegaLinter skills: the auto-fix commit is pushed again with a robot prefix to start
   the checks. Lab 2.8 sets the pre-commit hooks up as the setup skill does until v11 ships them
 - The practice code of Level 2 no longer triggers findings no lab plans (v8r, flake8, mypy)
+- The **teammate** command applies a teammate's branch on top of your current `main`: the dependency pins
+  you fixed in Level 1 stay fixed. A teammate's pull request you closed without merging is opened again
+- The Lab 2.8 check accepts the local pre-commit hooks the setup skill writes until v11 ships the hooks,
+  and the Lab 2.6 check finds the auto-fix commit once the check skill pushed it again with its robot prefix
+- Lab 1.4 refuses debt on a security linter (bandit, checkov, zizmor, the secret and dependency scanners),
+  and the Lab 2.10 check makes sure the debt of Level 1 is paid back: no threshold left, only lychee may
+  stay in `DISABLE_ERRORS_LINTERS`
 
 ## 2026-12-05
 

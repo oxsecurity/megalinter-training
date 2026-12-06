@@ -22,7 +22,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: d1e01f5ae123
+source_rev: 39fee7c1e908
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -174,6 +174,9 @@ Objetivo: los hallazgos restantes anotados, y sin poder crecer.
       en su código, como `SPELL_LYCHEE` (un sitio web puede caer cualquier día), con un comentario
     - **Rechazar**: `DISABLE_LINTERS` o `DISABLE`. Ocultan el linter: sus hallazgos desaparecen del
       informe, y nadie salda esa deuda
+    - **Rechazar**: cualquier deuda en un linter de seguridad (bandit, checkov, zizmor, los escáneres de
+      secretos y de dependencias). Un hallazgo de seguridad se corrige hoy, nunca se acepta: la auditoría
+      de la insignia lo rechaza
 
 #### Por qué
 
