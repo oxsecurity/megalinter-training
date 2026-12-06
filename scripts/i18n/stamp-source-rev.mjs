@@ -17,7 +17,8 @@ export function stamp(file) {
   const end = text.indexOf("\n---\n", 4);
   if (!text.startsWith("---\n") || end < 0) throw new Error(`${relative} has no front matter: copy the one of its English page first`);
   let front = text.slice(4, end).replace(/^source_rev: .*\n?/m, "");
-  front = `${front.replace(/\n$/, "")}\nsource_rev: ${hash}`;
+  // Quoted: a hash such as 3524079180e4 is a number in YAML, and never equals the hash again
+  front = `${front.replace(/\n$/, "")}\nsource_rev: "${hash}"`;
   fs.writeFileSync(file, `---\n${front}${text.slice(end)}`);
   return { file: relative, hash };
 }

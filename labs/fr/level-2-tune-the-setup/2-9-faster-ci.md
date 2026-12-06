@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-9-diff
   - annotated/web/pr-diff-green
   - annotated/agent/2-9-flavor
-source_rev: 3524079180e4
+source_rev: "3524079180e4"
 ---
 
 # Lab 2.9 - Une CI plus rapide

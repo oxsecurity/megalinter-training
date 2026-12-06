@@ -613,11 +613,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-9-faster-ci.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-9-faster-ci.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
