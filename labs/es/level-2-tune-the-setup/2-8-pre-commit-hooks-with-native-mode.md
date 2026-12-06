@@ -14,7 +14,11 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: [megalinter-native-incremental, megalinter-native-full]
-source_rev: 3a3355e17344
+screenshots:
+  - annotated/agent/2-8-hooks
+  - annotated/agent/2-8-refused
+  - annotated/web/pr-hooks-green
+source_rev: 1621c63c77ee
 ---
 
 # Laboratorio 2.8 - Hooks de pre-commit con el modo nativo
@@ -41,22 +45,24 @@ Objetivo: un `.pre-commit-config.yaml` confirmado con commit, con los hooks nati
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    Añada hooks de pre-commit de MegaLinter a este repositorio, en una pull request.
+    Añada hooks de pre-commit de MegaLinter a este repositorio, en el commit y en el push, en una
+    pull request.
     ```
 
-2. La skill `megalinter-setup` pregunta cuándo se ejecutan los hooks. Responda **En el commit y en el
-   push**: los archivos de cada commit se analizan en el commit, y la verificación nativa completa se
-   ejecuta en el push. Instala `pre-commit` con `uv` cuando falta, y luego los hooks en su clon.
+2. La skill `megalinter-setup` instala `pre-commit` con `uv` cuando falta, y luego los hooks en su clon.
+   Si su prompt no dice "en el commit y en el push", pregunta cuándo se ejecutan los hooks: responda
+   **En el commit y en el push**.
 
 #### Por qué
 
 `megalinter-native-incremental` analiza los archivos del commit con los linters de `NATIVE_LINTERS`,
-aplica sus correcciones y bloquea el commit ante un error. `megalinter-native-full` ejecuta la
-verificación nativa sobre todo el repositorio, en el push. Ninguno de los dos necesita Docker. Cada
-compañero de equipo ejecuta `pre-commit install` una vez en su clon.
+aplica sus correcciones y bloquea el commit ante un error. `megalinter-native-full` se ejecuta en el
+push: analiza los archivos del push, y ejecuta además los linters que analizan todo el repositorio, como
+los escáneres de secretos. Ninguno de los dos necesita Docker. Cada compañero de equipo ejecuta
+`pre-commit install` una vez en su clon.
 
 Hasta que una versión de MegaLinter incluya estos hooks (v11), la skill los escribe como hooks locales
 que llaman a `mega-linter-runner@beta`, nunca `rev: main`, una referencia que cambia sin que usted lo
@@ -95,20 +101,23 @@ repos:
 #### Lo que debería ver ahora
 
 Una pull request que añade `.pre-commit-config.yaml` (y `megalinter-reports/` en `.gitignore`), y los
-hooks instalados en su clon.
+hooks instalados en su clon. El agente los resume **(7)** y da el comando que cada compañero de equipo
+ejecuta una vez **(8)**.
 
 Las claves que hay que leer:
 
-- **`repo: local`**: los hooks ejecutan comandos de su máquina, escritos en este archivo, en lugar de hooks
-  descargados de un repositorio en una `rev`
-- **`entry: npx --yes mega-linter-runner@beta --native --fix ...`**: el comando que ejecuta cada hook.
-  `--native` ejecuta los linters de `NATIVE_LINTERS` sin Docker, `--fix` aplica sus correcciones
-- **`--filesonly`**, solo en el primer hook: omite los linters que analizan todo el repositorio, para que
-  un commit se compruebe en segundos. pre-commit pasa al comando los archivos del commit
-- **`stages: [pre-commit]`** y **`stages: [pre-push]`**: cuándo se ejecuta cada hook, en `git commit` o en
-  `git push`
-- **`require_serial: true`**: pre-commit ejecuta MegaLinter una sola vez con todos los archivos, en lugar
-  de varias ejecuciones en paralelo
+- **`repo: local`** **(2)**: los hooks ejecutan comandos de su máquina, escritos en este archivo, en lugar
+  de hooks descargados de un repositorio en una `rev`
+- **`entry: npx --yes mega-linter-runner@beta --native --fix ...`** **(3)**: el comando que ejecuta cada
+  hook. `--native` ejecuta los linters de `NATIVE_LINTERS` sin Docker, `--fix` aplica sus correcciones
+- **`--filesonly`**, al final del primer `entry`: omite los linters que analizan todo el repositorio, para
+  que un commit se compruebe en segundos. pre-commit pasa al comando los archivos del commit
+- **`require_serial: true`** **(4)**: pre-commit ejecuta MegaLinter una sola vez con todos los archivos,
+  en lugar de varias ejecuciones en paralelo
+- **`stages: [pre-commit]`** **(5)** y **`stages: [pre-push]`** **(6)**: cuándo se ejecuta cada hook, en
+  `git commit` o en `git push`
+
+![VS Code muestra .pre-commit-config.yaml con sus dos hooks, junto al resumen del agente de cuándo se ejecuta cada uno](../../_assets/annotated/agent/2-8-hooks.png)
 
 ### 2. Vea cómo el hook rechaza un commit incorrecto
 
@@ -116,7 +125,7 @@ Objetivo: ver funcionar el hook, una vez, de verdad.
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
     Añada un script scripts/hello.sh que ejecute echo $1, y haga commit. Muéstreme lo que
@@ -134,7 +143,10 @@ una razón más para haber saldado la deuda.
 
 #### Lo que debería ver ahora
 
-Un primer commit rechazado con un hallazgo de shellcheck, y luego un segundo commit aceptado.
+Un primer commit rechazado con un hallazgo de shellcheck **(2)**: MegaLinter encontró un error **(3)**.
+El agente pone el argumento entre comillas **(4)**, y el segundo commit pasa el hook **(5)**.
+
+![VS Code muestra scripts/hello.sh con el argumento entre comillas, junto al hallazgo de shellcheck que rechazó el primer commit](../../_assets/annotated/agent/2-8-refused.png)
 
 ### 3. Fusione
 
@@ -142,17 +154,30 @@ Objetivo: la configuración de los hooks en `main`.
 
 #### Qué hacer
 
-1. Pida a su agente que haga push, que vigile la pull request hasta que esté en verde y que luego la
-   fusione.
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Haga push, vigile la pull request hasta que esté en verde y luego fusiónela.
+    ```
+
+    El hook de push se ejecuta primero, y luego la CI de la pull request.
 
 #### Lo que debería ver ahora
 
-`.pre-commit-config.yaml` en `main`.
+El comentario de MegaLinter de la pull request **(9)**, y luego `.pre-commit-config.yaml` en `main`.
+
+![El comentario de MegaLinter de la pull request de los hooks](../../_assets/annotated/web/pr-hooks-green.png)
 
 ## Si algo sale mal
 
 - **El hook dice que un linter no está instalado**: los hooks no pueden hacer preguntas, así que los
   linters se instalan de antemano. Pida a su agente que vuelva a ejecutar `--install-linters`
+- **Un linter falla en su máquina y pasa en la CI**, como ty que no encuentra `requests`, o ESLint que no
+  puede cargar los paquetes que requiere `eslint.config.js`: la imagen Docker los tiene, su máquina no.
+  Pida a su agente que deje ese linter solo en la CI, fuera de `NATIVE_LINTERS`. Los comandos de
+  `PRE_COMMANDS` no ayudan: el modo nativo omite los comandos del repositorio salvo que usted confíe en él
+- **cspell bloquea la pull request por `filesonly`**: la palabra es una opción de `mega-linter-runner`. El
+  agente la añade a las palabras de `.cspell.json`
 - **El agente escribe `rev: main`**: niéguese, es una referencia que cambia. Hasta que se publique v11,
   los hooks son hooks locales que llaman a `mega-linter-runner@beta`; después, fijan una etiqueta de
   versión. El Laboratorio 3.12 automatiza ese tipo de actualización
