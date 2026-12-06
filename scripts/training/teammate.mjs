@@ -1,5 +1,8 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { pullOfBranch } from "../lib/github.mjs";
 import { CONFIG_FILES } from "../lib/megalinter-config.mjs";
 import { listFiles, ROOT, toPosix } from "../lib/util.mjs";
 import { forkFromCwd, learner } from "./context.mjs";
@@ -32,11 +35,132 @@ async function commitFiles(gh, owner, name, branch, files, message, author) {
   }
 }
 
-function layerFiles(layer) {
+export function layerFiles(layer) {
   const source = path.join(ROOT, "scripts", "start-states", ...layer.split("/"), "files");
   const files = {};
   for (const file of listFiles(source)) {
-    files[toPosix(path.relative(source, file))] = fs.readFileSync(file, "utf8");
+    files[toPosix(path.relative(source, file))] = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  }
+  return files;
+}
+
+// The files a layer was written on top of: the layers below it in the start state it ends
+export function baseFiles(universe, layer) {
+  const state = universe.startStates.find((item) => item.layers[item.layers.length - 1] === layer);
+  return Object.assign({}, ...(state ? state.layers.slice(0, -1).map(layerFiles) : []));
+}
+
+const packageName = (line) => {
+  const match = line.replace(/#.*$/, "").match(/^\s*([A-Za-z0-9][A-Za-z0-9._-]*)/);
+  return match ? match[1].toLowerCase().replace(/[-_.]+/g, "-") : null;
+};
+
+// Three-way merge of a pip requirements file, one package per line: the teammate's change to a package
+// applies only where the learner left it as it was; a pin the learner changed or added stays
+export function mergeRequirements(base, ours, theirs) {
+  const index = (text) => {
+    const map = new Map();
+    for (const line of (text || "").split("\n")) {
+      const name = packageName(line);
+      if (name) {
+        map.set(name, line.trim());
+      }
+    }
+    return map;
+  };
+  const [b, o, t] = [index(base), index(ours), index(theirs)];
+  const lines = [];
+  for (const line of ours.replace(/\n$/, "").split("\n")) {
+    const name = packageName(line);
+    if (!name || o.get(name) !== b.get(name)) {
+      lines.push(line);
+    } else if (t.has(name)) {
+      lines.push(t.get(name));
+    }
+  }
+  for (const [name, line] of t) {
+    if (!o.has(name) && !b.has(name)) {
+      lines.push(line);
+    }
+  }
+  return `${lines.join("\n")}\n`;
+}
+
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
+// Three-way merge of JSON values (package.json, package-lock.json): the learner wins a key both changed
+export function mergeJsonValues(base, ours, theirs) {
+  if (same(theirs, base)) {
+    return ours;
+  }
+  if (same(ours, base) || same(ours, theirs)) {
+    return theirs;
+  }
+  if (!isObject(ours) || !isObject(theirs)) {
+    return ours;
+  }
+  const result = {};
+  for (const key of [...new Set([...Object.keys(ours), ...Object.keys(theirs)])]) {
+    const value = mergeJsonValues(isObject(base) ? base[key] : undefined, ours[key], theirs[key]);
+    if (value !== undefined) {
+      result[key] = value;
+    }
+  }
+  return result;
+}
+
+// Three-way merge of any other text file, the learner's side winning a conflicting hunk
+function mergeText(base, ours, theirs) {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "megalinter-training-"));
+  try {
+    const paths = Object.entries({ ours, base, theirs }).map(([name, text]) => {
+      const file = path.join(folder, name);
+      fs.writeFileSync(file, text);
+      return file;
+    });
+    return execFileSync("git", ["merge-file", "-p", "--ours", ...paths], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+}
+
+// What the teammate's commit writes in a file of the learner's main, or null to leave it as it is.
+// base: the file as the course shipped it, ours: the learner's main, theirs: the teammate's layer
+export function mergeLayerFile(filePath, base, ours, theirs) {
+  ours = ours === null || ours === undefined ? null : ours.replace(/\r\n/g, "\n");
+  if (ours === null || ours === base) {
+    return ours === theirs ? null : theirs;
+  }
+  if (theirs === (base ?? null) || ours === theirs) {
+    return null;
+  }
+  let merged;
+  if (/(^|\/)requirements[^/]*\.txt$/.test(filePath)) {
+    merged = mergeRequirements(base || "", ours, theirs);
+  } else if (/\.json$/.test(filePath)) {
+    try {
+      const parse = (text) => (text ? JSON.parse(text) : undefined);
+      merged = `${JSON.stringify(mergeJsonValues(parse(base), parse(ours), parse(theirs)), null, 2)}\n`;
+    } catch {
+      merged = mergeText(base || "", ours, theirs);
+    }
+  } else {
+    merged = mergeText(base || "", ours, theirs);
+  }
+  return merged === ours ? null : merged;
+}
+
+// The teammate's layer applied as a patch on the learner's main: files the course added are written,
+// files the learner changed since the start keep the learner's changes (a dependency pin, a fix...)
+export async function teammateFiles(universe, layer, readMain) {
+  const base = baseFiles(universe, layer);
+  const files = {};
+  for (const [filePath, theirs] of Object.entries(layerFiles(layer))) {
+    const content = mergeLayerFile(filePath, base[filePath] ?? null, await readMain(filePath), theirs);
+    if (content !== null) {
+      files[filePath] = content;
+    }
   }
   return files;
 }
@@ -75,16 +199,19 @@ export async function teammate(args) {
   const character = universe.story.characters.find((item) => item.id === spec.character);
   const author = { name: `${character.name} (Patchwork team, fictional)`, email: `${character.id}@patchwork.invalid` };
 
-  const pulls = await gh.pulls(fork.owner, fork.name, "all");
-  const existing = pulls.find((pull) => pull.head.ref === spec.branch);
+  const existing = pullOfBranch(await gh.pulls(fork.owner, fork.name, "all"), spec.branch);
+  if (existing?.merged_at) {
+    console.log(`${character.name}'s pull request is already merged: ${existing.html_url}`);
+    return 0;
+  }
   if (existing) {
-    console.log(`${character.name}'s pull request already exists: ${existing.html_url}`);
+    console.log(`${character.name}'s pull request is already open: ${existing.html_url}`);
     return 0;
   }
 
   let files;
   if (spec.layer) {
-    files = layerFiles(spec.layer);
+    files = await teammateFiles(universe, spec.layer, (filePath) => gh.file(fork.owner, fork.name, filePath, "main"));
   } else {
     let found;
     for (const name of CONFIG_FILES) {
@@ -100,7 +227,8 @@ export async function teammate(args) {
     files = { [found.name]: breakConfig(found.text, login) };
   }
 
-  console.log(`${character.name} is pushing ${Object.keys(files).length} files to ${spec.branch}...`);
+  // A pull request closed without merging is gone: the branch is pushed again from today's main
+  console.log(`${character.name} is pushing ${Object.keys(files).length} files to ${spec.branch}, on top of your main...`);
   await commitFiles(gh, fork.owner, fork.name, spec.branch, files, spec.title, author);
   const pull = await gh.request(`/repos/${fork.owner}/${fork.name}/pulls`, {
     method: "POST",

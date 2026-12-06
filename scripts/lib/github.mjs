@@ -102,6 +102,13 @@ export class GitHub {
   }
 }
 
+// The pull request of a branch that still counts: the open one, else the merged one. A pull request
+// closed without merging is gone: the teammate command opens it again
+export function pullOfBranch(pulls, branch) {
+  const own = pulls.filter((pull) => pull.head?.ref === branch);
+  return own.find((pull) => pull.state === "open") || own.find((pull) => pull.merged_at) || null;
+}
+
 export function parseRepoUrl(url) {
   const match = String(url || "")
     .trim()

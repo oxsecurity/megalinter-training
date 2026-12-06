@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables-security]
   hooks: []
-source_rev: 189e14b54852
+source_rev: cf67e5e77497
 ---
 
 # Laboratorio 2.5 - Secretos y dependencias vulnerables
@@ -27,9 +27,8 @@ actualiza los paquetes y fusiona la pull request en verde.
 
 Aiko pegó la clave del alojamiento de código en `github_client.py` "solo para la demo". Tomás puso la
 contraseña del webhook en su URL. Y `PyYAML 5.3`, `Jinja2 2.10`, `lodash 4.17.15` y `axios 0.21.1` eran
-las versiones de un viejo tutorial. Su rama también trajo de vuelta la versión de `requests` del
-hackathon y quitó las versiones fijadas de `certifi` e `idna` que usted añadió en el Nivel 1. Cinco
-escáneres encontraron todo esto: betterleaks, secretlint, trivy, osv-scanner y grype.
+las versiones de un viejo tutorial. Cinco escáneres encontraron todo esto: betterleaks, secretlint,
+trivy, osv-scanner y grype.
 
 ## Antes de empezar
 
@@ -87,8 +86,8 @@ idealmente, una fecha de caducidad.
 
 #### Lo que debería ver ahora
 
-`PyYAML`, `Jinja2`, `requests`, `lodash` y `axios` en versiones corregidas, `certifi` e `idna` fijados de
-nuevo, y `web/package-lock.json` actualizado.
+`PyYAML`, `Jinja2`, `lodash` y `axios` en versiones corregidas, las versiones fijadas que corrigió en el
+Nivel 1 conservadas, y `web/package-lock.json` actualizado.
 
 ### 3. Fusione la pull request de los compañeros de equipo
 

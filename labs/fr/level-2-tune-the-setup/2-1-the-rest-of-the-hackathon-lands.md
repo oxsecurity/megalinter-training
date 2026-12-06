@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: cd66ba5ba3d2
+source_rev: 3fcb102daa9b
 ---
 
 # Lab 2.1 - Le reste du hackathon arrive
@@ -58,7 +58,8 @@ Objectif : la pull request de Tomás ouverte dans votre fork.
 Le cours joue le rôle de vos coéquipiers : la commande pousse leur branche dans votre fork et ouvre la
 pull request, exactement comme le ferait un collègue. Votre clone n'est pas modifié. GitHub montre la pull
 request comme ouverte par votre compte, puisque le cours utilise votre connexion : le commit qu'elle
-contient est celui de Tomás.
+contient est celui de Tomás. Leur branche part de votre `main` actuel : un fichier que vous avez modifié
+au Niveau 1, comme l'épinglage d'une dépendance, garde votre modification.
 
 #### Vous devriez maintenant voir
 
@@ -122,7 +123,8 @@ Votre clone sur la branche `hackathon/the-rest-of-patchwork`, et un plan en troi
 
 ## En cas de problème
 
-- **La commande indique que la pull request existe déjà** : elle a été ouverte avant, rien à faire
+- **La commande indique que la pull request est déjà ouverte ou mergée** : rien à faire. Si vous l'avez
+  fermée sans la merger, la commande l'ouvre de nouveau, à partir de votre `main` actuel
 - **Le check MegaLinter ne démarre pas sur la pull request** : Actions est désactivé dans votre fork,
   voir le Lab 1.2
 

@@ -54,7 +54,8 @@ Goal: Tomás's pull request open in your fork.
 
 The course plays your teammates: the command pushes their branch to your fork and opens the pull
 request, exactly as a colleague would. Your clone is not touched. GitHub shows the pull request as
-opened by your account, since the course uses your login: the commit inside is Tomás's.
+opened by your account, since the course uses your login: the commit inside is Tomás's. Their branch
+starts from your current `main`: a file you changed in Level 1, such as a dependency pin, keeps your change.
 
 #### You should now see
 
@@ -113,7 +114,8 @@ Your clone on the `hackathon/the-rest-of-patchwork` branch, and a three-line pla
 
 ## If it goes wrong
 
-- **The command says the pull request already exists**: it was opened before, nothing to do
+- **The command says the pull request is already open or merged**: nothing to do. If you closed it
+  without merging, the command opens it again, from your current `main`
 - **The MegaLinter check does not start on the pull request**: Actions is off in your fork, see Lab 1.2
 
 ## Check your work

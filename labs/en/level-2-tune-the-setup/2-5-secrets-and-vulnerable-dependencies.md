@@ -26,9 +26,7 @@ request green.
 
 Aiko pasted the code host key in `github_client.py` "just for the demo". Tomás put the webhook password
 in its URL. And `PyYAML 5.3`, `Jinja2 2.10`, `lodash 4.17.15` and `axios 0.21.1` were the versions in an
-old tutorial. His branch also brought back the `requests` version of the hackathon and dropped the
-`certifi` and `idna` pins you added in Level 1. Five scanners found all this: betterleaks, secretlint,
-trivy, osv-scanner and grype.
+old tutorial. Five scanners found all this: betterleaks, secretlint, trivy, osv-scanner and grype.
 
 ## Before you start
 
@@ -81,8 +79,8 @@ vulnerable code is provably unreachable, and then it needs a reason and ideally 
 
 #### You should now see
 
-`PyYAML`, `Jinja2`, `requests`, `lodash` and `axios` at fixed versions, `certifi` and `idna` pinned again,
-and `web/package-lock.json` updated.
+`PyYAML`, `Jinja2`, `lodash` and `axios` at fixed versions, the pins you fixed in Level 1 kept, and
+`web/package-lock.json` updated.
 
 ### 3. Merge the teammates' pull request
 

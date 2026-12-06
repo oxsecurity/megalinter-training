@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: cd66ba5ba3d2
+source_rev: 3fcb102daa9b
 ---
 
 # Laboratorio 2.1 - Llega el resto del hackathon
@@ -57,7 +57,8 @@ Objetivo: la pull request de Tomás abierta en su fork.
 
 El curso hace el papel de sus compañeros de equipo: el comando envía su rama a su fork y abre la pull
 request, exactamente como lo haría un colega. Su clon no se modifica. GitHub muestra la pull request como
-abierta por su cuenta, ya que el curso usa su inicio de sesión: el commit que contiene es de Tomás.
+abierta por su cuenta, ya que el curso usa su inicio de sesión: el commit que contiene es de Tomás. Su rama parte de su `main` actual: un archivo que usted modificó en el
+Nivel 1, como la versión fijada de una dependencia, conserva su cambio.
 
 #### Lo que debería ver ahora
 
@@ -121,7 +122,8 @@ Su clon en la rama `hackathon/the-rest-of-patchwork`, y un plan de tres líneas.
 
 ## Si algo sale mal
 
-- **El comando dice que la pull request ya existe**: se abrió antes, no hay nada que hacer
+- **El comando dice que la pull request ya está abierta o fusionada**: no hay nada que hacer. Si la cerró
+  sin fusionarla, el comando la abre de nuevo, a partir de su `main` actual
 - **La comprobación de MegaLinter no empieza en la pull request**: Actions está desactivado en su fork,
   vea el Laboratorio 1.2
 

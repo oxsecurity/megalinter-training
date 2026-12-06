@@ -1,4 +1,4 @@
-import { GitHub } from "../lib/github.mjs";
+import { GitHub, pullOfBranch } from "../lib/github.mjs";
 import { CONFIG_FILES, resolveConfig } from "../lib/megalinter-config.mjs";
 import { readUniverse } from "../lib/util.mjs";
 
@@ -135,7 +135,7 @@ export class Evidence {
 
   teammatePull(lab) {
     const teammate = this.universe.teammates[lab];
-    return this.once(`teammate:${lab}`, async () => (await this.pulls("patchwork")).find((pull) => pull.head.ref === teammate.branch) || null);
+    return this.once(`teammate:${lab}`, async () => pullOfBranch(await this.pulls("patchwork"), teammate.branch));
   }
 
   // A teammate's work is read on main once merged, on its pull request branch before
