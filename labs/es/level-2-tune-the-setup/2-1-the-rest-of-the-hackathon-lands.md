@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: 1b31cab10e1c
+source_rev: cd66ba5ba3d2
 ---
 
 # Laboratorio 2.1 - Llega el resto del hackathon
@@ -31,7 +31,8 @@ gráficos incluida en el repositorio (vendored) y un workflow de notas de versi�
 portátil. ¿Su configuración de MegaLinter puede encargarse a partir de aquí?"
 
 En este nivel, usted se hace cargo de esa pull request: los Laboratorios 2.2 a 2.5 ocurren en su rama, y
-se fusiona en verde al final del Laboratorio 2.5.
+se fusiona en verde al final del Laboratorio 2.5. Por el camino, también salda la deuda que aceptó en el
+Laboratorio 1.4: cada laboratorio indica qué umbral baja. Un hallazgo nuevo nunca sube ninguno.
 
 ## Antes de empezar
 
@@ -48,19 +49,20 @@ Objetivo: la pull request de Tomás abierta en su fork.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Abra la pull request de los compañeros de equipo del Laboratorio 2.1 con la CLI del curso:
+    Abra la pull request de mis compañeros de equipo:
     npx -y github:oxsecurity/megalinter-training teammate 2.1
     ```
 
 #### Por qué
 
 El curso hace el papel de sus compañeros de equipo: el comando envía su rama a su fork y abre la pull
-request, exactamente como lo haría un colega. Su clon no se modifica.
+request, exactamente como lo haría un colega. Su clon no se modifica. GitHub muestra la pull request como
+abierta por su cuenta, ya que el curso usa su inicio de sesión: el commit que contiene es de Tomás.
 
 #### Lo que debería ver ahora
 
-Una pull request "The rest of the hackathon" de Tomás en su fork, con una comprobación de MegaLinter
-que empieza.
+Una pull request "The rest of the hackathon: client, cache, infra, notifications" en su fork, con el
+mensaje de Tomás, y una comprobación de MegaLinter que empieza.
 
 ### 2. Lea el veredicto
 
@@ -71,10 +73,9 @@ Objetivo: entender lo que MegaLinter dice de un código que usted no escribió.
 1. Espere a que termine la comprobación de MegaLinter y luego envíe:
 
     ```text title="Pídale a su agente"
-    Use la skill megalinter-check en la pull request de los compañeros de equipo. Clasifique
-    los hallazgos en cuatro grupos: archivos que no deberíamos analizar en absoluto, ajustes
-    que no encajan con este proyecto, problemas reales en el código y problemas de seguridad
-    (secretos, dependencias vulnerables). Cuéntelos por grupo. No cambie nada.
+    Clasifique los hallazgos de MegaLinter de la pull request de mis compañeros de equipo en
+    cuatro grupos: archivos que no analizar, ajustes que no encajan, problemas reales y
+    seguridad. No cambie nada.
     ```
 
 2. Abra la pull request en GitHub y lea usted mismo el comentario de MegaLinter.
@@ -88,9 +89,11 @@ real.
 
 #### Lo que debería ver ahora
 
-Cuatro grupos: el bundle compilado y la librería incluida (excluir); la ortografía de los nombres del
-equipo y algunas reglas (configurar); problemas de Python, Terraform, Kubernetes y workflows (corregir);
-un secreto y paquetes vulnerables (seguridad).
+Cuatro grupos, leídos de la ejecución de la CI por la skill `megalinter-check`: el bundle compilado y la
+librería incluida (excluir); la ortografía de los nombres del equipo y algunas reglas (configurar);
+problemas de Python, Terraform, Kubernetes y workflows (corregir); dos secretos y paquetes vulnerables
+(seguridad). La pull request ejecuta MegaLinter dos veces, una por el push y otra por la pull request:
+ambas encuentran los mismos errores.
 
 ### 3. Planifique el trabajo
 
@@ -101,9 +104,9 @@ Objetivo: un plan que corresponda a los siguientes laboratorios.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Haga checkout de la rama de los compañeros de equipo en local. Trabajaremos en ella en
-    este orden: lo que se ejecuta en mi máquina, exclusiones, configuración y correcciones,
-    y luego secretos y dependencias. Resuma el plan en tres líneas. No cambie nada todavía.
+    Haga checkout de la rama de mis compañeros de equipo, y planifique el trabajo en tres
+    líneas: lo que se ejecuta en mi máquina, exclusiones, correcciones y configuración, y
+    luego seguridad. No cambie nada todavía.
     ```
 
 #### Por qué
@@ -125,7 +128,7 @@ Su clon en la rama `hackathon/the-rest-of-patchwork`, y un plan de tres líneas.
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 2.1 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 2.1:
 npx -y github:oxsecurity/megalinter-training check --lab 2.1
 ```
 

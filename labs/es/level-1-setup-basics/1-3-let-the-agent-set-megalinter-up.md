@@ -22,7 +22,7 @@ screenshots:
   - annotated/agent/1-3-pr
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: 36b06c974746
+source_rev: 8601d4ba79bd
 ---
 
 # Laboratorio 1.3 - Deje que su agente configure MegaLinter
@@ -52,18 +52,19 @@ Objetivo: MegaLinter en la CI y en su máquina, con una sola petición.
 1. Envíe esto a su agente **(1)**:
 
     ```text title="Pídale a su agente"
-    Use la skill megalinter-setup para configurar MegaLinter en este repositorio, tanto en la CI
-    (GitHub Actions) como de forma nativa en mi máquina. Use la versión beta de MegaLinter,
-    porque estoy aprendiendo v11. Trabaje en una nueva rama llamada setup-megalinter, y no
-    haga push de nada todavía.
+    Configure MegaLinter en este repositorio, con la versión beta: estoy aprendiendo v11.
     ```
 
-2. La skill **(2)** analiza el repositorio y luego ejecuta el instalador **(3)**. Puede hacerle preguntas:
-    - **Dónde se ejecuta MegaLinter**: CI y nativo
-    - **Flavor**: acepte lo que propone. Para un repositorio que mezcla tantos lenguajes suele ser
-      `all` o `cupcake`
+2. La skill `megalinter-setup` **(2)** analiza el repositorio y luego ejecuta el instalador **(3)**. Le hace
+   preguntas. Responda:
+    - **Dónde se ejecuta MegaLinter**: **CI y nativo (recomendado)**
     - **Qué linters se ejecutan de forma nativa**: vaya al paso 2 antes de responder
-    - **Hooks de pre-commit**: responda "sin hooks por ahora". Los configura en el Laboratorio 2.8
+    - **Hooks de pre-commit**: **Sin hooks**. Los configura en el Laboratorio 2.8
+    - **Cómo ver MegaLinter en acción**, su última pregunta: **todavía no**. Lee los archivos en el paso 3
+      y luego abre la pull request en el paso 4
+
+    Elige el flavor según lo que encontró: para un repositorio que mezcla tantos lenguajes, `all`. Nunca
+    hace commit ni push sin preguntarle.
 
 #### Por qué
 
@@ -138,8 +139,7 @@ Objetivo: conocer su configuración, línea por línea.
 1. Pregunte **(1)**:
 
     ```text title="Pídale a su agente"
-    Explíqueme .mega-linter.yml y el workflow de GitHub Actions que creó:
-    qué hace cada ajuste, y qué versión y flavor de MegaLinter usará la CI.
+    Explíqueme los archivos que creó. ¿Qué versión de MegaLinter usará la CI?
     ```
 
 #### Por qué
@@ -164,8 +164,8 @@ Objetivo: la configuración en GitHub, con MegaLinter ejecutándose sobre ella.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    Haga commit de la configuración en la rama setup-megalinter, haga push y abra una pull request
-    hacia main. Después avíseme cuando la comprobación de MegaLinter haya terminado, sin corregir nada.
+    Abra una pull request con la configuración. Avíseme cuando la comprobación de MegaLinter haya
+    terminado, y no corrija nada todavía.
     ```
 
     El agente hace commit **(2)**, abre la pull request **(3)**, espera la comprobación e informa de ella
@@ -204,7 +204,7 @@ La verificación lee su rama `main`: fusione primero en el Laboratorio 1.4, o ej
 lo que falta.
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 1.3 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 1.3:
 npx -y github:oxsecurity/megalinter-training check --lab 1.3
 ```
 

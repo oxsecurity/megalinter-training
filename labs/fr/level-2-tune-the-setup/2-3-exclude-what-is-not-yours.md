@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [config-filtering]
   hooks: []
-source_rev: 2bbcfe821801
+source_rev: a02ba56b266b
 ---
 
 # Lab 2.3 - Excluez ce qui n'est pas à vous
@@ -43,10 +43,8 @@ Objectif : MegaLinter ignore `web/dist` et `web/vendor`, et rien d'autre.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Excluez web/dist et web/vendor de MegaLinter dans .mega-linter.yml, avec un
-    commentaire qui explique pourquoi : du code généré et copié que nous ne maintenons
-    pas. Rendez l'exclusion aussi étroite que possible : web/src doit rester linté.
-    Lancez un check natif pour confirmer.
+    Excluez web/dist et web/vendor de MegaLinter : du code généré et copié que nous ne
+    maintenons pas. Gardez web/src linté.
     ```
 
 #### Pourquoi
@@ -57,10 +55,14 @@ régulière. Les deux atteignent aussi les linters qui scannent tout le dépôt 
 exclusions à leurs propres options. Une expression régulière comme `dist` seule cacherait aussi
 `distribution.py` : au plus juste, c'est plus sûr.
 
+Aucun seuil ne bouge ici non plus. Une exclusion est faite pour du code que personne ici ne maintient,
+jamais pour rembourser votre propre dette : exclure `api/` ferait passer au vert le seuil ruff du Lab 1.4
+en cachant le code qu'il mesure.
+
 #### Vous devriez maintenant voir
 
-`.mega-linter.yml` avec l'un des deux réglages et son commentaire, et un run natif sans résultat dans
-`web/dist` ni `web/vendor`.
+`.mega-linter.yml` avec l'un des deux réglages et un commentaire qui explique pourquoi, et un run natif
+sans résultat dans `web/dist` ni `web/vendor`.
 
 ### 2. Prouvez que votre propre code est toujours linté
 
@@ -93,7 +95,7 @@ Objectif : l'exclusion sur la branche des coéquipiers.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Commitez l'exclusion sur cette branche et poussez-la.
+    Commitez et poussez.
     ```
 
 #### Vous devriez maintenant voir
@@ -111,7 +113,7 @@ run.
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Lab 2.3 avec la CLI du cours :
+Vérifiez mon travail sur le Lab 2.3 :
 npx -y github:oxsecurity/megalinter-training check --lab 2.3
 ```
 

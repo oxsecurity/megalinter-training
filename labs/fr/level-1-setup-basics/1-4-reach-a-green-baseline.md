@@ -1,18 +1,18 @@
 ---
 id: lab-1-4
 title: "Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert"
-description: "Lisez le premier rapport MegaLinter avec votre agent, corrigez ce qui est réel, justifiez ce qui ne l'est pas, et mergez une pull request au vert."
+description: "Lisez le premier rapport MegaLinter avec votre agent, corrigez ce qui ne peut pas attendre, acceptez le reste comme une dette qui ne peut pas grossir, et mergez une pull request au vert."
 level: 1
 lab: 4
 lang: fr
 depends_on:
-  variables: [DISABLE_LINTERS, DISABLE, PYTHON_BANDIT_ARGUMENTS]
+  variables: [DISABLE_LINTERS, DISABLE, DISABLE_ERRORS_LINTERS, PYTHON_BANDIT_ARGUMENTS]
   runner_options: [--native]
   skills: [megalinter-check, megalinter-fix]
   linters: [PYTHON_RUFF, PYTHON_FLAKE8, PYTHON_BLACK, PYTHON_BANDIT, PYTHON_MYPY, TYPESCRIPT_ES, COPYPASTE_JSCPD, BASH_SHELLCHECK, BASH_SHFMT, DOCKERFILE_HADOLINT, REPOSITORY_CHECKOV, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL, SPELL_LYCHEE, JSON_JSONLINT, YAML_YAMLLINT, SQL_SQLFLUFF]
   reporters: [GitHubComment, Console]
   ci: [gitHubActions]
-  docs: [config-linters, config-variables]
+  docs: [config-linters, config-variables, config-activation]
   hooks: []
 screenshots:
   - annotated/agent/1-4-report
@@ -22,24 +22,26 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: b0fdfaa19027
+source_rev: 56e7829195f4
 ---
 
 # Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert
 
-La première exécution de MegaLinter sur un projet de hackathon est rouge, et c'est tout l'intérêt. Ce lab
-la passe au vert de la bonne façon : les vrais problèmes corrigés, les faux positifs justifiés, rien de
-caché.
+La première exécution de MegaLinter sur un projet de hackathon est rouge, et c'est tout l'intérêt. Vous
+n'avez pas à tout corriger avant de merger la configuration : ce lab corrige ce qui ne peut pas attendre,
+justifie les faux positifs, et accepte le reste comme une dette qui ne peut pas grossir. Le Niveau 2
+rembourse cette dette.
 
 ## La situation
 
 Votre pull request du Lab 1.3 affiche une longue liste de linters en erreur. La règle de Maya est simple :
-« Au vert parce que le code est correct, pas parce qu'on a coupé les vérifications. » Une vérification
-verte qui cache des problèmes est pire qu'une rouge, car plus personne ne la regarde.
+« Corrigez aujourd'hui ce qui est dangereux. Notez le reste, et ne le laissez jamais grossir. » Une
+configuration qui attend un code parfait n'est jamais mergée, et une configuration qui coupe les
+vérifications cache les problèmes pour toujours.
 
 ## Avant de commencer
 
-- Le Lab 1.3 est terminé : la pull request `setup-megalinter` existe et sa vérification MegaLinter est rouge
+- Le Lab 1.3 est terminé : la pull request de configuration existe et sa vérification MegaLinter est rouge
 
 ## Étapes
 
@@ -52,16 +54,15 @@ Objectif : savoir ce que MegaLinter a trouvé avant de modifier quoi que ce soit
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-check sur ma pull request setup-megalinter. Regroupez les erreurs
-    par linter, et pour chaque linter dites-moi si les résultats ressemblent à de vrais problèmes
-    ou à des faux positifs pour ce projet.
+    Triez les résultats de MegaLinter sur ma pull request de configuration : vrais problèmes, ou
+    faux positifs pour ce projet ?
     ```
 
 #### Pourquoi
 
-`megalinter-check` lit les résultats de la CI au lieu de deviner, et un sous-agent garde les longs logs
-hors de votre conversation quand votre agent le permet. Demander d'abord « réel ou faux positif » pousse
-l'agent à raisonner sur les résultats avant de toucher à quoi que ce soit.
+Le skill `megalinter-check` lit les résultats de la CI au lieu de deviner, et un sous-agent garde les longs
+logs hors de votre conversation quand votre agent le permet. Trier d'abord pousse l'agent à raisonner sur
+les résultats avant de toucher à quoi que ce soit.
 
 #### Vous devriez maintenant voir
 
@@ -71,21 +72,17 @@ réels **(3)**. Quelques-uns ne le sont pas, comme les `assert` dans les tests *
 
 ![Claude Code surveille le job de CI, puis trie les résultats : un tableau des vrais problèmes, puis un tableau des faux positifs](../../_assets/annotated/agent/1-4-report.png)
 
-### 2. Corrigez ce qui est réel
+### 2. Corrigez ce qui ne peut pas attendre
 
-Objectif : les vrais problèmes corrigés dans le code.
+Objectif : les problèmes dangereux corrigés dès aujourd'hui.
 
 #### À faire
 
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-fix pour corriger les vrais problèmes sur la branche setup-megalinter :
-    les imports inutilisés, la requête SQL construite par formatage de chaîne, l'erreur de type dans le
-    scoring, les guillemets du shell, le Dockerfile, le JSON et le YAML cassés, la casse des mots-clés
-    SQL, les fautes d'orthographe, le lien mort et le code TypeScript dupliqué. Lancez la
-    vérification native après les corrections. Ne désactivez aucun linter et n'ajoutez pas de
-    suppressions inline dans cette étape.
+    Corrigez maintenant les résultats dangereux : problèmes de sécurité et vrais bugs. Laissez le
+    reste pour plus tard.
     ```
 
 2. Lisez le diff que l'agent vous montre. Demandez une explication pour toute modification que vous ne
@@ -93,9 +90,12 @@ Objectif : les vrais problèmes corrigés dans le code.
 
 #### Pourquoi
 
-Ce sont des bugs, pas du style : la requête de `db.py` est une injection SQL, `scoring.py` additionne une
-chaîne et un nombre, le script de déploiement casse sur un chemin contenant une espace. Lancer la
-vérification native après les corrections vous donne une réponse en quelques secondes, avant la CI.
+Certains résultats ne peuvent pas attendre : la requête de `db.py` est une injection SQL (bandit),
+`scoring.py` additionne une chaîne et un nombre (mypy), le script de déploiement casse sur un chemin
+contenant une espace (shellcheck), et un fichier JSON ou YAML cassé arrête l'application (jsonlint,
+yamllint). Le reste, comme une variable inutilisée ou une faute d'orthographe, est réel mais pas urgent.
+Lancer la vérification native après les corrections vous donne une réponse en quelques secondes, avant
+la CI.
 
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
 
@@ -109,8 +109,9 @@ Seuls les linters de `NATIVE_LINTERS` tournent, sur votre machine, sans Docker.
 
 #### Vous devriez maintenant voir
 
-Un diff qui touche `api/`, `web/src/`, `scripts/`, `config/`, `db/`, `README.md` et `api/Dockerfile` **(2)**,
-une exécution native avec beaucoup moins d'erreurs **(3)**, et un résumé de chaque correction **(4)**.
+Un diff qui touche au moins `api/` et `scripts/` **(2)**, une exécution native avec moins d'erreurs **(3)**,
+et un résumé de chaque correction **(4)**. Les agents corrigent souvent au passage quelques résultats
+faciles : c'est très bien.
 
 ![Claude Code modifie les fichiers, lance la vérification native, puis liste ce qu'il a corrigé](../../_assets/annotated/agent/1-4-fix.png)
 
@@ -123,16 +124,14 @@ Objectif : les faux positifs traités dans la configuration, chacun avec une rai
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Pour les résultats qui sont des faux positifs pour ce projet, configurez le linter
-    au lieu de modifier le code : bandit doit accepter assert dans le dossier tests, et
-    décidez avec moi des résultats de hadolint que vous considérez comme du bruit.
-    Chaque paramètre ou suppression inline que vous ajoutez doit avoir un commentaire qui dit pourquoi.
+    Traitez les faux positifs dans la configuration, chacun avec une raison.
     ```
 
-2. Décidez avec votre agent. Deux cas à méditer :
-    - `assert` dans les tests (bandit B101) est le fonctionnement normal de pytest : configurez bandit pour les tests, gardez les assert
-    - épingler la version de chaque paquet apt (hadolint DL3008) coûte souvent plus qu'il ne rapporte pour une
-      image de démo : vous pouvez le justifier, ou épingler les versions
+2. Le skill `megalinter-fix` vous demande votre avis avant de désactiver quoi que ce soit. Répondez :
+    - `assert` dans les tests (bandit B101) : **configurer bandit pour le dossier des tests**. C'est le
+      fonctionnement normal de pytest
+    - épingler la version de chaque paquet apt (hadolint DL3008) : **le justifier** (cela coûte souvent plus
+      qu'il ne rapporte pour une image de démo), ou demandez à l'agent d'épingler les versions
 
 #### Pourquoi
 
@@ -148,7 +147,59 @@ s'avère réel est corrigé à la place **(3)**.
 
 ![Claude Code configure bandit pour le dossier des tests avec un commentaire, et constate que les résultats de hadolint étaient réels et déjà corrigés](../../_assets/annotated/agent/1-4-justify.png)
 
-### 4. Mergez une pull request au vert
+### 4. Acceptez le reste comme une dette
+
+Objectif : les résultats restants notés, et incapables de grossir.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Faites passer MegaLinter sans tout corriger aujourd'hui : acceptez les erreurs restantes
+    comme une dette qui ne peut pas grossir.
+    ```
+
+2. Vérifiez ce que l'agent propose :
+    - **Acceptez** : `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN` pour chaque linter encore en erreur, réglé
+      sur son nombre d'erreurs actuel plus un, avec un commentaire
+    - **Acceptez, rarement** : `DISABLE_ERRORS_LINTERS` pour un linter dont le nombre d'erreurs change sans
+      que votre code change, comme `SPELL_LYCHEE` (un site web peut tomber n'importe quel jour), avec un
+      commentaire
+    - **Refusez** : `DISABLE_LINTERS` ou `DISABLE`. Ils cachent le linter : ses résultats disparaissent du
+      rapport, et personne ne rembourse cette dette
+
+#### Pourquoi
+
+`PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3` signifie : ruff tourne toujours et signale chaque résultat,
+mais moins de 3 erreurs ne font pas échouer la vérification. Avec 2 erreurs aujourd'hui, la vérification
+est verte, et une troisième erreur la fait échouer : la dette est visible, et elle ne peut pas grossir.
+`DISABLE_ERRORS_LINTERS` laisse un linter signaler sans jamais échouer, c'est pourquoi il est réservé au
+rare linter dont vous ne maîtrisez pas le nombre d'erreurs. Le Niveau 2 abaisse ces seuils lab après lab,
+puis les retire.
+
+<details markdown="1"><summary>Sous le capot : ce que l'agent a ajouté</summary>
+
+```yaml title="Config"
+# Accepted debt of Lab 1.4: today's errors pass, one more fails. Level 2 pays it back
+PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3
+TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3
+MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN: 3
+# lychee depends on websites we do not control: it reports, it does not block
+DISABLE_ERRORS_LINTERS:
+  - SPELL_LYCHEE
+```
+
+Les linters et les nombres dépendent de ce qui reste dans votre dépôt.
+
+</details>
+
+#### Vous devriez maintenant voir
+
+`.mega-linter.yml` avec un seuil par linter encore en erreur, chacun avec un commentaire, et aucun linter
+dans `DISABLE_LINTERS`.
+
+### 5. Mergez une pull request au vert
 
 Objectif : MegaLinter au vert en CI, et la configuration sur `main`.
 
@@ -157,9 +208,7 @@ Objectif : MegaLinter au vert en CI, et la configuration sur `main`.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Commitez et poussez sur la branche setup-megalinter, puis utilisez le skill megalinter-check
-    pour surveiller la CI. Si MegaLinter est encore rouge, corrigez les erreurs restantes de la même
-    façon, les vrais problèmes d'abord. Dites-moi quand c'est au vert.
+    Commitez, poussez, et dites-moi quand la vérification MegaLinter de ma pull request est au vert.
     ```
 
     L'agent pousse, surveille la CI, corrige ce qui est encore rouge **(2)**, et vous dit quand c'est au
@@ -176,12 +225,14 @@ Objectif : MegaLinter au vert en CI, et la configuration sur `main`.
 
 La CI lance tous les linters, pas seulement ceux en natif : la vérification orthographique, la
 vérification des liens et les scanners ne tournent que là. Une exécution native au vert n'est pas une CI
-au vert, c'est pourquoi l'agent surveille la pull request.
+au vert, c'est pourquoi l'agent surveille la pull request. Un linter qui échoue seulement en CI se traite
+de la même façon : corrigez-le s'il est dangereux, sinon acceptez ses erreurs avec un seuil.
 
 #### Vous devriez maintenant voir
 
 La pull request mergée **(6)**, avec une vérification **MegaLinter** verte, et le commentaire de MegaLinter
-qui indique qu'aucune erreur n'a été trouvée **(7)**.
+qui indique **Success** **(7)**. Un linter avec une dette acceptée affiche toujours ses erreurs, marquées
+comme non bloquantes.
 
 ![La pull request Set up MegaLinter, marquée Merged](../../_assets/annotated/web/pr-setup-merged.png)
 
@@ -189,8 +240,10 @@ qui indique qu'aucune erreur n'a été trouvée **(7)**.
 
 ## En cas de problème
 
-- **L'agent désactive un linter pour obtenir le vert** : refusez. Demandez-lui quel résultat il n'a pas
-  pu corriger, et décidez ensemble s'il est réel
+- **L'agent désactive un linter pour obtenir le vert** : refusez. Un seuil garde le linter actif et
+  visible dans le rapport ; `DISABLE_LINTERS` le cache
+- **L'agent veut d'abord tout corriger** : c'est permis, mais pas nécessaire. Dites « acceptez le reste
+  comme une dette, nous la remboursons au Niveau 2 »
 - **SPELL_LYCHEE échoue sur un lien qui fonctionne dans votre navigateur** : certains sites bloquent les
   robots. Demandez à votre agent d'exclure cette URL dans un `lychee.toml`, avec un commentaire
 - **zizmor échoue avec `401 Unauthorized`** : il a besoin du jeton du workflow pour ses audits en ligne.
@@ -206,7 +259,7 @@ qui indique qu'aucune erreur n'a été trouvée **(7)**.
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur les Labs 1.3 et 1.4 avec la CLI du cours :
+Vérifiez mon travail sur les Labs 1.3 et 1.4 :
 npx -y github:oxsecurity/megalinter-training check --lab 1.3
 npx -y github:oxsecurity/megalinter-training check --lab 1.4
 ```
@@ -214,4 +267,6 @@ npx -y github:oxsecurity/megalinter-training check --lab 1.4
 ## Pour aller plus loin
 
 - [Configurer les linters](https://megalinter.io/latest/config-linters/) : arguments, fichiers de configuration, chemins des règles
+- [Activation et désactivation](https://megalinter.io/latest/config-activation/) : `DISABLE_ERRORS_LINTERS`
+- [ruff dans MegaLinter](https://megalinter.io/latest/descriptors/python_ruff/) : la page de chaque linter liste son `_DISABLE_ERRORS_IF_LESS_THAN`
 - [Toutes les variables de configuration](https://megalinter.io/latest/config-variables/)

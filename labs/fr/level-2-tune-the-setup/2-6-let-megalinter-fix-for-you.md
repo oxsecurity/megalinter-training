@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-apply-fixes]
   hooks: []
-source_rev: 222b7e0275b5
+source_rev: 0f4da286a4cc
 ---
 
 # Lab 2.6 - Laissez MegaLinter corriger pour vous
@@ -42,9 +42,8 @@ Objectif : savoir si, quand et comment MegaLinter applique les corrections.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Dans notre configuration MegaLinter, APPLY_FIXES est-il activé ? Expliquez APPLY_FIXES,
-    APPLY_FIXES_EVENT et APPLY_FIXES_MODE tels qu'ils sont définis dans le workflow, et dites
-    si l'étape de checkout permet à MegaLinter de pousser.
+    Notre configuration MegaLinter applique-t-elle les corrections, et peut-elle les pousser
+    sur une pull request ?
     ```
 
 #### Pourquoi
@@ -56,8 +55,10 @@ une autre). Pour pousser, l'étape de checkout doit avoir `persist-credentials: 
 
 #### Vous devriez maintenant voir
 
-Une réponse qui donne les trois valeurs. Si `APPLY_FIXES` vaut `none`, passez à l'étape 2 ; sinon,
-allez directement à l'étape 3.
+Une réponse qui donne les trois valeurs et le réglage du checkout. Avec l'option `--fix` de l'installeur
+au Lab 1.3, elles valent en général déjà `all`, `pull_request` et `commit`, avec
+`persist-credentials: true` : allez directement à l'étape 3. Si `APPLY_FIXES` vaut `none`, passez à
+l'étape 2.
 
 ### 2. Activez les corrections
 
@@ -68,10 +69,8 @@ Objectif : des corrections de formatage commitées sur les pull requests.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-setup pour activer APPLY_FIXES pour tous les linters, sur
-    les pull requests, en mode commit, avec le réglage de checkout nécessaire. Ouvrez une
-    pull request avec la modification et surveillez-la jusqu'à ce qu'elle soit au vert,
-    ensuite je la mergerai.
+    Faites en sorte que MegaLinter commite ses corrections sur les pull requests. Ouvrez une
+    pull request avec la modification, et dites-moi quand elle est au vert.
     ```
 
 2. Mergez la pull request quand elle est au vert.
@@ -94,33 +93,52 @@ Objectif : un commit de correction fait par MegaLinter, mergé.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Sur une nouvelle branche, ajoutez dans api/patchwork/format.py une petite fonction Python
-    qui formate le titre d'une pull request, écrite exprès avec des espaces incohérents, des
-    apostrophes simples et une très longue ligne. Ne lancez pas les formateurs en local. Poussez-la, ouvrez une
-    pull request, et prévenez-moi quand MegaLinter y a poussé un commit.
+    Sur une nouvelle branche, ajoutez exprès une fonction Python mal formatée dans
+    api/patchwork/format.py, sans lancer les formateurs. Ouvrez une pull request et
+    surveillez-la jusqu'à ce qu'elle soit au vert.
     ```
 
-2. Ouvrez la pull request : un commit de MegaLinter apparaît, avec les corrections.
-3. GitHub ne lance pas de workflow sur un commit poussé par un workflow. Demandez à votre agent de
-   récupérer la branche et de pousser un commit vide, pour que MegaLinter vérifie le code corrigé :
-
-    ```text title="Demandez à votre agent"
-    Récupérez le commit de correction poussé par MegaLinter, puis poussez un commit vide
-    pour relancer les vérifications, et surveillez-les jusqu'à ce qu'elles soient au vert.
-    ```
-
-4. Mergez la pull request.
+2. Ouvrez la pull request : MegaLinter pousse un commit "[MegaLinter] Apply linters fixes" avec les
+   corrections. L'agent, qui surveille avec le skill `megalinter-check`, le récupère et le pousse de
+   nouveau sous le nom "🤖 [MegaLinter] Apply linters fixes", pour que les vérifications tournent sur le
+   code corrigé.
+3. Mergez la pull request quand elle est au vert.
 
 #### Pourquoi
 
 Le commit poussé par MegaLinter utilise le jeton du workflow lui-même, et GitHub ne laisse jamais ce
-jeton lancer un autre workflow : cela évite les boucles. Un commit de plus de votre part lance la
-vérification sur le code corrigé.
+jeton lancer un autre workflow : cela évite les boucles. Pousser de nouveau le même commit sous votre nom
+lance la vérification. Le skill modifie son message avec 🤖 et le pousse avec `--force-with-lease` : le
+seul cas où les skills MegaLinter réécrivent un commit, et seulement un commit fait par MegaLinter.
 
 #### Vous devriez maintenant voir
 
-Dans la pull request mergée, un commit "[MegaLinter] Apply linters fixes" suivi de votre commit vide, et
-une vérification au vert.
+Dans la pull request mergée, un commit "🤖 [MegaLinter] Apply linters fixes" dont l'auteur est
+megalinter-bot, et une vérification au vert.
+
+### 4. Retirez les seuils des formateurs
+
+Objectif : plus aucun seuil sur un linter qui corrige ses propres résultats.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Retirez les seuils MegaLinter des linters qui corrigent leurs propres résultats, dans
+    une pull request.
+    ```
+
+#### Pourquoi
+
+Avec `APPLY_FIXES`, un formateur corrige ce qu'il trouve avant de compter : black, shfmt, prettier,
+sqlfluff ou markdownlint n'ont plus rien à accepter comme dette. Un seuil sur eux ne fait que cacher le
+jour où apparaît un résultat qu'ils ne savent pas corriger.
+
+#### Vous devriez maintenant voir
+
+Une pull request qui retire les lignes `_DISABLE_ERRORS_IF_LESS_THAN` des formateurs, ou une réponse qui
+indique qu'il n'en reste aucune.
 
 ## En cas de problème
 
@@ -128,11 +146,13 @@ une vérification au vert.
   `persist-credentials: false`, ou il manque `contents: write` au workflow
 - **Le commit du bot et votre push suivant sont en conflit** : récupérez la branche avant de pousser,
   le bot a modifié les fichiers
+- **L'agent pousse un commit vide au lieu du commit 🤖** : cela fonctionne aussi, il lance également les
+  vérifications
 
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Lab 2.6 avec la CLI du cours :
+Vérifiez mon travail sur le Lab 2.6 :
 npx -y github:oxsecurity/megalinter-training check --lab 2.6
 ```
 

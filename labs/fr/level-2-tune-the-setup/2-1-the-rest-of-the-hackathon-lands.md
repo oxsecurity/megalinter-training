@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: 1b31cab10e1c
+source_rev: cd66ba5ba3d2
 ---
 
 # Lab 2.1 - Le reste du hackathon arrive
@@ -31,7 +31,8 @@ graphiques copiée dans le dépôt et un workflow de notes de version. « Ça ma
 configuration MegaLinter peut prendre le relais ? »
 
 Dans ce niveau, vous reprenez cette pull request : les labs 2.2 à 2.5 se passent sur sa branche, et elle
-est mergée au vert à la fin du Lab 2.5.
+est mergée au vert à la fin du Lab 2.5. En chemin, vous remboursez aussi la dette acceptée au Lab 1.4 :
+chaque lab indique quel seuil il abaisse. Un nouveau résultat n'en relève jamais un.
 
 ## Avant de commencer
 
@@ -48,19 +49,21 @@ Objectif : la pull request de Tomás ouverte dans votre fork.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Ouvrez la pull request des coéquipiers pour le Lab 2.1 avec la CLI du cours :
+    Ouvrez la pull request de mes coéquipiers :
     npx -y github:oxsecurity/megalinter-training teammate 2.1
     ```
 
 #### Pourquoi
 
 Le cours joue le rôle de vos coéquipiers : la commande pousse leur branche dans votre fork et ouvre la
-pull request, exactement comme le ferait un collègue. Votre clone n'est pas modifié.
+pull request, exactement comme le ferait un collègue. Votre clone n'est pas modifié. GitHub montre la pull
+request comme ouverte par votre compte, puisque le cours utilise votre connexion : le commit qu'elle
+contient est celui de Tomás.
 
 #### Vous devriez maintenant voir
 
-Une pull request « The rest of the hackathon » de Tomás dans votre fork, avec un check MegaLinter qui
-démarre.
+Une pull request « The rest of the hackathon: client, cache, infra, notifications » dans votre fork, avec
+le message de Tomás, et un check MegaLinter qui démarre.
 
 ### 2. Lisez le verdict
 
@@ -71,10 +74,9 @@ Objectif : comprendre ce que MegaLinter dit d'un code que vous n'avez pas écrit
 1. Attendez la fin du check MegaLinter, puis envoyez :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-check sur la pull request des coéquipiers. Classez les
-    résultats en quatre groupes : les fichiers à ne pas linter du tout, les réglages qui
-    ne conviennent pas à ce projet, les vrais problèmes dans le code, et les problèmes de
-    sécurité (secrets, dépendances vulnérables). Comptez-les par groupe. Ne modifiez rien.
+    Classez les résultats de MegaLinter sur la pull request de mes coéquipiers en quatre
+    groupes : fichiers à ne pas linter, réglages qui ne conviennent pas, vrais problèmes, et
+    sécurité. Ne modifiez rien.
     ```
 
 2. Ouvrez la pull request sur GitHub et lisez vous-même le commentaire de MegaLinter.
@@ -88,9 +90,11 @@ secret.
 
 #### Vous devriez maintenant voir
 
-Quatre groupes : le bundle compilé et la bibliothèque copiée dans le dépôt (exclure) ; l'orthographe
-des noms de l'équipe et quelques règles (configurer) ; des problèmes Python, Terraform, Kubernetes et de
-workflow (corriger) ; un secret et des paquets vulnérables (sécurité).
+Quatre groupes, lus dans le run de la CI par le skill `megalinter-check` : le bundle compilé et la
+bibliothèque copiée dans le dépôt (exclure) ; l'orthographe des noms de l'équipe et quelques règles
+(configurer) ; des problèmes Python, Terraform, Kubernetes et de workflow (corriger) ; deux secrets et des
+paquets vulnérables (sécurité). La pull request lance MegaLinter deux fois, une pour le push et une pour
+la pull request : les deux trouvent les mêmes erreurs.
 
 ### 3. Planifiez le travail
 
@@ -101,10 +105,9 @@ Objectif : un plan qui correspond aux labs suivants.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Récupérez la branche des coéquipiers en local. Nous allons y travailler dans cet
-    ordre : ce qui tourne sur ma machine, les exclusions, la configuration et les
-    corrections, puis les secrets et les dépendances. Résumez le plan en trois lignes.
-    Ne modifiez rien pour l'instant.
+    Récupérez la branche de mes coéquipiers, et planifiez le travail en trois lignes : ce qui
+    tourne sur ma machine, les exclusions, les corrections et la configuration, puis la
+    sécurité. Ne modifiez rien pour l'instant.
     ```
 
 #### Pourquoi
@@ -126,7 +129,7 @@ Votre clone sur la branche `hackathon/the-rest-of-patchwork`, et un plan en troi
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Lab 2.1 avec la CLI du cours :
+Vérifiez mon travail sur le Lab 2.1 :
 npx -y github:oxsecurity/megalinter-training check --lab 2.1
 ```
 

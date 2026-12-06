@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: 15564d1cac53
+source_rev: ebc7655be8b5
 ---
 
 # Lab 2.7 - Des rapports là où vous regardez
@@ -44,10 +44,8 @@ Objectif : les résultats de MegaLinter dans l'onglet Security.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-setup pour activer le reporter SARIF de MegaLinter et
-    envoyer le rapport au code scanning de GitHub dans notre workflow, avec la permission
-    nécessaire, sur les pushs vers main et sur les pull requests. Ouvrez une pull request,
-    surveillez-la jusqu'à ce qu'elle soit au vert, et dites-moi quand la merger.
+    Envoyez les résultats de MegaLinter dans l'onglet Security de GitHub. Ouvrez une pull
+    request, et dites-moi quand elle est au vert.
     ```
 
 2. Mergez-la.
@@ -88,9 +86,10 @@ Objectif : voir ce qui y est arrivé.
 
 #### Pourquoi
 
-Votre `main` est au vert : la liste peut donc être vide, ou ne montrer que les résultats des linters
-qui ne bloquent pas (`DISABLE_ERRORS_LINTERS`). C'est l'état attendu d'un dépôt propre. Chaque futur
-résultat apparaîtra ici avec son fichier, sa ligne et sa règle.
+Votre `main` est au vert : la liste ne montre donc que les résultats qui ne bloquent pas, la dette encore
+acceptée par un seuil et les linters de `DISABLE_ERRORS_LINTERS`. C'est tout l'intérêt : la dette est
+visible pour l'équipe sécurité aussi, avec son fichier, sa ligne et sa règle, et chaque résultat que vous
+corrigez dans un lab suivant ferme son alerte.
 
 #### Vous devriez maintenant voir
 
@@ -105,8 +104,7 @@ Objectif : savoir ce que montre le commentaire de pull request, et quand.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Quels reporters MegaLinter sont actifs dans notre configuration, et qu'écrit chacun
-    d'eux ? Gardez les valeurs par défaut, expliquez seulement.
+    Quels reporters MegaLinter sont actifs ici, et qu'écrit chacun d'eux ?
     ```
 
 #### Pourquoi
@@ -117,8 +115,9 @@ connaître vous dit où regarder.
 
 #### Vous devriez maintenant voir
 
-Au moins la console, le commentaire GitHub (un commentaire par pull request, mis à jour à chaque
-exécution), les rapports fichiers dans `megalinter-reports/`, et SARIF.
+Au moins la console, le commentaire GitHub (un commentaire, mis à jour à chaque exécution ; le workflow de
+l'installeur tourne sur `push` et sur `pull_request`, et quand les deux exécutions se terminent ensemble,
+chacune peut publier le sien), les rapports fichiers dans `megalinter-reports/`, et SARIF.
 
 ## En cas de problème
 
@@ -128,7 +127,7 @@ exécution), les rapports fichiers dans `megalinter-reports/`, et SARIF.
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Lab 2.7 avec la CLI du cours :
+Vérifiez mon travail sur le Lab 2.7 :
 npx -y github:oxsecurity/megalinter-training check --lab 2.7
 ```
 

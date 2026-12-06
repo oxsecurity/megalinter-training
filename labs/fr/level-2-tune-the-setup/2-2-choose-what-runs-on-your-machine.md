@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: []
-source_rev: 221370ce2c55
+source_rev: d1d977b6131e
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -43,10 +43,13 @@ Objectif : voir quels linters conviennent maintenant à votre machine.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-setup pour revoir NATIVE_LINTERS pour les nouveaux
-    fichiers de cette branche. Lancez le prerun natif, et montrez-moi trois listes avec
-    leurs raisons : proposés pour ma machine, laissés à la CI, et absents de la flavor de la CI.
+    Quels linters devraient tourner sur ma machine, maintenant que cette branche apporte de
+    nouveaux types de fichiers ?
     ```
+
+2. Le skill `megalinter-setup` lance le prerun natif, puis montre trois listes, chaque linter avec sa
+   raison : proposés pour votre machine, laissés à la CI, et absents de la flavor de la CI. Il vous demande
+   de confirmer : passez à l'étape 2 avant de répondre.
 
 #### Pourquoi
 
@@ -77,12 +80,15 @@ Objectif : `NATIVE_LINTERS` mis à jour, les nouveaux linters installés.
 
 #### À faire
 
-1. Envoyez :
+1. Répondez au skill :
+    - **Les listes** : **acceptez la proposition**. Chaque scanner qui lit tout le dépôt reste en CI
+    - **Hooks pre-commit**, s'il les propose : **Pas de hooks**. Vous les ajoutez au Lab 2.8
+
+    Il écrit `NATIVE_LINTERS`, installe les nouveaux linters et lance un check natif.
+2. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Appliquez la proposition : mettez à jour NATIVE_LINTERS, installez les nouveaux
-    linters et lancez un check natif. Gardez en CI uniquement chaque scanner qui lit tout
-    le dépôt. Commitez le changement sur cette branche.
+    Commitez le changement sur cette branche.
     ```
 
 #### Pourquoi
@@ -90,6 +96,9 @@ Objectif : `NATIVE_LINTERS` mis à jour, les nouveaux linters installés.
 `NATIVE_LINTERS` est une liste opt-in : rien ne tourne en natif s'il n'y est pas listé. `all`
 installerait chaque linter de la flavor et lui ferait confiance, ce qui est lent et constitue une décision
 de sécurité que personne ne devrait prendre par défaut.
+
+Aucun seuil ne bouge dans ce lab : `NATIVE_LINTERS` décide où un linter tourne, pas quelles erreurs il
+accepte. Les seuils du Lab 1.4 s'appliquent aux runs natifs comme en CI.
 
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
 
@@ -117,7 +126,7 @@ Un commit qui modifie `NATIVE_LINTERS`, et un run natif qui liste les linters qu
 Le check lit la branche des coéquipiers jusqu'à ce qu'elle soit mergée.
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Lab 2.2 avec la CLI du cours :
+Vérifiez mon travail sur le Lab 2.2 :
 npx -y github:oxsecurity/megalinter-training check --lab 2.2
 ```
 

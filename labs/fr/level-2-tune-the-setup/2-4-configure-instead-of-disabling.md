@@ -9,19 +9,19 @@ depends_on:
   variables: [TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
-  linters: [PYTHON_BANDIT, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
+  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT]
   reporters: []
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
   hooks: []
-source_rev: 5af259a1eda1
+source_rev: 5c750a608e04
 ---
 
 # Lab 2.4 - Configurez les linters au lieu de les désactiver
 
 Le code des coéquipiers a de vrais problèmes en Python, Terraform, Kubernetes et dans un workflow, et
-quelques résultats qui sont faux pour ce projet. Ce lab traite chacun de la bonne façon, et donne une
-raison à chaque exception.
+quelques résultats qui sont faux pour ce projet. Ce lab traite chacun de la bonne façon, donne une raison
+à chaque exception, et rembourse l'essentiel de la dette acceptée au Lab 1.4.
 
 ## La situation
 
@@ -44,40 +44,51 @@ Objectif : les problèmes du code corrigés, dans tous les langages.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-fix sur cette branche pour corriger les vrais problèmes :
-    la requête sans timeout, md5 et yaml.load dans le cache, la variable Terraform
-    inutilisée, le bucket S3 public, le conteneur privilégié et le type de replicas dans
-    Kubernetes, la variable sans guillemets et l'injection de template dans le workflow
-    de notes de version, et la liste Markdown. Expliquez chaque correction en une ligne.
-    Lancez le check natif, puis commitez.
+    Corrigez les erreurs MegaLinter de cette branche. Laissez les secrets et les dépendances
+    vulnérables pour plus tard.
     ```
+
+2. Le skill `megalinter-fix` corrige ce qui est clairement réel, puis vous interroge sur le reste : passez
+   à l'étape 2 avant de répondre.
 
 #### Pourquoi
 
-Chacun de ces problèmes est un vrai risque ou un vrai bug : un appel HTTP qui peut rester bloqué pour
-toujours, un chargeur YAML qui exécute du code, un bucket que n'importe qui peut lire, un conteneur
-avec les droits root sur le nœud, une entrée de workflow collée dans un shell. Le guide de correction de
-chaque linter, chargé par le skill, explique comment corriger plutôt que faire taire.
+Chacun de ces problèmes est un vrai risque ou un vrai bug : un appel HTTP sans timeout qui peut rester
+bloqué pour toujours, une clé de cache MD5 et un chargeur YAML qui exécute du code (bandit), une variable
+Terraform inutilisée (tflint), un bucket que n'importe qui peut lire et un conteneur avec les droits root
+sur le nœud (checkov), un nombre de replicas écrit comme une chaîne (kubeconform), une entrée de workflow
+collée dans un shell (actionlint, zizmor). Le guide de correction de chaque linter, chargé par le skill,
+explique comment corriger plutôt que faire taire. Les secrets et les dépendances attendent le Lab 2.5 :
+ils demandent des décisions qui dépassent le code.
+
+Un résultat n'atteint jamais la liste des erreurs : la liste Markdown de `docs/hackathon.md`.
+`APPLY_FIXES` l'a corrigée pendant le run, donc le rapport la compte dans la colonne **Fixed**, et votre
+run natif la corrige dans votre clone.
 
 #### Vous devriez maintenant voir
 
-Un commit qui touche `api/patchwork/`, `infra/`, `kubernetes/`, `.github/workflows/release-notes.yml` et `docs/`.
+Un commit qui touche `api/patchwork/`, `infra/`, `kubernetes/` et `.github/workflows/release-notes.yml`.
 
-### 2. Configurez ce qui ne convient pas
+### 2. Répondez à ce qui n'est pas une simple correction
 
-Objectif : les faux positifs traités par la configuration, avec une raison.
+Objectif : les faux positifs traités par la configuration, chacun avec une raison.
 
 #### À faire
 
-1. Envoyez :
-
-    ```text title="Demandez à votre agent"
-    Deux résultats sont des faux positifs pour ce projet. Les noms de l'équipe dans
-    config/team.yml ne sont pas des fautes d'orthographe : ajoutez-les au dictionnaire
-    cspell du projet. random.choice dans github_client.py choisit un relecteur de
-    secours, il ne sert pas à la sécurité : justifiez-le là où bandit le signale. Chaque
-    suppression ou réglage doit dire pourquoi, dans un commentaire. Commitez.
-    ```
+1. Le skill vous demande votre avis avant de désactiver ou d'ignorer quoi que ce soit. Répondez :
+    - les noms de l'équipe dans `config/team.yml` (cspell) : **les ajouter au dictionnaire du projet**
+    - `random.choice` dans `github_client.py` (bandit B311) : **le justifier en ligne**. Il choisit un
+      relecteur de secours, ce n'est pas de la sécurité
+    - `import-error` sur `yaml` et `requests` (pylint) : **donner à pylint son propre fichier de
+      configuration**, avec un commentaire : MegaLinter n'installe pas les dépendances de l'API. Votre
+      propre fichier fait aussi disparaître l'erreur `E0015 suggestion-mode` de la configuration pylint par
+      défaut de MegaLinter
+    - les vérifications de durcissement de checkov sur l'infrastructure de démo (probes, limites de
+      ressources, digest d'image...) : **corriger** celles qui coûtent peu, **ignorer** les autres avec une
+      raison (`checkov:skip=<ID>:<reason>`)
+    - tflint `Failed to install a plugin` avec `401 Bad credentials` : **laisser tflint lire le jeton**.
+      MegaLinter cache `GITHUB_TOKEN` aux linters, donc `tflint --init` ne peut pas télécharger ses plugins :
+      `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`, avec un commentaire
 
 #### Pourquoi
 
@@ -88,10 +99,38 @@ fautes au Niveau 1.
 
 #### Vous devriez maintenant voir
 
-`.cspell.json` liste les noms, et la ligne de `random.choice` porte un `# nosec B311` suivi d'une
-raison.
+`.cspell.json` liste les noms, la ligne de `random.choice` porte un `# nosec B311` suivi d'une raison, et
+chaque skip de checkov dit pourquoi.
 
-### 3. Revoyez chaque exception
+### 3. Remboursez la dette du Niveau 1
+
+Objectif : les seuils du Lab 1.4 abaissés, ou supprimés.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Remboursez la dette MegaLinter acceptée au Niveau 1 : corrigez ces erreurs, puis supprimez
+    les seuils.
+    ```
+
+#### Pourquoi
+
+Le même skill, les mêmes règles : l'import inutilisé et le `== None` de `app.py` (ruff, flake8), le `any`
+et la variable inutilisée de `main.ts` (eslint), le titre du README (markdownlint), les fautes
+d'orthographe (cspell). Chaque seuil supprimé est un linter qui bloque de nouveau dès sa première erreur.
+Un seuil que vous ne pouvez pas encore supprimer descend au nouveau nombre d'erreurs plus un.
+
+Ne relevez jamais un seuil pour du nouveau code : les résultats de Tomás sont corrigés ou justifiés,
+jamais ajoutés à la dette.
+
+#### Vous devriez maintenant voir
+
+Moins de lignes `_DISABLE_ERRORS_IF_LESS_THAN` dans `.mega-linter.yml`, et des nombres plus bas sur celles
+qui restent. Le Lab 2.6 et le capstone suppriment les dernières.
+
+### 4. Revoyez chaque exception
 
 Objectif : aucune désactivation sans raison, nulle part.
 
@@ -100,11 +139,8 @@ Objectif : aucune désactivation sans raison, nulle part.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Listez chaque exception de ce dépôt : les entrées DISABLE, DISABLE_LINTERS et
-    DISABLE_ERRORS_LINTERS de .mega-linter.yml, et chaque suppression en ligne dans le
-    code (noqa, nosec, eslint-disable, shellcheck disable, checkov skip...). Pour
-    chacune, montrez la raison. Ajoutez une raison là où elle manque, ou supprimez
-    l'exception si le problème peut être corrigé.
+    Listez chaque exception de ce dépôt avec sa raison : linters et règles désactivés,
+    seuils, et suppressions en ligne. Corrigez celles qui n'ont pas de raison.
     ```
 
 #### Pourquoi
@@ -114,7 +150,8 @@ coûteux de garder une configuration honnête, et c'est ce que vérifie l'audit 
 
 #### Vous devriez maintenant voir
 
-Une courte liste où chaque exception a une raison.
+Une courte liste où chaque exception a une raison : `DISABLE`, `DISABLE_LINTERS`, `DISABLE_ERRORS_LINTERS`,
+les seuils, et les suppressions en ligne (`noqa`, `nosec`, `eslint-disable`, `checkov:skip`...).
 
 ## En cas de problème
 
@@ -123,15 +160,13 @@ Une courte liste où chaque exception a une raison.
   de ressources ensemble
 - **zizmor signale toujours le workflow** : l'entrée doit passer par une variable d'environnement, et
   non être collée avec `${{ }}` dans `run:`
-- **tflint échoue avec `Failed to install a plugin` et `401 Bad credentials`** : MegaLinter cache
-  `GITHUB_TOKEN` aux linters, donc `tflint --init` envoie un texte de remplacement au lieu du jeton.
-  Demandez à votre agent d'ajouter `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]` dans
-  `.mega-linter.yml`
+- **L'agent relève un seuil pour faire passer la branche au vert** : refusez. Les nouveaux résultats sont
+  corrigés ou justifiés, les seuils ne font que descendre
 
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Lab 2.4 avec la CLI du cours :
+Vérifiez mon travail sur le Lab 2.4 :
 npx -y github:oxsecurity/megalinter-training check --lab 2.4
 ```
 

@@ -23,7 +23,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-5-claim
   - annotated/web/claim-form
-source_rev: 07874532edaa
+source_rev: 53a5eb7be560
 ---
 
 # Laboratorio 1.5 - Proyecto final: proteja main y entregue una funcionalidad en verde
@@ -84,11 +84,8 @@ Objetivo: una funcionalidad fusionada mediante una pull request en verde.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    En una nueva rama, haga que la API de Patchwork acepte un número opcional de revisores
-    que sugerir (3 por defecto) en handle_request y suggest_reviewers, con un test. Ejecute la
-    verificación nativa de MegaLinter antes de hacer commit, corrija lo que indique, y luego haga push
-    y abra una pull request. Vigile la comprobación de MegaLinter con la skill megalinter-check hasta
-    que esté en verde.
+    Haga que la API de Patchwork acepte un número opcional de revisores que sugerir (3 por defecto),
+    con un test. Entréguelo en una pull request, y avíseme cuando MegaLinter esté en verde.
     ```
 
     El agente escribe el cambio y su test, ejecuta la comprobación nativa con un subagente **(2)**, abre la
@@ -101,7 +98,9 @@ Objetivo: una funcionalidad fusionada mediante una pull request en verde.
 #### Por qué
 
 Este es el ciclo que usará cada día: el agente escribe, la verificación nativa responde en segundos, la
-CI lo confirma con todos los linters, y el ruleset garantiza que nada se salte el último paso.
+CI lo confirma con todos los linters, y el ruleset garantiza que nada se salte el último paso. La deuda
+que aceptó en el Laboratorio 1.4 tampoco puede crecer: un error más en un linter con umbral hace fallar
+la comprobación.
 
 #### Lo que debería ver ahora
 
@@ -116,7 +115,8 @@ queda gris **(7)**.
 ## Ha terminado el Nivel 1
 
 Configuró MegaLinter en la CI y en modo nativo con su agente, alcanzó una base en verde sin ocultar
-nada, e hizo de MegaLinter la barrera de `main`.
+nada, aceptó el resto como una deuda que no puede crecer, e hizo de MegaLinter la barrera de `main`. El
+Nivel 2 salda esa deuda.
 
 ## Si algo sale mal
 
@@ -128,7 +128,7 @@ nada, e hizo de MegaLinter la barrera de `main`.
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Nivel 1 con la CLI del curso:
+Verifique mi trabajo del Nivel 1:
 npx -y github:oxsecurity/megalinter-training check --level 1
 ```
 

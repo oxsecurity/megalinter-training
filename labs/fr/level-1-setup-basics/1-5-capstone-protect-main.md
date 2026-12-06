@@ -23,7 +23,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-5-claim
   - annotated/web/claim-form
-source_rev: 07874532edaa
+source_rev: 53a5eb7be560
 ---
 
 # Lab 1.5 - Défi final : protégez main et livrez une fonctionnalité au vert
@@ -86,11 +86,8 @@ Objectif : une fonctionnalité mergée via une pull request au vert.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Sur une nouvelle branche, faites en sorte que l'API Patchwork accepte un nombre optionnel de
-    relecteurs à suggérer (3 par défaut) dans handle_request et suggest_reviewers, avec un test.
-    Lancez la vérification native de MegaLinter avant de commiter, corrigez ce qu'elle signale, puis
-    poussez et ouvrez une pull request. Surveillez la vérification MegaLinter avec le skill
-    megalinter-check jusqu'à ce qu'elle soit au vert.
+    Faites en sorte que l'API Patchwork accepte un nombre optionnel de relecteurs à suggérer (3 par
+    défaut), avec un test. Livrez-le dans une pull request, et dites-moi quand MegaLinter est au vert.
     ```
 
     L'agent écrit la modification et son test, lance la vérification native avec un sous-agent **(2)**,
@@ -104,7 +101,8 @@ Objectif : une fonctionnalité mergée via une pull request au vert.
 
 C'est la boucle que vous utiliserez tous les jours : l'agent écrit, la vérification native répond en
 quelques secondes, la CI confirme avec tous les linters, le ruleset garantit que rien ne saute la dernière
-étape.
+étape. La dette que vous avez acceptée au Lab 1.4 ne peut pas grossir non plus : une erreur de plus dans un
+linter qui a un seuil fait échouer la vérification.
 
 #### Vous devriez maintenant voir
 
@@ -119,7 +117,8 @@ le ruleset marque la vérification **MegaLinter** comme **Required** **(6)** et 
 ## Vous avez terminé le Niveau 1
 
 Vous avez mis MegaLinter en place en CI et en natif avec votre agent, atteint un état de référence au vert
-sans rien cacher, et fait de MegaLinter le passage obligé vers `main`.
+sans rien cacher, accepté le reste comme une dette qui ne peut pas grossir, et fait de MegaLinter le
+passage obligé vers `main`. Le Niveau 2 rembourse cette dette.
 
 ## En cas de problème
 
@@ -131,7 +130,7 @@ sans rien cacher, et fait de MegaLinter le passage obligé vers `main`.
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Niveau 1 avec la CLI du cours :
+Vérifiez mon travail sur le Niveau 1 :
 npx -y github:oxsecurity/megalinter-training check --level 1
 ```
 

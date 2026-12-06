@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables-security]
   hooks: []
-source_rev: 8361403467d6
+source_rev: 189e14b54852
 ---
 
 # Lab 2.5 - Secrets et dépendances vulnérables
@@ -27,8 +27,9 @@ paquets, et merge la pull request au vert.
 
 Aiko a collé la clé de l'hébergeur de code dans `github_client.py` « juste pour la démo ». Tomás a mis
 le mot de passe du webhook dans son URL. Et `PyYAML 5.3`, `Jinja2 2.10`, `lodash 4.17.15` et
-`axios 0.21.1` étaient les versions d'un vieux tutoriel. Cinq scanners les ont trouvés : betterleaks,
-secretlint, trivy, osv-scanner et grype.
+`axios 0.21.1` étaient les versions d'un vieux tutoriel. Sa branche a aussi ramené la version de
+`requests` du hackathon et retiré les épinglages de `certifi` et `idna` que vous aviez ajoutés au
+Niveau 1. Cinq scanners ont trouvé tout cela : betterleaks, secretlint, trivy, osv-scanner et grype.
 
 ## Avant de commencer
 
@@ -45,10 +46,8 @@ Objectif : plus aucun secret dans le code.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Retirez les deux secrets que MegaLinter a trouvés sur cette branche : lisez
-    PATCHWORK_API_KEY depuis une variable d'environnement dans github_client.py, et
-    déplacez aussi les identifiants du webhook de config/notifications.yml vers des
-    variables d'environnement. Documentez les deux variables dans le README. Commitez.
+    Retirez les secrets que MegaLinter a trouvés sur cette branche : lisez-les depuis des
+    variables d'environnement, documentées dans le README.
     ```
 
 #### Pourquoi
@@ -57,6 +56,10 @@ Un secret dans un dépôt a fuité dès qu'il est poussé : le retirer du code a
 l'annule pas. Dans la vraie vie, vous **révoqueriez aussi la clé** et en créeriez une nouvelle, car les
 anciens commits la contiennent toujours. Celle-ci est fausse, faite pour le cours, il n'y a donc rien à
 révoquer.
+
+Il n'y a aucun seuil à abaisser dans ce lab, et aucun à ajouter : un secret ou une vulnérabilité connue
+n'est jamais accepté comme une dette. Le Lab 1.4 a corrigé ses résultats de sécurité le jour même, pour
+la même raison.
 
 #### Vous devriez maintenant voir
 
@@ -72,10 +75,8 @@ Objectif : aucune dépendance avec une vulnérabilité connue.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Mettez à jour les dépendances vulnérables signalées par trivy, osv-scanner et grype
-    vers les premières versions qui les corrigent, dans api/requirements.txt et dans
-    web/package.json avec son fichier de lock. Vérifiez que l'API s'importe toujours.
-    Commitez.
+    Mettez à jour les dépendances vulnérables trouvées par MegaLinter, et vérifiez que l'API
+    fonctionne toujours.
     ```
 
 #### Pourquoi
@@ -86,7 +87,8 @@ idéalement une date d'expiration.
 
 #### Vous devriez maintenant voir
 
-`PyYAML`, `Jinja2`, `lodash` et `axios` dans des versions récentes, et le fichier de lock mis à jour.
+`PyYAML`, `Jinja2`, `requests`, `lodash` et `axios` dans des versions corrigées, `certifi` et `idna` de
+nouveau épinglés, et `web/package-lock.json` mis à jour.
 
 ### 3. Mergez la pull request des coéquipiers
 
@@ -97,9 +99,7 @@ Objectif : tout le hackathon sur `main`, au vert.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Poussez la branche et surveillez le check MegaLinter de la pull request des
-    coéquipiers avec le skill megalinter-check. Si quelque chose est encore rouge,
-    traitez-le comme nous l'avons fait aux Labs 2.3 et 2.4. Dites-moi quand c'est au vert.
+    Poussez, et dites-moi quand MegaLinter est au vert sur la pull request de mes coéquipiers.
     ```
 
 2. Mergez la pull request sur GitHub.
@@ -107,7 +107,8 @@ Objectif : tout le hackathon sur `main`, au vert.
 #### Pourquoi
 
 C'est le moment que Tomás attendait : son code sur `main`, sans baisser la barre fixée au Niveau 1. Le
-ruleset du Lab 1.5 aurait refusé toute autre chose.
+ruleset du Lab 1.5 aurait refusé toute autre chose. Si quelque chose est encore rouge, l'agent le traite
+comme aux Labs 2.3 et 2.4 : exclure, corriger, ou configurer avec une raison, jamais relever un seuil.
 
 #### Vous devriez maintenant voir
 
@@ -124,7 +125,7 @@ La pull request de Tomás mergée, avec un check **MegaLinter** au vert.
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Lab 2.5 avec la CLI du cours :
+Vérifiez mon travail sur le Lab 2.5 :
 npx -y github:oxsecurity/megalinter-training check --lab 2.5
 ```
 

@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, flavors]
   hooks: []
-source_rev: 52fcfc5428f9
+source_rev: d9393842c676
 ---
 
 # Laboratorio 2.9 - Una CI más rápida
@@ -44,10 +44,8 @@ Objetivo: `VALIDATE_ALL_CODEBASE` depende del evento.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Cambie nuestro workflow de MegaLinter para que las pull requests analicen solo los
-    archivos modificados y los push a main analicen todo el repositorio, y asegúrese de que
-    se cancelan las ejecuciones de un commit obsoleto. Explique lo que cambió. Abra una
-    pull request y vigílela.
+    Haga que MegaLinter analice solo los archivos modificados en las pull requests, y todo
+    en main. Abra una pull request.
     ```
 
 2. Fusiónela cuando esté en verde.
@@ -57,7 +55,13 @@ Objetivo: `VALIDATE_ALL_CODEBASE` depende del evento.
 `VALIDATE_ALL_CODEBASE: false` analiza los archivos del diff, lo que necesita el historial de git
 completo (`fetch-depth: 0` en el checkout). Analizar todo en `main` detecta lo que un diff no puede ver,
 como una regla nueva en un linter actualizado. Un grupo `concurrency` con `cancel-in-progress` detiene la
-ejecución de un commit que usted reemplazó.
+ejecución de un commit que usted reemplazó: el instalador del Laboratorio 1.3 ya lo escribió, así que el
+agente solo comprueba que está ahí.
+
+Los umbrales cuentan los errores de los archivos que se analizaron. En una pull request, eso es el diff:
+una pull request que añade un error a un linter que todavía tiene deuda puede pasar, y `main`, que lo
+analiza todo, se pone en rojo después de la fusión. Por eso el Laboratorio 2.10 elimina los últimos
+umbrales.
 
 <details markdown="1"><summary>Bajo el capó: lo que cambió el agente</summary>
 
@@ -89,20 +93,19 @@ Objetivo: saber si un flavor sería más rápido.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Mire el último informe de MegaLinter de main: ¿hay algún flavor de MegaLinter que
-    contenga todos los linters que usamos? No cambie nada, solo dígame cuál y qué
-    ganaríamos.
+    ¿Hay una imagen de MegaLinter más pequeña para los linters que usamos? No cambie nada.
     ```
 
 #### Por qué
 
 MegaLinter muestra una sugerencia de flavor cuando una imagen más pequeña cubre todos sus linters
-activos. Patchwork usa muchos lenguajes, así que la respuesta puede ser "ningún flavor oficial encaja".
-El Laboratorio 3.6 construye uno personalizado.
+activos. Patchwork usa muchos lenguajes, así que ningún flavor oficial encaja: el log sugiere en su lugar
+un **flavor personalizado**, con el comando que lo crea. El Laboratorio 3.6 construye uno.
 
 #### Lo que debería ver ahora
 
-Una respuesta que nombra un flavor, o que dice que ninguno encaja y por qué.
+Una respuesta que dice que ningún flavor oficial encaja, y que remite a la sugerencia de flavor
+personalizado del log.
 
 ## Si algo sale mal
 
@@ -112,7 +115,7 @@ Una respuesta que nombra un flavor, o que dice que ninguno encaja y por qué.
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 2.9 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 2.9:
 npx -y github:oxsecurity/megalinter-training check --lab 2.9
 ```
 

@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, flavors]
   hooks: []
-source_rev: 52fcfc5428f9
+source_rev: d9393842c676
 ---
 
 # Lab 2.9 - Une CI plus rapide
@@ -44,10 +44,8 @@ Objectif : `VALIDATE_ALL_CODEBASE` dépend de l'événement.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Modifiez notre workflow MegaLinter pour que les pull requests n'analysent que les
-    fichiers modifiés et que les pushs sur main analysent tout le dépôt, et assurez-vous
-    que les exécutions d'un commit dépassé sont annulées. Expliquez ce que vous avez
-    modifié. Ouvrez une pull request et surveillez-la.
+    Faites en sorte que MegaLinter n'analyse que les fichiers modifiés sur les pull requests,
+    et tout sur main. Ouvrez une pull request.
     ```
 
 2. Mergez-la quand elle est au vert.
@@ -57,7 +55,12 @@ Objectif : `VALIDATE_ALL_CODEBASE` dépend de l'événement.
 `VALIDATE_ALL_CODEBASE: false` analyse les fichiers du diff, ce qui demande tout l'historique git
 (`fetch-depth: 0` sur le checkout). Tout analyser sur `main` attrape ce qu'un diff ne peut pas voir,
 comme une nouvelle règle dans un linter mis à jour. Un groupe `concurrency` avec `cancel-in-progress`
-arrête l'exécution d'un commit que vous avez remplacé.
+arrête l'exécution d'un commit que vous avez remplacé : l'installeur du Lab 1.3 l'a déjà écrit, l'agent
+vérifie donc seulement qu'il est là.
+
+Les seuils comptent les erreurs des fichiers analysés. Sur une pull request, c'est le diff : une pull
+request qui ajoute une erreur à un linter qui a encore une dette peut passer, et `main`, qui analyse tout,
+passe au rouge après le merge. C'est pourquoi le Lab 2.10 supprime les derniers seuils.
 
 <details markdown="1"><summary>Sous le capot : ce que l'agent a modifié</summary>
 
@@ -89,20 +92,20 @@ Objectif : savoir si une flavor serait plus rapide.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Regardez le dernier rapport MegaLinter de main : existe-t-il une flavor MegaLinter qui
-    contient tous les linters que nous utilisons ? Ne modifiez rien, dites-moi seulement
-    laquelle et ce que nous y gagnerions.
+    Existe-t-il une image MegaLinter plus petite pour les linters que nous utilisons ? Ne
+    modifiez rien.
     ```
 
 #### Pourquoi
 
 MegaLinter affiche une suggestion de flavor quand une image plus petite couvre tous vos linters actifs.
-Patchwork utilise beaucoup de langages, la réponse peut donc être "aucune flavor officielle ne
-convient". Le Lab 3.6 en construit une sur mesure.
+Patchwork utilise beaucoup de langages, donc aucune flavor officielle ne convient : le log suggère à la
+place une **flavor personnalisée**, avec la commande qui la crée. Le Lab 3.6 en construit une.
 
 #### Vous devriez maintenant voir
 
-Une réponse qui nomme une flavor, ou qui dit qu'aucune ne convient et pourquoi.
+Une réponse qui dit qu'aucune flavor officielle ne convient, et qui renvoie à la suggestion de flavor
+personnalisée du log.
 
 ## En cas de problème
 
@@ -112,7 +115,7 @@ Une réponse qui nomme une flavor, ou qui dit qu'aucune ne convient et pourquoi.
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Lab 2.9 avec la CLI du cours :
+Vérifiez mon travail sur le Lab 2.9 :
 npx -y github:oxsecurity/megalinter-training check --lab 2.9
 ```
 

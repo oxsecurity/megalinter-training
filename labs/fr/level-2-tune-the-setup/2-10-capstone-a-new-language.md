@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters]
   hooks: [megalinter-native-incremental]
-source_rev: c2debeaa70a2
+source_rev: 8beae51441a0
 ---
 
 # Lab 2.10 - Défi final : un coéquipier ajoute un nouveau langage
@@ -44,7 +44,7 @@ Objectif : la pull request Go ouverte dans votre fork.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Ouvrez la pull request de Ravi pour le Lab 2.10 avec la CLI du cours :
+    Ouvrez la pull request de Ravi :
     npx -y github:oxsecurity/megalinter-training teammate 2.10
     ```
 
@@ -64,14 +64,19 @@ Objectif : le service Go mergé avec une vérification au vert, sans problème c
     - les linters Go ne sont pas désactivés
     - les linters Go assez rapides tournent sur votre machine (`NATIVE_LINTERS`), pour que le hook du
       Lab 2.8 couvre aussi le Go
+    - aucun résultat Go n'est accepté comme une dette : aucun seuil pour un linter Go
+    - les derniers seuils du Lab 1.4 ont disparu, ou chacun de ceux qui restent a sa raison et le nombre
+      d'erreurs actuel plus un (les résultats hadolint et jscpd du Niveau 1 sont de bons candidats à
+      terminer maintenant)
     - la vérification MegaLinter est au vert et la pull request est mergée
 
 #### Pourquoi
 
 Un nouveau langage, c'est là que les configurations pourrissent : la solution de facilité est de
-désactiver ses linters "pour l'instant". Toutes les habitudes de ce niveau s'appliquent : lire le
-rapport, trier les résultats, corriger ce qui est réel, configurer ce qui ne convient pas, garder la
-vérification locale rapide.
+désactiver ses linters "pour l'instant", ou d'accepter ses résultats comme une dette dès le premier jour.
+Toutes les habitudes de ce niveau s'appliquent : lire le rapport, trier les résultats, corriger ce qui
+est réel, configurer ce qui ne convient pas, garder la vérification locale rapide, et laisser moins de
+dette que vous n'en avez trouvé.
 
 #### Vous devriez maintenant voir
 
@@ -82,7 +87,8 @@ La pull request de Ravi mergée, avec une vérification **MegaLinter** au vert, 
 
 Vous avez réglé ce qui tourne où, exclu ce qui n'est pas à vous, configuré au lieu de désactiver, traité
 les secrets et les dépendances vulnérables, laissé MegaLinter corriger le formatage, envoyé les rapports
-là où l'équipe regarde, et rendu le retour rapide : au commit et en CI.
+là où l'équipe regarde, et rendu le retour rapide : au commit et en CI. Et la dette acceptée au Niveau 1
+est remboursée.
 
 ## En cas de problème
 
@@ -94,7 +100,7 @@ là où l'équipe regarde, et rendu le retour rapide : au commit et en CI.
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Niveau 2 avec la CLI du cours :
+Vérifiez mon travail sur le Niveau 2 :
 npx -y github:oxsecurity/megalinter-training check --level 2
 ```
 

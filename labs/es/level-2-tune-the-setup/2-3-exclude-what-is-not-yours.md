@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [config-filtering]
   hooks: []
-source_rev: 2bbcfe821801
+source_rev: a02ba56b266b
 ---
 
 # Laboratorio 2.3 - Excluya lo que no es suyo
@@ -42,10 +42,8 @@ Objetivo: MegaLinter ignora `web/dist` y `web/vendor`, y nada más.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Excluya web/dist y web/vendor de MegaLinter en .mega-linter.yml, con un comentario que
-    explique por qué: código generado e incluido de terceros que no mantenemos. Haga la
-    exclusión lo más acotada posible: web/src debe seguir analizándose. Ejecute una
-    verificación nativa para confirmarlo.
+    Excluya web/dist y web/vendor de MegaLinter: código generado e incluido de terceros que
+    no mantenemos. Mantenga web/src analizado.
     ```
 
 #### Por qué
@@ -56,10 +54,14 @@ Ambos llegan también a los linters que analizan todo el repositorio: MegaLinter
 a sus propias opciones. Una expresión regular como `dist` sola también ocultaría `distribution.py`: lo
 acotado es más seguro.
 
+Aquí tampoco se mueve ningún umbral. Una exclusión es para el código que nadie aquí mantiene, nunca una
+forma de saldar su propia deuda: excluir `api/` pondría en verde el umbral de ruff del Laboratorio 1.4
+ocultando el código que mide.
+
 #### Lo que debería ver ahora
 
-`.mega-linter.yml` con uno de los dos ajustes y su comentario, y una ejecución nativa sin hallazgos en
-`web/dist` ni en `web/vendor`.
+`.mega-linter.yml` con uno de los dos ajustes y un comentario que explica por qué, y una ejecución nativa
+sin hallazgos en `web/dist` ni en `web/vendor`.
 
 ### 2. Demuestre que su propio código sigue analizándose
 
@@ -92,7 +94,7 @@ Objetivo: la exclusión en la rama de los compañeros de equipo.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Haga commit de la exclusión en esta rama y haga push.
+    Haga commit y push.
     ```
 
 #### Lo que debería ver ahora
@@ -110,7 +112,7 @@ ejecución.
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 2.3 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 2.3:
 npx -y github:oxsecurity/megalinter-training check --lab 2.3
 ```
 

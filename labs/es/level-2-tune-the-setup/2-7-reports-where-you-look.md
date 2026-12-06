@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: 15564d1cac53
+source_rev: ebc7655be8b5
 ---
 
 # Laboratorio 2.7 - Informes donde usted mira
@@ -44,10 +44,8 @@ Objetivo: los resultados de MegaLinter en la pestaña Security.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Use la skill megalinter-setup para activar el reporter SARIF de MegaLinter y subir el
-    informe a code scanning de GitHub en nuestro workflow, con el permiso que necesita, en
-    los push a main y en las pull requests. Abra una pull request, vigílela hasta que esté
-    en verde y dígame cuándo fusionarla.
+    Envíe los hallazgos de MegaLinter a la pestaña Security de GitHub. Abra una pull
+    request, y avíseme cuando esté en verde.
     ```
 
 2. Fusiónela.
@@ -88,9 +86,10 @@ Objetivo: ver lo que llegó a ella.
 
 #### Por qué
 
-Su `main` está en verde, así que la lista puede estar vacía o mostrar solo hallazgos de linters que no
-bloquean (`DISABLE_ERRORS_LINTERS`). Es el estado esperado de un repositorio limpio. Cada hallazgo
-futuro aparecerá aquí con su archivo, su línea y su regla.
+Su `main` está en verde, así que la lista muestra solo los hallazgos que no bloquean: la deuda todavía
+aceptada por un umbral, y los linters de `DISABLE_ERRORS_LINTERS`. De eso se trata: la deuda también es
+visible para el equipo de seguridad, con su archivo, su línea y su regla, y cada hallazgo que corrija en
+un laboratorio posterior cierra su alerta.
 
 #### Lo que debería ver ahora
 
@@ -105,8 +104,7 @@ Objetivo: saber qué muestra el comentario de pull request y cuándo.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    ¿Qué reporters de MegaLinter están activos en nuestra configuración y qué escribe cada
-    uno? Mantenga los valores por defecto, solo explíquelo.
+    ¿Qué reporters de MegaLinter están activos aquí, y qué escribe cada uno?
     ```
 
 #### Por qué
@@ -117,8 +115,9 @@ Conocerlos le indica dónde mirar.
 
 #### Lo que debería ver ahora
 
-Como mínimo la consola, el comentario de GitHub (un comentario por pull request, actualizado en cada
-ejecución), los informes en archivo en `megalinter-reports/`, y SARIF.
+Como mínimo la consola, el comentario de GitHub (un comentario, actualizado en cada ejecución; el
+workflow del instalador se ejecuta en `push` y en `pull_request`, y cuando ambas ejecuciones terminan a
+la vez, cada una puede publicar el suyo), los informes en archivo en `megalinter-reports/`, y SARIF.
 
 ## Si algo sale mal
 
@@ -128,7 +127,7 @@ ejecución), los informes en archivo en `megalinter-reports/`, y SARIF.
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 2.7 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 2.7:
 npx -y github:oxsecurity/megalinter-training check --lab 2.7
 ```
 

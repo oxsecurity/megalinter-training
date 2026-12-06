@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables-security]
   hooks: []
-source_rev: 8361403467d6
+source_rev: 189e14b54852
 ---
 
 # Laboratorio 2.5 - Secretos y dependencias vulnerables
@@ -27,8 +27,9 @@ actualiza los paquetes y fusiona la pull request en verde.
 
 Aiko pegó la clave del alojamiento de código en `github_client.py` "solo para la demo". Tomás puso la
 contraseña del webhook en su URL. Y `PyYAML 5.3`, `Jinja2 2.10`, `lodash 4.17.15` y `axios 0.21.1` eran
-las versiones de un viejo tutorial. Cinco escáneres los encontraron: betterleaks, secretlint, trivy,
-osv-scanner y grype.
+las versiones de un viejo tutorial. Su rama también trajo de vuelta la versión de `requests` del
+hackathon y quitó las versiones fijadas de `certifi` e `idna` que usted añadió en el Nivel 1. Cinco
+escáneres encontraron todo esto: betterleaks, secretlint, trivy, osv-scanner y grype.
 
 ## Antes de empezar
 
@@ -45,10 +46,8 @@ Objetivo: ningún secreto en el código.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Elimine los dos secretos que MegaLinter encontró en esta rama: lea PATCHWORK_API_KEY
-    desde una variable de entorno en github_client.py, y pase también a variables de
-    entorno las credenciales del webhook de config/notifications.yml. Documente ambas
-    variables en el README. Haga commit.
+    Elimine los secretos que MegaLinter encontró en esta rama: léalos desde variables de
+    entorno, documentadas en el README.
     ```
 
 #### Por qué
@@ -57,6 +56,10 @@ Un secreto en un repositorio queda filtrado en cuanto se hace push: eliminarlo d
 filtración, no la deshace. En la vida real también **revocaría la clave** y crearía una nueva, porque
 los commits antiguos todavía la contienen. Esta es falsa, creada para el curso, así que no hay nada que
 revocar.
+
+No hay ningún umbral que bajar en este laboratorio, ni ninguno que añadir: un secreto o una
+vulnerabilidad conocida nunca se acepta como deuda. El Laboratorio 1.4 corrigió sus hallazgos de
+seguridad el mismo día, por la misma razón.
 
 #### Lo que debería ver ahora
 
@@ -72,9 +75,8 @@ Objetivo: ninguna dependencia con una vulnerabilidad conocida.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Actualice las dependencias vulnerables reportadas por trivy, osv-scanner y grype a las
-    primeras versiones que las corrigen, en api/requirements.txt y en web/package.json con
-    su archivo de bloqueo. Compruebe que la API sigue importándose. Haga commit.
+    Actualice las dependencias vulnerables que encontró MegaLinter, y compruebe que la API
+    sigue funcionando.
     ```
 
 #### Por qué
@@ -85,7 +87,8 @@ idealmente, una fecha de caducidad.
 
 #### Lo que debería ver ahora
 
-`PyYAML`, `Jinja2`, `lodash` y `axios` en versiones recientes, y el archivo de bloqueo actualizado.
+`PyYAML`, `Jinja2`, `requests`, `lodash` y `axios` en versiones corregidas, `certifi` e `idna` fijados de
+nuevo, y `web/package-lock.json` actualizado.
 
 ### 3. Fusione la pull request de los compañeros de equipo
 
@@ -96,9 +99,8 @@ Objetivo: todo el hackathon en `main`, en verde.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Haga push de la rama y vigile la comprobación de MegaLinter de la pull request de los
-    compañeros de equipo con la skill megalinter-check. Si algo sigue en rojo, trátelo como
-    hicimos en los Laboratorios 2.3 y 2.4. Avíseme cuando esté en verde.
+    Haga push, y avíseme cuando MegaLinter esté en verde en la pull request de mis
+    compañeros de equipo.
     ```
 
 2. Fusione la pull request en GitHub.
@@ -106,7 +108,9 @@ Objetivo: todo el hackathon en `main`, en verde.
 #### Por qué
 
 Este es el momento que Tomás pedía: su código en `main`, sin bajar el listón fijado en el Nivel 1. El
-ruleset del Laboratorio 1.5 habría rechazado cualquier otra cosa.
+ruleset del Laboratorio 1.5 habría rechazado cualquier otra cosa. Si algo sigue en rojo, el agente lo
+trata como en los Laboratorios 2.3 y 2.4: excluir, corregir o configurar con un motivo, nunca un umbral
+más alto.
 
 #### Lo que debería ver ahora
 
@@ -123,7 +127,7 @@ La pull request de Tomás fusionada, con una comprobación **MegaLinter** en ver
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 2.5 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 2.5:
 npx -y github:oxsecurity/megalinter-training check --lab 2.5
 ```
 

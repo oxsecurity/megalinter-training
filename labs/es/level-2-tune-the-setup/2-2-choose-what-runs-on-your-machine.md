@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: []
-source_rev: 221370ce2c55
+source_rev: d1d977b6131e
 ---
 
 # Laboratorio 2.2 - Elija lo que se ejecuta en su máquina
@@ -43,10 +43,12 @@ Objetivo: ver qué linters convienen ahora a su máquina.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Use la skill megalinter-setup para revisar NATIVE_LINTERS para los nuevos archivos de
-    esta rama. Ejecute el prerun nativo y muéstreme tres listas con sus motivos: propuestos
-    para mi máquina, dejados a la CI y ausentes del flavor de la CI.
+    ¿Qué linters deberían ejecutarse en mi máquina, ahora que esta rama trae nuevos tipos de archivo?
     ```
+
+2. La skill `megalinter-setup` ejecuta el prerun nativo y luego muestra tres listas, cada linter con su
+   motivo: propuestos para su máquina, dejados a la CI y ausentes del flavor de la CI. Le pide que
+   confirme: vaya al paso 2 antes de responder.
 
 #### Por qué
 
@@ -77,12 +79,16 @@ Objetivo: `NATIVE_LINTERS` actualizado y los nuevos linters instalados.
 
 #### Qué hacer
 
-1. Envíe:
+1. Responda a la skill:
+    - **Las listas**: **acepte la propuesta**. Todos los escáneres que leen el repositorio completo se
+      quedan en la CI
+    - **Hooks de pre-commit**, si los ofrece: **Sin hooks**. Los añade en el Laboratorio 2.8
+
+    Escribe `NATIVE_LINTERS`, instala los nuevos linters y ejecuta una verificación nativa.
+2. Envíe:
 
     ```text title="Pídale a su agente"
-    Aplique la propuesta: actualice NATIVE_LINTERS, instale los nuevos linters y ejecute
-    una verificación nativa. Mantenga solo en la CI todos los escáneres que leen el
-    repositorio completo. Haga commit del cambio en esta rama.
+    Haga commit del cambio en esta rama.
     ```
 
 #### Por qué
@@ -90,6 +96,9 @@ Objetivo: `NATIVE_LINTERS` actualizado y los nuevos linters instalados.
 `NATIVE_LINTERS` es una lista de adhesión explícita: nada se ejecuta en modo nativo si no está en la
 lista. `all` instalaría y daría confianza a todos los linters del flavor, lo cual es lento y una
 decisión de seguridad que nadie debería tomar por defecto.
+
+Ningún umbral se mueve en este laboratorio: `NATIVE_LINTERS` decide dónde se ejecuta un linter, no qué
+errores acepta. Los umbrales del Laboratorio 1.4 se aplican a las ejecuciones nativas igual que en la CI.
 
 <details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
 
@@ -116,7 +125,7 @@ Un commit que cambia `NATIVE_LINTERS`, y una ejecución nativa que lista los lin
 La verificación lee la rama de los compañeros de equipo hasta que se fusiona.
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 2.2 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 2.2:
 npx -y github:oxsecurity/megalinter-training check --lab 2.2
 ```
 
