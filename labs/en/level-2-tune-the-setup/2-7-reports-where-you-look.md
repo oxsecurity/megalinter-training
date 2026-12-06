@@ -14,6 +14,8 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
+screenshots:
+  - annotated/web/pr-sarif-files
 ---
 
 # Lab 2.7 - Reports where you look
@@ -71,15 +73,18 @@ permissions:
 
 #### You should now see
 
-The workflow sets `SARIF_REPORTER: true` (or `.mega-linter.yml` does) and has an upload step.
+The workflow sets `SARIF_REPORTER: true` (or `.mega-linter.yml` does) and has an upload step. In the
+**Files changed** tab of the pull request:
+
+![The files changed by the pull request: the security-events permission and the upload step in the workflow, SARIF_REPORTER in .mega-linter.yml](../../_assets/annotated/web/pr-sarif-files.png)
 
 The keys to read:
 
-- **`SARIF_REPORTER: true`**: MegaLinter writes `megalinter-reports/megalinter-report.sarif`, every finding
-  of every linter in SARIF, the format GitHub code scanning reads
-- **`github/codeql-action/upload-sarif`**: the step that sends that file to the Security tab, with
-  `if: always()` so that a red run sends its findings too
-- **`security-events: write`** in the job's `permissions`: lets the step send them
+- **`SARIF_REPORTER: true`** **(3)**: MegaLinter writes `megalinter-reports/megalinter-report.sarif`, every
+  finding of every linter in SARIF, the format GitHub code scanning reads
+- **`github/codeql-action/upload-sarif`** **(2)**: the step that sends that file to the Security tab, with
+  `if: success() || failure()` so that a red run sends its findings too
+- **`security-events: write`** **(1)** in the job's `permissions`: lets the step send them
 
 ### 2. Read the Security tab
 
@@ -125,6 +130,10 @@ file reports in `megalinter-reports/`, and SARIF.
 ## If it goes wrong
 
 - **"Resource not accessible by integration" on upload**: the job lacks `security-events: write`
+- **"No more than 25 items are allowed"** on upload: GitHub accepts at most 25 SARIF runs in one upload,
+  and MegaLinter versions before the fix of
+  [#9784](https://github.com/oxsecurity/megalinter/pull/9784) wrote one run per linter. Use the beta
+  image, which writes a single **MegaLinter** run
 - **"Code scanning is not enabled"**: your fork is private. The course needs it public
 
 ## Check your work
