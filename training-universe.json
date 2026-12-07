@@ -970,7 +970,7 @@
       "rule": "key-duplicates",
       "kind": "fix",
       "lab": "3.3",
-      "marker": "colors: no"
+      "marker": "colors: yes\ncolors: no"
     },
     {
       "id": "l3-ruff-bare-except",
