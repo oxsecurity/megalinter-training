@@ -795,7 +795,7 @@
       "frozen": "Lab 2.9 step 1: the MegaLinter comment of the pull request that lints only the changed files"
     },
     "web/pr-go-errors.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/10",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/11",
       "viewport": [
         1440,
         2000
@@ -840,7 +840,7 @@
       "frozen": "Lab 2.10 step 1: the first MegaLinter comment of Ravi's Go pull request"
     },
     "web/pr-go-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/10",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/11",
       "viewport": [
         1440,
         2000

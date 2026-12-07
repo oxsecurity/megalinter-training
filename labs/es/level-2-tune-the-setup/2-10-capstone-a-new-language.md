@@ -20,7 +20,7 @@ screenshots:
   - annotated/web/pr-go-green
   - annotated/agent/2-10-claim
   - annotated/web/claim-form-2
-source_rev: "c920405a6fd3"
+source_rev: "ba2cb210357c"
 ---
 
 # Laboratorio 2.10 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
@@ -97,12 +97,12 @@ Ponga en verde la pull request de Ravi y luego fusiónela. Corrija o justifique 
 mantenga activos los linters de Go, ejecute los rápidos en local y no deje ningún umbral.
 ```
 
-El agente corrige cada hallazgo y explica cómo en una tabla **(6)**: la corrección del hallazgo de
+El agente corrige cada hallazgo y explica cómo, uno por uno **(6)**: la corrección del hallazgo de
 golangci-lint también repara un error que no nombraba, un cuerpo de petición que nunca se enviaba.
 Añade `GO_REVIVE` a `NATIVE_LINTERS` **(7)**, y explica por qué golangci-lint se queda en la CI en esta
 máquina **(8)**.
 
-![VS Code muestra NATIVE_LINTERS con GO_REVIVE añadido, junto a la tabla del agente con las correcciones de Go](../../_assets/annotated/agent/2-10-fixes.png)
+![VS Code muestra NATIVE_LINTERS con GO_REVIVE añadido, junto a la lista del agente con las correcciones de Go](../../_assets/annotated/agent/2-10-fixes.png)
 
 La pull request de Ravi fusionada, con una comprobación **MegaLinter** en verde **(9)**: los dos linters
 de Go están activos **(10)**.

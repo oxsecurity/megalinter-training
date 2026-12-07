@@ -95,11 +95,11 @@ Make Ravi's pull request green, then merge it. Fix or justify every Go finding,
 keep the Go linters active, run the fast ones natively, and leave no threshold.
 ```
 
-The agent fixes each finding and tells how in a table **(6)**: the fix of golangci-lint's finding also
+The agent fixes each finding and tells how, one by one **(6)**: the fix of golangci-lint's finding also
 repairs a bug it did not name, a body that was never sent. It adds `GO_REVIVE` to `NATIVE_LINTERS` **(7)**,
 and explains why golangci-lint stays in CI on this machine **(8)**.
 
-![VS Code shows NATIVE_LINTERS with GO_REVIVE added, beside the agent's table of the Go fixes](../../_assets/annotated/agent/2-10-fixes.png)
+![VS Code shows NATIVE_LINTERS with GO_REVIVE added, beside the agent's list of the Go fixes](../../_assets/annotated/agent/2-10-fixes.png)
 
 Ravi's pull request merged, with a green **MegaLinter** check **(9)**: both Go linters active **(10)**.
 
