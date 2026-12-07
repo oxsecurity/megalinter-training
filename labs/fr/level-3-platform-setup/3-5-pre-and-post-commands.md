@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-precommands, config-postcommands]
   hooks: []
-source_rev: 8327b0a75c5f
+screenshots:
+  - annotated/agent/3-5-pre
+  - annotated/agent/3-5-post
+source_rev: "b25a98dcc181"
 ---
 
 # Lab 3.5 - Commandes avant et après
@@ -41,7 +44,7 @@ Objectif : mypy voit les vrais types des dépendances.
 
 #### À faire
 
-1. Envoyez :
+1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
     En suivant https://megalinter.io/latest/config-precommands/, faites voir à mypy les types
@@ -57,7 +60,12 @@ linter. Utilisez-la pour ce dont les linters ont besoin, jamais pour un build co
 
 #### Vous devriez maintenant voir
 
-Une entrée `PRE_COMMANDS` avec sa `command`, et une explication de `venv` et `continue_if_failed`.
+Une entrée `PRE_COMMANDS` avec sa `command`, ou `PYTHON_MYPY_PRE_COMMANDS` **(2)**, qui ne tourne que
+quand mypy tourne. L'agent explique où elle s'exécute : dans le conteneur MegaLinter **(3)**, dans
+l'environnement virtuel de mypy **(4)**, et que `continue_if_failed: false` arrête le run si elle échoue
+**(5)** :
+
+![VS Code montre l'entrée PYTHON_MYPY_PRE_COMMANDS ajoutée à .mega-linter.yml, à côté de l'explication de l'agent sur l'endroit où elle s'exécute](../../_assets/annotated/agent/3-5-pre.png)
 
 ### 2. Ajoutez une post-commande
 
@@ -73,6 +81,13 @@ Objectif : quelque chose d'utile une fois les linters passés.
     ```
 
 2. Mergez-la.
+3. Une pull request n'analyse que les fichiers qu'elle modifie (Lab 2.9) : quand elle ne modifie aucun
+   fichier Python, mypy et sa pré-commande ne tournent pas, et le run de `main` après le merge est le
+   premier à les essayer. S'il échoue, envoyez **(6)** :
+
+    ```text title="Demandez à votre agent"
+    Le run MegaLinter de main a échoué après le merge. Remettez-le au vert.
+    ```
 
 #### Pourquoi
 
@@ -84,8 +99,19 @@ pour une notification, un résumé, ou le nettoyage de ce qu'une pré-commande a
 Dans le log du job MegaLinter, la pré-commande avant les linters et votre résumé à la fin, et la pull
 request mergée au vert.
 
+Si `main` a d'abord échoué, l'agent dit pourquoi **(9)** : la pré-commande n'a jamais tourné dans la pull
+request. Il installe avec le `pip` de l'environnement virtuel de mypy **(7)**, à côté de votre résumé
+**(8)**, et prouve la correction par un run de tout le dépôt avant que vous ne mergiez **(10)** :
+
+![VS Code montre la pré-commande de mypy et le résumé POST_COMMANDS dans .mega-linter.yml, à côté de la cause, de la correction et de la preuve données par l'agent](../../_assets/annotated/agent/3-5-post.png)
+
 ## En cas de problème
 
+- **`Could not open requirements file` avec `venv:` et `cwd: workspace`** : les versions de MegaLinter
+  sans [cette correction](https://github.com/oxsecurity/megalinter/pull/9787) lancent une commande
+  `venv` depuis le dossier de l'environnement virtuel, quel que soit son `cwd`. Appelez plutôt le `pip`
+  de l'environnement par son chemin : `/venvs/mypy/bin/pip install -r api/requirements.txt`, avec
+  `cwd: workspace`
 - **La pré-commande échoue et MegaLinter s'arrête** : `continue_if_failed: false` le fait s'arrêter
   exprès. Lisez la sortie de la commande dans le log
 - **mypy signale maintenant de nouvelles erreurs** : il voit plus de types, donc il trouve plus de

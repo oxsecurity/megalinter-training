@@ -14,6 +14,9 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-precommands, config-postcommands]
   hooks: []
+screenshots:
+  - annotated/agent/3-5-pre
+  - annotated/agent/3-5-post
 ---
 
 # Lab 3.5 - Pre and post commands
@@ -40,7 +43,7 @@ Goal: mypy sees the real types of the dependencies.
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Following https://megalinter.io/latest/config-precommands/, make mypy see the types of
@@ -56,7 +59,11 @@ for what the linters need, never for a full build.
 
 #### You should now see
 
-A `PRE_COMMANDS` entry with its `command`, and an explanation of `venv` and `continue_if_failed`.
+A `PRE_COMMANDS` entry with its `command`, or `PYTHON_MYPY_PRE_COMMANDS` **(2)**, which runs only when
+mypy runs. The agent explains where it runs: in the MegaLinter container **(3)**, inside mypy's own
+virtual environment **(4)**, and that `continue_if_failed: false` stops the run when it fails **(5)**:
+
+![VS Code shows the PYTHON_MYPY_PRE_COMMANDS entry added to .mega-linter.yml, beside the agent's explanation of where it runs](../../_assets/annotated/agent/3-5-pre.png)
 
 ### 2. Add a post-command
 
@@ -72,6 +79,13 @@ Goal: something useful after the linters ran.
     ```
 
 2. Merge it.
+3. A pull request lints only the files it changes (Lab 2.9): when it changes no Python file, mypy and
+   its pre-command do not run, and the run of `main` after the merge is the first to try them. If it
+   fails, send **(6)**:
+
+    ```text title="Ask your agent"
+    The MegaLinter run of main failed after the merge. Make it green.
+    ```
 
 #### Why
 
@@ -83,8 +97,18 @@ summary, or cleaning up what a pre-command created.
 In the MegaLinter job log, the pre-command before the linters and your summary at the end, and the
 pull request merged green.
 
+If `main` failed first, the agent tells why **(9)**: the pre-command never ran in the pull request. It
+installs with the `pip` of mypy's virtual environment **(7)**, next to your summary **(8)**, and proves
+the fix with a run of the whole repository before you merge **(10)**:
+
+![VS Code shows the mypy pre-command and the POST_COMMANDS summary in .mega-linter.yml, beside the agent's cause, fix and proof](../../_assets/annotated/agent/3-5-post.png)
+
 ## If it goes wrong
 
+- **`Could not open requirements file` with `venv:` and `cwd: workspace`**: MegaLinter versions without
+  [this fix](https://github.com/oxsecurity/megalinter/pull/9787) run a `venv` command from the
+  virtual environment's folder, whatever its `cwd`. Call the environment's `pip` by its path instead:
+  `/venvs/mypy/bin/pip install -r api/requirements.txt`, with `cwd: workspace`
 - **The pre-command fails and MegaLinter stops**: `continue_if_failed: false` makes it stop on purpose.
   Read the command's output in the log
 - **mypy now reports new errors**: it sees more types, so it finds more. Fix them: they are real
