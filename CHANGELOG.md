@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **Every lab has pictures of a real walk**, retaken with Claude Sonnet in VS Code: the agent panel beside
+  the changed file, numbered pills cited in the text. Level 3, which had none, now has them too
+- Level 1 prompts ask the agent to check its fixes with MegaLinter on your machine; Lab 2.2 and Lab 2.3
+  prompts name MegaLinter and the setup skill, so the agent uses them
+- Level 3 prompts work in a fresh agent session: Lab 3.4 names the plugin, Lab 3.6 says where Patchwork is,
+  Lab 3.10 sends your decision with the repair prompt, Lab 3.13 starts with a plan
+- New **If it goes wrong** entries from the walk: a MegaLinter fix commit that leaves a pull request
+  without checks, a pre-command with `venv` and `cwd: workspace`, a plugin that lints no file, a fix
+  pushed to an already merged branch, a repaired pull request with no change left
+- Lab 3.12: finding nothing to upgrade is a correct outcome; since Lab 3.6 a newer MegaLinter reaches
+  Patchwork when the flavor image is rebuilt
+- Checks fixed: Lab 3.3 (a duplicate key fixed by keeping the later value), Lab 3.5 (a linter's own
+  pre-command), Labs 2.9 and 3.9 (no more endless check on a long workflow), Lab 3.13 (the shared
+  `SPELL_LYCHEE` exception is not legacy debt)
+
 - Level 3 runs entirely on GitHub: no GitLab account is needed any more. The Patchwork command-line
   client is a second repository of your GitHub account, `megalinter-training-cli`
 - Lab 3.2 is now **A second repository on the shared configuration** (new page address), and Lab 3.3
