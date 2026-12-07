@@ -148,6 +148,26 @@ async function workflowEnv(ev, repo = "patchwork", ref = "main") {
   return workflow ? workflow.text : "";
 }
 
+// The value of the VALIDATE_ALL_CODEBASE key of a workflow, with its indented continuation lines.
+// Line by line, so a long workflow can not make a regular expression backtrack for minutes, and a
+// commented example of the template is never taken for the setting
+function validateAllCodebase(workflowText) {
+  const lines = workflowText.split(/\r?\n/);
+  const index = lines.findIndex((line) => /^\s*VALIDATE_ALL_CODEBASE\s*:/.test(line));
+  if (index === -1) {
+    return null;
+  }
+  const indent = lines[index].search(/\S/);
+  const value = [lines[index].replace(/^\s*VALIDATE_ALL_CODEBASE\s*:/, "")];
+  for (const line of lines.slice(index + 1)) {
+    if (line.trim() !== "" && line.search(/\S/) <= indent) {
+      break;
+    }
+    value.push(line);
+  }
+  return value.join("\n");
+}
+
 function setting(config, workflowText, name) {
   if (config && config[name] !== undefined) {
     return config[name];
@@ -416,8 +436,8 @@ export const rules = {
 
   2.9: async (ev) => {
     const workflow = await workflowEnv(ev);
-    const validate = workflow.match(/VALIDATE_ALL_CODEBASE\s*:\s*([^\n]*(?:\n\s{8,}[^\n]*)*)/);
-    if (!validate || !/github\.(event_name|ref)/.test(validate[1])) {
+    const validate = validateAllCodebase(workflow);
+    if (!validate || !/github\.(event_name|ref)/.test(validate)) {
       return miss("VALIDATE_ALL_CODEBASE does not depend on the event: lint the changed files on pull requests, everything on main");
     }
     if (!/cancel-in-progress:\s*true/.test(workflow)) {
@@ -626,7 +646,8 @@ export const rules = {
       return miss(`No repository ${ev.login}/${ev.repoName("legacy")}`);
     }
     const workflow = await workflowEnv(ev, "legacy");
-    if (!/VALIDATE_ALL_CODEBASE\s*:\s*[^\n]*(\n\s{8,}[^\n]*)*github\.(event_name|ref)|VALIDATE_ALL_CODEBASE\s*:\s*["']?false/.test(workflow)) {
+    const validate = validateAllCodebase(workflow);
+    if (!validate || !/github\.(event_name|ref)|^\s*["']?false/.test(validate)) {
       return miss("reviewer-stats pull requests must lint only their changes (VALIDATE_ALL_CODEBASE)");
     }
     const counts = [];
