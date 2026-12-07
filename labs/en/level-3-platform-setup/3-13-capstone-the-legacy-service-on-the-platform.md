@@ -14,6 +14,9 @@ depends_on:
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
   hooks: [megalinter-native-incremental]
+screenshots:
+  - annotated/agent/3-13-plan
+  - annotated/agent/3-13-done
 ---
 
 # Lab 3.13 - Capstone: the legacy service on the full platform setup
@@ -47,6 +50,12 @@ Goal: `reviewer-stats` on the full platform setup.
       `SPELL_LYCHEE`, kept non-blocking by the shared configuration, may stay
     - the last MegaLinter run on its `main` branch is green: since Lab 3.9, pushes to `main` lint the
       whole repository
+2. Give your agent these five points and ask for a plan first. It proposes one pull request per kind
+   of fix, with the errors each one removes **(1)**, and the decisions it needs from you before it starts,
+   such as a hardcoded password or a container user **(2)**. Answer them, then let it work through the
+   pull requests: you may let it merge each one once it is green
+
+![The agent's plan for the legacy service: one pull request per kind of fix with the errors it removes, and the notes on how each merge is checked](../../_assets/annotated/agent/3-13-plan.png)
 
 #### Why
 
@@ -56,7 +65,10 @@ without step-by-step prompts.
 
 #### You should now see
 
-All five points true, and green.
+All five points true, and green. The agent checks each one on `main` **(3)**, lists the exceptions it
+added with their reasons **(4)**, and what linting could not prove, for you to check **(5)**:
+
+![The agent's final report: the five points true on main, the exceptions it added with their reasons, and what it could not verify](../../_assets/annotated/agent/3-13-done.png)
 
 ## You finished the course
 

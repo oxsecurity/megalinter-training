@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
   hooks: [megalinter-native-incremental]
-source_rev: "e3179324ab59"
+screenshots:
+  - annotated/agent/3-13-plan
+  - annotated/agent/3-13-done
+source_rev: "84b3656a13a0"
 ---
 
 # Laboratorio 3.13 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
@@ -48,6 +51,13 @@ Objetivo: `reviewer-stats` en la configuración completa de la plataforma.
       Solo `SPELL_LYCHEE`, que la configuración compartida deja como no bloqueante, puede quedarse
     - la última ejecución de MegaLinter en su rama `main` está en verde: desde el Laboratorio 3.9, los push
       a `main` analizan todo el repositorio
+2. Dé estos cinco puntos a su agente y pídale primero un plan. Propone una pull request por tipo de
+   corrección, con los errores que elimina cada una **(1)**, y las decisiones que necesita de usted antes
+   de empezar, como una contraseña escrita en el código o el usuario de un contenedor **(2)**.
+   Respóndalas y déjele avanzar por las pull requests: puede dejar que fusione cada una cuando esté en
+   verde
+
+![El plan del agente para el servicio legacy: una pull request por tipo de corrección con los errores que elimina, y cómo se comprueba cada fusión](../../_assets/annotated/agent/3-13-plan.png)
 
 #### Por qué
 
@@ -57,7 +67,11 @@ anteriores le dieron todas las piezas; este le pide ensamblarlas sin prompts pas
 
 #### Lo que debería ver ahora
 
-Los cinco puntos cumplidos, y en verde.
+Los cinco puntos cumplidos, y en verde. El agente comprueba cada uno en `main` **(3)**, enumera las
+excepciones que añadió con sus motivos **(4)** y lo que el análisis no pudo probar, para que usted lo
+compruebe **(5)**:
+
+![El informe final del agente: los cinco puntos cumplidos en main, las excepciones añadidas con sus motivos y lo que no pudo verificar](../../_assets/annotated/agent/3-13-done.png)
 
 ## Ha terminado el curso
 

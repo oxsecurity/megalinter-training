@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
   hooks: [megalinter-native-incremental]
-source_rev: "e3179324ab59"
+screenshots:
+  - annotated/agent/3-13-plan
+  - annotated/agent/3-13-done
+source_rev: "84b3656a13a0"
 ---
 
 # Lab 3.13 - Défi final : le service historique sur toute la configuration plateforme
@@ -49,6 +52,13 @@ Objectif : `reviewer-stats` sur toute la configuration plateforme.
       Seul `SPELL_LYCHEE`, que la configuration partagée laisse non bloquant, peut rester
     - la dernière exécution de MegaLinter sur sa branche `main` est au vert : depuis le Lab 3.9, les pushs sur
       `main` lintent tout le dépôt
+2. Donnez ces cinq points à votre agent et demandez-lui d'abord un plan. Il propose une pull request
+   par type de correction, avec les erreurs que chacune supprime **(1)**, et les décisions qu'il attend de
+   vous avant de commencer, comme un mot de passe en dur ou l'utilisateur d'un conteneur **(2)**.
+   Répondez-y, puis laissez-le enchaîner les pull requests : vous pouvez le laisser merger chacune une
+   fois au vert
+
+![Le plan de l'agent pour le service legacy : une pull request par type de correction avec les erreurs qu'elle supprime, et la façon dont chaque merge est vérifié](../../_assets/annotated/agent/3-13-plan.png)
 
 #### Pourquoi
 
@@ -58,7 +68,10 @@ toutes les pièces ; celui-ci vous demande de les assembler sans prompts pas à 
 
 #### Vous devriez maintenant voir
 
-Les cinq points vrais, et au vert.
+Les cinq points vrais, et au vert. L'agent vérifie chacun sur `main` **(3)**, liste les exceptions qu'il
+a ajoutées avec leurs raisons **(4)**, et ce que le lint n'a pas pu prouver, à vérifier par vous **(5)** :
+
+![Le compte rendu final de l'agent : les cinq points vrais sur main, les exceptions ajoutées avec leurs raisons, et ce qu'il n'a pas pu vérifier](../../_assets/annotated/agent/3-13-done.png)
 
 ## Vous avez terminé le cours
 
