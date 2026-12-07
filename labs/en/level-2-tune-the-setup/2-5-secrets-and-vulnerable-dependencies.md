@@ -125,6 +125,9 @@ in the README: Lab 1.4 accepted it for good, a website can break without any cha
 
 ## If it goes wrong
 
+- **GitHub can not merge: the MegaLinter check is missing on the last commit**, a `[MegaLinter] Apply
+  linters fixes` commit pushed by CI after the green run. GitHub waits for an approval before it runs the
+  workflows of that commit. Ask the agent to pull it and push an empty commit: your push runs the check
 - **A vulnerability has no fixed version yet**: ask your agent to ignore that one identifier in the
   scanner's ignore file, with a comment giving the reason and a date to look again
 - **The local run does not find the vulnerabilities**: the vulnerability database of a native scanner can

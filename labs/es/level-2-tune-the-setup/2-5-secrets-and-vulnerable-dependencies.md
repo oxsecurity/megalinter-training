@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: 2138ad0d9164
+source_rev: "3d5d81a0ee7a"
 ---
 
 # Laboratorio 2.5 - Secretos y dependencias vulnerables
@@ -136,6 +136,10 @@ un sitio web puede romperse sin ningún cambio en su código.
 
 ## Si algo sale mal
 
+- **GitHub no puede fusionar: falta el check de MegaLinter en el último commit**, un commit
+  `[MegaLinter] Apply linters fixes` que la CI empujó después de la ejecución verde. GitHub espera una
+  aprobación antes de ejecutar los workflows de ese commit. Pida al agente que lo traiga y empuje un commit
+  vacío: su push ejecuta el check
 - **Una vulnerabilidad todavía no tiene versión corregida**: pida a su agente que ignore ese único
   identificador en el archivo de exclusiones del escáner, con un comentario que dé el motivo y una fecha
   para volver a revisarlo

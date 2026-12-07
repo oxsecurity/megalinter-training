@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: 2138ad0d9164
+source_rev: "3d5d81a0ee7a"
 ---
 
 # Lab 2.5 - Secrets et dépendances vulnérables
@@ -135,6 +135,10 @@ aucun changement de votre code.
 
 ## En cas de problème
 
+- **GitHub ne peut pas fusionner : le check MegaLinter manque sur le dernier commit**, un commit
+  `[MegaLinter] Apply linters fixes` poussé par la CI après le run vert. GitHub attend une approbation avant
+  de lancer les workflows de ce commit. Demandez à l'agent de le récupérer et de pousser un commit vide :
+  votre push lance le check
 - **Une vulnérabilité n'a pas encore de version corrigée** : demandez à votre agent d'ignorer ce seul
   identifiant dans le fichier d'exclusions du scanner, avec un commentaire donnant la raison et une date
   pour revérifier
