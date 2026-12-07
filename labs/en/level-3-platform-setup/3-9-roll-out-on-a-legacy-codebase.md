@@ -14,6 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, config-variables]
   hooks: []
+screenshots:
+  - annotated/agent/3-9-setup
+  - annotated/web/legacy-debt
+  - annotated/agent/3-9-pay
 ---
 
 # Lab 3.9 - Roll out on a legacy codebase without blocking the team
@@ -67,7 +71,7 @@ Goal: MegaLinter on, nothing blocking yet, new code held to the standard.
     "legacy debt, remove when fixed".
     ```
 
-2. The `megalinter-setup` skill asks you:
+2. The `megalinter-setup` skill may ask you, or decide from your prompt:
     - **Where MegaLinter runs**: **CI only**. The native hooks come with the capstone, Lab 3.13
     - **Create a pull request or run MegaLinter locally**: **Create a pull request**
 
@@ -82,8 +86,16 @@ down; each entry removed is debt paid.
 
 #### You should now see
 
-A merged pull request; `DISABLE_ERRORS_LINTERS` lists the linters in debt; the MegaLinter comment shows
-them as warnings, not errors.
+A merged pull request; `DISABLE_ERRORS_LINTERS` lists the linters in debt **(1)**, under their comment.
+The agent warns that security linters are among them **(2)**: they keep reporting, and they are the
+first to pay back.
+
+![VS Code shows DISABLE_ERRORS_LINTERS of the legacy service, beside the agent's warning about the security linters in the list](../../_assets/annotated/agent/3-9-setup.png)
+
+The MegaLinter comment shows a success with warnings **(3)**: the linters in debt report their errors
+as warnings, not errors **(4)**.
+
+![The MegaLinter comment of the legacy setup pull request: success with warnings, betterleaks, devskim, trivy and cspell reporting errors without failing](../../_assets/annotated/web/legacy-debt.png)
 
 ### 3. Pay back one linter
 
@@ -107,10 +119,16 @@ shrinks, and a removed linter can never regress, because it blocks again.
 
 #### You should now see
 
-The second pull request merged, and `DISABLE_ERRORS_LINTERS` one entry shorter.
+The second pull request merged, and `DISABLE_ERRORS_LINTERS` one entry shorter. After your prompt
+**(5)**, the agent fixes the scripts **(6)**, tells what it changed **(7)**, and the one behavior that
+changes with it **(8)**:
+
+![VS Code shows scripts/nightly.sh after the shellcheck fixes, beside the agent's list of the changes and the behavior to be aware of](../../_assets/annotated/agent/3-9-pay.png)
 
 ## If it goes wrong
 
+- **The agent pushes the fix to the branch of the setup pull request, already merged**: no pull request
+  carries it. Ask for a new pull request from `main`
 - **The diff mode lints nothing**: the checkout must fetch the history (`fetch-depth: 0`)
 - **The agent wants to fix everything at once**: refuse; a 300-line diff across a whole service is the
   review nobody does well

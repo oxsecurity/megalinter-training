@@ -14,7 +14,11 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, config-variables]
   hooks: []
-source_rev: 36a34793634e
+screenshots:
+  - annotated/agent/3-9-setup
+  - annotated/web/legacy-debt
+  - annotated/agent/3-9-pay
+source_rev: "bbcd85d2d0c3"
 ---
 
 # Laboratorio 3.9 - Despliegue en un código heredado sin bloquear al equipo
@@ -69,7 +73,7 @@ Objetivo: MegaLinter activo, nada bloqueante todavía, el código nuevo cumple e
     DISABLE_ERRORS_LINTERS como "legacy debt, remove when fixed".
     ```
 
-2. La skill `megalinter-setup` le pregunta:
+2. La skill `megalinter-setup` puede preguntarle, o decidirlo a partir de su prompt:
     - **Dónde se ejecuta MegaLinter**: **Solo CI**. Los hooks nativos llegan con el proyecto final,
       Laboratorio 3.13
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
@@ -85,8 +89,16 @@ la ejecución. La lista es la deuda, por escrito; cada entrada eliminada es deud
 
 #### Lo que debería ver ahora
 
-Una pull request fusionada; `DISABLE_ERRORS_LINTERS` enumera los linters con deuda; el comentario de
-MegaLinter los muestra como warnings, no como errores.
+Una pull request fusionada; `DISABLE_ERRORS_LINTERS` enumera los linters con deuda **(1)**, bajo su
+comentario. El agente advierte que hay linters de seguridad entre ellos **(2)**: siguen informando, y son
+los primeros que hay que saldar.
+
+![VS Code muestra el DISABLE_ERRORS_LINTERS del servicio legacy, junto a la advertencia del agente sobre los linters de seguridad de la lista](../../_assets/annotated/agent/3-9-setup.png)
+
+El comentario de MegaLinter muestra un éxito con warnings **(3)**: los linters con deuda informan sus
+errores como warnings, no como errores **(4)**.
+
+![El comentario de MegaLinter de la pull request de configuración del servicio legacy: éxito con warnings, betterleaks, devskim, trivy y cspell informan errores sin hacer fallar](../../_assets/annotated/web/legacy-debt.png)
 
 ### 3. Salde la deuda de un linter
 
@@ -110,10 +122,16 @@ revisarla. La lista disminuye, y un linter eliminado de ella nunca puede retroce
 
 #### Lo que debería ver ahora
 
-La segunda pull request fusionada, y `DISABLE_ERRORS_LINTERS` con una entrada menos.
+La segunda pull request fusionada, y `DISABLE_ERRORS_LINTERS` con una entrada menos. Tras su prompt
+**(5)**, el agente corrige los scripts **(6)**, dice lo que cambió **(7)** y el comportamiento que cambia
+con ello **(8)**:
+
+![VS Code muestra scripts/nightly.sh tras las correcciones de shellcheck, junto a la lista de cambios del agente y el comportamiento que conviene conocer](../../_assets/annotated/agent/3-9-pay.png)
 
 ## Si algo sale mal
 
+- **El agente sube la corrección a la rama de la pull request de configuración, ya fusionada**: ninguna
+  pull request la lleva. Pida una nueva pull request desde `main`
 - **El modo diff no analiza nada**: el checkout debe recuperar el historial (`fetch-depth: 0`)
 - **El agente quiere corregirlo todo a la vez**: niéguese; un diff de 300 líneas en todo un servicio es la
   revisión que nadie hace bien

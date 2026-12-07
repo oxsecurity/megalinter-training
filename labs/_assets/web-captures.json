@@ -1070,6 +1070,47 @@
         }
       ],
       "frozen": "Lab 3.6 step 2: the custom flavor package of the walk's account, once built"
+    },
+    "web/legacy-debt.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training-legacy/pull/2",
+      "viewport": [
+        1440,
+        2000
+      ],
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='betterleaks']])[1]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='trivy']])[1]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='cspell']])[1]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 3,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 4,
+          "selectors": [
+            "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='betterleaks']])[1]",
+            "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='trivy']])[1]",
+            "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='cspell']])[1]"
+          ]
+        }
+      ],
+      "frozen": "Lab 3.9 step 2: the setup pull request of megalinter-training-legacy, green, the linters in debt as warnings"
     }
   }
 }

@@ -14,7 +14,11 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, config-variables]
   hooks: []
-source_rev: 36a34793634e
+screenshots:
+  - annotated/agent/3-9-setup
+  - annotated/web/legacy-debt
+  - annotated/agent/3-9-pay
+source_rev: "bbcd85d2d0c3"
 ---
 
 # Lab 3.9 - Déployez progressivement sur un code historique sans bloquer l'équipe
@@ -69,7 +73,7 @@ Objectif : MegaLinter activé, rien de bloquant pour l'instant, le nouveau code 
     DISABLE_ERRORS_LINTERS comme "legacy debt, remove when fixed".
     ```
 
-2. Le skill `megalinter-setup` vous demande :
+2. Le skill `megalinter-setup` peut vous demander, ou décider d'après votre prompt :
     - **Où MegaLinter tourne** : **CI uniquement**. Les hooks natifs viennent avec le défi final, Lab 3.13
     - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
 
@@ -85,8 +89,16 @@ chaque entrée retirée est une dette remboursée.
 
 #### Vous devriez maintenant voir
 
-Une pull request mergée ; `DISABLE_ERRORS_LINTERS` liste les linters endettés ; le commentaire
-MegaLinter les affiche comme avertissements, pas comme erreurs.
+Une pull request mergée ; `DISABLE_ERRORS_LINTERS` liste les linters endettés **(1)**, sous leur
+commentaire. L'agent prévient que des linters de sécurité en font partie **(2)** : ils continuent de
+signaler, et ce sont les premiers à rembourser.
+
+![VS Code montre le DISABLE_ERRORS_LINTERS du service legacy, à côté de l'avertissement de l'agent sur les linters de sécurité de la liste](../../_assets/annotated/agent/3-9-setup.png)
+
+Le commentaire MegaLinter affiche un succès avec avertissements **(3)** : les linters endettés signalent
+leurs erreurs comme avertissements, pas comme erreurs **(4)**.
+
+![Le commentaire MegaLinter de la pull request d'installation du service legacy : succès avec avertissements, betterleaks, devskim, trivy et cspell signalent des erreurs sans faire échouer](../../_assets/annotated/web/legacy-debt.png)
 
 ### 3. Remboursez un linter
 
@@ -111,10 +123,16 @@ petite pour être relue. La liste raccourcit, et un linter retiré ne peut plus 
 
 #### Vous devriez maintenant voir
 
-La deuxième pull request mergée, et `DISABLE_ERRORS_LINTERS` raccourcie d'une entrée.
+La deuxième pull request mergée, et `DISABLE_ERRORS_LINTERS` raccourcie d'une entrée. Après votre prompt
+**(5)**, l'agent corrige les scripts **(6)**, dit ce qu'il a changé **(7)**, et le comportement qui change
+avec **(8)** :
+
+![VS Code montre scripts/nightly.sh après les corrections de shellcheck, à côté de la liste des changements de l'agent et du comportement à connaître](../../_assets/annotated/agent/3-9-pay.png)
 
 ## En cas de problème
 
+- **L'agent pousse la correction sur la branche de la pull request d'installation, déjà mergée** : aucune
+  pull request ne la porte. Demandez une nouvelle pull request depuis `main`
 - **Le mode diff ne linte rien** : le checkout doit récupérer l'historique (`fetch-depth: 0`)
 - **L'agent veut tout corriger d'un coup** : refusez ; un diff de 300 lignes sur tout un service, c'est
   la revue que personne ne fait bien
