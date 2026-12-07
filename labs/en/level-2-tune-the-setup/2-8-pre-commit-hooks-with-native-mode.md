@@ -138,7 +138,7 @@ have paid the debt back.
 
 #### You should now see
 
-A first commit refused with a shellcheck finding **(2)**: MegaLinter found an error **(3)**. The agent
+A first commit refused with a shellcheck finding **(2)**: the hook blocked the commit **(3)**. The agent
 quotes the argument **(4)**, and the second commit passes the hook **(5)**.
 
 ![VS Code shows scripts/hello.sh with the quoted argument, beside the shellcheck finding that refused the first commit](../../_assets/annotated/agent/2-8-refused.png)
@@ -155,7 +155,9 @@ Goal: the hooks configuration on `main`.
     Push, watch the pull request until it is green, then merge it.
     ```
 
-    The push hook runs first, then the CI of the pull request.
+    The push hook runs first, then the CI of the pull request. The hooks run the linters of
+    `NATIVE_LINTERS` only: CI may still find something, such as cspell on the word `filesonly`, and the
+    agent fixes it before merging.
 
 #### You should now see
 

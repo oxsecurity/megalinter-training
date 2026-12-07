@@ -729,7 +729,7 @@
       "frozen": "Lab 2.7 step 1: the files of the SARIF pull request"
     },
     "web/pr-hooks-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/8",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/9",
       "viewport": [
         1440,
         2000

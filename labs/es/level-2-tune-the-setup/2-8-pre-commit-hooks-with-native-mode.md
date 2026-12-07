@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-8-hooks
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
-source_rev: 1621c63c77ee
+source_rev: "291ec799b342"
 ---
 
 # Laboratorio 2.8 - Hooks de pre-commit con el modo nativo
@@ -143,7 +143,7 @@ una razón más para haber saldado la deuda.
 
 #### Lo que debería ver ahora
 
-Un primer commit rechazado con un hallazgo de shellcheck **(2)**: MegaLinter encontró un error **(3)**.
+Un primer commit rechazado con un hallazgo de shellcheck **(2)**: el hook bloqueó el commit **(3)**.
 El agente pone el argumento entre comillas **(4)**, y el segundo commit pasa el hook **(5)**.
 
 ![VS Code muestra scripts/hello.sh con el argumento entre comillas, junto al hallazgo de shellcheck que rechazó el primer commit](../../_assets/annotated/agent/2-8-refused.png)
@@ -160,7 +160,9 @@ Objetivo: la configuración de los hooks en `main`.
     Haga push, vigile la pull request hasta que esté en verde y luego fusiónela.
     ```
 
-    El hook de push se ejecuta primero, y luego la CI de la pull request.
+    El hook de push se ejecuta primero, y luego la CI de la pull request. Los hooks solo ejecutan los
+    linters de `NATIVE_LINTERS`: la CI todavía puede encontrar algo, como cspell con la palabra
+    `filesonly`, y el agente lo corrige antes de fusionar.
 
 #### Lo que debería ver ahora
 
