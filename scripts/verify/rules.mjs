@@ -552,11 +552,14 @@ export const rules = {
   },
 
   3.5: async (ev) => {
-    const config = (await ev.config("patchwork", "main"))?.config;
-    const pre = config?.PRE_COMMANDS || [];
-    const post = config?.POST_COMMANDS || [];
-    if (!Array.isArray(pre) || pre.length === 0 || !Array.isArray(post) || post.length === 0) {
-      return miss("Both PRE_COMMANDS and POST_COMMANDS must be set (in Patchwork or in the shared configuration)");
+    const config = (await ev.config("patchwork", "main"))?.config || {};
+    // PRE_COMMANDS for the whole run, or <LINTER_KEY>_PRE_COMMANDS for one linter (PYTHON_MYPY_PRE_COMMANDS)
+    const commands = (suffix) =>
+      Object.entries(config)
+        .filter(([key, value]) => (key === suffix || key.endsWith(`_${suffix}`)) && Array.isArray(value))
+        .flatMap(([, value]) => value);
+    if (commands("PRE_COMMANDS").length === 0 || commands("POST_COMMANDS").length === 0) {
+      return miss("Both PRE_COMMANDS and POST_COMMANDS must be set, for the run or for a linter (in Patchwork or in the shared configuration)");
     }
     const run = await ev.latestMainRun();
     return run?.conclusion === "success"
