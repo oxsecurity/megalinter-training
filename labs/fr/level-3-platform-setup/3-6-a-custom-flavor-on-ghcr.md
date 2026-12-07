@@ -14,7 +14,11 @@ depends_on:
   ci: [gitHubActions]
   docs: [custom-flavors, flavors]
   hooks: []
-source_rev: 393baba924b2
+screenshots:
+  - annotated/agent/3-6-flavor
+  - annotated/web/flavor-package
+  - annotated/agent/3-6-use
+source_rev: "c30b0af3db58"
 ---
 
 # Lab 3.6 - Une flavor personnalisée sur ghcr.io
@@ -53,6 +57,10 @@ Objectif : `megalinter-custom-flavor-patchwork` avec la définition de la flavor
     - **Propriétaire et nom du dépôt** : votre compte, `megalinter-custom-flavor-patchwork`
     - **Linters à embarquer**, s'il ne les prend pas dans les suggestions de MegaLinter : les linters
       actifs lors de la dernière exécution de MegaLinter sur Patchwork, plus les linters Go
+    - **Où est Patchwork**, s'il cherche un dossier nommé `patchwork` : le dépôt que vous avez ouvert,
+      votre fork `megalinter-training`
+3. Quand l'agent a généré les fichiers, laissez-le commiter, pousser et lancer le build de l'image.
+   Patchwork utilise MegaLinter beta : c'est le build de l'image beta qu'il faut lancer
 
 #### Pourquoi
 
@@ -73,7 +81,11 @@ npx mega-linter-runner@beta --custom-flavor-setup --custom-flavor-linters PYTHON
 #### Vous devriez maintenant voir
 
 Le dépôt avec `megalinter-custom-flavor.yml`, et une exécution de workflow qui construit l'image dans
-son onglet Actions.
+son onglet Actions. La flavor contient les linters de la dernière exécution de Patchwork, Go compris
+**(1)** ; l'agent liste ce qu'il a généré **(2)**, ce qu'il faut savoir **(3)**, et les étapes suivantes
+**(4)** :
+
+![VS Code montre megalinter-custom-flavor.yml avec les linters Go, à côté des listes de l'agent : fichiers générés, points à savoir et étapes suivantes](../../_assets/annotated/agent/3-6-flavor.png)
 
 ### 2. Publiez l'image
 
@@ -83,16 +95,20 @@ Objectif : une image publique sur ghcr.io.
 
 1. Quand le build est terminé, ouvrez votre profil GitHub, **Packages**, puis le package
    `megalinter-custom-flavor-patchwork/megalinter-custom-flavor`.
-2. Ouvrez **Package settings**, et sous **Danger Zone** cliquez sur **Change visibility**, puis **Public**.
+2. Si le package affiche **Private**, ouvrez **Package settings**, et sous **Danger Zone** cliquez sur
+   **Change visibility**, puis **Public**.
 
 #### Pourquoi
 
-Un nouveau package sur ghcr.io est privé. Le workflow de Patchwork pourrait le lire avec un token, mais
-une image publique est plus simple pour un fork open source, et c'est ce que vérifie l'audit du cours.
+Un package publié depuis un dépôt public est en général déjà public ; publié autrement, il est privé. Le
+workflow de Patchwork pourrait lire une image privée avec un token, mais une image publique est plus
+simple pour un fork open source, et c'est ce que vérifie l'audit du cours.
 
 #### Vous devriez maintenant voir
 
-La page du package affiche **Public**.
+La page du package affiche **Public** **(5)**, et la commande qui télécharge votre image **(6)** :
+
+![La page du package de la flavor personnalisée sur GitHub : Public, et la commande docker pull de l'image beta](../../_assets/annotated/web/flavor-package.png)
 
 ### 3. Utilisez-la dans Patchwork
 
@@ -111,11 +127,19 @@ Objectif : la CI de Patchwork lance votre flavor.
 
 #### Vous devriez maintenant voir
 
-Le workflow utilise `<you>/megalinter-custom-flavor-patchwork`, l'exécution est au vert, et elle démarre
-plus vite.
+Le workflow utilise `<you>/megalinter-custom-flavor-patchwork` **(7)**, l'exécution est au vert, et elle
+démarre plus vite. La première exécution peut échouer sur un problème du changement lui-même, comme cspell
+qui ne connaît pas votre login dans la ligne `uses:` : l'agent donne la cause et la correction **(8)**,
+et ce qu'il faut savoir sur le tag de l'image et le commit épinglé **(9)** :
+
+![VS Code montre l'étape MegaLinter du workflow qui utilise la flavor personnalisée, à côté de la cause, de la correction et des remarques de l'agent](../../_assets/annotated/agent/3-6-use.png)
 
 ## En cas de problème
 
+- **L'agent s'arrête pendant qu'il attend son observateur du job de CI** : demandez-lui de continuer, de
+  lire pourquoi les checks échouent et de corriger
+- **La commande de l'agent qui crée le dépôt public est refusée** par une vérification de permission :
+  approuvez-la dans un message, en commandes séparées (`gh repo create`, puis le générateur)
 - **Le build échoue sur les permissions** : le dépôt de la flavor a besoin de **Settings**, **Actions**,
   **General**, **Workflow permissions** réglé sur **Read and write**, ou du token décrit dans la page
   des flavors personnalisées

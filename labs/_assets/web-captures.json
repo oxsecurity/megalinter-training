@@ -1037,6 +1037,39 @@
         }
       ],
       "frozen": "Lab 3.3 step 2: the setup pull request of megalinter-training-cli, green, not merged yet"
+    },
+    "web/flavor-package.png": {
+      "url": "https://github.com/users/{{FORK_OWNER}}/packages/container/package/megalinter-custom-flavor-patchwork%2Fmegalinter-custom-flavor",
+      "viewport": [
+        1280,
+        900
+      ],
+      "steps": [
+        {
+          "wait": "h1.mb-2"
+        },
+        {
+          "scrollTop": "h1.mb-2"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "h1.mb-2",
+          "clipboard-copy:has-text('docker pull') >> visible=true"
+        ],
+        "pad": 14
+      },
+      "pills": [
+        {
+          "n": 5,
+          "selector": "h1.mb-2 span.Label:has-text('Public')"
+        },
+        {
+          "n": 6,
+          "selector": "clipboard-copy:has-text('docker pull') >> visible=true"
+        }
+      ],
+      "frozen": "Lab 3.6 step 2: the custom flavor package of the walk's account, once built"
     }
   }
 }
