@@ -14,6 +14,9 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-version]
   hooks: [megalinter-native-incremental]
+screenshots:
+  - annotated/agent/3-12-dep
+  - annotated/agent/3-12-up
 ---
 
 # Lab 3.12 - Keep MegaLinter up to date
@@ -57,7 +60,11 @@ step 2.
 
 #### You should now see
 
-`.github/dependabot.yml` on `main` (or a Renovate configuration if you prefer it).
+`.github/dependabot.yml` on `main` (or a Renovate configuration if you prefer it) **(1)**. The agent may
+add that MegaLinter itself is only partly covered: your flavor of Lab 3.6 has no version tags for
+Dependabot to follow **(2)**. On a fork, check that Dependabot version updates are enabled **(3)**:
+
+![VS Code shows .github/dependabot.yml with its weekly schedule and cooldown, beside the agent's notes on the custom flavor and on forks](../../_assets/annotated/agent/3-12-dep.png)
 
 ### 2. Upgrade with the agent
 
@@ -77,7 +84,8 @@ Goal: an upgrade pull request, made by the skill.
     - **A customization of yours conflicts with the new template**: keep yours
     - **Create a pull request or run MegaLinter locally**: **Create a pull request**
 
-3. Merge it when it is green.
+3. Merge it when it is green. If the agent finds nothing to upgrade, ask it instead to run the builder
+   of your flavor repository: since Lab 3.6, that is how a newer MegaLinter reaches Patchwork
 
 #### Why
 
@@ -87,8 +95,11 @@ alone does not do.
 
 #### You should now see
 
-A merged pull request upgrading MegaLinter. If nothing needed upgrading, its diff is small: that is a
-correct outcome too.
+A merged pull request upgrading MegaLinter. If nothing needed upgrading, the agent says so after your
+prompt **(4)**, with what it checked **(5)**, and opens no pull request: that is a correct outcome too.
+Patchwork runs your flavor's image, which changes only when it is rebuilt: the agent tells how **(6)**.
+
+![The agent's answer to the upgrade: nothing to upgrade in Patchwork, what it checked, and the command that rebuilds the flavor image](../../_assets/annotated/agent/3-12-up.png)
 
 ## If it goes wrong
 

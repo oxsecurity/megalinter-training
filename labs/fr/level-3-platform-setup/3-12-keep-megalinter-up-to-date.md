@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-version]
   hooks: [megalinter-native-incremental]
-source_rev: 1f5b06019a1c
+screenshots:
+  - annotated/agent/3-12-dep
+  - annotated/agent/3-12-up
+source_rev: "63cc44b41059"
 ---
 
 # Lab 3.12 - Gardez MegaLinter à jour
@@ -59,7 +62,12 @@ le fait, ou la mise à niveau de l'étape 2.
 
 #### Vous devriez maintenant voir
 
-`.github/dependabot.yml` sur `main` (ou une configuration Renovate si vous la préférez).
+`.github/dependabot.yml` sur `main` (ou une configuration Renovate si vous la préférez) **(1)**. L'agent
+peut ajouter que MegaLinter lui-même n'est que partiellement couvert : votre flavor du Lab 3.6 n'a pas de
+tags de version que Dependabot pourrait suivre **(2)**. Sur un fork, vérifiez que les mises à jour de
+version de Dependabot sont activées **(3)** :
+
+![VS Code montre .github/dependabot.yml avec sa fréquence hebdomadaire et son délai d'attente, à côté des remarques de l'agent sur la flavor personnalisée et sur les forks](../../_assets/annotated/agent/3-12-dep.png)
 
 ### 2. Mettez à niveau avec l'agent
 
@@ -80,7 +88,9 @@ Objectif : une pull request de mise à niveau, faite par le skill.
     - **Une de vos personnalisations entre en conflit avec le nouveau modèle** : gardez la vôtre
     - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
 
-3. Mergez-la quand elle est au vert.
+3. Mergez-la quand elle est au vert. Si l'agent ne trouve rien à mettre à niveau, demandez-lui plutôt de
+   lancer le builder de votre dépôt de flavor : depuis le Lab 3.6, c'est ainsi qu'un MegaLinter plus
+   récent arrive dans Patchwork
 
 #### Pourquoi
 
@@ -90,8 +100,12 @@ les skills et les sous-agents, ce qu'une simple montée de version ne fait pas.
 
 #### Vous devriez maintenant voir
 
-Une pull request mergée qui met MegaLinter à niveau. Si rien n'avait besoin d'être mis à niveau, son diff est
-petit : c'est aussi un résultat correct.
+Une pull request mergée qui met MegaLinter à niveau. Si rien n'avait besoin d'être mis à niveau, l'agent le
+dit après votre prompt **(4)**, avec ce qu'il a vérifié **(5)**, et n'ouvre pas de pull request : c'est
+aussi un résultat correct. Patchwork utilise l'image de votre flavor, qui ne change que quand elle est
+reconstruite : l'agent dit comment **(6)**.
+
+![La réponse de l'agent à la mise à niveau : rien à mettre à niveau dans Patchwork, ce qu'il a vérifié, et la commande qui reconstruit l'image de la flavor](../../_assets/annotated/agent/3-12-up.png)
 
 ## En cas de problème
 

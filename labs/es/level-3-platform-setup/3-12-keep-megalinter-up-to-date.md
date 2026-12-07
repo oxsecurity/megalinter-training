@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-version]
   hooks: [megalinter-native-incremental]
-source_rev: 1f5b06019a1c
+screenshots:
+  - annotated/agent/3-12-dep
+  - annotated/agent/3-12-up
+source_rev: "63cc44b41059"
 ---
 
 # Laboratorio 3.12 - Mantenga MegaLinter actualizado
@@ -59,7 +62,12 @@ sí lo hace, o la actualización del paso 2.
 
 #### Lo que debería ver ahora
 
-`.github/dependabot.yml` en `main` (o una configuración de Renovate si la prefiere).
+`.github/dependabot.yml` en `main` (o una configuración de Renovate si la prefiere) **(1)**. El agente
+puede añadir que MegaLinter en sí solo está cubierto en parte: su flavor del Laboratorio 3.6 no tiene
+etiquetas de versión que Dependabot pueda seguir **(2)**. En un fork, compruebe que las actualizaciones de
+versión de Dependabot están activadas **(3)**:
+
+![VS Code muestra .github/dependabot.yml con su frecuencia semanal y su espera, junto a las notas del agente sobre el flavor personalizado y los forks](../../_assets/annotated/agent/3-12-dep.png)
 
 ### 2. Actualice con el agente
 
@@ -79,7 +87,9 @@ Objetivo: una pull request de actualización, hecha por la skill.
     - **Una personalización suya entra en conflicto con la nueva plantilla**: conserve la suya
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
 
-3. Fusiónela cuando esté en verde.
+3. Fusiónela cuando esté en verde. Si el agente no encuentra nada que actualizar, pídale en su lugar que
+   lance el builder de su repositorio de flavor: desde el Laboratorio 3.6, así es como un MegaLinter más
+   reciente llega a Patchwork
 
 #### Por qué
 
@@ -89,8 +99,12 @@ y los subagentes, algo que un simple cambio de versión no hace.
 
 #### Lo que debería ver ahora
 
-Una pull request fusionada que actualiza MegaLinter. Si no había nada que actualizar, su diff es pequeño:
-también es un resultado correcto.
+Una pull request fusionada que actualiza MegaLinter. Si no había nada que actualizar, el agente lo dice
+tras su prompt **(4)**, con lo que comprobó **(5)**, y no abre ninguna pull request: también es un
+resultado correcto. Patchwork usa la imagen de su flavor, que solo cambia cuando se reconstruye: el agente
+explica cómo **(6)**.
+
+![La respuesta del agente a la actualización: nada que actualizar en Patchwork, lo que comprobó y el comando que reconstruye la imagen del flavor](../../_assets/annotated/agent/3-12-up.png)
 
 ## Si algo sale mal
 
