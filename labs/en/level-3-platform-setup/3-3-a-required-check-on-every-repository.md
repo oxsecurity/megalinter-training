@@ -14,6 +14,9 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, reporters]
   hooks: []
+screenshots:
+  - annotated/web/cli-required
+  - annotated/web/cli-required-green
 ---
 
 # Lab 3.3 - A required check on every repository
@@ -47,6 +50,9 @@ Goal: `main` of `megalinter-training-cli` requires the MegaLinter check, through
     through the GitHub API, and save its JSON as rulesets/main.json in
     megalinter-training-config.
     ```
+
+2. If your agent asks whether to commit the file: **yes**, with the request fields only. The answer of
+   the API also holds the `id`, dates and links of the ruleset, which mean nothing in another repository.
 
 #### Why
 
@@ -85,7 +91,10 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 #### You should now see
 
 In `megalinter-training-cli`, **Settings**, **Rulesets** lists `main` as Active, and the
-merge box of the setup pull request shows the **MegaLinter** check as **Required**.
+merge box of the setup pull request shows the **MegaLinter** checks as **Required** **(1)**, and the
+merge button stays grey **(2)** while they fail:
+
+![The merge box of the CLI's setup pull request: three failing MegaLinter checks, each marked Required, and a grey merge button](../../_assets/annotated/web/cli-required.png)
 
 ### 2. Fix the findings
 
@@ -99,8 +108,8 @@ Goal: a green MegaLinter check on the pull request.
     Make the setup pull request of megalinter-training-cli green.
     ```
 
-2. The `megalinter-check` skill reads the failed check, then `megalinter-fix` fixes the findings. They
-   ask you:
+2. The `megalinter-check` skill reads the failed check, then `megalinter-fix` fixes the findings. If they
+   ask you, answer:
     - **Disable a linter or a rule**: **no**, fix it. An exception is fine only with its reason in a comment
     - **Push the fixes**: **yes**
 
@@ -112,7 +121,10 @@ with the job's own token, so its summary lands in the pull request with no secre
 
 #### You should now see
 
-A green **MegaLinter** check, and a MegaLinter comment on the pull request.
+A green **MegaLinter** check, and a MegaLinter comment on the pull request. The merge box says so
+**(3)**, the checks are still **Required** **(4)**, and the merge button is green **(5)**:
+
+![The merge box of the CLI's setup pull request: all checks have passed, each MegaLinter check marked Required, and a green merge button](../../_assets/annotated/web/cli-required-green.png)
 
 ### 3. Merge
 

@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, reporters]
   hooks: []
-source_rev: 032fceb9b8e4
+screenshots:
+  - annotated/web/cli-required
+  - annotated/web/cli-required-green
+source_rev: "202118873dcb"
 ---
 
 # Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio
@@ -49,6 +52,10 @@ Objetivo: `main` de `megalinter-training-cli` exige la comprobación MegaLinter,
     creado mediante la API de GitHub, y guarde su JSON como rulesets/main.json en
     megalinter-training-config.
     ```
+
+2. Si su agente pregunta si debe hacer commit del archivo: **sí**, solo con los campos de la petición. La
+   respuesta de la API también contiene el `id`, las fechas y los enlaces del ruleset, que no significan
+   nada en otro repositorio.
 
 #### Por qué
 
@@ -88,7 +95,10 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 #### Lo que debería ver ahora
 
 En `megalinter-training-cli`, **Settings**, **Rulesets** muestra `main` como Active, y el cuadro de
-fusión de la pull request de la configuración muestra la comprobación **MegaLinter** como **Required**.
+fusión de la pull request de la configuración muestra las comprobaciones **MegaLinter** como **Required**
+**(1)**, y el botón de fusión sigue gris **(2)** mientras fallan:
+
+![El cuadro de fusión de la pull request de configuración de la CLI: tres comprobaciones MegaLinter fallidas, cada una marcada Required, y un botón de fusión gris](../../_assets/annotated/web/cli-required.png)
 
 ### 2. Corrija los hallazgos
 
@@ -103,7 +113,7 @@ Objetivo: una comprobación MegaLinter en verde en la pull request.
     ```
 
 2. La skill `megalinter-check` lee la comprobación fallida y luego `megalinter-fix` corrige los
-   hallazgos. Le preguntan:
+   hallazgos. Si le preguntan, responda:
     - **Desactivar un linter o una regla**: **no**, corríjalo. Una excepción solo es aceptable con su
       razón en un comentario
     - **Subir las correcciones**: **sí**
@@ -117,7 +127,11 @@ que crear.
 
 #### Lo que debería ver ahora
 
-Una comprobación **MegaLinter** en verde, y un comentario de MegaLinter en la pull request.
+Una comprobación **MegaLinter** en verde, y un comentario de MegaLinter en la pull request. El cuadro de
+fusión lo indica **(3)**, las comprobaciones siguen marcadas **Required** **(4)**, y el botón de fusión
+está en verde **(5)**:
+
+![El cuadro de fusión de la pull request de configuración de la CLI: todas las comprobaciones pasaron, cada comprobación MegaLinter marcada Required, y un botón de fusión verde](../../_assets/annotated/web/cli-required-green.png)
 
 ### 3. Fusione
 

@@ -950,6 +950,93 @@
         }
       ],
       "frozen": "Lab 2.10: the claim form with Level 2 picked"
+    },
+    "web/cli-required.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training-cli/pull/2",
+      "steps": [
+        {
+          "wait": "[data-testid='mergebox-partial']"
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] li:has-text('Socket Security')"
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] div:has(> div[class*='groupHeader']:has-text('successful checks'))"
+        },
+        {
+          "setText": [
+            "[data-testid='mergebox-partial'] p:has-text('successful checks')",
+            "3 failing checks"
+          ]
+        },
+        {
+          "scrollTop": "[data-testid='mergebox-partial']"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "[data-testid='mergebox-partial']"
+        ],
+        "pad": 6
+      },
+      "pills": [
+        {
+          "n": 1,
+          "selector": "[data-testid='mergebox-partial'] :text-is('Required') >> nth=1"
+        },
+        {
+          "n": 2,
+          "selector": "button:has-text('Merge pull request')"
+        }
+      ],
+      "frozen": "Lab 3.3 step 1: the setup pull request of megalinter-training-cli, red, after the ruleset requires MegaLinter"
+    },
+    "web/cli-required-green.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training-cli/pull/2",
+      "steps": [
+        {
+          "wait": "[data-testid='mergebox-partial']"
+        },
+        {
+          "click": "[data-testid='mergebox-partial'] button[class*='button__'][aria-expanded='false']"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] li:has-text('Socket Security')"
+        },
+        {
+          "setText": [
+            "[data-testid='mergebox-partial'] p:has-text('successful checks')",
+            "3 successful checks"
+          ]
+        },
+        {
+          "scrollTop": "[data-testid='mergebox-partial']"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "[data-testid='mergebox-partial']"
+        ],
+        "pad": 6
+      },
+      "pills": [
+        {
+          "n": 3,
+          "selector": "h3:has-text('All checks have passed')"
+        },
+        {
+          "n": 4,
+          "selector": "[data-testid='mergebox-partial'] :text-is('Required') >> nth=1"
+        },
+        {
+          "n": 5,
+          "selector": "button:has-text('Merge pull request')"
+        }
+      ],
+      "frozen": "Lab 3.3 step 2: the setup pull request of megalinter-training-cli, green, not merged yet"
     }
   }
 }

@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, reporters]
   hooks: []
-source_rev: 032fceb9b8e4
+screenshots:
+  - annotated/web/cli-required
+  - annotated/web/cli-required-green
+source_rev: "202118873dcb"
 ---
 
 # Lab 3.3 - Un check obligatoire sur chaque dépôt
@@ -48,6 +51,10 @@ Objectif : `main` de `megalinter-training-cli` exige le check MegaLinter, par un
     via l'API GitHub, et enregistrez son JSON sous rulesets/main.json dans
     megalinter-training-config.
     ```
+
+2. Si votre agent demande s'il faut commiter le fichier : **oui**, avec les seuls champs de la requête.
+   La réponse de l'API contient aussi l'`id`, les dates et les liens du ruleset, qui n'ont aucun sens dans
+   un autre dépôt.
 
 #### Pourquoi
 
@@ -86,7 +93,10 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 #### Vous devriez maintenant voir
 
 Dans `megalinter-training-cli`, **Settings**, **Rulesets** liste `main` comme Active, et la zone de
-merge de la pull request de l'installation montre le check **MegaLinter** comme **Required**.
+merge de la pull request de l'installation montre les checks **MegaLinter** comme **Required** **(1)**,
+et le bouton de merge reste gris **(2)** tant qu'ils échouent :
+
+![La zone de merge de la pull request d'installation de la CLI : trois checks MegaLinter en échec, chacun marqué Required, et un bouton de merge gris](../../_assets/annotated/web/cli-required.png)
 
 ### 2. Corrigez les problèmes
 
@@ -100,8 +110,8 @@ Objectif : un check MegaLinter au vert sur la pull request.
     Mettez au vert la pull request d'installation de megalinter-training-cli.
     ```
 
-2. Le skill `megalinter-check` lit le check en échec, puis `megalinter-fix` corrige les problèmes. Ils
-   vous demandent :
+2. Le skill `megalinter-check` lit le check en échec, puis `megalinter-fix` corrige les problèmes. S'ils
+   vous le demandent, répondez :
     - **Désactiver un linter ou une règle** : **non**, corrigez. Une exception n'est acceptable qu'avec
       sa raison en commentaire
     - **Pousser les corrections** : **oui**
@@ -115,7 +125,10 @@ sans secret à créer.
 
 #### Vous devriez maintenant voir
 
-Un check **MegaLinter** au vert, et un commentaire de MegaLinter sur la pull request.
+Un check **MegaLinter** au vert, et un commentaire de MegaLinter sur la pull request. La zone de merge
+le dit **(3)**, les checks sont toujours **Required** **(4)**, et le bouton de merge est vert **(5)** :
+
+![La zone de merge de la pull request d'installation de la CLI : tous les checks sont passés, chaque check MegaLinter marqué Required, et un bouton de merge vert](../../_assets/annotated/web/cli-required-green.png)
 
 ### 3. Mergez
 
