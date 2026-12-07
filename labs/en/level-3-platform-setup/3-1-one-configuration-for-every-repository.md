@@ -14,6 +14,8 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, config-file]
   hooks: []
+screenshots:
+  - annotated/agent/3-1-extends
 ---
 
 # Lab 3.1 - One configuration for every repository
@@ -60,6 +62,12 @@ Only extend from repositories your organization owns: the extended file is merge
 #### You should now see
 
 `https://github.com/<you>/megalinter-training-config` with `mega-linter-base.yml`.
+
+In Patchwork, `.mega-linter.yml` now starts with `EXTENDS` **(1)**, and the shared settings are gone from
+it **(2)**. The agent lists what moved to the configuration repository **(3)** and what stays in Patchwork
+**(4)**:
+
+![VS Code shows the diff of .mega-linter.yml, EXTENDS added and the shared settings removed, beside the agent's lists of what moved and what stays](../../_assets/annotated/agent/3-1-extends.png)
 
 ### 2. Extend it from Patchwork
 

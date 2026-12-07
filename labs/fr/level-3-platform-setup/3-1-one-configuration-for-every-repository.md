@@ -14,7 +14,9 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-variables, config-file]
   hooks: []
-source_rev: 24a5e56b6f68
+screenshots:
+  - annotated/agent/3-1-extends
+source_rev: "fa761382206e"
 ---
 
 # Lab 3.1 - Une seule configuration pour tous les dépôts
@@ -63,6 +65,12 @@ fichier étendu est fusionné dans chaque exécution.
 #### Vous devriez maintenant voir
 
 `https://github.com/<you>/megalinter-training-config` avec `mega-linter-base.yml`.
+
+Dans Patchwork, `.mega-linter.yml` commence maintenant par `EXTENDS` **(1)**, et les réglages partagés en
+ont disparu **(2)**. L'agent liste ce qui est parti dans le dépôt de configuration **(3)** et ce qui reste
+dans Patchwork **(4)** :
+
+![VS Code montre le diff de .mega-linter.yml, EXTENDS ajouté et les réglages partagés retirés, à côté des listes de l'agent : ce qui part et ce qui reste](../../_assets/annotated/agent/3-1-extends.png)
 
 ### 2. Étendez-le depuis Patchwork
 
