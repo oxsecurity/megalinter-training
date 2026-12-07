@@ -57,12 +57,12 @@ how (`commit` pushes to the branch, `pull_request` opens a separate one). Pushin
 
 #### You should now see
 
-An answer naming the three values **(2)**, the permissions and the checkout setting **(3)**, read from the
-workflow: `contents: write` **(4)** and `persist-credentials: true` **(5)**. With the installer's `--fix` of
+An answer naming the three values **(2)**, and saying that the fix commit does not start the checks again
+**(3)**. The workflow lets the job push: `contents: write` **(4)** and `persist-credentials: true` **(5)**. With the installer's `--fix` of
 Lab 1.3, they are usually already `all`, `pull_request` and `commit`: skip to step 3. If `APPLY_FIXES` is
 `none`, go on with step 2.
 
-![VS Code shows the MegaLinter workflow with its permissions and checkout step, beside the agent's table of the fix settings](../../_assets/annotated/agent/2-6-check.png)
+![VS Code shows the MegaLinter workflow with its permissions and checkout step, beside the agent's answer on the fix settings](../../_assets/annotated/agent/2-6-check.png)
 
 ### 2. Turn fixes on
 
@@ -115,7 +115,7 @@ Goal: a fix commit made by MegaLinter, merged.
    the `megalinter-check` skill, pulls it and pushes an empty commit **(8)**, so the checks run on the
    fixed code.
 
-    ![The commits of the pull request: the badly formatted helper, MegaLinter's fix commit without checks, and the empty commit with its passing checks](../../_assets/annotated/web/pr-fix-commits.png)
+    ![The commits of the pull request: the badly formatted helper, MegaLinter's two fix commits without checks, and the empty commits with their passing checks](../../_assets/annotated/web/pr-fix-commits.png)
 
 3. Merge the pull request when it is green.
 
@@ -161,6 +161,12 @@ can before it counts, so a finding it can not fix fails the run at once.
 
 ## If it goes wrong
 
+- **The first run fails and MegaLinter pushes no fix commit**: the workflow commits the fixes only when the
+  run passes. Here flake8 and ruff found a variable named `l`, which no formatter fixes: once the agent
+  renamed it, the next run passed and pushed the fixes
+- **The agent reports the fix commit without checks, and stops**: ask it to pull the commit and push an
+  empty commit. MegaLinter may push a second fix commit, when a formatter changes what another one fixed:
+  same answer
 - **MegaLinter reports fixes but pushes nothing**: the checkout step still has
   `persist-credentials: false`, or the workflow lacks `contents: write`
 - **The bot commit and your next push conflict**: pull before you push, the bot changed the files

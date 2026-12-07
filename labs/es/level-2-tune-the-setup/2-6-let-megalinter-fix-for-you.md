@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-6-check
   - annotated/web/pr-fix-commits
   - annotated/agent/2-6-none
-source_rev: a3f4933f437c
+source_rev: "4bafe442eaf6"
 ---
 
 # Laboratorio 2.6 - Deje que MegaLinter corrija por usted
@@ -60,12 +60,13 @@ Hacer push necesita `persist-credentials: true` en el paso de checkout.
 
 #### Lo que debería ver ahora
 
-Una respuesta que nombra los tres valores **(2)**, los permisos y el ajuste de checkout **(3)**, leídos en
-el workflow: `contents: write` **(4)** y `persist-credentials: true` **(5)**. Con el `--fix` del
+Una respuesta que nombra los tres valores **(2)**, y que dice que el commit de corrección no vuelve a
+ejecutar los checks **(3)**. El workflow permite al job empujar: `contents: write` **(4)** y
+`persist-credentials: true` **(5)**. Con el `--fix` del
 instalador del Laboratorio 1.3, normalmente ya valen `all`, `pull_request` y `commit`: pase directamente
 al paso 3. Si `APPLY_FIXES` vale `none`, continúe con el paso 2.
 
-![VS Code muestra el workflow de MegaLinter con sus permisos y su paso de checkout, junto a la tabla de los ajustes de corrección que da el agente](../../_assets/annotated/agent/2-6-check.png)
+![VS Code muestra el workflow de MegaLinter con sus permisos y su paso de checkout, junto a la respuesta del agente sobre los ajustes de corrección](../../_assets/annotated/agent/2-6-check.png)
 
 ### 2. Active las correcciones
 
@@ -121,7 +122,7 @@ Objetivo: un commit de corrección hecho por MegaLinter, fusionado.
    sobre él. El agente, que vigila con la skill `megalinter-check`, lo trae y hace push de un commit vacío
    **(8)**, para que las comprobaciones se ejecuten sobre el código corregido.
 
-    ![Los commits de la pull request: el helper mal formateado, el commit de corrección de MegaLinter sin comprobaciones, y el commit vacío con sus comprobaciones superadas](../../_assets/annotated/web/pr-fix-commits.png)
+    ![Los commits de la pull request: el helper mal formateado, los dos commits de corrección de MegaLinter sin comprobaciones, y los commits vacíos con sus comprobaciones superadas](../../_assets/annotated/web/pr-fix-commits.png)
 
 3. Fusione la pull request cuando esté en verde.
 
@@ -168,6 +169,13 @@ inmediato.
 
 ## Si algo sale mal
 
+- **La primera ejecución falla y MegaLinter no hace push de ningún commit de corrección**: el workflow solo
+  hace commit de las correcciones cuando la ejecución pasa. Aquí flake8 y ruff encontraron una variable
+  llamada `l`, que ningún formateador corrige: una vez renombrada por el agente, la siguiente ejecución pasó
+  e hizo push de las correcciones
+- **El agente informa del commit de corrección sin comprobaciones, y se detiene**: pídale que traiga el
+  commit y haga push de un commit vacío. MegaLinter puede hacer push de un segundo commit de corrección,
+  cuando un formateador cambia lo que otro corrigió: la misma respuesta
 - **MegaLinter reporta correcciones pero no hace push de nada**: el paso de checkout todavía tiene
   `persist-credentials: false`, o al workflow le falta `contents: write`
 - **El commit del bot y su siguiente push entran en conflicto**: traiga los cambios antes de hacer push,

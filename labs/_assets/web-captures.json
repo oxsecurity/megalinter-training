@@ -606,7 +606,7 @@
       "frozen": "Lab 2.5 step 3: the teammate pull request, green and not merged yet"
     },
     "web/pr-fix-commits.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/5/commits",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/6/commits",
       "viewport": [
         1440,
         1200
@@ -623,13 +623,25 @@
         },
         {
           "setText": [
-            "xpath=(//li[.//*[contains(text(),'Add a badly formatted Python helper')]]//*[normalize-space(text())='4 / 4'])[1]",
+            "xpath=(//li[.//*[contains(text(),'Add a deliberately badly formatted format helper')] and not(.//li)]//*[normalize-space(text())='2 / 4'])[1]",
+            "0 / 2"
+          ]
+        },
+        {
+          "setText": [
+            "xpath=(//li[.//*[contains(text(),'Rename ambiguous variable in format helper')] and not(.//li)]//*[normalize-space(text())='4 / 4'])[1]",
             "2 / 2"
           ]
         },
         {
           "setText": [
-            "xpath=(//li[.//*[contains(text(),'Run MegaLinter on the formatted helper')]]//*[normalize-space(text())='4 / 4'])[1]",
+            "xpath=(//li[.//*[contains(text(),'Trigger MegaLinter on the fix commit')] and not(.//li)]//*[normalize-space(text())='4 / 4'])[1]",
+            "2 / 2"
+          ]
+        },
+        {
+          "setText": [
+            "xpath=(//li[.//*[contains(text(),'Trigger MegaLinter on the second fix commit')] and not(.//li)]//*[normalize-space(text())='4 / 4'])[1]",
             "2 / 2"
           ]
         },
@@ -643,14 +655,14 @@
       "clip": {
         "selectors": [
           "h1",
-          "xpath=//li[.//*[contains(text(),\"Run MegaLinter on the formatted helper\")] and not(.//li)]"
+          "xpath=//li[.//*[contains(text(),\"Trigger MegaLinter on the second fix commit\")] and not(.//li)]"
         ],
         "pad": 16
       },
       "pills": [
         {
           "n": 6,
-          "selector": "xpath=//li[.//*[contains(text(),\"Add a badly formatted Python helper\")] and not(.//li)]"
+          "selector": "xpath=//li[.//*[contains(text(),\"Add a deliberately badly formatted format helper\")] and not(.//li)]"
         },
         {
           "n": 7,
@@ -658,7 +670,7 @@
         },
         {
           "n": 8,
-          "selector": "xpath=//li[.//*[contains(text(),\"Run MegaLinter on the formatted helper\")] and not(.//li)]"
+          "selector": "xpath=//li[.//*[contains(text(),\"Trigger MegaLinter on the fix commit\")] and not(.//li)]"
         }
       ],
       "frozen": "Lab 2.6 step 3: the commits of the formatting pull request, before it is merged"
