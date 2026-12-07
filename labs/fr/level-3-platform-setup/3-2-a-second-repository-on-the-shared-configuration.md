@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, flavors, config-variables]
   hooks: []
-source_rev: d6fb2eb608fd
+screenshots:
+  - annotated/agent/3-2-setup
+  - annotated/agent/3-2-where
+source_rev: "c369437f40aa"
 ---
 
 # Lab 3.2 - Un second dépôt sur la configuration partagée
@@ -69,7 +72,7 @@ Objectif : un workflow GitHub Actions qui lance MegaLinter sur la CLI et étend 
 
 #### À faire
 
-1. Envoyez :
+1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
     Installez MegaLinter sur megalinter-training-cli avec la version beta, en étendant notre
@@ -80,6 +83,9 @@ Objectif : un workflow GitHub Actions qui lance MegaLinter sur la CLI et étend 
     - **Où MegaLinter tourne** : **CI uniquement**. L'équipe de Kwame ne veut pas de linters natifs sur
       ce projet
     - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
+
+    L'agent peut déduire de votre prompt où MegaLinter tourne, et poser la question de la pull request
+    dans une phrase à la fin de sa réponse : répondez de la même façon, `Oui, ouvrez la pull request.`
 
 #### Pourquoi
 
@@ -107,6 +113,11 @@ EXTENDS: https://raw.githubusercontent.com/<you>/megalinter-training-config/main
 
 #### Vous devriez maintenant voir
 
+L'agent dit ce qu'il a écrit dans `.mega-linter.yml` **(2)**, en plus du fichier partagé, et dans le
+workflow **(3)**, puis propose d'ouvrir la pull request **(4)** :
+
+![Claude Code répond au prompt d'installation : ce qu'il a écrit dans .mega-linter.yml et dans le workflow, puis propose d'ouvrir la pull request](../../_assets/annotated/agent/3-2-setup.png)
+
 Une pull request dont le check **MegaLinter** a échoué : la CLI a des problèmes, que le Lab 3.3 corrige.
 
 ### 3. Voyez d'où vient chaque réglage
@@ -131,8 +142,12 @@ dépôts, localement pour un seul.
 
 #### Vous devriez maintenant voir
 
-Un court tableau : les reporters et les exclusions viennent du fichier partagé, la flavor et les choix
-propres à la CLI de son `.mega-linter.yml`.
+Une réponse courte : les reporters et les exclusions viennent du fichier partagé, la flavor et les choix
+propres à la CLI de son `.mega-linter.yml`. Avec le fichier de la CLI ouvert à côté, `EXTENDS` **(5)**,
+l'agent liste ce qui est hérité **(6)**, ce que les deux fichiers définissent **(7)**, et ce qui est propre
+à la CLI **(8)** :
+
+![VS Code montre le .mega-linter.yml de la CLI qui commence par EXTENDS, à côté des listes de l'agent : réglages hérités, répétés et propres](../../_assets/annotated/agent/3-2-where.png)
 
 ## En cas de problème
 

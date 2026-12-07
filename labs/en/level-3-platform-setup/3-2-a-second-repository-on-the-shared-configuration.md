@@ -14,6 +14,9 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, flavors, config-variables]
   hooks: []
+screenshots:
+  - annotated/agent/3-2-setup
+  - annotated/agent/3-2-where
 ---
 
 # Lab 3.2 - A second repository on the shared configuration
@@ -67,7 +70,7 @@ Goal: a GitHub Actions workflow running MegaLinter on the CLI, extending the sha
 
 #### Do
 
-1. Send:
+1. Send **(1)**:
 
     ```text title="Ask your agent"
     Set MegaLinter up on megalinter-training-cli with the beta version, extending our
@@ -77,6 +80,9 @@ Goal: a GitHub Actions workflow running MegaLinter on the CLI, extending the sha
 2. The `megalinter-setup` skill analyzes the project, then asks you:
     - **Where MegaLinter runs**: **CI only**. Kwame's team wants no native linters on this project
     - **Create a pull request or run MegaLinter locally**: **Create a pull request**
+
+    The agent may decide where MegaLinter runs from your prompt, and ask about the pull request in a
+    sentence at the end of its answer: answer it the same way, `Yes, open the pull request.`
 
 #### Why
 
@@ -103,6 +109,11 @@ EXTENDS: https://raw.githubusercontent.com/<you>/megalinter-training-config/main
 
 #### You should now see
 
+The agent tells what it wrote in `.mega-linter.yml` **(2)**, on top of the shared file, and in the
+workflow **(3)**, then offers to open the pull request **(4)**:
+
+![Claude Code answers the setup prompt: what it wrote in .mega-linter.yml and in the workflow, then offers to open the pull request](../../_assets/annotated/agent/3-2-setup.png)
+
 A pull request whose **MegaLinter** check failed: the CLI has findings, which Lab 3.3 fixes.
 
 ### 3. See where each setting comes from
@@ -126,8 +137,11 @@ setting tells you where to change it: in the shared file for every repository, l
 
 #### You should now see
 
-A short table: the reporters and exclusions come from the shared file, the flavor and the CLI's own
-choices from its `.mega-linter.yml`.
+A short answer: the reporters and exclusions come from the shared file, the flavor and the CLI's own
+choices from its `.mega-linter.yml`. With the CLI's file open beside it, `EXTENDS` **(5)**, the agent
+lists what is inherited **(6)**, what both files set **(7)**, and what is the CLI's own **(8)**:
+
+![VS Code shows the CLI's .mega-linter.yml starting with EXTENDS, beside the agent's lists of inherited, repeated and own settings](../../_assets/annotated/agent/3-2-where.png)
 
 ## If it goes wrong
 

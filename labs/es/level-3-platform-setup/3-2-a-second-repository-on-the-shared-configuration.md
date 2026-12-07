@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [install-github, flavors, config-variables]
   hooks: []
-source_rev: d6fb2eb608fd
+screenshots:
+  - annotated/agent/3-2-setup
+  - annotated/agent/3-2-where
+source_rev: "c369437f40aa"
 ---
 
 # Laboratorio 3.2 - Un segundo repositorio con la configuración compartida
@@ -70,7 +73,7 @@ compartida.
 
 #### Qué hacer
 
-1. Envíe:
+1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
     Configure MegaLinter en megalinter-training-cli con la versión beta, extendiendo
@@ -81,6 +84,9 @@ compartida.
     - **Dónde se ejecuta MegaLinter**: **Solo CI**. El equipo de Kwame no quiere linters nativos en este
       proyecto
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
+
+    El agente puede deducir de su prompt dónde se ejecuta MegaLinter, y preguntar por la pull request en
+    una frase al final de su respuesta: responda lo mismo, `Sí, abra la pull request.`
 
 #### Por qué
 
@@ -108,6 +114,11 @@ EXTENDS: https://raw.githubusercontent.com/<you>/megalinter-training-config/main
 
 #### Lo que debería ver ahora
 
+El agente dice lo que escribió en `.mega-linter.yml` **(2)**, sobre el archivo compartido, y en el
+workflow **(3)**, y luego ofrece abrir la pull request **(4)**:
+
+![Claude Code responde al prompt de instalación: lo que escribió en .mega-linter.yml y en el workflow, y ofrece abrir la pull request](../../_assets/annotated/agent/3-2-setup.png)
+
 Una pull request cuya comprobación **MegaLinter** falló: la CLI tiene hallazgos, que el Laboratorio 3.3
 corrige.
 
@@ -133,8 +144,12 @@ uno.
 
 #### Lo que debería ver ahora
 
-Una tabla corta: los reporters y las exclusiones vienen del archivo compartido, la flavor y las
-decisiones propias de la CLI de su `.mega-linter.yml`.
+Una respuesta corta: los reporters y las exclusiones vienen del archivo compartido, la flavor y las
+decisiones propias de la CLI de su `.mega-linter.yml`. Con el archivo de la CLI abierto al lado, `EXTENDS`
+**(5)**, el agente enumera lo heredado **(6)**, lo que definen ambos archivos **(7)** y lo propio de la CLI
+**(8)**:
+
+![VS Code muestra el .mega-linter.yml de la CLI que empieza con EXTENDS, junto a las listas del agente de ajustes heredados, repetidos y propios](../../_assets/annotated/agent/3-2-where.png)
 
 ## Si algo sale mal
 
