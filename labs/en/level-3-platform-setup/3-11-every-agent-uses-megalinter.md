@@ -14,6 +14,9 @@ depends_on:
   ci: []
   docs: [install-agent-skills, agent-plugins, agentic-engineering]
   hooks: []
+screenshots:
+  - annotated/agent/3-11-agents
+  - annotated/agent/3-11-skills
 ---
 
 # Lab 3.11 - Every agent on the team uses MegaLinter
@@ -53,7 +56,11 @@ keeping two texts in sync.
 
 #### You should now see
 
-`AGENTS.md` with the rules of your setup, and pointers where your agent needs them.
+`AGENTS.md` with the rules of your setup: check with MegaLinter before committing **(1)**, never
+disable a rule without a reason **(2)**. The agent sums them up **(3)**, and creates or completes its
+own instructions file as a pointer **(4)**:
+
+![VS Code shows AGENTS.md with its two rules, beside the agent's summary and the CLAUDE.md pointer it created](../../_assets/annotated/agent/3-11-agents.png)
 
 ### 2. Share the skills with the repository
 
@@ -80,7 +87,11 @@ the version the team agreed on. Claude Code can also enable a plugin for a proje
 #### You should now see
 
 The skills in the repository (for example `.agents/skills/megalinter-check/SKILL.md`), or the plugin
-enabled in `.claude/settings.json`, and the pull request merged.
+enabled in `.claude/settings.json`, and the pull request merged. The first run may fail on the copied
+skills: the agent then excludes them with a reason in `.mega-linter.yml` **(5)**, tells why **(6)**, and
+points out the exceptions a reviewer should look at, as `AGENTS.md` asks **(7)**:
+
+![VS Code shows the exclusion of the committed skills in .mega-linter.yml, beside the agent's explanation of the first failed run and of each exception](../../_assets/annotated/agent/3-11-skills.png)
 
 ## If it goes wrong
 

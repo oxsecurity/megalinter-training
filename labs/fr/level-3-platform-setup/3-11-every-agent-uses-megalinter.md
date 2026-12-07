@@ -14,7 +14,10 @@ depends_on:
   ci: []
   docs: [install-agent-skills, agent-plugins, agentic-engineering]
   hooks: []
-source_rev: 0925b7f2b0b2
+screenshots:
+  - annotated/agent/3-11-agents
+  - annotated/agent/3-11-skills
+source_rev: "1db0050fecba"
 ---
 
 # Lab 3.11 - Chaque agent de l'équipe utilise MegaLinter
@@ -56,7 +59,11 @@ un renvoi d'une ligne évite de garder deux textes synchronisés.
 
 #### Vous devriez maintenant voir
 
-`AGENTS.md` avec les règles de votre configuration, et des renvois là où votre agent en a besoin.
+`AGENTS.md` avec les règles de votre configuration : vérifier avec MegaLinter avant de commiter **(1)**,
+ne jamais désactiver une règle sans raison **(2)**. L'agent les résume **(3)**, et crée ou complète son
+propre fichier d'instructions pour y renvoyer **(4)** :
+
+![VS Code montre AGENTS.md et ses deux règles, à côté du résumé de l'agent et du renvoi CLAUDE.md qu'il a créé](../../_assets/annotated/agent/3-11-agents.png)
 
 ### 2. Partagez les skills avec le dépôt
 
@@ -83,7 +90,11 @@ la version choisie par l'équipe. Claude Code peut aussi activer un plugin pour 
 #### Vous devriez maintenant voir
 
 Les skills dans le dépôt (par exemple `.agents/skills/megalinter-check/SKILL.md`), ou le plugin activé
-dans `.claude/settings.json`, et la pull request mergée.
+dans `.claude/settings.json`, et la pull request mergée. La première exécution peut échouer sur les skills
+copiés : l'agent les exclut alors avec une raison dans `.mega-linter.yml` **(5)**, dit pourquoi **(6)**,
+et signale les exceptions qu'un relecteur doit regarder, comme le demande `AGENTS.md` **(7)** :
+
+![VS Code montre l'exclusion des skills commités dans .mega-linter.yml, à côté de l'explication de l'agent sur la première exécution en échec et sur chaque exception](../../_assets/annotated/agent/3-11-skills.png)
 
 ## En cas de problème
 

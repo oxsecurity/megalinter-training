@@ -14,7 +14,10 @@ depends_on:
   ci: []
   docs: [install-agent-skills, agent-plugins, agentic-engineering]
   hooks: []
-source_rev: 0925b7f2b0b2
+screenshots:
+  - annotated/agent/3-11-agents
+  - annotated/agent/3-11-skills
+source_rev: "1db0050fecba"
 ---
 
 # Laboratorio 3.11 - Todos los agentes del equipo usan MegaLinter
@@ -54,7 +57,11 @@ referencia de una línea evita mantener dos textos sincronizados.
 
 #### Lo que debería ver ahora
 
-`AGENTS.md` con las reglas de su configuración, y referencias donde su agente las necesita.
+`AGENTS.md` con las reglas de su configuración: verificar con MegaLinter antes de hacer commit **(1)**,
+nunca desactivar una regla sin motivo **(2)**. El agente las resume **(3)**, y crea o completa su propio
+archivo de instrucciones como referencia **(4)**:
+
+![VS Code muestra AGENTS.md con sus dos reglas, junto al resumen del agente y la referencia CLAUDE.md que creó](../../_assets/annotated/agent/3-11-agents.png)
 
 ### 2. Comparta las skills con el repositorio
 
@@ -81,7 +88,11 @@ la versión que el equipo acordó. Claude Code también puede activar un plugin 
 #### Lo que debería ver ahora
 
 Las skills en el repositorio (por ejemplo `.agents/skills/megalinter-check/SKILL.md`), o el plugin
-activado en `.claude/settings.json`, y la pull request fusionada.
+activado en `.claude/settings.json`, y la pull request fusionada. La primera ejecución puede fallar por las
+skills copiadas: el agente las excluye entonces con un motivo en `.mega-linter.yml` **(5)**, explica por
+qué **(6)** y señala las excepciones que un revisor debe mirar, como pide `AGENTS.md` **(7)**:
+
+![VS Code muestra la exclusión de las skills incluidas en el repositorio en .mega-linter.yml, junto a la explicación del agente sobre la primera ejecución fallida y cada excepción](../../_assets/annotated/agent/3-11-skills.png)
 
 ## Si algo sale mal
 
