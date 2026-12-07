@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-file, config-linters]
   hooks: []
-source_rev: 1cbaded4bd58
+screenshots:
+  - annotated/agent/3-10-why
+  - annotated/agent/3-10-fix
+source_rev: "39394d2aca44"
 ---
 
 # Lab 3.10 - Dépannez une configuration cassée
@@ -74,7 +77,11 @@ modification plutôt qu'à l'annuler.
 #### Vous devriez maintenant voir
 
 Deux causes : `EXTENDS` pointe vers un fichier qui n'existe pas dans le dépôt de configuration, et
-`PYTHON_RUFF_CONFIG_FILE` nomme un fichier de configuration qui n'a jamais été commité.
+`PYTHON_RUFF_CONFIG_FILE` nomme un fichier de configuration qui n'a jamais été commité. L'agent nomme
+l'URL introuvable **(1)**, le fichier manquant **(2)**, et peut ajouter ce que l'`EXTENDS` cassé fait
+aussi perdre : tout ce qu'apporte la configuration partagée **(3)**.
+
+![Le diagnostic de l'agent sur la pull request de Kwame : l'URL d'EXTENDS renvoie 404, le fichier de configuration ruff n'existe pas, et les réglages partagés que la modification fait perdre](../../_assets/annotated/agent/3-10-why.png)
 
 ### 3. Réparez et mergez
 
@@ -83,20 +90,28 @@ Objectif : la pull request de Kwame au vert, ou remplacée par une pull request 
 #### À faire
 
 1. Décidez avec votre agent : restaurez l'URL de la configuration partagée, et soit ajoutez la
-   configuration ruff que Kwame voulait partager, soit supprimez cette ligne. Puis :
+   configuration ruff que Kwame voulait partager, soit supprimez cette ligne. Envoyez votre décision
+   avec le prompt **(4)**, par exemple `Restaurez l'URL de la configuration partagée, et supprimez la ligne
+   PYTHON_RUFF_CONFIG_FILE.` sur la ligne d'avant :
 
     ```text title="Demandez à votre agent"
     Réparez la branche de Kwame comme nous l'avons décidé, et mettez-la au vert.
     ```
 
-2. Mergez-la.
+2. Mergez-la. Quand la réparation rétablit exactement le fichier de `main`, la pull request n'a plus
+   aucune modification : GitHub la merge quand même, et c'est son exécution au vert que lit la vérification.
 
 #### Vous devriez maintenant voir
 
-La pull request de Kwame mergée, au vert, et `main` étend toujours la configuration partagée.
+La pull request de Kwame mergée, au vert, et `main` étend toujours la configuration partagée. L'agent dit
+ce qu'il a rétabli et que les checks passent **(5)** :
+
+![Le compte rendu de l'agent après la réparation de la branche de Kwame : EXTENDS revient à la configuration partagée, la ligne ruff a disparu, les deux checks MegaLinter sont au vert](../../_assets/annotated/agent/3-10-fix.png)
 
 ## En cas de problème
 
+- **L'agent dit que la pull request ne peut pas être mergée car elle n'a plus aucune modification** :
+  mergez-la quand même, GitHub l'accepte et le lab demande une réparation mergée au vert
 - **L'agent annule toute la modification** : ça fonctionne, mais demandez d'abord ce que Kwame voulait.
   Une bonne revue garde la partie utile
 - **MegaLinter échoue encore après la réparation** : la configuration est lue depuis `main` du dépôt de

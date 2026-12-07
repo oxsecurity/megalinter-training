@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-file, config-linters]
   hooks: []
-source_rev: 1cbaded4bd58
+screenshots:
+  - annotated/agent/3-10-why
+  - annotated/agent/3-10-fix
+source_rev: "39394d2aca44"
 ---
 
 # Laboratorio 3.10 - Diagnostique una configuración rota
@@ -72,7 +75,11 @@ hacer Kwame preserva su intención: la corrección puede consistir en completar 
 #### Lo que debería ver ahora
 
 Dos causas: `EXTENDS` apunta a un archivo que no existe en el repositorio de configuración, y
-`PYTHON_RUFF_CONFIG_FILE` nombra un archivo de configuración del que nunca se hizo commit.
+`PYTHON_RUFF_CONFIG_FILE` nombra un archivo de configuración del que nunca se hizo commit. El agente
+nombra la URL inexistente **(1)**, el archivo que falta **(2)**, y puede añadir lo que el `EXTENDS` roto
+también pierde: todo lo que aporta la configuración compartida **(3)**.
+
+![El diagnóstico del agente sobre la pull request de Kwame: la URL de EXTENDS devuelve 404, el archivo de configuración de ruff no existe, y los ajustes compartidos que el cambio pierde](../../_assets/annotated/agent/3-10-why.png)
 
 ### 3. Repare y fusione
 
@@ -81,20 +88,28 @@ Objetivo: la pull request de Kwame en verde, o sustituida por una que funcione.
 #### Qué hacer
 
 1. Decida con su agente: restaure la URL de la configuración compartida, y añada la configuración de ruff
-   que Kwame quería compartir o elimine esa línea. Luego:
+   que Kwame quería compartir o elimine esa línea. Envíe su decisión con el prompt **(4)**, por ejemplo
+   `Restaure la URL de la configuración compartida, y elimine la línea PYTHON_RUFF_CONFIG_FILE.` en la
+   línea anterior:
 
     ```text title="Pídale a su agente"
     Repare la rama de Kwame como decidimos, y póngala en verde.
     ```
 
-2. Fusiónela.
+2. Fusiónela. Cuando la reparación devuelve exactamente el archivo de `main`, la pull request ya no tiene
+   ningún cambio: GitHub la fusiona igualmente, y su ejecución en verde es lo que lee la verificación.
 
 #### Lo que debería ver ahora
 
-La pull request de Kwame fusionada, en verde, y `main` sigue extendiendo la configuración compartida.
+La pull request de Kwame fusionada, en verde, y `main` sigue extendiendo la configuración compartida. El
+agente indica lo que restauró y que las comprobaciones pasan **(5)**:
+
+![El informe del agente tras reparar la rama de Kwame: EXTENDS vuelve a la configuración compartida, la línea de ruff desaparece, las dos comprobaciones de MegaLinter en verde](../../_assets/annotated/agent/3-10-fix.png)
 
 ## Si algo sale mal
 
+- **El agente dice que la pull request no se puede fusionar porque ya no tiene cambios**: fusiónela
+  igualmente, GitHub la acepta y el laboratorio necesita una reparación fusionada en verde
 - **El agente revierte todo el cambio**: funciona, pero pregunte primero qué quería Kwame. Una buena
   revisión conserva la parte útil
 - **MegaLinter sigue fallando después de la reparación**: la configuración se lee desde `main` del
