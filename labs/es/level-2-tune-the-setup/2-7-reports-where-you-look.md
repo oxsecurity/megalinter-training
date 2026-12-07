@@ -18,7 +18,7 @@ screenshots:
   - annotated/web/pr-sarif-files
   - annotated/web/code-scanning
   - annotated/agent/2-7-reporters
-source_rev: "4c13e01c7d7e"
+source_rev: "1a32c85ab64e"
 ---
 
 # Laboratorio 2.7 - Informes donde usted mira
@@ -101,8 +101,8 @@ Objetivo: ver lo que llegó a ella.
 
 #### Por qué
 
-Su `main` está en verde, así que la lista muestra solo los hallazgos que no bloquean: la deuda todavía
-aceptada por un umbral, y los linters de `DISABLE_ERRORS_LINTERS`. De eso se trata: la deuda también es
+Su `main` está en verde, así que la lista muestra solo los hallazgos que no bloquean: los linters de
+`DISABLE_ERRORS_LINTERS` y los avisos. De eso se trata: la deuda también es
 visible para el equipo de seguridad, con su archivo, su línea y su regla, y cada hallazgo que corrija en
 un laboratorio posterior cierra su alerta.
 
@@ -121,7 +121,9 @@ Las claves que hay que leer:
   `DISABLE_ERRORS_LINTERS`: informa sin bloquear, y la pestaña Security mantiene el resultado a la vista
 - **Detected by MegaLinter** **(6)**, con el archivo y la línea del resultado
 - **Los controles de infraestructura** **(7)**: avisos de checkov sobre `infra/terraform/main.tf`, que
-  tampoco bloquean. Abra uno para leer la regla, su ayuda y la línea
+  tampoco bloquean. Abra uno para leer la regla, su ayuda y la línea. Los controles omitidos con un motivo
+  en el Laboratorio 2.4 también aparecen: el SARIF los marca como suprimidos, con su motivo, y el code
+  scanning los sigue listando
 
 ### 3. Lea los ajustes del comentario de pull request
 
@@ -158,8 +160,7 @@ Las claves que hay que leer:
   terminan a la vez, cada una puede publicar el suyo
 
 La respuesta nombra también los informes en archivo de `megalinter-reports/` (los logs de texto, el resumen
-Markdown mostrado como resumen del job, la configuración del IDE) y los reporters que siguen inactivos
-(e-mail, API, JSON).
+Markdown mostrado como resumen del job, la configuración del IDE).
 
 ## Si algo sale mal
 

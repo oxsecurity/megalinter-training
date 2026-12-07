@@ -98,8 +98,8 @@ Goal: see what reached it.
 
 #### Why
 
-Your `main` is green, so the list shows only the findings that do not block: the debt still accepted by a
-threshold, and the linters of `DISABLE_ERRORS_LINTERS`. That is the point: the debt is visible to the
+Your `main` is green, so the list shows only the findings that do not block: the linters of
+`DISABLE_ERRORS_LINTERS` and the warnings. That is the point: the debt is visible to the
 security team too, with its file, line and rule, and each finding you fix in a later lab closes its alert.
 
 #### You should now see
@@ -116,7 +116,8 @@ The keys to read:
   reports without blocking, and the Security tab keeps the finding in sight
 - **Detected by MegaLinter** **(6)**, with the file and the line of the finding
 - **The infrastructure checks** **(7)**: checkov warnings on `infra/terraform/main.tf`, which do not block
-  either. Open one to read the rule, its help and the line
+  either. Open one to read the rule, its help and the line. The checks you skipped with a reason in Lab 2.4
+  are listed too: the SARIF marks them suppressed, with your reason, and code scanning still lists them
 
 ### 3. Read the pull request comment settings
 
@@ -152,7 +153,7 @@ The keys to read:
   its own
 
 The answer also names the file reports of `megalinter-reports/` (text logs, the Markdown summary shown as
-the job summary, the IDE configuration) and the reporters that stay off (e-mail, API, JSON).
+the job summary, the IDE configuration).
 
 ## If it goes wrong
 

@@ -676,7 +676,7 @@
       "frozen": "Lab 2.6 step 3: the commits of the formatting pull request, before it is merged"
     },
     "web/pr-sarif-files.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/6/files",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/7/files",
       "viewport": [
         1440,
         1600
@@ -690,8 +690,8 @@
         },
         {
           "setText": [
-            "xpath=(//a[contains(@href,'/checks')]//*[normalize-space(text())='4'])[1]",
-            "2"
+            "xpath=(//a[contains(@href,'/checks')]//*[normalize-space(text())='5'])[1]",
+            "3"
           ]
         }
       ],
@@ -714,14 +714,14 @@
         {
           "n": 2,
           "selectors": [
-            "text=# Send MegaLinter findings to the GitHub Security tab",
+            "text=# Send MegaLinter findings (SARIF report) to the GitHub Security tab",
             "text=sarif_file: megalinter-reports/megalinter-report.sarif"
           ]
         },
         {
           "n": 3,
           "selectors": [
-            "text=# Write megalinter-reports/megalinter-report.sarif",
+            "text=# Generate the SARIF report, uploaded to the GitHub Security tab by the workflow",
             "text=SARIF_REPORTER: true"
           ]
         }

@@ -18,7 +18,7 @@ screenshots:
   - annotated/web/pr-sarif-files
   - annotated/web/code-scanning
   - annotated/agent/2-7-reporters
-source_rev: "4c13e01c7d7e"
+source_rev: "1a32c85ab64e"
 ---
 
 # Lab 2.7 - Des rapports là où vous regardez
@@ -101,8 +101,8 @@ Objectif : voir ce qui y est arrivé.
 
 #### Pourquoi
 
-Votre `main` est au vert : la liste ne montre donc que les résultats qui ne bloquent pas, la dette encore
-acceptée par un seuil et les linters de `DISABLE_ERRORS_LINTERS`. C'est tout l'intérêt : la dette est
+Votre `main` est au vert : la liste ne montre donc que les résultats qui ne bloquent pas, les linters de
+`DISABLE_ERRORS_LINTERS` et les avertissements. C'est tout l'intérêt : la dette est
 visible pour l'équipe sécurité aussi, avec son fichier, sa ligne et sa règle, et chaque résultat que vous
 corrigez dans un lab suivant ferme son alerte.
 
@@ -121,7 +121,9 @@ Les clés à lire :
   `DISABLE_ERRORS_LINTERS` : il signale sans bloquer, et l'onglet Security garde le résultat en vue
 - **Detected by MegaLinter** **(6)**, avec le fichier et la ligne du résultat
 - **Les contrôles d'infrastructure** **(7)** : des avertissements de checkov sur `infra/terraform/main.tf`,
-  qui ne bloquent pas non plus. Ouvrez-en un pour lire la règle, son aide et la ligne
+  qui ne bloquent pas non plus. Ouvrez-en un pour lire la règle, son aide et la ligne. Les contrôles
+  ignorés avec une raison au Lab 2.4 y figurent aussi : le SARIF les marque comme supprimés, avec votre
+  raison, et le code scanning les liste quand même
 
 ### 3. Lisez les réglages du commentaire de pull request
 
@@ -158,8 +160,7 @@ Les clés à lire :
   exécutions se terminent ensemble, chacune peut publier le sien
 
 La réponse cite aussi les rapports fichiers de `megalinter-reports/` (les logs texte, le résumé Markdown
-affiché comme résumé du job, la configuration de l'IDE) et les reporters qui restent inactifs (e-mail,
-API, JSON).
+affiché comme résumé du job, la configuration de l'IDE).
 
 ## En cas de problème
 
