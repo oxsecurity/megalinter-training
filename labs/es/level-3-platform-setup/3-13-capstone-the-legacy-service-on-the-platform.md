@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
   hooks: [megalinter-native-incremental]
-source_rev: e7322d07295d
+source_rev: "e3179324ab59"
 ---
 
 # Laboratorio 3.13 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
@@ -44,7 +44,8 @@ Objetivo: `reviewer-stats` en la configuración completa de la plataforma.
     - su `.mega-linter.yml` extiende la configuración compartida
     - su workflow ejecuta su flavor personalizado (añada al flavor los linters que necesite si falta alguno)
     - su `.pre-commit-config.yaml` tiene los hooks nativos de MegaLinter
-    - `DISABLE_ERRORS_LINTERS` está vacío: cada error heredado está corregido, o justificado con un motivo
+    - `DISABLE_ERRORS_LINTERS` está vacío: cada error heredado está corregido, o justificado con un motivo.
+      Solo `SPELL_LYCHEE`, que la configuración compartida deja como no bloqueante, puede quedarse
     - la última ejecución de MegaLinter en su rama `main` está en verde: desde el Laboratorio 3.9, los push
       a `main` analizan todo el repositorio
 

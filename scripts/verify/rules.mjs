@@ -741,8 +741,10 @@ export const rules = {
     if (!config?.extendsUrls.some((url) => url.toLowerCase().includes(`/${ev.login}/${ev.repoName("config")}/`.toLowerCase()))) {
       problems.push("reviewer-stats does not EXTENDS the shared configuration");
     }
-    if (asList(config?.config?.DISABLE_ERRORS_LINTERS).length) {
-      problems.push(`DISABLE_ERRORS_LINTERS still lists ${asList(config.config.DISABLE_ERRORS_LINTERS).join(", ")}`);
+    // The shared configuration of Lab 3.1 keeps SPELL_LYCHEE, as Lab 2.10 does: not legacy debt
+    const debt = asList(config?.config?.DISABLE_ERRORS_LINTERS).filter((key) => !DEBT_KEPT_AFTER_LEVEL_2.includes(key));
+    if (debt.length) {
+      problems.push(`DISABLE_ERRORS_LINTERS still lists ${debt.join(", ")}`);
     }
     problems.push(...unjustifiedDisables(config?.text).map((item) => `${item} has no reason`));
     const workflow = await workflowEnv(ev, "legacy");

@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
   hooks: [megalinter-native-incremental]
-source_rev: e7322d07295d
+source_rev: "e3179324ab59"
 ---
 
 # Lab 3.13 - Défi final : le service historique sur toute la configuration plateforme
@@ -45,7 +45,8 @@ Objectif : `reviewer-stats` sur toute la configuration plateforme.
     - son `.mega-linter.yml` étend la configuration partagée
     - son workflow exécute votre flavor personnalisée (ajoutez à la flavor les linters dont il a besoin s'il en manque)
     - son `.pre-commit-config.yaml` contient les hooks natifs de MegaLinter
-    - `DISABLE_ERRORS_LINTERS` est vide : chaque erreur historique est corrigée, ou justifiée par une raison
+    - `DISABLE_ERRORS_LINTERS` est vide : chaque erreur historique est corrigée, ou justifiée par une raison.
+      Seul `SPELL_LYCHEE`, que la configuration partagée laisse non bloquant, peut rester
     - la dernière exécution de MegaLinter sur sa branche `main` est au vert : depuis le Lab 3.9, les pushs sur
       `main` lintent tout le dépôt
 

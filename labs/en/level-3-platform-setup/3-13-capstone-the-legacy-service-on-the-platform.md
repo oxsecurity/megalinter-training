@@ -43,7 +43,8 @@ Goal: `reviewer-stats` on the full platform setup.
     - its `.mega-linter.yml` extends the shared configuration
     - its workflow runs your custom flavor (add the linters it needs to the flavor if some are missing)
     - its `.pre-commit-config.yaml` has the MegaLinter native hooks
-    - `DISABLE_ERRORS_LINTERS` is empty: every legacy error is fixed, or justified with a reason
+    - `DISABLE_ERRORS_LINTERS` is empty: every legacy error is fixed, or justified with a reason. Only
+      `SPELL_LYCHEE`, kept non-blocking by the shared configuration, may stay
     - the last MegaLinter run on its `main` branch is green: since Lab 3.9, pushes to `main` lint the
       whole repository
 
