@@ -14,7 +14,10 @@ depends_on:
   ci: [gitHubActions]
   docs: [plugins]
   hooks: []
-source_rev: d0315008c3b0
+screenshots:
+  - annotated/agent/3-4-plugin
+  - annotated/agent/3-4-reports
+source_rev: "5b3e523e105d"
 ---
 
 # Lab 3.4 - Votre propre règle sous forme de plugin MegaLinter
@@ -57,7 +60,10 @@ Utiliser un outil déjà présent dans l'image évite toute étape d'installatio
 #### Vous devriez maintenant voir
 
 `mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml` (ou un nom similaire) dans le
-dépôt de configuration.
+dépôt de configuration. Un plugin est un linter de sa propre famille **(1)**, et l'agent enveloppe `grep`
+pour qu'une correspondance fasse échouer le linter **(2)**. Il explique pourquoi **(3)** :
+
+![VS Code montre le descripteur du plugin, son descriptor_id et l'enveloppe sh autour de grep, à côté de l'explication de l'agent sur le code de sortie inversé](../../_assets/annotated/agent/3-4-plugin.png)
 
 ### 2. Utilisez-le dans chaque dépôt
 
@@ -68,18 +74,24 @@ Objectif : le plugin tourne sur Patchwork.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Ajoutez le plugin à PLUGINS dans le mega-linter-base.yml partagé, puis ouvrez une pull
-    request sur Patchwork et montrez-moi ce qu'il signale.
+    Ajoutez le plugin mega-linter-plugin-hackathon de megalinter-training-config à PLUGINS
+    dans le mega-linter-base.yml partagé, puis relancez le dernier run MegaLinter du main de
+    Patchwork et montrez-moi ce que le plugin signale.
     ```
 
 #### Pourquoi
 
 Lister le plugin dans la configuration partagée l'active d'un coup pour chaque dépôt qui l'étend.
+MegaLinter lit le fichier partagé au début de chaque run : relancer le dernier run de `main` suffit pour
+voir le plugin, sans rien changer dans Patchwork. Sur `main`, MegaLinter analyse tout le dépôt ; une pull
+request n'analyserait que les fichiers qu'elle modifie (Lab 2.9).
 
 #### Vous devriez maintenant voir
 
-Une vérification MegaLinter rouge sur la pull request, avec votre linter qui signale les lignes
-`HACKATHON-TODO`.
+Le run relancé de `main` en rouge, à cause de votre linter. Il signale la ligne `HACKATHON-TODO` de
+`docs/hackathon.md` **(4)** **(5)**, et l'agent demande quoi en faire **(6)** :
+
+![VS Code montre docs/hackathon.md à côté du rapport de l'agent : le plugin a analysé tous les fichiers et trouvé une ligne HACKATHON-TODO, puis trois options](../../_assets/annotated/agent/3-4-reports.png)
 
 ### 3. Corrigez ce qu'il a trouvé
 
@@ -90,8 +102,8 @@ Objectif : plus aucun raccourci du hackathon.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Résolvez chaque HACKATHON-TODO sur cette branche, pour de vrai ou en issue suivie de
-    mon fork, et mettez la pull request au vert.
+    Résolvez chaque HACKATHON-TODO de Patchwork, pour de vrai ou en issue suivie de mon fork,
+    dans une pull request, et mettez-la au vert.
     ```
 
 2. Mergez-la.
@@ -102,6 +114,14 @@ La pull request mergée, au vert, et plus aucun `HACKATHON-TODO` sur `main`.
 
 ## En cas de problème
 
+- **L'agent pousse le plugin sur une branche, ou ouvre une pull request pour lui, à cause d'un ruleset** :
+  le ruleset du Lab 3.3 ne protège que `megalinter-training-cli`. `rulesets/main.json` est rangé dans le
+  dépôt de configuration, pas appliqué à lui : demandez à votre agent de pousser sur `main`
+- **Le linter analyse 0 fichier** (`has no file to lint` dans le log) : `lint_all_files: true` garde un
+  linter actif, il ne lui donne pas de fichiers. Demandez à votre agent `file_extensions: ["*"]` dans le
+  descripteur
+- **Les issues sont désactivées sur votre fork** : GitHub les coupe sur les forks. Activez-les dans
+  **Settings**, **General**, **Features**, **Issues**, ou résolvez chaque raccourci pour de vrai
 - **« Plugin descriptor not found » ou une erreur d'URL** : l'URL doit être l'URL raw
   (`raw.githubusercontent.com`), et contenir `mega-linter-plugin-`
 - **Le linter passe alors qu'il devrait échouer** : `grep` renvoie 0 quand il trouve quelque chose.
