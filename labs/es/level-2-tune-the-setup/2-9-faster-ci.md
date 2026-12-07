@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-9-diff
   - annotated/web/pr-diff-green
   - annotated/agent/2-9-flavor
-source_rev: "3524079180e4"
+source_rev: "8fd86432cf90"
 ---
 
 # Laboratorio 2.9 - Una CI más rápida
@@ -90,8 +90,8 @@ concurrency:
 #### Lo que debería ver ahora
 
 En el workflow, el agente conserva `fetch-depth: 0` **(2)** y escribe el nuevo valor de `VALIDATE_ALL_CODEBASE`
-**(3)**. El agente lo explica **(4)** y advierte que una pull request ya no informa de los errores de
-los archivos que no toca **(5)**: lo hace la ejecución en `main`.
+**(3)**. El agente dice lo que valía **(4)** y lo que hace ahora **(5)**: una pull request ya no
+informa de los errores de los archivos que no toca, lo hace la ejecución en `main`.
 
 **`VALIDATE_ALL_CODEBASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}`**: la
 expresión vale `true` en un push a `main`, lo que analiza todo el repositorio, y `false` en cualquier otro
@@ -111,10 +111,17 @@ Objetivo: saber si un flavor sería más rápido.
 
 #### Qué hacer
 
-1. Envíe **(8)**:
+1. Envíe:
 
     ```text title="Pídale a su agente"
     ¿Hay una imagen de MegaLinter más pequeña para los linters que usamos? No cambie nada.
+    ```
+
+2. El agente puede responder de memoria sobre los flavors, y ofrecer leer el log de la última ejecución
+   de CI, donde MegaLinter escribe su propia sugerencia. Acepte **(8)**:
+
+    ```text title="Pídale a su agente"
+    Sí, lea lo que recomienda MegaLinter.
     ```
 
 #### Por qué

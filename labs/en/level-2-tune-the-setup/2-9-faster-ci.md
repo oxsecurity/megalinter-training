@@ -85,8 +85,8 @@ concurrency:
 #### You should now see
 
 In the workflow, the agent keeps `fetch-depth: 0` **(2)** and writes the new value of `VALIDATE_ALL_CODEBASE` **(3)**. The
-agent explains it **(4)** and warns that a pull request no longer reports the errors of files it does not
-touch **(5)**: the run on `main` does.
+agent says what it was **(4)** and what it does now **(5)**: a pull request no longer reports the errors of
+files it does not touch, the run on `main` does.
 
 **`VALIDATE_ALL_CODEBASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}`**: the
 expression is `true` on a push to `main`, which lints the whole repository, and `false` everywhere else,
@@ -106,10 +106,17 @@ Goal: know whether a flavor would be faster.
 
 #### Do
 
-1. Send **(8)**:
+1. Send:
 
     ```text title="Ask your agent"
     Is there a smaller MegaLinter image for the linters we use? Change nothing.
+    ```
+
+2. The agent may answer from what it remembers of the flavors, and offer to read the log of the last CI
+   run, where MegaLinter writes its own suggestion. Accept **(8)**:
+
+    ```text title="Ask your agent"
+    Yes, read what MegaLinter recommends.
     ```
 
 #### Why
