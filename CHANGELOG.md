@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Help says what to do when the agent's permission mode refuses to merge; Lab 2.9 explains pylint's
+  `import-error` on a pull request that changes only a test
 - Second Sonnet walk of Levels 1 to 3: Lab 1.1 names the four skills, Lab 1.3 prepares the auto-fix
   question, Lab 1.4 accepts an inline `# nosec` and refuses a disabled linter; Lab 2.2 accepts an agent that
   waits for Lab 2.3 before its first native run, Lab 2.4 gives a true reason for the image tag skips, Lab 2.5

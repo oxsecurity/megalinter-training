@@ -2,7 +2,7 @@
 title: "Ayuda"
 description: "Qué hacer cuando un laboratorio no sale como está escrito: las causas habituales, cómo volver a empezar y dónde preguntar."
 lang: es
-source_rev: cd4bdc1679fb
+source_rev: "cbb8cf763959"
 ---
 
 # Ayuda
@@ -21,6 +21,9 @@ source_rev: cd4bdc1679fb
   dónde. La mayoría de las verificaciones leen la rama `main`: fusione primero
 - **Un límite de un servicio gratuito**: la clave de Google AI Studio tiene una cuota por minuto. Espere
   y vuelva a intentarlo
+- **Su agente no puede fusionar**: su modo de permisos puede rechazar `gh pr merge` como una acción
+  arriesgada (el modo auto de Claude Code lo hace). Pulse usted mismo **Merge pull request** en GitHub, y
+  luego dígaselo al agente
 
 ## Volver a empezar
 
