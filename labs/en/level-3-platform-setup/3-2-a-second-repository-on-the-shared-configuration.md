@@ -137,7 +137,7 @@ setting tells you where to change it: in the shared file for every repository, l
 
 #### You should now see
 
-A short answer: the reporters and exclusions come from the shared file, the flavor and the CLI's own
+A short answer: the reporters and the other shared settings come from the shared file, the flavor and the CLI's own
 choices from its `.mega-linter.yml`. With the CLI's file open beside it, `EXTENDS` **(5)**, the agent
 lists what is inherited **(6)**, what both files set **(7)**, and what is the CLI's own **(8)**:
 

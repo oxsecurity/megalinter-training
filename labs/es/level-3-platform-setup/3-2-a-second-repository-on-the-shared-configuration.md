@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-2-setup
   - annotated/agent/3-2-where
-source_rev: "c369437f40aa"
+source_rev: "e66854a2b098"
 ---
 
 # Laboratorio 3.2 - Un segundo repositorio con la configuración compartida
@@ -144,7 +144,7 @@ uno.
 
 #### Lo que debería ver ahora
 
-Una respuesta corta: los reporters y las exclusiones vienen del archivo compartido, la flavor y las
+Una respuesta corta: los reporters y los demás ajustes comunes vienen del archivo compartido, la flavor y las
 decisiones propias de la CLI de su `.mega-linter.yml`. Con el archivo de la CLI abierto al lado, `EXTENDS`
 **(5)**, el agente enumera lo heredado **(6)**, lo que definen ambos archivos **(7)** y lo propio de la CLI
 **(8)**:

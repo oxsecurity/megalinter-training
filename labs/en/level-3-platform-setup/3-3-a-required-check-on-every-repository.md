@@ -51,8 +51,14 @@ Goal: `main` of `megalinter-training-cli` requires the MegaLinter check, through
     megalinter-training-config.
     ```
 
-2. If your agent asks whether to commit the file: **yes**, with the request fields only. The answer of
-   the API also holds the `id`, dates and links of the ruleset, which mean nothing in another repository.
+2. The file keeps the request fields only, in a pull request you merge. The answer of the API also holds
+   the `id`, dates and links of the ruleset, which mean nothing in another repository: if your agent saved
+   them, or left the pull request open, send:
+
+    ```text title="Ask your agent"
+    Keep only the fields of the request in rulesets/main.json, then merge that pull
+    request.
+    ```
 
 #### Why
 
@@ -90,7 +96,7 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 
 #### You should now see
 
-In `megalinter-training-cli`, **Settings**, **Rulesets** lists `main` as Active, and the
+In `megalinter-training-cli`, **Settings**, **Rulesets** lists the ruleset (`main`, or the name your agent gave it) as Active, and the
 merge box of the setup pull request shows the **MegaLinter** checks as **Required** **(1)**, and the
 merge button stays grey **(2)** while they fail:
 

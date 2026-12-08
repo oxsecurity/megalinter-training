@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Lab 3.2 no longer expects exclusions in the shared file; Lab 3.3 asks for the request fields of the
+  ruleset in a merged pull request, and accepts any ruleset name
 - Help says what to do when the agent's permission mode refuses to merge; Lab 2.9 explains pylint's
   `import-error` on a pull request that changes only a test
 - Second Sonnet walk of Levels 1 to 3: Lab 1.1 names the four skills, Lab 1.3 prepares the auto-fix
