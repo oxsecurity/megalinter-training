@@ -126,6 +126,14 @@ export class Evidence {
     );
   }
 
+  // Commits of a branch that changed a file, newest first
+  fileCommits(id, file, ref = "main") {
+    return this.once(
+      `filecommits:${id}:${ref}:${file}`,
+      async () => (await this.gh.request(`/repos/${this.login}/${this.repoName(id)}/commits?path=${encodeURIComponent(file)}&sha=${ref}&per_page=100`)) || [],
+    );
+  }
+
   pullCommits(id, number) {
     return this.once(
       `pullcommits:${id}:${number}`,

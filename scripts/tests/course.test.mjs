@@ -145,10 +145,27 @@ test("Lab 3.12 passes on a merged MegaLinter upgrade of the workflow", async () 
   const ev = {
     tree: async () => [".github/dependabot.yml"],
     file: async () => "updates:\n  - package-ecosystem: github-actions\n",
+    fileCommits: async () => [{ commit: { committer: { date: "2026-11-30T10:00:00Z" } } }],
     mergedPulls: async () => [{ number: 7, title: "Upgrade MegaLinter to v11", merged_at: "2026-12-01T10:00:00Z" }],
     pullFiles: async () => [".github/workflows/mega-linter.yml"],
   };
-  assert.equal((await rules["3.12"](ev)).ok, true);
+  const result = await rules["3.12"](ev);
+  assert.equal(result.ok, true);
+  assert.match(result.message, /#7 upgraded it/);
+});
+
+test("Lab 3.12 passes with nothing to upgrade, and never cites a MegaLinter pull request of an earlier lab", async () => {
+  const ev = {
+    tree: async () => [".github/dependabot.yml"],
+    file: async () => "updates:\n  - package-ecosystem: github-actions\n",
+    fileCommits: async () => [{ commit: { committer: { date: "2026-12-08T08:40:00Z" } } }],
+    mergedPulls: async () => [{ number: 13, title: "Run MegaLinter with the Patchwork custom flavor", merged_at: "2026-12-08T06:41:52Z" }],
+    pullFiles: async () => [".github/workflows/mega-linter.yml"],
+  };
+  const result = await rules["3.12"](ev);
+  assert.equal(result.ok, true);
+  assert.doesNotMatch(result.message, /#13/);
+  assert.equal((await rules["3.12"]({ ...ev, tree: async () => [] })).ok, false);
 });
 
 test("command line options keep an = inside their value", () => {

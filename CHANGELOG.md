@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The Lab 3.12 check no longer takes a MegaLinter pull request of an earlier lab for the upgrade: with
+  nothing to upgrade, the Dependabot or Renovate configuration is enough, as the lab says
 - Lab 3.6 explains a `permission_denied: write_package` push when the package outlived a deleted flavor
   repository; Lab 3.9 accepts paying back any linter tied at the fewest errors; Lab 3.10 says the missing
   ruff configuration fails silently, retakes `3-10-why`, and its check accepts closing Kwame's emptied pull

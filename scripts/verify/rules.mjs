@@ -732,18 +732,18 @@ export const rules = {
     if (!/package-ecosystem:\s*["']?github-actions/.test(dependabot || "") && !renovate) {
       return miss("Neither Dependabot (github-actions) nor Renovate is configured");
     }
+    // Step 2 may find nothing to upgrade, which the lab accepts: an upgrade is cited only when it was merged
+    // after the update configuration, so a MegaLinter pull request of an earlier lab is never taken for one
+    const commits = await ev.fileCommits("patchwork", dependabot ? ".github/dependabot.yml" : renovate);
+    const configuredAt = commits.at(-1)?.commit?.committer?.date || "";
     // Any language: a merged pull request naming MegaLinter that changes its workflow or configuration
-    let upgrade = null;
-    for (const pull of (await ev.mergedPulls()).filter((p) => /mega-?linter/i.test(p.title))) {
+    for (const pull of (await ev.mergedPulls()).filter((p) => /mega-?linter/i.test(p.title) && p.merged_at > configuredAt)) {
       const files = await ev.pullFiles("patchwork", pull.number);
       if (files.some((file) => /^\.github\/workflows\/|(^|\/)\.mega-linter\.ya?ml$|\.pre-commit-config\.yaml$/.test(file))) {
-        upgrade = pull;
-        break;
+        return pass(`MegaLinter updates arrive as pull requests, and #${pull.number} upgraded it`, pull.merged_at);
       }
     }
-    return upgrade
-      ? pass(`MegaLinter updates arrive as pull requests (#${upgrade.number})`, upgrade.merged_at)
-      : miss("Merge a pull request that updates or upgrades MegaLinter");
+    return pass(`MegaLinter updates arrive as pull requests (${dependabot ? "Dependabot" : "Renovate"})`, configuredAt || undefined);
   },
 
   3.13: async (ev) => {
