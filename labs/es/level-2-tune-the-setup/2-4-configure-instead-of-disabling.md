@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "370b071370c0"
+source_rev: "93587da2b483"
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -147,7 +147,9 @@ Objetivo: los umbrales del Laboratorio 1.4 eliminados.
 #### Qué hacer
 
 1. Mire `.mega-linter.yml`: el paso 1 también corrigió los errores que los umbrales aceptaban, así que el
-   agente eliminó las cinco líneas `_DISABLE_ERRORS_IF_LESS_THAN`. Si queda alguna, envíe:
+   agente eliminó las cinco líneas `_DISABLE_ERRORS_IF_LESS_THAN`. Mire también el README: markdownlint
+   es un formateador, así que un título que no puede corregir es solo una advertencia, y la ejecución
+   sigue en verde. Si queda un umbral o el título `### What is inside`, envíe:
 
     ```text title="Pídale a su agente"
     Salde la deuda de MegaLinter que aceptamos en el Nivel 1: corrija esos errores y luego

@@ -90,7 +90,8 @@ files it does not touch, the run on `main` does.
 
 **`VALIDATE_ALL_CODEBASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}`**: the
 expression is `true` on a push to `main`, which lints the whole repository, and `false` everywhere else,
-which lints only the files that differ from `main`.
+which lints only the files that differ from `main`. Your agent may write the shorter
+`${{ github.ref == 'refs/heads/main' }}`: a pull request runs on its own ref, so it gives the same result.
 
 ![VS Code shows the MegaLinter workflow with fetch-depth 0 and the new VALIDATE_ALL_CODEBASE expression, beside the agent's explanation](../../_assets/annotated/agent/2-9-diff.png)
 

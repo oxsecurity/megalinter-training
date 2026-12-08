@@ -20,7 +20,7 @@ screenshots:
   - annotated/web/pr-go-green
   - annotated/agent/2-10-claim
   - annotated/web/claim-form-2
-source_rev: "ba2cb210357c"
+source_rev: "05f051d4e51b"
 ---
 
 # Laboratorio 2.10 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
@@ -116,7 +116,8 @@ Las claves que hay que leer:
   que se construye golangci-lint
 - **`.golangci.yml`**, si el agente configura golangci-lint: cada regla que desactiva, con un comentario
 - no queda ningún **`_DISABLE_ERRORS_IF_LESS_THAN`**, ni para Go ni para otro linter: el primer error de
-  cada linter, salvo lychee, vuelve a hacer fallar la ejecución
+  cada linter, salvo lychee, vuelve a hacer fallar la ejecución, excepto los formateadores, que informan
+  como advertencias lo que no pueden corregir
 
 ## Ha terminado el Nivel 2
 

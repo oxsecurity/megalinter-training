@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "370b071370c0"
+source_rev: "93587da2b483"
 ---
 
 # Lab 2.4 - Configurez les linters au lieu de les désactiver
@@ -145,7 +145,9 @@ Objectif : les seuils du Lab 1.4 supprimés.
 #### À faire
 
 1. Regardez `.mega-linter.yml` : l'étape 1 a aussi corrigé les erreurs que les seuils acceptaient, donc
-   l'agent a supprimé les cinq lignes `_DISABLE_ERRORS_IF_LESS_THAN`. S'il en reste, envoyez :
+   l'agent a supprimé les cinq lignes `_DISABLE_ERRORS_IF_LESS_THAN`. Regardez aussi le README :
+   markdownlint est un formateur, donc un titre qu'il ne sait pas corriger n'est qu'un avertissement, et
+   l'exécution reste verte. S'il reste un seuil ou le titre `### What is inside`, envoyez :
 
     ```text title="Demandez à votre agent"
     Remboursez la dette MegaLinter acceptée au Niveau 1 : corrigez ces erreurs, puis supprimez
