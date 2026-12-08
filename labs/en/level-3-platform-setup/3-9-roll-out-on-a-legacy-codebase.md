@@ -120,7 +120,7 @@ shrinks, and a removed linter can never regress, because it blocks again.
 #### You should now see
 
 The second pull request merged, and `DISABLE_ERRORS_LINTERS` one entry shorter. After your prompt
-**(5)**, the agent fixes the scripts **(6)**, tells what it changed **(7)**, and the one behavior that
+**(5)**, the agent fixes the files of that linter, here the scripts for shellcheck **(6)**, tells what it changed **(7)**, and the one behavior that
 changes with it **(8)**:
 
 ![VS Code shows scripts/nightly.sh after the shellcheck fixes, beside the agent's list of the changes and the behavior to be aware of](../../_assets/annotated/agent/3-9-pay.png)

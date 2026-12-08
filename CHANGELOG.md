@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Lab 3.6 explains a `permission_denied: write_package` push when the package outlived a deleted flavor
+  repository; Lab 3.9 accepts paying back any linter tied at the fewest errors; Lab 3.10 says the missing
+  ruff configuration fails silently, retakes `3-10-why`, and its check accepts closing Kwame's emptied pull
+  request
 - Lab 3.2 no longer expects exclusions in the shared file; Lab 3.3 asks for the request fields of the
   ruleset in a merged pull request, and accepts any ruleset name
 - Help says what to do when the agent's permission mode refuses to merge; Lab 2.9 explains pylint's

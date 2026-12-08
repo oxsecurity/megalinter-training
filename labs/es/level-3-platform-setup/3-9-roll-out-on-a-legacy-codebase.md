@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-9-setup
   - annotated/web/legacy-debt
   - annotated/agent/3-9-pay
-source_rev: "bbcd85d2d0c3"
+source_rev: "1b656a246ff0"
 ---
 
 # Laboratorio 3.9 - Despliegue en un código heredado sin bloquear al equipo
@@ -123,7 +123,7 @@ revisarla. La lista disminuye, y un linter eliminado de ella nunca puede retroce
 #### Lo que debería ver ahora
 
 La segunda pull request fusionada, y `DISABLE_ERRORS_LINTERS` con una entrada menos. Tras su prompt
-**(5)**, el agente corrige los scripts **(6)**, dice lo que cambió **(7)** y el comportamiento que cambia
+**(5)**, el agente corrige los archivos de ese linter, aquí los scripts para shellcheck **(6)**, dice lo que cambió **(7)** y el comportamiento que cambia
 con ello **(8)**:
 
 ![VS Code muestra scripts/nightly.sh tras las correcciones de shellcheck, junto a la lista de cambios del agente y el comportamiento que conviene conocer](../../_assets/annotated/agent/3-9-pay.png)

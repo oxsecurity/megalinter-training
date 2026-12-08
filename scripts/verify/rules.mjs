@@ -694,7 +694,17 @@ export const rules = {
       return miss("The setup is still broken on main", problems);
     }
     const green = await ev.greenMergedPulls("patchwork", (item) => new Date(item.merged_at) >= new Date(pull.created_at));
-    return green.length ? pass("The setup is repaired, and main is green again", green[0].merged_at) : miss("Merge the repair through a green pull request");
+    if (green.length) {
+      return pass("The setup is repaired, and main is green again", green[0].merged_at);
+    }
+    // A repair that undoes both of Kwame's changes leaves an empty pull request: closing it is fine too
+    if (pull.state === "closed" && !pull.merged_at) {
+      const run = await ev.latestMainRun("patchwork");
+      if (run?.conclusion === "success") {
+        return pass("Kwame's broken change was closed, and main is green", pull.closed_at);
+      }
+    }
+    return miss("Merge the repair through a green pull request");
   },
 
   3.11: async (ev) => {
