@@ -546,7 +546,8 @@
       "rule": "SC2164",
       "kind": "fix",
       "lab": "1.4",
-      "marker": "cd /opt/patchwork\n"
+      "marker": "cd /opt/patchwork\n",
+      "fixedWhen": "^set -[A-Za-z]*e"
     },
     {
       "id": "p1-shfmt-format",

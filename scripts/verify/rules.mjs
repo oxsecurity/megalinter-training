@@ -25,7 +25,8 @@ function seedsFor(ev, lab) {
   return ev.universe.seededIssues.filter((seed) => seed.lab === lab);
 }
 
-// fix seeds: the seeded snippet is gone, the file is still there. justify seeds: the code was kept.
+// fix seeds: the seeded snippet is gone, the file is still there, or the file matches the seed's fixedWhen
+// (a fix the linter accepts while the line stays: shellcheck drops SC2164 under set -e). justify seeds: the code was kept.
 // debt: linter keys whose errors are accepted (Lab 1.4), their fix seeds may stay
 async function seedOutcomes(ev, lab, repo = "patchwork", refs = ["main"], debt = new Set()) {
   const problems = [];
@@ -39,7 +40,7 @@ async function seedOutcomes(ev, lab, repo = "patchwork", refs = ["main"], debt =
     const text = await readFirst(ev, repo, seed.file, refs);
     if (text === null) {
       problems.push(`${seed.file} was removed: fix it instead of deleting it (${seed.linter})`);
-    } else if (seed.marker && text.replace(/\r\n/g, "\n").includes(seed.marker)) {
+    } else if (seed.marker && text.replace(/\r\n/g, "\n").includes(seed.marker) && !(seed.fixedWhen && new RegExp(seed.fixedWhen, "m").test(text))) {
       problems.push(`${seed.file} still holds the problem ${seed.linter} reports (${seed.rule || "formatting"})`);
     } else if (seed.keep && !text.includes(seed.keep)) {
       problems.push(`${seed.file}: "${seed.keep}" was removed. It was a false positive to justify, not code to delete (${seed.linter} ${seed.rule || ""})`);

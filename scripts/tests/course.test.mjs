@@ -438,6 +438,17 @@ test("Lab 1.4 accepts thresholds and lychee as debt, their fix seeds left in the
   assert.equal(descriptor.ok, true, JSON.stringify(descriptor.details));
 });
 
+test("Lab 1.4 accepts a fix the linter accepts while the seeded line stays (set -e for SC2164)", async () => {
+  const cd = universe.seededIssues.find((seed) => seed.rule === "SC2164");
+  const files = seededFiles(["1.4"], (seed) => seed === cd);
+  const left = await rules["1.4"](patchworkEvidence({ configText: LYCHEE, files, pulls: [setupMerged] }));
+  assert.equal(left.ok, false);
+  assert.match(left.details.join("\n"), /SC2164/);
+  files[cd.file] = `#!/usr/bin/env bash\nset -euo pipefail\n${files[cd.file]}`;
+  const errexit = await rules["1.4"](patchworkEvidence({ configText: LYCHEE, files, pulls: [setupMerged] }));
+  assert.equal(errexit.ok, true, JSON.stringify(errexit.details));
+});
+
 test("Lab 1.4 never accepts a security linter as debt", async () => {
   for (const security of [
     "# bandit debt of Lab 1.4, paid back later\nPYTHON_BANDIT_DISABLE_ERRORS_IF_LESS_THAN: 2\n",

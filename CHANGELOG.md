@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The Lab 1.4 check accepts `deploy.sh` made safe by `set -e`: shellcheck no longer reports its `cd`, so
+  the seeded line may stay
 - **Every lab has pictures of a real walk**, retaken with Claude Sonnet in VS Code: the agent panel beside
   the changed file, numbered pills cited in the text. Level 3, which had none, now has them too
 - Level 1 prompts ask the agent to check its fixes with MegaLinter on your machine; Lab 2.2 and Lab 2.3
