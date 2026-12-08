@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-13-plan
   - annotated/agent/3-13-done
-source_rev: "84b3656a13a0"
+source_rev: "25bb794d6f49"
 ---
 
 # Laboratorio 3.13 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
@@ -52,8 +52,9 @@ Objetivo: `reviewer-stats` en la configuración completa de la plataforma.
     - la última ejecución de MegaLinter en su rama `main` está en verde: desde el Laboratorio 3.9, los push
       a `main` analizan todo el repositorio
 2. Dé estos cinco puntos a su agente y pídale primero un plan. Propone una pull request por tipo de
-   corrección, con los errores que elimina cada una **(1)**, y las decisiones que necesita de usted antes
-   de empezar, como una contraseña escrita en el código o el usuario de un contenedor **(2)**.
+   corrección, con los errores que elimina cada una **(1)**, cómo comprueba cada fusión **(2)**, y las
+   decisiones que necesita de usted antes de empezar, como una contraseña escrita en el código o el usuario
+   de un contenedor.
    Respóndalas y déjele avanzar por las pull requests: puede dejar que fusione cada una cuando esté en
    verde
 

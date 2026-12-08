@@ -51,8 +51,8 @@ Goal: `reviewer-stats` on the full platform setup.
     - the last MegaLinter run on its `main` branch is green: since Lab 3.9, pushes to `main` lint the
       whole repository
 2. Give your agent these five points and ask for a plan first. It proposes one pull request per kind
-   of fix, with the errors each one removes **(1)**, and the decisions it needs from you before it starts,
-   such as a hardcoded password or a container user **(2)**. Answer them, then let it work through the
+   of fix, with the errors each one removes **(1)**, how it checks each merge **(2)**, and the decisions it
+   needs from you before it starts, such as a hardcoded password or a container user. Answer them, then let it work through the
    pull requests: you may let it merge each one once it is green
 
 ![The agent's plan for the legacy service: one pull request per kind of fix with the errors it removes, and the notes on how each merge is checked](../../_assets/annotated/agent/3-13-plan.png)
