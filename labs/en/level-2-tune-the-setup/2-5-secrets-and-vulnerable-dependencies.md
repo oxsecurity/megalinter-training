@@ -120,8 +120,10 @@ way Labs 2.3 and 2.4 did: exclude, fix, or configure with a reason, never a high
 
 #### You should now see
 
-Tomás's pull request merged, with a green **MegaLinter** check. The warning left is lychee's broken link
-in the README: Lab 1.4 accepted it for good, a website can break without any change of your code.
+Tomás's pull request merged, with a green **MegaLinter** check. Only warnings are left, and they do not
+block. lychee's broken link in the README stays: Lab 1.4 accepted it for good, a website can break without
+any change of your code. Others, such as bash-exec on scripts that are not executable, are quick fixes for
+later.
 
 ## If it goes wrong
 

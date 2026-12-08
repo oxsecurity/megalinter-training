@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "dd62e807934e"
+source_rev: "370b071370c0"
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -95,7 +95,8 @@ Objetivo: los falsos positivos tratados mediante configuración, cada uno con un
     - el bucket público de `infra/terraform/main.tf`: **hacerlo privado y endurecerlo** **(8)**, y omitir
       los controles que necesitan una segunda región, con un motivo
     - el tag y el digest de imagen de `kubernetes/deployment.yaml`: **omitirlos con un motivo**, el
-      workflow de release fija el tag en el momento del despliegue
+      clúster de demo ejecuta a propósito el último build del hackathon, hasta que Patchwork tenga un
+      pipeline de release
     - las probes del deployment: **omitirlas con un motivo**, la API ejecuta un comando puntual sin
       servidor que sondear
 
