@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "558f11e046b4"
+source_rev: "7c345c8aa199"
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -146,6 +146,8 @@ Objetivo: los falsos positivos tratados en la configuración, cada uno con un mo
     - `assert` en los tests (bandit B101): **configurar bandit para la carpeta tests**. Es como funciona pytest
     - fijar la versión de cada paquete apt (hadolint DL3008): **justificarlo** (suele costar más de lo que
       aporta en una imagen de demostración), o pida al agente que fije las versiones
+    - desactivar todo un linter (`DISABLE_LINTERS`), por ejemplo `standard` contra su estilo ESLint:
+      **no**. El paso 4 explica por qué
 
 #### Por qué
 
@@ -166,7 +168,9 @@ Las claves que hay que leer:
 - **`assert_used.skips`** **(2)** en `.bandit.yml`, como `["*/test_*.py"]` o `["*/tests/*.py"]`: bandit ya
   no informa de `assert` (B101) en los archivos de tests. Todas las demás comprobaciones de bandit siguen
   ejecutándose allí, y B101 sigue ejecutándose en el código de la aplicación. MegaLinter encuentra
-  `.bandit.yml` por su nombre en la raíz del repositorio
+  `.bandit.yml` por su nombre en la raíz del repositorio. Su agente puede en cambio terminar cada `assert`
+  de los tests con `# nosec B101`, con su razón en un comentario en la línea de arriba: bandit omite
+  entonces solo esa línea, lo que también vale
 - **`# yamllint disable-line rule:truthy`** **(4)** encima de `on:` en el workflow, con su razón: yamllint
   lee `on` como el booleano `true`, y GitHub Actions exige esta clave. El comentario desactiva una regla,
   solo en la línea siguiente
@@ -244,14 +248,14 @@ resume la deuda aceptada **(9)**: ningún umbral en un linter de seguridad.
 
 Las claves que hay que leer:
 
-- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3`** **(3)**: los 2 errores actuales de eslint no hacen
-  fallar la ejecución, un tercero sí. Todos los umbrales tienen esta forma,
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2`** **(3)**: el error actual de eslint no hace
+  fallar la ejecución, un segundo sí. Todos los umbrales tienen esta forma,
   `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`, con el valor del recuento actual más uno
-- **`PYTHON_FLAKE8_...: 2`** **(4)**, **`YAML_YAMLLINT_...: 3`** **(5)** y **`SPELL_CSPELL_...: 3`** **(6)**:
-  lo mismo, para flake8, yamllint y cspell, con sus propios recuentos
+- **`PYTHON_FLAKE8_...: 3`** **(4)**, **`PYTHON_RUFF_...: 2`** **(5)** y **`SPELL_CSPELL_...: 3`** **(6)**:
+  lo mismo, para flake8, ruff y cspell, con sus propios recuentos
 - **jscpd** **(7)**: su recuento es su número de clones, así que recibe el mismo umbral,
   `COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2` para 1 clon. Si su agente subió en su lugar el
-  porcentaje `threshold` de `.jscpd.json`, como aquí, pídale que lo vuelva a poner a 0 y que use el umbral
+  porcentaje `threshold` de `.jscpd.json`, pídale que lo vuelva a poner a 0 y que use el umbral
   de MegaLinter: un porcentaje más alto deja crecer la duplicación sin que nadie lo vea
 - **`DISABLE_ERRORS_LINTERS: [SPELL_LYCHEE]`** **(8)**: lychee se ejecuta e informa de sus enlaces rotos,
   pero nunca hace fallar la ejecución, sea cual sea su número

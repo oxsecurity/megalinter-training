@@ -61,6 +61,37 @@
         }
       ]
     },
+    "web/fork-after-init.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training",
+      "settle": 5000,
+      "steps": [
+        {
+          "wait": "td.react-directory-row-commit-cell a"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//a[@href='/oxsecurity/megalinter-training' and @data-hovercard-type='repository']/parent::*",
+          "#ref-picker-repos-header-ref-selector",
+          "tr.react-directory-row:has(a[title='eslint.config.js'])"
+        ],
+        "pad": 12,
+        "padTop": 92
+      },
+      "pills": [
+        {
+          "n": 4,
+          "selector": "#ref-picker-repos-header-ref-selector"
+        },
+        {
+          "n": 5,
+          "selectors": [
+            "tr.react-directory-row:has(a[title='api'])",
+            "tr.react-directory-row:has(a[title='web'])"
+          ]
+        }
+      ]
+    },
     "web/rulesets.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/settings/rules",
       "steps": [

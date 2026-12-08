@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: "e99dfc56f8bd"
+source_rev: "8f50b5a69cdf"
 ---
 
 # Lab 1.3 - Laissez votre agent mettre MegaLinter en place
@@ -215,6 +215,9 @@ Objectif : la configuration sur GitHub, avec MegaLinter qui tourne dessus.
     surveille la vérification, pour que les longs logs de CI restent hors de votre conversation. Les fichiers
     corrigés par la première exécution native restent non commités dans votre clone : le Lab 1.4 les
     commite avec les autres corrections.
+
+    Si l'agent propose d'abord de couper l'auto-fix en CI, gardez les fichiers tels quels : MegaLinter ne
+    commite ses corrections sur une pull request que quand son exécution passe, et celle-ci échoue.
 
     ![Claude Code commite sur une nouvelle branche, ouvre la pull request, puis confie la surveillance de la CI au sous-agent megalinter-watcher](../../_assets/annotated/agent/1-3-pr.png)
 

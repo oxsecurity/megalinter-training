@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "558f11e046b4"
+source_rev: "7c345c8aa199"
 ---
 
 # Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert
@@ -148,6 +148,8 @@ Objectif : les faux positifs traités dans la configuration, chacun avec une rai
       fonctionnement normal de pytest
     - épingler la version de chaque paquet apt (hadolint DL3008) : **le justifier** (cela coûte souvent plus
       qu'il ne rapporte pour une image de démo), ou demandez à l'agent d'épingler les versions
+    - désactiver tout un linter (`DISABLE_LINTERS`), par exemple `standard` contre votre style ESLint :
+      **non**. L'étape 4 explique pourquoi
 
 #### Pourquoi
 
@@ -168,7 +170,9 @@ Les clés à lire :
 - **`assert_used.skips`** **(2)** dans `.bandit.yml`, comme `["*/test_*.py"]` ou `["*/tests/*.py"]` : bandit
   ne signale plus les `assert` (B101) dans les fichiers de tests. Tous les autres contrôles de bandit y
   tournent toujours, et B101 tourne toujours sur le code de l'application. MegaLinter trouve `.bandit.yml`
-  par son nom à la racine du dépôt
+  par son nom à la racine du dépôt. Votre agent peut aussi terminer chaque `assert` des tests par
+  `# nosec B101`, avec sa raison en commentaire sur la ligne du dessus : bandit ignore alors cette ligne
+  seulement, ce qui convient aussi
 - **`# yamllint disable-line rule:truthy`** **(4)** au-dessus de `on:` dans le workflow, avec sa raison :
   yamllint lit `on` comme le booléen `true`, et GitHub Actions exige cette clé. Le commentaire désactive
   une règle, sur la ligne suivante seulement
@@ -247,14 +251,14 @@ la dette acceptée **(9)** : aucun seuil sur un linter de sécurité.
 
 Les clés à lire :
 
-- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3`** **(3)** : les 2 erreurs actuelles d'eslint ne font pas
-  échouer l'exécution, une 3e oui. Chaque seuil a cette forme, `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`,
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2`** **(3)** : l'erreur actuelle d'eslint ne fait pas
+  échouer l'exécution, une 2e oui. Chaque seuil a cette forme, `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`,
   réglé sur le nombre actuel plus un
-- **`PYTHON_FLAKE8_...: 2`** **(4)**, **`YAML_YAMLLINT_...: 3`** **(5)** et **`SPELL_CSPELL_...: 3`** **(6)** :
-  la même chose, pour flake8, yamllint et cspell, avec leurs propres nombres
+- **`PYTHON_FLAKE8_...: 3`** **(4)**, **`PYTHON_RUFF_...: 2`** **(5)** et **`SPELL_CSPELL_...: 3`** **(6)** :
+  la même chose, pour flake8, ruff et cspell, avec leurs propres nombres
 - **jscpd** **(7)** : son nombre est son nombre de clones, il reçoit donc le même seuil,
   `COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2` pour 1 clone. Si votre agent a plutôt relevé le
-  pourcentage `threshold` de `.jscpd.json`, comme ici, demandez-lui de le remettre à 0 et d'utiliser le
+  pourcentage `threshold` de `.jscpd.json`, demandez-lui de le remettre à 0 et d'utiliser le
   seuil de MegaLinter : un pourcentage relevé laisse la duplication grandir sans que personne ne le voie
 - **`DISABLE_ERRORS_LINTERS: [SPELL_LYCHEE]`** **(8)** : lychee tourne et signale ses liens cassés, mais ne
   fait jamais échouer l'exécution, quel que soit leur nombre

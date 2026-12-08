@@ -210,6 +210,9 @@ Goal: the setup on GitHub, with MegaLinter running on it.
     follows the check, so the long CI logs stay out of your conversation. The files the first native run
     fixed stay uncommitted in your clone: Lab 1.4 commits them with the other fixes.
 
+    If the agent asks whether to turn CI auto-fix off first, keep the files unchanged: MegaLinter commits
+    its fixes to a pull request only when its run passes, and this one fails.
+
     ![Claude Code commits on a new branch, opens the pull request, then hands the CI watch to the megalinter-watcher sub-agent](../../_assets/annotated/agent/1-3-pr.png)
 
     When the check ends, the agent reports it **(4)**: each linter in error, its count, and what it found:
