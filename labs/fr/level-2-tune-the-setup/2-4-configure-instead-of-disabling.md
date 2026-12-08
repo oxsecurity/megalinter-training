@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "dd62e807934e"
+source_rev: "93587da2b483"
 ---
 
 # Lab 2.4 - Configurez les linters au lieu de les désactiver
@@ -94,7 +94,8 @@ Objectif : les faux positifs traités par la configuration, chacun avec une rais
     - le bucket public de `infra/terraform/main.tf` : **le rendre privé et le durcir** **(8)**, et ignorer
       les contrôles qui demandent une deuxième région, avec une raison
     - le tag et le digest d'image de `kubernetes/deployment.yaml` : **les ignorer avec une raison**, le
-      workflow de release fixe le tag au moment du déploiement
+      cluster de démo exécute volontairement le dernier build du hackathon, tant que Patchwork n'a pas de
+      pipeline de release
     - les probes du déploiement : **les ignorer avec une raison**, l'API lance une commande ponctuelle,
       sans serveur à sonder
 
@@ -144,7 +145,9 @@ Objectif : les seuils du Lab 1.4 supprimés.
 #### À faire
 
 1. Regardez `.mega-linter.yml` : l'étape 1 a aussi corrigé les erreurs que les seuils acceptaient, donc
-   l'agent a supprimé les cinq lignes `_DISABLE_ERRORS_IF_LESS_THAN`. S'il en reste, envoyez :
+   l'agent a supprimé les cinq lignes `_DISABLE_ERRORS_IF_LESS_THAN`. Regardez aussi le README :
+   markdownlint est un formateur, donc un titre qu'il ne sait pas corriger n'est qu'un avertissement, et
+   l'exécution reste verte. S'il reste un seuil ou le titre `### What is inside`, envoyez :
 
     ```text title="Demandez à votre agent"
     Remboursez la dette MegaLinter acceptée au Niveau 1 : corrigez ces erreurs, puis supprimez

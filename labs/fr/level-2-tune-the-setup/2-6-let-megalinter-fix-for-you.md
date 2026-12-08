@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-6-check
   - annotated/web/pr-fix-commits
   - annotated/agent/2-6-none
-source_rev: "4bafe442eaf6"
+source_rev: "d2fbf17e78da"
 ---
 
 # Lab 2.6 - Laissez MegaLinter corriger pour vous
@@ -151,9 +151,10 @@ Objectif : plus aucun seuil sur un linter qui corrige ses propres résultats.
 
 #### Pourquoi
 
-Avec `APPLY_FIXES`, un formateur corrige ce qu'il trouve avant de compter : black, shfmt, prettier,
-sqlfluff ou markdownlint n'ont plus rien à accepter comme dette. Un seuil sur eux ne fait que cacher le
-jour où apparaît un résultat qu'ils ne savent pas corriger.
+Avec `APPLY_FIXES`, un formateur corrige ce qu'il trouve avant de compter : black, shfmt, prettier ou
+markdownlint n'ont plus rien à accepter comme dette. Ce qu'un formateur ne sait pas corriger, MegaLinter
+le signale par défaut comme un avertissement (`FORMATTERS_DISABLE_ERRORS: true`) : un seuil sur lui ne
+change rien aujourd'hui, et ne fait que cacher le jour où vous rendez les formateurs bloquants.
 
 #### Vous devriez maintenant voir
 
@@ -163,8 +164,8 @@ indique qu'il n'en reste aucune **(9)** : le Lab 2.4 les a toutes retirées **(1
 ![Claude Code répond qu'il ne reste aucun seuil, tous retirés par les corrections du Lab 2.4](../../_assets/annotated/agent/2-6-none.png)
 
 **`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`** supprimée, par exemple : markdownlint corrige ce
-qu'il peut avant de compter, donc un résultat qu'il ne sait pas corriger fait aussitôt échouer
-l'exécution.
+qu'il peut avant de compter, et signale le reste comme des avertissements.
+**`FORMATTERS_DISABLE_ERRORS: false`** rend les formateurs bloquants, comme les autres linters.
 
 ## En cas de problème
 

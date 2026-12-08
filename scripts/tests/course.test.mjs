@@ -110,6 +110,10 @@ test("an inline suppression needs a reason", () => {
   assert.equal(unjustifiedSuppressions("a.py", "import os  # noqa: F401 kept for the plugins\n").length, 0);
   assert.equal(unjustifiedSuppressions("a.py", "import os  # noqa: F401\n").length, 1);
   assert.equal(unjustifiedSuppressions("a.md", "<!-- markdownlint-disable-next-line MD013 the table row stays long -->\n").length, 0);
+  // One reason comment above a block of the same suppression covers the block, not a different one
+  const block = "    # assert is how pytest checks results\n    assert a  # nosec B101\n    assert b  # nosec B101\n";
+  assert.equal(unjustifiedSuppressions("t.py", block).length, 0);
+  assert.equal(unjustifiedSuppressions("t.py", `${block}    x = random.choice(r)  # nosec B311\n`).length, 1);
 });
 
 test("exclusions follow MegaLinter: directory names at any level, Python regexes", () => {

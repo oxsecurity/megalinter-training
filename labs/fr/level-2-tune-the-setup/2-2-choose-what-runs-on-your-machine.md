@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-proposal-ci
   - annotated/agent/2-2-config
-source_rev: "04b85ee48ba7"
+source_rev: "66214a59b2fd"
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -111,6 +111,10 @@ Objectif : `NATIVE_LINTERS` mis à jour, les nouveaux linters installés.
 
     ![VS Code montre le diff de .mega-linter.yml : deux linters ajoutés à NATIVE_LINTERS, à côté du rapport du premier run natif](../../_assets/annotated/agent/2-2-config.png)
 
+    Votre agent peut s'arrêter avant ce premier run, car les formateurs réécriraient les fichiers compilés
+    et vendorisés de la branche : c'est bien aussi, le premier run natif vient au Lab 2.3, une fois ces
+    fichiers exclus.
+
 2. Envoyez :
 
     ```text title="Demandez à votre agent"
@@ -136,8 +140,8 @@ npx mega-linter-runner@beta --native-setup TERRAFORM_TFLINT KUBERNETES_KUBECONFO
 
 #### Vous devriez maintenant voir
 
-Un commit qui modifie `NATIVE_LINTERS`, et un run natif qui liste les linters qu'il a ignorés
-(« not listed in NATIVE_LINTERS »).
+Un commit qui modifie `NATIVE_LINTERS`, et, si l'agent l'a lancé, un run natif qui liste les linters
+qu'il a ignorés (« not listed in NATIVE_LINTERS »).
 
 **`NATIVE_LINTERS`** reçoit les clés des nouveaux linters rapides, comme `KUBERNETES_KUBECONFORM` ou
 `TERRAFORM_TERRAFORM_FMT` : désormais, les runs natifs les utilisent aussi. Les linters laissés à la CI,

@@ -201,8 +201,8 @@ Claude Code and Cursor also get three sub-agents that keep long CI logs out of t
 
 #### You should now see
 
-Ask your agent "Which MegaLinter skills do you have?" **(1)**. It lists `megalinter-setup`, `megalinter-check`
-and `megalinter-fix` **(2)**, and the sub-agents the skills start **(3)**.
+Ask your agent "Which MegaLinter skills do you have?" **(1)**. It lists the four skills, from the entry point
+`megalinter` to `megalinter-fix` **(2)**, and the sub-agents the skills start **(3)**.
 
 ![Claude Code lists the four MegaLinter skills, each with what it does, then the three sub-agents](../../_assets/annotated/agent/1-1-skills.png)
 

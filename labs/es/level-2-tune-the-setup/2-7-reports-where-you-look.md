@@ -18,7 +18,7 @@ screenshots:
   - annotated/web/pr-sarif-files
   - annotated/web/code-scanning
   - annotated/agent/2-7-reporters
-source_rev: "1a32c85ab64e"
+source_rev: "a52a0b3199ee"
 ---
 
 # Laboratorio 2.7 - Informes donde usted mira
@@ -174,6 +174,15 @@ Markdown mostrado como resumen del job, la configuración del IDE).
   MegaLinter lo descartaba. Corregido por [#9786](https://github.com/oxsecurity/megalinter/pull/9786): use
   la imagen beta una vez fusionada la corrección. Los resultados de los demás linters no se ven afectados
 - **"Code scanning is not enabled"**: su fork es privado. El curso lo necesita público
+- **tflint falla con `403 API rate limit exceeded`** al descargar sus plugins: MegaLinter no le da su
+  token, y GitHub limita las descargas anónimas por dirección de runner. Pulse **Re-run failed jobs**
+  unos minutos más tarde, o deje que tflint use el token con
+  `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]` en `.mega-linter.yml`
+- **El envío indica `locationFromSarifResult: expected at least one location`**: un linter falló sin
+  hallazgos (tflint arriba, por ejemplo), y MegaLinter informó del fallo sin archivo, lo que code scanning
+  rechaza para todo el informe. Corregido por
+  [#9791](https://github.com/oxsecurity/megalinter/pull/9791): use la imagen beta una vez fusionado, o
+  vuelva a ejecutar el job cuando el linter pase
 
 ## Verifique su trabajo
 

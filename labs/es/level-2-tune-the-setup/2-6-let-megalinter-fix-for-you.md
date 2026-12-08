@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-6-check
   - annotated/web/pr-fix-commits
   - annotated/agent/2-6-none
-source_rev: "4bafe442eaf6"
+source_rev: "d2fbf17e78da"
 ---
 
 # Laboratorio 2.6 - Deje que MegaLinter corrija por usted
@@ -152,9 +152,10 @@ Objetivo: ningún umbral en un linter que corrige sus propios hallazgos.
 
 #### Por qué
 
-Con `APPLY_FIXES`, un formateador corrige lo que encuentra antes de contar: black, shfmt, prettier,
-sqlfluff o markdownlint no tienen nada que aceptar como deuda. Un umbral sobre ellos solo oculta el día
-en que aparece un hallazgo que no pueden corregir.
+Con `APPLY_FIXES`, un formateador corrige lo que encuentra antes de contar: black, shfmt, prettier o
+markdownlint no tienen nada que aceptar como deuda. Lo que un formateador no puede corregir, MegaLinter
+lo informa por defecto como advertencia (`FORMATTERS_DISABLE_ERRORS: true`): un umbral sobre él no
+cambia nada hoy, y solo oculta el día en que los formateadores pasen a bloquear.
 
 #### Lo que debería ver ahora
 
@@ -164,8 +165,8 @@ respuesta que indica que no queda ninguna **(9)**: el Laboratorio 2.4 los elimin
 ![Claude Code responde que no queda ningún umbral, todos eliminados por las correcciones del Laboratorio 2.4](../../_assets/annotated/agent/2-6-none.png)
 
 **`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`** eliminado, por ejemplo: markdownlint corrige lo
-que puede antes de contar, así que un hallazgo que no puede corregir hace fallar la ejecución de
-inmediato.
+que puede antes de contar, e informa el resto como advertencias. **`FORMATTERS_DISABLE_ERRORS: false`**
+hace que los formateadores bloqueen, como los demás linters.
 
 ## Si algo sale mal
 

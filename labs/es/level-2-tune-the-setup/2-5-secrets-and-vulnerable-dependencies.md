@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: "3d5d81a0ee7a"
+source_rev: "3370088c00e0"
 ---
 
 # Laboratorio 2.5 - Secretos y dependencias vulnerables
@@ -130,9 +130,10 @@ más alto.
 
 #### Lo que debería ver ahora
 
-La pull request de Tomás fusionada, con una comprobación **MegaLinter** en verde. La advertencia que
-queda es el enlace roto del README que señala lychee: el Laboratorio 1.4 lo aceptó de forma definitiva,
-un sitio web puede romperse sin ningún cambio en su código.
+La pull request de Tomás fusionada, con una comprobación **MegaLinter** en verde. Solo quedan
+advertencias, que no bloquean. El enlace roto del README que señala lychee se queda: el Laboratorio 1.4
+lo aceptó de forma definitiva, un sitio web puede romperse sin ningún cambio en su código. Las demás,
+como bash-exec en scripts que no son ejecutables, son correcciones rápidas para más tarde.
 
 ## Si algo sale mal
 

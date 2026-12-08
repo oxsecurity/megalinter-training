@@ -140,6 +140,8 @@ Goal: false positives handled in the configuration, each with a reason.
     - `assert` in tests (bandit B101): **configure bandit for the tests folder**. It is how pytest works
     - pinning every apt package version (hadolint DL3008): **justify it** (often more cost than value for a
       demo image), or ask the agent to pin the versions
+    - disabling a whole linter (`DISABLE_LINTERS`), for example `standard` against your ESLint style:
+      **no**. Step 4 explains why
 
 #### Why
 
@@ -160,7 +162,8 @@ The keys to read:
 - **`assert_used.skips`** **(2)** in `.bandit.yml`, such as `["*/test_*.py"]` or `["*/tests/*.py"]`: bandit
   no longer reports `assert` (B101) in the test files. Every other bandit check still runs there, and B101
   still runs on the application code. MegaLinter finds `.bandit.yml` by its name at the root of the
-  repository
+  repository. Your agent may instead end each test `assert` with `# nosec B101`, its reason in a comment
+  on the line above: bandit then skips that line only, which is fine too
 - **`# yamllint disable-line rule:truthy`** **(4)** above `on:` in the workflow, with its reason: yamllint
   reads `on` as the boolean `true`, and GitHub Actions requires this key. The comment turns off one rule,
   on the next line only
@@ -236,14 +239,14 @@ The linters and numbers depend on what is left in your repository.
 
 The keys to read:
 
-- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3`** **(3)**: eslint's 2 current errors do not fail the
-  run, a 3rd does. Every threshold has this form, `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`, set to the
+- **`TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2`** **(3)**: eslint's current error does not fail the
+  run, a 2nd does. Every threshold has this form, `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`, set to the
   current count plus one
-- **`PYTHON_FLAKE8_...: 2`** **(4)**, **`YAML_YAMLLINT_...: 3`** **(5)** and **`SPELL_CSPELL_...: 3`** **(6)**:
-  the same, for flake8, yamllint and cspell, with their own counts
+- **`PYTHON_FLAKE8_...: 3`** **(4)**, **`PYTHON_RUFF_...: 2`** **(5)** and **`SPELL_CSPELL_...: 3`** **(6)**:
+  the same, for flake8, ruff and cspell, with their own counts
 - **jscpd** **(7)**: its count is its number of clones, so it gets the same threshold,
   `COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2` for 1 clone. If your agent raised the `threshold`
-  percentage of `.jscpd.json` instead, as here, ask it to put that back to 0 and use the MegaLinter
+  percentage of `.jscpd.json` instead, ask it to put that back to 0 and use the MegaLinter
   threshold: a raised percentage lets the duplication grow without anyone seeing it
 - **`DISABLE_ERRORS_LINTERS: [SPELL_LYCHEE]`** **(8)**: lychee runs and reports its broken links, but never
   fails the run, whatever their number

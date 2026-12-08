@@ -23,7 +23,7 @@ screenshots:
   - annotated/web/fork-after-init
   - annotated/agent/1-2-tour
   - annotated/agent/1-2-check
-source_rev: 18f32a9d6168
+source_rev: "18f32a9d6168"
 ---
 
 # Laboratorio 1.2 - Haga un fork del curso y conozca Patchwork

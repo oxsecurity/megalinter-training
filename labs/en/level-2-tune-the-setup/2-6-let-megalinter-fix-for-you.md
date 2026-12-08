@@ -145,9 +145,10 @@ Goal: no threshold left on a linter that fixes its own findings.
 
 #### Why
 
-With `APPLY_FIXES`, a formatter fixes what it finds before counting: black, shfmt, prettier, sqlfluff or
-markdownlint have nothing left to accept as debt. A threshold on them only hides the day a finding they
-can not fix appears.
+With `APPLY_FIXES`, a formatter fixes what it finds before counting: black, shfmt, prettier or
+markdownlint have nothing left to accept as debt. What a formatter can not fix, MegaLinter reports as a
+warning by default (`FORMATTERS_DISABLE_ERRORS: true`): a threshold on it changes nothing today, and only
+hides the day you make the formatters blocking.
 
 #### You should now see
 
@@ -157,7 +158,8 @@ saying none is left **(9)**: Lab 2.4 removed them all **(10)**.
 ![Claude Code answers that no threshold is left, all removed by the fixes of Lab 2.4](../../_assets/annotated/agent/2-6-none.png)
 
 **`MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN`** removed, for example: markdownlint fixes what it
-can before it counts, so a finding it can not fix fails the run at once.
+can before it counts, and reports the rest as warnings. **`FORMATTERS_DISABLE_ERRORS: false`** makes the
+formatters block, like the other linters.
 
 ## If it goes wrong
 

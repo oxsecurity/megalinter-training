@@ -326,6 +326,10 @@ export const rules = {
     const config = await configAt(ev, "patchwork", refs);
     problems.push(...unjustifiedDisables(config?.text).map((item) => `.mega-linter.yml: ${item} has no reason in a comment`));
     problems.push(...(await suppressionsWithoutReason(ev, "patchwork", refs[refs.length - 1])).map((item) => `${item} has no reason`));
+    // Step 3 pays back the debt of Lab 1.4: a finding whose threshold is gone must be fixed, even when its
+    // linter is a formatter that only reports it as a warning (markdownlint's README heading)
+    const kept = new Set(debtEntries(config?.config).map((entry) => entry.key));
+    problems.push(...(await seedOutcomes(ev, "1.4", "patchwork", refs, kept)));
     return problems.length ? miss("Some problems are hidden instead of fixed or justified", problems) : pass("Every finding is fixed, configured or justified");
   },
 

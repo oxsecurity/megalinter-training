@@ -151,7 +151,12 @@ export function unjustifiedSuppressions(file, text) {
         .replace(/^[:\s-]+/, "")
         .replace(/(-->|\*\/)\s*$/, "")
         .trim();
-      const above = (lines[index - 1] || "").trim();
+      // A reason comment may head a block of consecutive lines carrying the same suppression
+      let top = index;
+      while (top > 0 && ((lines[top - 1].match(pattern) || [""])[0].trim() === match[0].trim())) {
+        top--;
+      }
+      const above = (lines[top - 1] || "").trim();
       const aboveIsComment =
         /^(#|\/\/|\/\*|\*|<!--)/.test(above) &&
         above

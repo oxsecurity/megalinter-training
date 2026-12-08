@@ -20,7 +20,7 @@ screenshots:
   - annotated/web/pr-go-green
   - annotated/agent/2-10-claim
   - annotated/web/claim-form-2
-source_rev: "ba2cb210357c"
+source_rev: "05f051d4e51b"
 ---
 
 # Lab 2.10 - Défi final : un coéquipier ajoute un nouveau langage
@@ -118,7 +118,8 @@ Les clés à lire :
 - **`.golangci.yml`**, si l'agent configure golangci-lint : chaque règle qu'il désactive, avec un
   commentaire
 - plus aucun **`_DISABLE_ERRORS_IF_LESS_THAN`**, pour Go ni pour un autre linter : la première erreur de
-  chaque linter, sauf lychee, fait de nouveau échouer l'exécution
+  chaque linter, sauf lychee, fait de nouveau échouer l'exécution, hormis les formateurs, qui signalent ce
+  qu'ils ne savent pas corriger comme des avertissements
 
 ## Vous avez terminé le Niveau 2
 

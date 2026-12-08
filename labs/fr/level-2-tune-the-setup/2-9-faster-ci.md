@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-9-diff
   - annotated/web/pr-diff-green
   - annotated/agent/2-9-flavor
-source_rev: "8fd86432cf90"
+source_rev: "c45febe8b497"
 ---
 
 # Lab 2.9 - Une CI plus rapide
@@ -95,7 +95,9 @@ sur `main` qui les signale.
 
 **`VALIDATE_ALL_CODEBASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}`** :
 l'expression vaut `true` sur un push vers `main`, ce qui analyse tout le dépôt, et `false` partout
-ailleurs, ce qui n'analyse que les fichiers qui diffèrent de `main`.
+ailleurs, ce qui n'analyse que les fichiers qui diffèrent de `main`. Votre agent peut écrire la forme plus
+courte `${{ github.ref == 'refs/heads/main' }}` : une pull request s'exécute sur sa propre ref, le
+résultat est donc le même.
 
 ![VS Code affiche le workflow MegaLinter avec fetch-depth 0 et la nouvelle expression de VALIDATE_ALL_CODEBASE, à côté de l'explication de l'agent](../../_assets/annotated/agent/2-9-diff.png)
 

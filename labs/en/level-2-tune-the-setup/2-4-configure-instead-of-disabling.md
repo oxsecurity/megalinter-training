@@ -89,8 +89,8 @@ Goal: false positives handled by configuration, each with a reason.
 1. The skill asks you before it disables or skips anything, or lists what needs your decision **(7)**. For the demo infrastructure, answer:
     - the public bucket of `infra/terraform/main.tf`: **make it private and harden it** **(8)**, and skip
       the checks that need a second region, with a reason
-    - the image tag and digest of `kubernetes/deployment.yaml`: **skip them with a reason**, the release
-      workflow sets the tag at deploy time
+    - the image tag and digest of `kubernetes/deployment.yaml`: **skip them with a reason**, the demo
+      cluster runs the newest hackathon build on purpose, until Patchwork has a release pipeline
     - the probes of the deployment: **skip them with a reason**, the API runs a one-shot command with no
       server to probe
 
@@ -139,7 +139,9 @@ Goal: the thresholds of Lab 1.4 gone.
 #### Do
 
 1. Look at `.mega-linter.yml`: step 1 fixed the errors the thresholds accepted too, so the agent removed
-   the five `_DISABLE_ERRORS_IF_LESS_THAN` lines. If some are left, send:
+   the five `_DISABLE_ERRORS_IF_LESS_THAN` lines. Look at the README too: markdownlint is a formatter, so
+   a heading it can not fix is only a warning, and the run stays green. If a threshold or the
+   `### What is inside` heading is left, send:
 
     ```text title="Ask your agent"
     Pay back the MegaLinter debt we accepted in Level 1: fix those errors, then remove

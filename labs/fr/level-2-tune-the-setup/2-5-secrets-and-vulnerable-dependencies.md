@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: "3d5d81a0ee7a"
+source_rev: "3370088c00e0"
 ---
 
 # Lab 2.5 - Secrets et dépendances vulnérables
@@ -129,9 +129,10 @@ comme aux Labs 2.3 et 2.4 : exclure, corriger, ou configurer avec une raison, ja
 
 #### Vous devriez maintenant voir
 
-La pull request de Tomás mergée, avec un check **MegaLinter** au vert. L'avertissement restant est le
-lien cassé du README signalé par lychee : le Lab 1.4 l'a accepté pour de bon, un site web peut casser sans
-aucun changement de votre code.
+La pull request de Tomás mergée, avec un check **MegaLinter** au vert. Il ne reste que des
+avertissements, qui ne bloquent pas. Le lien cassé du README signalé par lychee reste : le Lab 1.4 l'a
+accepté pour de bon, un site web peut casser sans aucun changement de votre code. Les autres, comme
+bash-exec sur des scripts non exécutables, sont des corrections rapides pour plus tard.
 
 ## En cas de problème
 

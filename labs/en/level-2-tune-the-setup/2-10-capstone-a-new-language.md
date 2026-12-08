@@ -111,7 +111,7 @@ The keys to read:
   joins it when your machine has a Go at least as recent as the one golangci-lint is built with
 - **`.golangci.yml`**, if the agent configures golangci-lint: each rule it turns off, with a comment
 - no **`_DISABLE_ERRORS_IF_LESS_THAN`** left, for Go or any other linter: the first error of every linter
-  but lychee fails the run again
+  but lychee fails the run again, except the formatters, which report what they can not fix as warnings
 
 ## You finished Level 2
 
