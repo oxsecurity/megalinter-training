@@ -167,6 +167,15 @@ the job summary, the IDE configuration).
   MegaLinter dropped it. Fixed by [#9786](https://github.com/oxsecurity/megalinter/pull/9786): use the beta
   image once it is merged. The other linters' findings are not affected
 - **"Code scanning is not enabled"**: your fork is private. The course needs it public
+- **tflint fails with `403 API rate limit exceeded`** while it downloads its plugins: MegaLinter does not
+  give it your token, and GitHub limits anonymous downloads per runner address. Click **Re-run failed
+  jobs** a few minutes later, or let tflint use the token with
+  `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]` in `.mega-linter.yml`
+- **The upload says `locationFromSarifResult: expected at least one location`**: a linter failed without
+  findings (tflint above, for example), and MegaLinter reported the failure without a file, which code
+  scanning refuses for the whole report. Fixed by
+  [#9791](https://github.com/oxsecurity/megalinter/pull/9791): use the beta image once it is merged, or
+  re-run the job once the linter passes
 
 ## Check your work
 

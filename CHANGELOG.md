@@ -5,7 +5,8 @@
 - Second Sonnet walk of Levels 1 to 3: Lab 1.1 names the four skills, Lab 1.3 prepares the auto-fix
   question, Lab 1.4 accepts an inline `# nosec` and refuses a disabled linter; Lab 2.2 accepts an agent that
   waits for Lab 2.3 before its first native run, Lab 2.4 gives a true reason for the image tag skips, Lab 2.5
-  says which warnings may stay
+  says which warnings may stay, Lab 2.6 says formatters report warnings by default, Lab 2.7 helps when
+  tflint hits the GitHub rate limit or code scanning refuses a result without a location
 - The Lab 2.4 check accepts one reason comment above a block of lines carrying the same suppression
 - The Lab 1.4 check accepts `deploy.sh` made safe by `set -e`: shellcheck no longer reports its `cd`, so
   the seeded line may stay
