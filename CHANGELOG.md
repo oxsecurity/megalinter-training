@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Lab 3.1 explains why native runs and hooks ignore the shared configuration on your machine, and how to
+  trust the repository (`--trust-repo-commands`); Lab 3.13 pictures how the agent checks each merge
 - The Lab 2.4 check skips the agent skills committed in Lab 3.11: their documentation examples carry
   suppression comments, which failed the Level 3 check of every learner who committed them
 - The Lab 3.12 check no longer takes a MegaLinter pull request of an earlier lab for the upgrade: with

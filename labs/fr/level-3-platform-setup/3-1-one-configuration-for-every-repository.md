@@ -6,8 +6,8 @@ level: 3
 lab: 1
 lang: fr
 depends_on:
-  variables: [EXTENDS, CONFIG_PROPERTIES_TO_APPEND]
-  runner_options: []
+  variables: [EXTENDS, CONFIG_PROPERTIES_TO_APPEND, NATIVE_TRUST_REPO_COMMANDS]
+  runner_options: [--trust-repo-commands]
   skills: [megalinter-setup]
   linters: []
   reporters: []
@@ -16,7 +16,7 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/3-1-extends
-source_rev: "fa761382206e"
+source_rev: "c5a931bce91d"
 ---
 
 # Lab 3.1 - Une seule configuration pour tous les dépôts
@@ -106,6 +106,10 @@ Un `.mega-linter.yml` plus court qui commence par `EXTENDS`, mergé avec une vé
   `CONFIG_PROPERTIES_TO_APPEND`
 - **MegaLinter ne peut pas lire l'URL** : le dépôt de configuration est privé. Il doit être public, ou
   l'exécution a besoin d'un token capable de le lire
+- **Votre machine n'applique pas les règles partagées** : les exécutions natives et les hooks affichent
+  `Remote EXTENDS ... ignored`. Sur votre machine, MegaLinter ignore une configuration distante tant que vous
+  ne faites pas confiance au dépôt : ajoutez `--trust-repo-commands` à la commande native (ou définissez
+  `NATIVE_TRUST_REPO_COMMANDS=true` dans votre environnement). La CI l'applique toujours
 
 ## Vérifiez votre travail
 
