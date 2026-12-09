@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The Lab 2.4 check skips the agent skills committed in Lab 3.11: their documentation examples carry
+  suppression comments, which failed the Level 3 check of every learner who committed them
 - The Lab 3.12 check no longer takes a MegaLinter pull request of an earlier lab for the upgrade: with
   nothing to upgrade, the Dependabot or Renovate configuration is enough, as the lab says
 - Lab 3.6 explains a `permission_denied: write_package` push when the package outlived a deleted flavor

@@ -21,7 +21,7 @@ import { claimUrl } from "../training/claim.mjs";
 import { checkLab } from "../verify/check-lab-template.mjs";
 import { checkPills } from "../verify/check-pills.mjs";
 import { Evidence } from "../verify/evidence.mjs";
-import { AUTO_FIX_COMMIT, debtEntries, labsOfLevel, rules } from "../verify/rules.mjs";
+import { AUTO_FIX_COMMIT, debtEntries, INSTALLED_SKILLS, labsOfLevel, rules } from "../verify/rules.mjs";
 
 const universe = readUniverse();
 const body = (fields) =>
@@ -139,6 +139,15 @@ test("Kwame's change breaks EXTENDS and points to a missing ruff configuration",
   const flat = breakConfig("EXTENDS:\n- https://example.com/a.yml\nPYTHON_RUFF_CONFIG_FILE: ruff.toml\n", "ada");
   assert.doesNotMatch(flat, /example\.com|: ruff\.toml/);
   assert.match(flat, /PYTHON_RUFF_CONFIG_FILE: \.ruff-ci\.toml/);
+});
+
+test("the suppression audit skips the agent skills committed in Lab 3.11, not the code", () => {
+  for (const file of [".agents/skills/megalinter-fix/linters/python_ruff.md", ".claude/skills/megalinter-check/SKILL.md", ".github/skills/x/SKILL.md"]) {
+    assert.match(file, INSTALLED_SKILLS);
+  }
+  for (const file of ["api/patchwork/skills/scoring.py", "skills/notes.md", "docs/.agents/skills/a.md"]) {
+    assert.doesNotMatch(file, INSTALLED_SKILLS);
+  }
 });
 
 test("Lab 3.12 passes on a merged MegaLinter upgrade of the workflow", async () => {
