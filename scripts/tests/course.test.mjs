@@ -21,7 +21,7 @@ import { claimUrl } from "../training/claim.mjs";
 import { checkLab } from "../verify/check-lab-template.mjs";
 import { checkPills } from "../verify/check-pills.mjs";
 import { Evidence } from "../verify/evidence.mjs";
-import { AUTO_FIX_COMMIT, debtEntries, labsOfLevel, rules } from "../verify/rules.mjs";
+import { AUTO_FIX_COMMIT, debtEntries, INSTALLED_SKILLS, labsOfLevel, rules } from "../verify/rules.mjs";
 
 const universe = readUniverse();
 const body = (fields) =>
@@ -141,14 +141,40 @@ test("Kwame's change breaks EXTENDS and points to a missing ruff configuration",
   assert.match(flat, /PYTHON_RUFF_CONFIG_FILE: \.ruff-ci\.toml/);
 });
 
+test("the suppression audit skips the agent skills committed in Lab 3.11, not the code", () => {
+  for (const file of [".agents/skills/megalinter-fix/linters/python_ruff.md", ".claude/skills/megalinter-check/SKILL.md", ".github/skills/x/SKILL.md"]) {
+    assert.match(file, INSTALLED_SKILLS);
+  }
+  for (const file of ["api/patchwork/skills/scoring.py", "skills/notes.md", "docs/.agents/skills/a.md"]) {
+    assert.doesNotMatch(file, INSTALLED_SKILLS);
+  }
+});
+
 test("Lab 3.12 passes on a merged MegaLinter upgrade of the workflow", async () => {
   const ev = {
     tree: async () => [".github/dependabot.yml"],
     file: async () => "updates:\n  - package-ecosystem: github-actions\n",
+    fileCommits: async () => [{ commit: { committer: { date: "2026-11-30T10:00:00Z" } } }],
     mergedPulls: async () => [{ number: 7, title: "Upgrade MegaLinter to v11", merged_at: "2026-12-01T10:00:00Z" }],
     pullFiles: async () => [".github/workflows/mega-linter.yml"],
   };
-  assert.equal((await rules["3.12"](ev)).ok, true);
+  const result = await rules["3.12"](ev);
+  assert.equal(result.ok, true);
+  assert.match(result.message, /#7 upgraded it/);
+});
+
+test("Lab 3.12 passes with nothing to upgrade, and never cites a MegaLinter pull request of an earlier lab", async () => {
+  const ev = {
+    tree: async () => [".github/dependabot.yml"],
+    file: async () => "updates:\n  - package-ecosystem: github-actions\n",
+    fileCommits: async () => [{ commit: { committer: { date: "2026-12-08T08:40:00Z" } } }],
+    mergedPulls: async () => [{ number: 13, title: "Run MegaLinter with the Patchwork custom flavor", merged_at: "2026-12-08T06:41:52Z" }],
+    pullFiles: async () => [".github/workflows/mega-linter.yml"],
+  };
+  const result = await rules["3.12"](ev);
+  assert.equal(result.ok, true);
+  assert.doesNotMatch(result.message, /#13/);
+  assert.equal((await rules["3.12"]({ ...ev, tree: async () => [] })).ok, false);
 });
 
 test("command line options keep an = inside their value", () => {

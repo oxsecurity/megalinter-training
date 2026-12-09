@@ -2,7 +2,7 @@
 title: "Aide"
 description: "Que faire quand un lab ne se déroule pas comme prévu : les causes habituelles, comment recommencer, et où poser vos questions."
 lang: fr
-source_rev: cd4bdc1679fb
+source_rev: "cbb8cf763959"
 ---
 
 # Aide
@@ -21,6 +21,9 @@ source_rev: cd4bdc1679fb
   cherché et où. La plupart des vérifications lisent la branche `main` : mergez d'abord
 - **Une limite d'un service gratuit** : la clé Google AI Studio a un quota par minute. Attendez, puis
   réessayez
+- **Votre agent ne peut pas merger** : son mode de permissions peut refuser `gh pr merge` comme une
+  action risquée (le mode auto de Claude Code le fait). Cliquez vous-même sur **Merge pull request** dans
+  GitHub, puis dites-le à l'agent
 
 ## Recommencer
 

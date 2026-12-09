@@ -137,6 +137,10 @@ tag and the pinned commit **(9)**:
   in a message, as separate commands (`gh repo create`, then the generator)
 - **The build fails on permissions**: the flavor repository needs **Settings**, **Actions**, **General**,
   **Workflow permissions** set to **Read and write**, or the token described in the custom flavor page
+- **The push of the image says `permission_denied: write_package`**: the package already exists, from a
+  flavor repository you deleted or renamed. Packages outlive their repository. In your profile, open
+  **Packages**, the package, **Package settings**, then **Manage Actions access**: add your new
+  repository with the **Write** role, and run the build again. Or delete the package there
 - **A linter is missing in the new runs**: it was not in the list. Add it to
   `megalinter-custom-flavor.yml` and rebuild
 

@@ -17,6 +17,8 @@ lang: en
 - **A check fails although the work looks done**: read the message, it names what was looked for and
   where. Most checks read the `main` branch: merge first
 - **A free service limit**: the Google AI Studio key has a quota per minute. Wait, then retry
+- **Your agent can not merge**: its permission mode may refuse `gh pr merge` as a risky action (Claude
+  Code's auto mode does). Click **Merge pull request** on GitHub yourself, then tell the agent
 
 ## Start over
 

@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-9-setup
   - annotated/web/legacy-debt
   - annotated/agent/3-9-pay
-source_rev: "bbcd85d2d0c3"
+source_rev: "1b656a246ff0"
 ---
 
 # Lab 3.9 - Déployez progressivement sur un code historique sans bloquer l'équipe
@@ -124,7 +124,7 @@ petite pour être relue. La liste raccourcit, et un linter retiré ne peut plus 
 #### Vous devriez maintenant voir
 
 La deuxième pull request mergée, et `DISABLE_ERRORS_LINTERS` raccourcie d'une entrée. Après votre prompt
-**(5)**, l'agent corrige les scripts **(6)**, dit ce qu'il a changé **(7)**, et le comportement qui change
+**(5)**, l'agent corrige les fichiers de ce linter, ici les scripts pour shellcheck **(6)**, dit ce qu'il a changé **(7)**, et le comportement qui change
 avec **(8)** :
 
 ![VS Code montre scripts/nightly.sh après les corrections de shellcheck, à côté de la liste des changements de l'agent et du comportement à connaître](../../_assets/annotated/agent/3-9-pay.png)

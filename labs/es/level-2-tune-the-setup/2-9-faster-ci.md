@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-9-diff
   - annotated/web/pr-diff-green
   - annotated/agent/2-9-flavor
-source_rev: "c45febe8b497"
+source_rev: "e47312a5d9bf"
 ---
 
 # Laboratorio 2.9 - Una CI más rápida
@@ -144,6 +144,9 @@ un repositorio que construye su propia imagen **(12)**.
 
 - **La ejecución sobre el diff no analiza nada**: el checkout solo trajo un commit. Se necesita
   `fetch-depth: 0`
+- **pylint informa `import-error` en una pull request que solo cambia un test**: con ese único archivo,
+  pylint no encuentra el paquete `patchwork` de al lado. `PYTHON_PYLINT_ARGUMENTS: --source-roots=api`
+  le indica dónde está el código
 
 ## Verifique su trabajo
 

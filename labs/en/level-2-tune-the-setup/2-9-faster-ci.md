@@ -137,6 +137,9 @@ building your own image **(12)**.
 ## If it goes wrong
 
 - **The diff run lints nothing**: the checkout fetched one commit only. `fetch-depth: 0` is needed
+- **pylint reports `import-error` on a pull request that changes only a test**: given that one file,
+  pylint does not find the `patchwork` package beside it. `PYTHON_PYLINT_ARGUMENTS: --source-roots=api`
+  tells it where the code lives
 
 ## Check your work
 

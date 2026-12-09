@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-10-why
   - annotated/agent/3-10-fix
-source_rev: "39394d2aca44"
+source_rev: "efb37dbcdeca"
 ---
 
 # Laboratorio 3.10 - Diagnostique una configuración rota
@@ -74,8 +74,10 @@ hacer Kwame preserva su intención: la corrección puede consistir en completar 
 
 #### Lo que debería ver ahora
 
-Dos causas: `EXTENDS` apunta a un archivo que no existe en el repositorio de configuración, y
-`PYTHON_RUFF_CONFIG_FILE` nombra un archivo de configuración del que nunca se hizo commit. El agente
+Dos problemas. `EXTENDS` apunta a un archivo que no existe en el repositorio de configuración:
+MegaLinter se detiene antes de que se ejecute ningún linter. `PYTHON_RUFF_CONFIG_FILE` nombra un archivo
+de configuración del que nunca se hizo commit: falla en silencio, ruff se ejecuta con sus reglas por
+defecto. El agente
 nombra la URL inexistente **(1)**, el archivo que falta **(2)**, y puede añadir lo que el `EXTENDS` roto
 también pierde: todo lo que aporta la configuración compartida **(3)**.
 
@@ -102,7 +104,9 @@ Objetivo: la pull request de Kwame en verde, o sustituida por una que funcione.
 #### Lo que debería ver ahora
 
 La pull request de Kwame fusionada, en verde, y `main` sigue extendiendo la configuración compartida. El
-agente indica lo que restauró y que las comprobaciones pasan **(5)**:
+agente indica lo que restauró y que las comprobaciones pasan **(5)**. Cuando la reparación deshace los
+dos cambios, la pull request ya no cambia nada: su agente puede proponer cerrarla con una nota para
+Kwame, lo que también vale:
 
 ![El informe del agente tras reparar la rama de Kwame: EXTENDS vuelve a la configuración compartida, la línea de ruff desaparece, las dos comprobaciones de MegaLinter en verde](../../_assets/annotated/agent/3-10-fix.png)
 

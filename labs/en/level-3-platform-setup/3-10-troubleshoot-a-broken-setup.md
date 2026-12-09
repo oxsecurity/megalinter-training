@@ -72,8 +72,9 @@ meant keeps his intent: the fix may be to complete his change rather than revert
 
 #### You should now see
 
-Two causes: `EXTENDS` points to a file that does not exist in the configuration repository, and
-`PYTHON_RUFF_CONFIG_FILE` names a configuration file that was never committed. The agent names
+Two problems. `EXTENDS` points to a file that does not exist in the configuration repository: MegaLinter
+stops before any linter runs. `PYTHON_RUFF_CONFIG_FILE` names a configuration file that was never
+committed: it fails silently, ruff runs with its own default rules. The agent names
 the missing URL **(1)**, the missing file **(2)**, and may add what the broken `EXTENDS` also drops:
 everything the shared configuration provides **(3)**.
 
@@ -99,7 +100,8 @@ Goal: Kwame's pull request green, or replaced by a working one.
 #### You should now see
 
 Kwame's pull request merged, green, and `main` still extending the shared configuration. The agent tells
-what it restored and that the checks pass **(5)**:
+what it restored and that the checks pass **(5)**. When the repair undoes both changes, the pull request
+changes nothing: your agent may offer to close it with a note to Kwame instead, which is fine too:
 
 ![The agent's report after repairing Kwame's branch: EXTENDS back to the shared configuration, the ruff line gone, both MegaLinter checks green](../../_assets/annotated/agent/3-10-fix.png)
 

@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "202118873dcb"
+source_rev: "8a9c4a168b24"
 ---
 
 # Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio
@@ -53,9 +53,14 @@ Objetivo: `main` de `megalinter-training-cli` exige la comprobación MegaLinter,
     megalinter-training-config.
     ```
 
-2. Si su agente pregunta si debe hacer commit del archivo: **sí**, solo con los campos de la petición. La
-   respuesta de la API también contiene el `id`, las fechas y los enlaces del ruleset, que no significan
-   nada en otro repositorio.
+2. El archivo solo guarda los campos de la petición, en una pull request que usted fusiona. La respuesta
+   de la API también contiene el `id`, las fechas y los enlaces del ruleset, que no significan nada en
+   otro repositorio: si su agente los guardó, o dejó la pull request abierta, envíe:
+
+    ```text title="Pídale a su agente"
+    Deje solo los campos de la petición en rulesets/main.json y luego fusione esa pull
+    request.
+    ```
 
 #### Por qué
 
@@ -94,7 +99,7 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 
 #### Lo que debería ver ahora
 
-En `megalinter-training-cli`, **Settings**, **Rulesets** muestra `main` como Active, y el cuadro de
+En `megalinter-training-cli`, **Settings**, **Rulesets** muestra el ruleset (`main`, o el nombre que le dio su agente) como Active, y el cuadro de
 fusión de la pull request de la configuración muestra las comprobaciones **MegaLinter** como **Required**
 **(1)**, y el botón de fusión sigue gris **(2)** mientras fallan:
 

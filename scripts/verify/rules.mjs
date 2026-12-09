@@ -19,6 +19,9 @@ const SLOW_OR_WHOLE_REPOSITORY = [
 // The commit MegaLinter pushes with APPLY_FIXES_MODE: commit, also once the megalinter-check skill re-pushed
 // it from the learner's clone with a prefix ("🤖 [MegaLinter] Apply linters fixes"), whoever its author is
 export const AUTO_FIX_COMMIT = /^[^\w[]*\[MegaLinter\]\s*Apply linters/iu;
+// Agent skills installed at the root of a repository (.agents/skills/, .claude/skills/...), as Lab 3.11 commits
+// them: third-party copies whose documentation shows suppression comments as examples, not your code
+export const INSTALLED_SKILLS = /^\.[\w-]+\/skills\//;
 const TEXT_FILE = /\.(py|ts|js|mjs|cjs|go|sh|ya?ml|json|md|tf|sql|toml|cfg|ini)$|(^|\/)(Dockerfile|\.[\w-]+rc)$/;
 
 function seedsFor(ev, lab) {
@@ -134,7 +137,9 @@ async function configAt(ev, repo, refs) {
 
 async function suppressionsWithoutReason(ev, repo, ref) {
   const findings = [];
-  const files = (await ev.tree(repo, ref)).filter((file) => TEXT_FILE.test(file) && !file.startsWith("megalinter-reports/"));
+  const files = (await ev.tree(repo, ref)).filter(
+    (file) => TEXT_FILE.test(file) && !file.startsWith("megalinter-reports/") && !INSTALLED_SKILLS.test(file),
+  );
   for (const file of files.slice(0, 250)) {
     const text = await ev.file(repo, file, ref);
     if (text) {
@@ -694,7 +699,17 @@ export const rules = {
       return miss("The setup is still broken on main", problems);
     }
     const green = await ev.greenMergedPulls("patchwork", (item) => new Date(item.merged_at) >= new Date(pull.created_at));
-    return green.length ? pass("The setup is repaired, and main is green again", green[0].merged_at) : miss("Merge the repair through a green pull request");
+    if (green.length) {
+      return pass("The setup is repaired, and main is green again", green[0].merged_at);
+    }
+    // A repair that undoes both of Kwame's changes leaves an empty pull request: closing it is fine too
+    if (pull.state === "closed" && !pull.merged_at) {
+      const run = await ev.latestMainRun("patchwork");
+      if (run?.conclusion === "success") {
+        return pass("Kwame's broken change was closed, and main is green", pull.closed_at);
+      }
+    }
+    return miss("Merge the repair through a green pull request");
   },
 
   3.11: async (ev) => {
@@ -722,18 +737,18 @@ export const rules = {
     if (!/package-ecosystem:\s*["']?github-actions/.test(dependabot || "") && !renovate) {
       return miss("Neither Dependabot (github-actions) nor Renovate is configured");
     }
+    // Step 2 may find nothing to upgrade, which the lab accepts: an upgrade is cited only when it was merged
+    // after the update configuration, so a MegaLinter pull request of an earlier lab is never taken for one
+    const commits = await ev.fileCommits("patchwork", dependabot ? ".github/dependabot.yml" : renovate);
+    const configuredAt = commits.at(-1)?.commit?.committer?.date || "";
     // Any language: a merged pull request naming MegaLinter that changes its workflow or configuration
-    let upgrade = null;
-    for (const pull of (await ev.mergedPulls()).filter((p) => /mega-?linter/i.test(p.title))) {
+    for (const pull of (await ev.mergedPulls()).filter((p) => /mega-?linter/i.test(p.title) && p.merged_at > configuredAt)) {
       const files = await ev.pullFiles("patchwork", pull.number);
       if (files.some((file) => /^\.github\/workflows\/|(^|\/)\.mega-linter\.ya?ml$|\.pre-commit-config\.yaml$/.test(file))) {
-        upgrade = pull;
-        break;
+        return pass(`MegaLinter updates arrive as pull requests, and #${pull.number} upgraded it`, pull.merged_at);
       }
     }
-    return upgrade
-      ? pass(`MegaLinter updates arrive as pull requests (#${upgrade.number})`, upgrade.merged_at)
-      : miss("Merge a pull request that updates or upgrades MegaLinter");
+    return pass(`MegaLinter updates arrive as pull requests (${dependabot ? "Dependabot" : "Renovate"})`, configuredAt || undefined);
   },
 
   3.13: async (ev) => {

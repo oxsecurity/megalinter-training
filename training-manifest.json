@@ -679,9 +679,12 @@
       "depends_on": {
         "variables": [
           "EXTENDS",
-          "CONFIG_PROPERTIES_TO_APPEND"
+          "CONFIG_PROPERTIES_TO_APPEND",
+          "NATIVE_TRUST_REPO_COMMANDS"
         ],
-        "runner_options": [],
+        "runner_options": [
+          "--trust-repo-commands"
+        ],
         "skills": [
           "megalinter-setup"
         ],
@@ -1326,6 +1329,9 @@
         "lab-2-10",
         "lab-3-13"
       ],
+      "NATIVE_TRUST_REPO_COMMANDS": [
+        "lab-3-1"
+      ],
       "PLUGINS": [
         "lab-3-4"
       ],
@@ -1402,6 +1408,9 @@
       ],
       "--setup-ci": [
         "lab-3-2"
+      ],
+      "--trust-repo-commands": [
+        "lab-3-1"
       ],
       "--upgrade": [
         "lab-3-12"

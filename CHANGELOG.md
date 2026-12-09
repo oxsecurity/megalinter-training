@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Lab 3.1 explains why native runs and hooks ignore the shared configuration on your machine, and how to
+  trust the repository (`--trust-repo-commands`); Lab 3.13 pictures how the agent checks each merge
+- The Lab 2.4 check skips the agent skills committed in Lab 3.11: their documentation examples carry
+  suppression comments, which failed the Level 3 check of every learner who committed them
+- The Lab 3.12 check no longer takes a MegaLinter pull request of an earlier lab for the upgrade: with
+  nothing to upgrade, the Dependabot or Renovate configuration is enough, as the lab says
+- Lab 3.6 explains a `permission_denied: write_package` push when the package outlived a deleted flavor
+  repository; Lab 3.9 accepts paying back any linter tied at the fewest errors; Lab 3.10 says the missing
+  ruff configuration fails silently, retakes `3-10-why`, and its check accepts closing Kwame's emptied pull
+  request
+- Lab 3.2 no longer expects exclusions in the shared file; Lab 3.3 asks for the request fields of the
+  ruleset in a merged pull request, and accepts any ruleset name
+- Help says what to do when the agent's permission mode refuses to merge; Lab 2.9 explains pylint's
+  `import-error` on a pull request that changes only a test
 - Second Sonnet walk of Levels 1 to 3: Lab 1.1 names the four skills, Lab 1.3 prepares the auto-fix
   question, Lab 1.4 accepts an inline `# nosec` and refuses a disabled linter; Lab 2.2 accepts an agent that
   waits for Lab 2.3 before its first native run, Lab 2.4 gives a true reason for the image tag skips, Lab 2.5

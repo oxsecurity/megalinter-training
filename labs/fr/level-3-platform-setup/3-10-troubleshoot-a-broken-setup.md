@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-10-why
   - annotated/agent/3-10-fix
-source_rev: "39394d2aca44"
+source_rev: "efb37dbcdeca"
 ---
 
 # Lab 3.10 - Dépannez une configuration cassée
@@ -76,8 +76,9 @@ modification plutôt qu'à l'annuler.
 
 #### Vous devriez maintenant voir
 
-Deux causes : `EXTENDS` pointe vers un fichier qui n'existe pas dans le dépôt de configuration, et
-`PYTHON_RUFF_CONFIG_FILE` nomme un fichier de configuration qui n'a jamais été commité. L'agent nomme
+Deux problèmes. `EXTENDS` pointe vers un fichier qui n'existe pas dans le dépôt de configuration :
+MegaLinter s'arrête avant qu'aucun linter ne tourne. `PYTHON_RUFF_CONFIG_FILE` nomme un fichier de
+configuration qui n'a jamais été commité : il échoue en silence, ruff tourne avec ses règles par défaut. L'agent nomme
 l'URL introuvable **(1)**, le fichier manquant **(2)**, et peut ajouter ce que l'`EXTENDS` cassé fait
 aussi perdre : tout ce qu'apporte la configuration partagée **(3)**.
 
@@ -104,7 +105,9 @@ Objectif : la pull request de Kwame au vert, ou remplacée par une pull request 
 #### Vous devriez maintenant voir
 
 La pull request de Kwame mergée, au vert, et `main` étend toujours la configuration partagée. L'agent dit
-ce qu'il a rétabli et que les checks passent **(5)** :
+ce qu'il a rétabli et que les checks passent **(5)**. Quand la réparation annule les deux changements, la
+pull request ne change plus rien : votre agent peut proposer de la fermer avec un mot pour Kwame, ce qui
+convient aussi :
 
 ![Le compte rendu de l'agent après la réparation de la branche de Kwame : EXTENDS revient à la configuration partagée, la ligne ruff a disparu, les deux checks MegaLinter sont au vert](../../_assets/annotated/agent/3-10-fix.png)
 

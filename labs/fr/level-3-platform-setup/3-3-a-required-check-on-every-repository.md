@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "202118873dcb"
+source_rev: "8a9c4a168b24"
 ---
 
 # Lab 3.3 - Un check obligatoire sur chaque dépôt
@@ -52,9 +52,14 @@ Objectif : `main` de `megalinter-training-cli` exige le check MegaLinter, par un
     megalinter-training-config.
     ```
 
-2. Si votre agent demande s'il faut commiter le fichier : **oui**, avec les seuls champs de la requête.
-   La réponse de l'API contient aussi l'`id`, les dates et les liens du ruleset, qui n'ont aucun sens dans
-   un autre dépôt.
+2. Le fichier ne garde que les champs de la requête, dans une pull request que vous mergez. La réponse de
+   l'API contient aussi l'`id`, les dates et les liens du ruleset, qui n'ont aucun sens dans un autre
+   dépôt : si votre agent les a enregistrés, ou a laissé la pull request ouverte, envoyez :
+
+    ```text title="Demandez à votre agent"
+    Ne gardez que les champs de la requête dans rulesets/main.json, puis mergez cette pull
+    request.
+    ```
 
 #### Pourquoi
 
@@ -92,7 +97,7 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 
 #### Vous devriez maintenant voir
 
-Dans `megalinter-training-cli`, **Settings**, **Rulesets** liste `main` comme Active, et la zone de
+Dans `megalinter-training-cli`, **Settings**, **Rulesets** liste le ruleset (`main`, ou le nom que votre agent lui a donné) comme Active, et la zone de
 merge de la pull request de l'installation montre les checks **MegaLinter** comme **Required** **(1)**,
 et le bouton de merge reste gris **(2)** tant qu'ils échouent :
 

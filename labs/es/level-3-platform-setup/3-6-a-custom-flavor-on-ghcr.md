@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-6-flavor
   - annotated/web/flavor-package
   - annotated/agent/3-6-use
-source_rev: "c30b0af3db58"
+source_rev: "60498df190eb"
 ---
 
 # Laboratorio 3.6 - Un flavor personalizado en ghcr.io
@@ -142,6 +142,10 @@ saber sobre la etiqueta de la imagen y el commit fijado **(9)**:
   apruébelo en un mensaje, como comandos separados (`gh repo create` y luego el generador)
 - **La construcción falla por permisos**: el repositorio del flavor necesita **Settings**, **Actions**, **General**,
   **Workflow permissions** configurado en **Read and write**, o el token descrito en la página de flavors personalizados
+- **El envío de la imagen indica `permission_denied: write_package`**: el paquete ya existe, de un
+  repositorio de flavor que borró o renombró. Los paquetes sobreviven a su repositorio. En su perfil, abra
+  **Packages**, el paquete, **Package settings** y luego **Manage Actions access**: añada su nuevo
+  repositorio con el rol **Write** y vuelva a lanzar el build. O borre el paquete allí
 - **Falta un linter en las nuevas ejecuciones**: no estaba en la lista. Añádalo a
   `megalinter-custom-flavor.yml` y vuelva a construir
 

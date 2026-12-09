@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-13-plan
   - annotated/agent/3-13-done
-source_rev: "84b3656a13a0"
+source_rev: "25bb794d6f49"
 ---
 
 # Lab 3.13 - Défi final : le service historique sur toute la configuration plateforme
@@ -53,8 +53,9 @@ Objectif : `reviewer-stats` sur toute la configuration plateforme.
     - la dernière exécution de MegaLinter sur sa branche `main` est au vert : depuis le Lab 3.9, les pushs sur
       `main` lintent tout le dépôt
 2. Donnez ces cinq points à votre agent et demandez-lui d'abord un plan. Il propose une pull request
-   par type de correction, avec les erreurs que chacune supprime **(1)**, et les décisions qu'il attend de
-   vous avant de commencer, comme un mot de passe en dur ou l'utilisateur d'un conteneur **(2)**.
+   par type de correction, avec les erreurs que chacune supprime **(1)**, la façon dont il vérifie chaque
+   merge **(2)**, et les décisions qu'il attend de vous avant de commencer, comme un mot de passe en dur ou
+   l'utilisateur d'un conteneur.
    Répondez-y, puis laissez-le enchaîner les pull requests : vous pouvez le laisser merger chacune une
    fois au vert
 
