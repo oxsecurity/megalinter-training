@@ -9,6 +9,7 @@
 - The checks accept one comment giving the reason of several disabled linters, as the prompt of Lab 1.3 does
 - **Lab 3.4** has two notes of the hackathon to find: an agent could remove the only one while it fixed the secrets of Lab 2.5
 - The checks no longer read the committed MegaLinter sub-agents, whose text quotes a suppression
+- **Lab 2.8** keeps the README and the script in one pull request, and no longer advises to leave `ty` to CI: its pre-command works on your machine once the repository is approved
 - **Lab 2.4** says why `ty` can still miss the API's libraries on your machine
 - **Lab 1.4** asks for the fixes in the setup pull request: some agents opened a second one
 - Labs 2.2 and 2.13 say that `--native-setup` replaces the list of native linters, and Lab 3.5 what a

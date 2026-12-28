@@ -128,8 +128,9 @@ Goal: see the hook work, once, for real.
 1. Send **(6)**:
 
     ```text title="Ask your agent"
-    I approved the repository. Add a script scripts/hello.sh that runs echo $1, and
-    commit it right away. Show me what the hook says, then fix it and commit again.
+    I approved the repository. On the same branch, add a script scripts/hello.sh that
+    runs echo $1, and commit it right away. Show me what the hook says, then fix it and
+    commit again.
     ```
 
 #### Why
@@ -185,9 +186,11 @@ The MegaLinter comment of the pull request **(9)**, then the README on `main`.
   still run in CI
 - **Your agent wants to approve the repository itself**: it can not, and it must not. The command is for you
 - **A hook already exists**: MegaLinter does not replace it. Tell your agent whether to keep it
-- **A linter fails on your machine and passes in CI**, such as ty that can not find `requests`, or ESLint
-  that can not load the packages `eslint.config.js` requires: the Docker image has them, your machine
-  does not. Ask your agent to keep that linter in CI only, out of `NATIVE_LINTERS`
+- **`ty` can not find `requests` on your machine**: its `PYTHON_TY_PRE_COMMANDS` installs it, in the
+  environment of the linter and not in your Python, once you approved the repository
+- **A linter fails on your machine and passes in CI**, such as ESLint that can not load the packages
+  `eslint.config.js` requires: the Docker image has them, your machine does not. Ask your agent to keep that
+  linter in CI only, out of `NATIVE_LINTERS`
 - **The agent commits with `--no-verify`**: refuse, and add to `AGENTS.md` that the hooks are never skipped
 
 ## Check your work

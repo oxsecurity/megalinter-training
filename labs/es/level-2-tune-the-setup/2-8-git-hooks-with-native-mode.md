@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-8-approve
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
-source_rev: "a1051e109530"
+source_rev: "72546527ec3c"
 ---
 
 # Laboratorio 2.8 - Git hooks con el modo nativo
@@ -130,8 +130,9 @@ Objetivo: ver funcionar el hook, una vez, de verdad.
 1. Envíe **(6)**:
 
     ```text title="Pídale a su agente"
-    He aprobado el repositorio. Añada un script scripts/hello.sh que ejecute echo $1, y haga
-    commit enseguida. Muéstreme lo que dice el hook, luego corríjalo y vuelva a hacer commit.
+    He aprobado el repositorio. En la misma rama, añada un script scripts/hello.sh que
+    ejecute echo $1, y haga commit enseguida. Muéstreme lo que dice el hook, luego
+    corríjalo y vuelva a hacer commit.
     ```
 
 #### Por qué
@@ -188,9 +189,11 @@ El comentario de MegaLinter de la pull request **(9)**, y luego el README en `ma
   linters se siguen ejecutando en la CI
 - **Su agente quiere aprobar el repositorio por su cuenta**: no puede, y no debe. El comando es para usted
 - **Ya existe un hook**: MegaLinter no lo reemplaza. Diga a su agente si debe conservarlo
-- **Un linter falla en su máquina y pasa en la CI**, como ty que no encuentra `requests`, o ESLint que no
-  puede cargar los paquetes que requiere `eslint.config.js`: la imagen Docker los tiene, su máquina no.
-  Pida a su agente que deje ese linter solo en la CI, fuera de `NATIVE_LINTERS`
+- **`ty` no encuentra `requests` en su máquina**: su `PYTHON_TY_PRE_COMMANDS` lo instala, en el entorno del
+  linter y no en su Python, una vez que usted aprobó el repositorio
+- **Un linter falla en su máquina y pasa en la CI**, como ESLint que no puede cargar los
+  paquetes que requiere `eslint.config.js`: la imagen Docker los tiene, su máquina no. Pida a su agente que
+  deje ese linter solo en la CI, fuera de `NATIVE_LINTERS`
 - **El agente hace commit con `--no-verify`**: niéguese, y añada a `AGENTS.md` que los hooks nunca se saltan
 
 ## Verifique su trabajo

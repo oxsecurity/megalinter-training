@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-8-approve
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
-source_rev: "a1051e109530"
+source_rev: "72546527ec3c"
 ---
 
 # Lab 2.8 - Des hooks Git avec le mode natif
@@ -132,9 +132,9 @@ Objectif : voir le hook fonctionner, une fois, pour de vrai.
 1. Envoyez **(6)** :
 
     ```text title="Demandez à votre agent"
-    J'ai approuvé le dépôt. Ajoutez un script scripts/hello.sh qui lance echo $1, et
-    commitez-le tout de suite. Montrez-moi ce que dit le hook, puis corrigez-le et commitez
-    à nouveau.
+    J'ai approuvé le dépôt. Sur la même branche, ajoutez un script scripts/hello.sh qui
+    lance echo $1, et commitez-le tout de suite. Montrez-moi ce que dit le hook, puis
+    corrigez-le et commitez à nouveau.
     ```
 
 #### Pourquoi
@@ -191,9 +191,11 @@ Le commentaire MegaLinter de la pull request **(9)**, puis le README sur `main`.
   D'ici là, ces linters tournent toujours en CI
 - **Votre agent veut approuver le dépôt lui-même** : il ne peut pas, et il ne doit pas. La commande est pour vous
 - **Un hook existe déjà** : MegaLinter ne le remplace pas. Dites à votre agent s'il faut le garder
-- **Un linter échoue sur votre machine et passe en CI**, comme ty qui ne trouve pas `requests`, ou ESLint
-  qui ne peut pas charger les paquets que requiert `eslint.config.js` : l'image Docker les contient, votre
-  machine non. Demandez à votre agent de garder ce linter en CI seulement, hors de `NATIVE_LINTERS`
+- **`ty` ne trouve pas `requests` sur votre machine** : son `PYTHON_TY_PRE_COMMANDS` l'installe, dans
+  l'environnement du linter et non dans votre Python, une fois que vous avez approuvé le dépôt
+- **Un linter échoue sur votre machine et passe en CI**, comme ESLint qui ne peut pas charger
+  les paquets que requiert `eslint.config.js` : l'image Docker les contient, votre machine non. Demandez à
+  votre agent de garder ce linter en CI seulement, hors de `NATIVE_LINTERS`
 - **L'agent commite avec `--no-verify`** : refusez, et ajoutez à `AGENTS.md` que les hooks ne sont jamais
   sautés
 
