@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
-source_rev: "e6d59776ed40"
+source_rev: "f18e5672f4d4"
 ---
 
 # Lab 3.9 - Défi final : le service historique sur toute la configuration plateforme
@@ -53,7 +53,7 @@ Objectif : `reviewer-stats` sur toute la configuration plateforme.
     - son `.mega-linter.yml` étend la configuration partagée
     - son workflow exécute votre flavor personnalisée (ajoutez à la flavor les linters dont il a besoin s'il en manque)
     - son `README.md` dit à l'équipe comment installer les hooks Git de MegaLinter, et ils tournent dans votre
-      clone
+      clone, que vous approuvez dans un terminal comme au Lab 2.8
     - `DISABLE_ERRORS_LINTERS` est vide : chaque erreur historique est corrigée, ou justifiée par une raison.
       Seul `SPELL_LYCHEE`, que la configuration partagée laisse non bloquant, peut rester
     - la dernière exécution de MegaLinter sur sa branche `main` est au vert : depuis le Lab 3.8, les pushs sur
@@ -87,8 +87,9 @@ propre règle, votre propre image, observabilité et déploiement progressif sur
 propres dépôts, commencez par le Niveau 1, ajustez avec le Niveau 2, et ne prenez du Niveau 3 que ce dont
 vous avez besoin.
 
-Votre machine fait encore confiance au dépôt d'entraînement : ouvrez un terminal dans votre clone de
-Patchwork, et lancez la commande d'approbation du Lab 2.8 avec `--revoke-repo`.
+Votre machine fait encore confiance aux dépôts d'entraînement : ouvrez un terminal dans votre clone de
+Patchwork, puis dans votre clone de `megalinter-training-legacy`, et lancez dans chacun la commande
+d'approbation du Lab 2.8 avec `--revoke-repo`.
 
 ## En cas de problème
 

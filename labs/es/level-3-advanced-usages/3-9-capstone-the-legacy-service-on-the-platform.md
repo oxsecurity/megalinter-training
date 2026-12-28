@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
-source_rev: "e6d59776ed40"
+source_rev: "f18e5672f4d4"
 ---
 
 # Laboratorio 3.9 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
@@ -51,7 +51,8 @@ Objetivo: `reviewer-stats` en la configuración completa de la plataforma.
    al final:
     - su `.mega-linter.yml` extiende la configuración compartida
     - su workflow ejecuta su flavor personalizado (añada al flavor los linters que necesite si falta alguno)
-    - su `README.md` indica al equipo cómo instalar los git hooks de MegaLinter, y se ejecutan en su clon
+    - su `README.md` indica al equipo cómo instalar los git hooks de MegaLinter, y se ejecutan en su clon,
+      que usted aprueba en un terminal como en el Laboratorio 2.8
     - `DISABLE_ERRORS_LINTERS` está vacío: cada error heredado está corregido, o justificado con un motivo.
       Solo `SPELL_LYCHEE`, que la configuración compartida deja como no bloqueante, puede quedarse
     - la última ejecución de MegaLinter en su rama `main` está en verde: desde el Laboratorio 3.8, los push
@@ -85,8 +86,9 @@ luego fue más allá: configuración compartida, comprobaciones obligatorias en 
 su propia imagen, observabilidad y un despliegue progresivo en código heredado. En sus propios repositorios,
 empiece con el Nivel 1, ajuste con el Nivel 2 y tome del Nivel 3 solo lo que necesite.
 
-Su máquina todavía confía en el repositorio de prácticas: abra un terminal en su clon de Patchwork y ejecute el
-comando de aprobación del Laboratorio 2.8 con `--revoke-repo`.
+Su máquina todavía confía en los repositorios de prácticas: abra un terminal en su clon de Patchwork, y luego en
+su clon de `megalinter-training-legacy`, y ejecute en cada uno el comando de aprobación del Laboratorio 2.8 con
+`--revoke-repo`.
 
 ## Si algo sale mal
 

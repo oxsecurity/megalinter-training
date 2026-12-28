@@ -49,7 +49,8 @@ Goal: `reviewer-stats` on the full platform setup.
    at the end:
     - its `.mega-linter.yml` extends the shared configuration
     - its workflow runs your custom flavor (add the linters it needs to the flavor if some are missing)
-    - its `README.md` tells the team how to install the MegaLinter git hooks, and they run in your clone
+    - its `README.md` tells the team how to install the MegaLinter git hooks, and they run in your clone,
+      which you approve in a terminal as in Lab 2.8
     - `DISABLE_ERRORS_LINTERS` is empty: every legacy error is fixed, or justified with a reason. Only
       `SPELL_LYCHEE`, kept non-blocking by the shared configuration, may stay
     - the last MegaLinter run on its `main` branch is green: since Lab 3.8, pushes to `main` lint the
@@ -81,8 +82,8 @@ shared configuration, required checks everywhere, your own rule, your own image,
 rollout. In your own repositories, start with Level 1, tune with Level 2, and take from Level 3 only what
 you need.
 
-Your machine still trusts the practice repository: open a terminal in your Patchwork clone, and run the
-approval command of Lab 2.8 with `--revoke-repo`.
+Your machine still trusts the practice repositories: open a terminal in your Patchwork clone, then in your
+`megalinter-training-legacy` clone, and run the approval command of Lab 2.8 with `--revoke-repo` in each.
 
 ## If it goes wrong
 
