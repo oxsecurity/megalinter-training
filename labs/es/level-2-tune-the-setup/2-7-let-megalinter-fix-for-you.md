@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-7-check
   - annotated/web/pr-fix-commits
   - annotated/agent/2-7-none
-source_rev: "158659016575"
+source_rev: "b5122e8149a7"
 ---
 
 # Laboratorio 2.7 - Deje que MegaLinter corrija por usted
@@ -177,7 +177,8 @@ hace que los formateadores bloqueen, como los demás linters.
   hace commit de las correcciones cuando la ejecución pasa. Aquí flake8 y ruff encontraron una variable
   llamada `l`, que ningún formateador corrige: una vez renombrada por el agente, la siguiente ejecución pasó
   e hizo push de las correcciones
-- **El agente informa del commit de corrección sin comprobaciones, y se detiene**: pídale que traiga el
+- **El agente informa del commit de corrección sin comprobaciones, o de comprobaciones que esperan una aprobación
+  (`action_required`), y se detiene**: no las apruebe. Pídale que traiga el
   commit y haga push de un commit vacío. MegaLinter puede hacer push de un segundo commit de corrección,
   cuando un formateador cambia lo que otro corrigió: la misma respuesta
 - **MegaLinter reporta correcciones pero no hace push de nada**: el paso de checkout todavía tiene

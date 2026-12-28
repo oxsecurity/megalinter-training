@@ -6,7 +6,7 @@ level: 2
 lab: 4
 lang: en
 depends_on:
-  variables: [PYTHON_PYLINT_PRE_COMMANDS, PYTHON_PYRIGHT_PRE_COMMANDS, PYTHON_TY_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
+  variables: [PYTHON_PYLINT_PRE_COMMANDS, PYTHON_TY_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
   linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, REPOSITORY_CHECKOV, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT, REPOSITORY_TRIVY]
@@ -100,9 +100,8 @@ Goal: false positives handled by configuration, each with a reason.
     - the team's names in `config/team.yml` (cspell): **add them to the project dictionary**
     - `random.choice` in `github_client.py` (bandit B311): **justify it inline**. It picks a backup reviewer,
       it is not security
-    - `import-error` on `yaml` and `requests` (pylint, pyright, ty): **install them with
-      `PYTHON_PYLINT_PRE_COMMANDS`, `PYTHON_PYRIGHT_PRE_COMMANDS` and `PYTHON_TY_PRE_COMMANDS`**, with a
-      comment: MegaLinter does not install the API's dependencies. Refuse a `PRE_COMMANDS` alone: it runs
+    - `import-error` on `yaml` and `requests` (pylint, ty): **install them with
+      `PYTHON_PYLINT_PRE_COMMANDS` and `PYTHON_TY_PRE_COMMANDS`**, with a comment: MegaLinter does not install the API's dependencies. Refuse a `PRE_COMMANDS` alone: it runs
       before every run, whatever the linters
 
 #### Why
@@ -235,7 +234,7 @@ only run in CI, such as pylint or checkov, may be left: the agent fixes them in 
 
 - **The check says `docs/hackathon.md` still holds the MD030 problem**: the agent discarded the fix of your
   native run with the line-ending changes of other files. Ask it to keep the fixes MegaLinter made
-- **`ty` or pyright still reports `yaml` and `requests` on your machine**: a native run ignores the
+- **`ty` still reports `yaml` and `requests` on your machine**: a native run ignores the
   `PRE_COMMANDS` until you approve the repository, in Lab 2.8. CI runs them
 - **The agent swaps `random.choice` for `secrets.choice`**: it only silences the linter, and the check of
   this lab says so. Ask for `# nosec B311` with its reason

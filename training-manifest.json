@@ -408,7 +408,6 @@
       "depends_on": {
         "variables": [
           "PYTHON_PYLINT_PRE_COMMANDS",
-          "PYTHON_PYRIGHT_PRE_COMMANDS",
           "PYTHON_TY_PRE_COMMANDS",
           "DISABLE_LINTERS",
           "DISABLE_ERRORS_LINTERS",
@@ -1350,9 +1349,6 @@
         "lab-1-4"
       ],
       "PYTHON_PYLINT_PRE_COMMANDS": [
-        "lab-2-4"
-      ],
-      "PYTHON_PYRIGHT_PRE_COMMANDS": [
         "lab-2-4"
       ],
       "PYTHON_RUFF_CONFIG_FILE": [

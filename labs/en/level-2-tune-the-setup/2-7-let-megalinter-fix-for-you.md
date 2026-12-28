@@ -168,7 +168,8 @@ formatters block, like the other linters.
 - **The first run fails and MegaLinter pushes no fix commit**: the workflow commits the fixes only when the
   run passes. Here flake8 and ruff found a variable named `l`, which no formatter fixes: once the agent
   renamed it, the next run passed and pushed the fixes
-- **The agent reports the fix commit without checks, and stops**: ask it to pull the commit and push an
+- **The agent reports the fix commit without checks, or checks waiting for an approval (`action_required`), and
+  stops**: do not approve them. Ask it to pull the commit and push an
   empty commit. MegaLinter may push a second fix commit, when a formatter changes what another one fixed:
   same answer
 - **MegaLinter reports fixes but pushes nothing**: the checkout step still has

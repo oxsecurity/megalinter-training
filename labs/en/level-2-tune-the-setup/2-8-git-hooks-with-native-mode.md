@@ -16,6 +16,7 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/2-8-approve
+  - annotated/agent/2-8-always
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
 ---
@@ -117,7 +118,11 @@ keeps the approval. `--revoke-repo` removes both: run it when you finish the cou
 
 The terminal confirms that the repository is approved **(5)**:
 
-![The terminal asks for the approval, lists the configuration files and the pip commands of pylint, pyright and ty, then the answer y and Approved](../../_assets/annotated/agent/2-8-approve.png)
+![The terminal asks for the approval, lists the configuration files and the pip commands of pylint and ty, then the answer y and Approved](../../_assets/annotated/agent/2-8-approve.png)
+
+Then `--always-approve-repo` says what you accept, and waits for the word `always`:
+
+![The terminal warns that any future commit in this folder can run code on this machine, says that --approve-repo is safer, then the answer always and Always approved](../../_assets/annotated/agent/2-8-always.png)
 
 ### 3. Watch the hook refuse a bad commit
 

@@ -16,9 +16,10 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/2-8-approve
+  - annotated/agent/2-8-always
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
-source_rev: "72546527ec3c"
+source_rev: "d90732785b80"
 ---
 
 # Laboratorio 2.8 - Git hooks con el modo nativo
@@ -119,7 +120,11 @@ errores, conserva la aprobación. `--revoke-repo` quita las dos: ejecútela cuan
 
 El terminal confirma que el repositorio está aprobado **(5)**:
 
-![El terminal pide la aprobación, enumera los archivos de configuración y los comandos pip de pylint, pyright y ty, y luego muestra la respuesta "y" y el mensaje Approved](../../_assets/annotated/agent/2-8-approve.png)
+![El terminal pide la aprobación, enumera los archivos de configuración y los comandos pip de pylint y ty, y luego muestra la respuesta "y" y el mensaje Approved](../../_assets/annotated/agent/2-8-approve.png)
+
+Luego `--always-approve-repo` dice lo que usted acepta, y espera la palabra `always`:
+
+![El terminal avisa de que cualquier commit futuro en esta carpeta puede ejecutar código en esta máquina, dice que --approve-repo es más seguro, y luego muestra la respuesta always y el mensaje Always approved](../../_assets/annotated/agent/2-8-always.png)
 
 ### 3. Vea cómo el hook rechaza un commit incorrecto
 

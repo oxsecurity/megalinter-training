@@ -13,6 +13,9 @@
   previous labs only
 - **Lab 1.4** commits the files that MegaLinter fixed too: some agents left them aside
 - **Lab 2.2** undoes what the first native run rewrote: the vendored code is excluded in the next lab only
+- **Labs 2.4 and 2.5** ask for the pre-commands of pylint and ty only: in CI, pyright finds the packages by itself
+- **Lab 2.7** says what to do when the checks of a MegaLinter fix commit wait for an approval
+- **Lab 2.8** has new pictures, with the warning of `--always-approve-repo`
 - **Lab 3.9** says to approve the legacy clone too, for its hooks, and to remove both approvals at the end
 - **Lab 3.3** asks for the pull request of the ruleset file, which some agents never opened
 - **Lab 2.11** keeps MegaLinter on the beta: some agents pinned a released version so that Dependabot could update it

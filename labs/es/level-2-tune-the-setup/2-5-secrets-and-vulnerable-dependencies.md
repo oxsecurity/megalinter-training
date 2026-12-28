@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: "06c4ed087310"
+source_rev: "4b75d1843102"
 ---
 
 # Laboratorio 2.5 - Secretos y dependencias vulnerables
@@ -116,9 +116,9 @@ Objetivo: todo el hackathon en `main`, en verde.
 
     ```text title="Pídale a su agente"
     Corrija lo que sigue en rojo, como en el Laboratorio 2.4: primero una corrección, si no
-    una configuración o una excepción con su motivo. Los paquetes que les faltan a pylint,
-    pyright y ty se instalan solo en la CI, con los PRE_COMMANDS de cada linter: estos
-    tres linters se quedan en la CI. Haga push, y vigile la pull request hasta que esté
+    una configuración o una excepción con su motivo. Los paquetes que les faltan a pylint y
+    ty se instalan solo en la CI, con los PRE_COMMANDS de cada linter: estos dos
+    linters se quedan en la CI. Haga push, y vigile la pull request hasta que esté
     en verde.
     ```
 

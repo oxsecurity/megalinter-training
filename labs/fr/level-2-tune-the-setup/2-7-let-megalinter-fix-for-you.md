@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-7-check
   - annotated/web/pr-fix-commits
   - annotated/agent/2-7-none
-source_rev: "158659016575"
+source_rev: "b5122e8149a7"
 ---
 
 # Lab 2.7 - Laissez MegaLinter corriger pour vous
@@ -175,7 +175,8 @@ qu'il peut avant de compter, et signale le reste comme des avertissements.
 - **Le premier run échoue et MegaLinter ne pousse aucun commit de correction** : le workflow ne commite les
   corrections que quand le run réussit. Ici, flake8 et ruff ont trouvé une variable nommée `l`, qu'aucun
   formateur ne corrige : une fois renommée par l'agent, le run suivant a réussi et poussé les corrections
-- **L'agent signale le commit de correction sans vérification, et s'arrête** : demandez-lui de récupérer
+- **L'agent signale le commit de correction sans vérification, ou des vérifications qui attendent une approbation
+  (`action_required`), et s'arrête** : ne les approuvez pas. Demandez-lui de récupérer
   le commit et de pousser un commit vide. MegaLinter peut pousser un deuxième commit de correction, quand un
   formateur modifie ce qu'un autre a corrigé : même réponse
 - **MegaLinter signale des corrections mais ne pousse rien** : l'étape de checkout a encore
