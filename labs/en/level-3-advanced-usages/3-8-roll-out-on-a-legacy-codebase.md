@@ -81,6 +81,8 @@ Goal: MegaLinter on, nothing blocking yet, new code held to the standard.
       reporting, and they are the first to pay back
     - **Where MegaLinter runs**: **CI only**. The native hooks come with the capstone, Lab 3.9
     - **Create a pull request or run MegaLinter locally**: **Create a pull request**
+    - **How to find the failing linters**, if it can not run MegaLinter with Docker: **from a CI run of the whole
+      repository, with a temporary commit** that it reverts afterwards
 
 3. Merge it when it is green.
 

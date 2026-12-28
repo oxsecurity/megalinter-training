@@ -22,6 +22,8 @@
   - MegaLinter can install a recent Go for golangci-lint
 - **Lab 3.3** says what to do when a fix commit of MegaLinter leaves the pull request blocked
 - **Lab 3.4** asks for a plugin that receives every file: before, the linter often checked no file and stayed green. New pictures
+- **Lab 3.6** has a new picture, with the beta image of the flavor
+- **Lab 3.8** says how to find the failing linters of the legacy service without Docker
 - **Lab 3.9** says to approve the legacy clone too, for its hooks, and to remove both approvals at the end
 - **Lab 3.3** asks for the pull request of the ruleset file, which some agents never opened
 - **Lab 2.11** keeps MegaLinter on the beta: some agents pinned a released version so that Dependabot could update it
