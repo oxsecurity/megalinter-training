@@ -11,7 +11,7 @@
 - The checks no longer read the committed MegaLinter sub-agents, whose text quotes a suppression
 - **Lab 1.6**: the check wants the pull request of the feature merged. It passed with the two pull requests of the
   previous labs only
-- **Lab 1.4** commits the files that MegaLinter fixed too: some agents left them aside
+- **Lab 1.4** commits the files that MegaLinter fixed too: some agents left them aside. New pictures
 - **Lab 2.2** undoes what the first native run rewrote: the vendored code is excluded in the next lab only
 - **Labs 2.4 and 2.5** ask for the pre-commands of pylint and ty only: in CI, pyright finds the packages by itself
 - **Lab 2.7** says what to do when the checks of a MegaLinter fix commit wait for an approval
