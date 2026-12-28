@@ -88,8 +88,9 @@ Goal: the dangerous problems fixed today.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Fix the dangerous findings now: security problems and real bugs. Leave the rest
-    for later, and check your fixes with MegaLinter on my machine.
+    Fix the dangerous findings now, in the same pull request: security problems and
+    real bugs. Leave the rest for later, and check your fixes with MegaLinter on my
+    machine.
     ```
 
 2. Read the diff the agent shows you. Ask for an explanation of any change you do not understand.

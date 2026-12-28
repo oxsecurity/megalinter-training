@@ -6,6 +6,10 @@
   again after each lab, and says when to prefer `--approve-repo`. The last lab of Level 3 says how to remove it
 - **Lab 3.1**: once the repository is always approved, your machine applies the shared configuration too
 - **Lab 3.6** uses the `beta` image of your flavor: `latest` only comes from a released MegaLinter
+- The checks accept one comment giving the reason of several disabled linters, as the prompt of Lab 1.3 does
+- The checks no longer read the committed MegaLinter sub-agents, whose text quotes a suppression
+- **Lab 2.4** says why `ty` can still miss the API's libraries on your machine
+- **Lab 1.4** asks for the fixes in the setup pull request: some agents opened a second one
 - Labs 2.2 and 2.13 say that `--native-setup` replaces the list of native linters, and Lab 3.5 what a
   post-command can read
 - **The course is reorganized around your agentic delivery process**, and most labs have a new number:

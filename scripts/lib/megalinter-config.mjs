@@ -49,7 +49,8 @@ export async function resolveConfig(text, fetchText, depth = 0) {
   return { config: { ...merged, ...rest }, extendsUrls, broken };
 }
 
-// Every disabled linter or descriptor needs a reason: a comment on its line, or on the line above.
+// Every disabled linter or descriptor needs a reason: a comment on its line, or above it. One comment covers
+// the items that directly follow it: Lab 1.3 gives a single reason for four linters
 export function unjustifiedDisables(text) {
   if (!text) {
     return [];
@@ -57,6 +58,7 @@ export function unjustifiedDisables(text) {
   const lines = text.replace(/\r\n/g, "\n").split("\n");
   const keys = /^(DISABLE|DISABLE_LINTERS|DISABLE_ERRORS_LINTERS|[A-Z0-9_]+_DISABLE_ERRORS(?:_IF_LESS_THAN)?)\s*:\s*(.*)$/;
   const threshold = /^[A-Z0-9_]+_DISABLE_ERRORS_IF_LESS_THAN\s*:/;
+  const listItem = /^\s*-\s*([A-Za-z0-9_]+)/;
   const missing = [];
   const words = (text) => text.trim().split(/\s+/).filter(Boolean).length;
   const hasReason = (index) => {
@@ -105,9 +107,13 @@ export function unjustifiedDisables(text) {
     // A comment above the key justifies the whole list
     const listReason = hasReason(i);
     for (let j = i + 1; j < lines.length; j++) {
-      const item = lines[j].match(/^\s*-\s*([A-Za-z0-9_]+)/);
+      const item = lines[j].match(listItem);
       if (item) {
-        if (!listReason && !hasReason(j)) {
+        let first = j;
+        while (first > i + 1 && listItem.test(lines[first - 1]) && !hasReason(first)) {
+          first--;
+        }
+        if (!listReason && !hasReason(first)) {
           missing.push(`${match[1]}: ${item[1]}`);
         }
       } else if (lines[j].trim() === "" || lines[j].trim().startsWith("#")) {

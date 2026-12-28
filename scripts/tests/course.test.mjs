@@ -97,6 +97,14 @@ test("a disable needs a reason of two words or more", () => {
   assert.ok(unjustifiedDisables("DISABLE_LINTERS:\n- PYTHON_BANDIT\n").length > 0);
 });
 
+test("one comment covers the disabled linters that directly follow it", () => {
+  const list = "DISABLE_LINTERS:\n  # These fail when a website does\n  - TERRAFORM_TFLINT\n  - JSON_V8R\n  - YAML_V8R\n";
+  assert.deepEqual(unjustifiedDisables(list), []);
+  // Not the ones before it, nor after a blank line
+  assert.deepEqual(unjustifiedDisables("DISABLE_LINTERS:\n  - PYTHON_BANDIT\n  # Fails when a website does\n  - JSON_V8R\n"), ["DISABLE_LINTERS: PYTHON_BANDIT"]);
+  assert.deepEqual(unjustifiedDisables(`${list}\n  - PYTHON_BANDIT\n`), ["DISABLE_LINTERS: PYTHON_BANDIT"]);
+});
+
 test("accepted debt needs a reason, one comment covers a block of thresholds", () => {
   assert.deepEqual(unjustifiedDisables("PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3\n"), ["PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3"]);
   const block = "# Accepted debt of Lab 1.4, paid back in Level 2\nPYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3\nTYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2\n";
@@ -151,10 +159,10 @@ test("Kwame's change breaks EXTENDS and points to a missing ruff configuration",
 });
 
 test("the suppression audit skips the agent skills committed in Lab 1.5, not the code", () => {
-  for (const file of [".agents/skills/megalinter-fix/linters/python_ruff.md", ".claude/skills/megalinter-check/SKILL.md", ".github/skills/x/SKILL.md"]) {
+  for (const file of [".agents/skills/megalinter-fix/linters/python_ruff.md", ".claude/skills/megalinter-check/SKILL.md", ".github/skills/x/SKILL.md", ".claude/agents/megalinter-fixer.md"]) {
     assert.match(file, INSTALLED_SKILLS);
   }
-  for (const file of ["api/patchwork/skills/scoring.py", "skills/notes.md", "docs/.agents/skills/a.md"]) {
+  for (const file of ["api/patchwork/skills/scoring.py", "skills/notes.md", "docs/.agents/skills/a.md", ".claude/agents/reviewer.md"]) {
     assert.doesNotMatch(file, INSTALLED_SKILLS);
   }
 });

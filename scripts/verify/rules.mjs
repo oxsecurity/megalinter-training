@@ -20,9 +20,9 @@ const SLOW_OR_WHOLE_REPOSITORY = [
 // The commit MegaLinter pushes with APPLY_FIXES_MODE: commit, also once the megalinter-check skill re-pushed
 // it from the learner's clone with a prefix ("🤖 [MegaLinter] Apply linters fixes"), whoever its author is
 export const AUTO_FIX_COMMIT = /^[^\w[]*\[MegaLinter\]\s*Apply linters/iu;
-// Agent skills installed at the root of a repository (.agents/skills/, .claude/skills/...), as Lab 1.5 commits
+// MegaLinter skills and sub-agents at the root of a repository (.agents/skills/, .claude/agents/...), as Lab 1.5 commits
 // them: third-party copies whose documentation shows suppression comments as examples, not your code
-export const INSTALLED_SKILLS = /^\.[\w-]+\/skills\//;
+export const INSTALLED_SKILLS = /^\.[\w-]+\/(skills\/|agents\/megalinter-)/;
 const TEXT_FILE = /\.(py|ts|js|mjs|cjs|go|sh|ya?ml|json|md|tf|sql|toml|cfg|ini)$|(^|\/)(Dockerfile|\.[\w-]+rc)$/;
 
 function seedsFor(ev, lab) {

@@ -235,6 +235,8 @@ only run in CI, such as pylint or checkov, may be left: the agent fixes them in 
 
 - **The check says `docs/hackathon.md` still holds the MD030 problem**: the agent discarded the fix of your
   native run with the line-ending changes of other files. Ask it to keep the fixes MegaLinter made
+- **`ty` or pyright still reports `yaml` and `requests` on your machine**: a native run ignores the
+  `PRE_COMMANDS` until you approve the repository, in Lab 2.8. CI runs them
 - **The agent swaps `random.choice` for `secrets.choice`**: it only silences the linter, and the check of
   this lab says so. Ask for `# nosec B311` with its reason
 - **cspell reports dozens of words in a configuration file the agent copied**, such as a whole
