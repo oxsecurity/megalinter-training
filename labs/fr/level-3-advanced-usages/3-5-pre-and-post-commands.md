@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-5-pre
   - annotated/agent/3-5-post
-source_rev: "a3b89a10ac02"
+source_rev: "34df189377fb"
 ---
 
 # Lab 3.5 - Commandes avant et après
@@ -98,8 +98,10 @@ Objectif : quelque chose d'utile une fois les linters passés.
 
 #### Pourquoi
 
-Les post-commandes tournent après les linters, avant que les reporters aient terminé : un bon endroit
-pour une notification, un résumé, ou le nettoyage de ce qu'une pré-commande a créé.
+Les post-commandes tournent après les linters, et avant que MegaLinter écrive ses rapports finaux : un bon
+endroit pour une notification, un résumé, ou le nettoyage de ce qu'une pré-commande a créé. Elles peuvent lire
+le log de chaque linter, mais ni le rapport JSON ni le total des erreurs. Ce qui en a besoin est une étape du
+workflow, après MegaLinter.
 
 #### Vous devriez maintenant voir
 

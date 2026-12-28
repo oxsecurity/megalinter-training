@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
-source_rev: "2682a6b9cd20"
+source_rev: "e6d59776ed40"
 ---
 
 # Lab 3.9 - Défi final : le service historique sur toute la configuration plateforme
@@ -86,6 +86,9 @@ l'avez ajusté, puis vous êtes allé plus loin : configuration partagée, check
 propre règle, votre propre image, observabilité et déploiement progressif sur du code historique. Dans vos
 propres dépôts, commencez par le Niveau 1, ajustez avec le Niveau 2, et ne prenez du Niveau 3 que ce dont
 vous avez besoin.
+
+Votre machine fait encore confiance au dépôt d'entraînement : ouvrez un terminal dans votre clone de
+Patchwork, et lancez la commande d'approbation du Lab 2.8 avec `--revoke-repo`.
 
 ## En cas de problème
 

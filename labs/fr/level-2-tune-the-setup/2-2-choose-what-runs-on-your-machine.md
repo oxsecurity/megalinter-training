@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "bc1e4d0c36db"
+source_rev: "0153031f5a87"
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -126,6 +126,9 @@ accepte. Les seuils du Lab 1.4 s'appliquent aux runs natifs comme en CI.
 ```text title="Ce que l'agent a lancé"
 npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
+
+Les clés remplacent toute la liste : l'agent donne les linters à garder et le nouveau. Quand un linter quitte
+la liste, le log le nomme.
 
 </details>
 

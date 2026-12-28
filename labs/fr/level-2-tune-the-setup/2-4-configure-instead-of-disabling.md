@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "0e68fc1e5063"
+source_rev: "113952c081f7"
 ---
 
 # Lab 2.4 - Configurez les linters au lieu de les désactiver
@@ -245,6 +245,8 @@ Lab 2.5, avant le merge.
 - **La vérification dit que `docs/hackathon.md` contient encore le problème MD030** : l'agent a jeté la
   correction de votre run natif avec les changements de fins de ligne d'autres fichiers. Demandez-lui de
   garder les corrections faites par MegaLinter
+- **`ty` ou pyright signale toujours `yaml` et `requests` sur votre machine** : un run natif ignore les
+  `PRE_COMMANDS` tant que vous n'avez pas approuvé le dépôt, au Lab 2.8. La CI les lance
 - **L'agent remplace `random.choice` par `secrets.choice`** : cela ne fait que faire taire le linter, et la
   vérification de ce lab le signale. Demandez `# nosec B311` avec sa raison
 - **cspell signale des dizaines de mots dans un fichier de configuration copié par l'agent**, comme un

@@ -348,11 +348,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-2-choose-what-runs-on-your-machine.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-2-choose-what-runs-on-your-machine.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -612,11 +612,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -821,11 +821,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -862,11 +862,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -1025,11 +1025,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-5-pre-and-post-commands.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-5-pre-and-post-commands.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -1065,11 +1065,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -1206,11 +1206,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     }

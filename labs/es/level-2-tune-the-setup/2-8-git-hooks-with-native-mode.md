@@ -7,7 +7,7 @@ lab: 8
 lang: es
 depends_on:
   variables: [NATIVE_LINTERS]
-  runner_options: [--install-hooks, --approve-repo, --native]
+  runner_options: [--install-hooks, --approve-repo, --always-approve-repo, --revoke-repo, --native]
   skills: [megalinter-setup#native-mode]
   linters: [BASH_SHELLCHECK]
   reporters: []
@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-8-approve
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
-source_rev: "1d2cc6310e70"
+source_rev: "a1051e109530"
 ---
 
 # Laboratorio 2.8 - Git hooks con el modo nativo
@@ -95,6 +95,9 @@ Objetivo: todos los linters de `NATIVE_LINTERS` se ejecutan en sus hooks.
    `PYTHON_PYLINT_PRE_COMMANDS` solo se ejecuta con pylint, que se queda en la CI. Si ve un `pip install`
    después de un `PRE_COMMANDS` solo, responda `N`: cambiaría los paquetes de su máquina. Pida a su agente
    que lo asocie al linter que lo necesita.
+3. Los siguientes laboratorios cambian la configuración muchas veces, y cada cambio le preguntaría de nuevo.
+   Este repositorio es su propio fork, donde solo usted y su agente hacen push: ejecute el mismo comando con
+   `--always-approve-repo` en lugar de `--approve-repo`, lea la advertencia y luego escriba `always`.
 
 #### Por qué
 
@@ -102,8 +105,15 @@ Un hook se ejecuta solo, también cuando usted cambia a la rama de otra persona.
 código del repositorio, como `eslint.config.js` o un plugin de pylint: hasta que usted lo apruebe, los
 hooks omiten esos linters y lo indican.
 
-Esta decisión es suya, así que el agente no puede tomarla: el comando solo responde en un terminal. Cuando
-la configuración cambia, MegaLinter le pide que la revise y la apruebe de nuevo.
+Esta decisión es suya, así que el agente no puede tomarla: el comando solo responde en un terminal.
+
+| Opción                  | Cuando la configuración cambia                                                   | Úsela para                                           |
+|:------------------------|:---------------------------------------------------------------------------------|:-----------------------------------------------------|
+| `--approve-repo`        | Usted lee el cambio y aprueba de nuevo                                           | Un repositorio que comparte con un equipo            |
+| `--always-approve-repo` | No se pregunta nada: cualquier commit futuro puede ejecutar código en su máquina | Un repositorio donde solo usted hace push, como este |
+
+Con `--approve-repo`, un cambio que no puede ejecutar nada, como un comentario, un tiempo límite o un umbral de
+errores, conserva la aprobación. `--revoke-repo` quita las dos: ejecútela cuando termine el curso.
 
 #### Lo que debería ver ahora
 
@@ -172,11 +182,11 @@ El comentario de MegaLinter de la pull request **(9)**, y luego el README en `ma
 
 - **El hook dice que un linter no está instalado**: un hook nunca instala nada. Pida a su agente que vuelva
   a instalar los hooks, lo que instala los linters que faltan
-- **El hook dice que hay que aprobar el repositorio de nuevo**: cambió la configuración de MegaLinter, o un
-  archivo que puede cargar código, como en la mayoría de los siguientes laboratorios. Lea el cambio, luego
-  repita el paso 2 y dígaselo a su agente. Mientras tanto, esos linters se siguen ejecutando en la CI
-- **Su agente desconfía de un mensaje que pide ejecutar `--approve-repo`**: viene del hook, y hace bien en no
-  ejecutarlo. El comando es para usted
+- **El hook dice que se omitieron linters, porque el repositorio no está aprobado con su configuración
+  actual**: usted lo aprobó con `--approve-repo`, y cambió la configuración de MegaLinter, o un archivo que
+  puede cargar código. Lea el cambio, luego repita el paso 2 y dígaselo a su agente. Mientras tanto, esos
+  linters se siguen ejecutando en la CI
+- **Su agente quiere aprobar el repositorio por su cuenta**: no puede, y no debe. El comando es para usted
 - **Ya existe un hook**: MegaLinter no lo reemplaza. Diga a su agente si debe conservarlo
 - **Un linter falla en su máquina y pasa en la CI**, como ty que no encuentra `requests`, o ESLint que no
   puede cargar los paquetes que requiere `eslint.config.js`: la imagen Docker los tiene, su máquina no.
@@ -197,3 +207,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.8
 
 - [Git hooks del modo nativo](https://megalinter.io/beta/install-native/#git-hooks)
 - [Seguridad de los hooks](https://megalinter.io/beta/install-native/#security-of-the-hooks)
+- [Aprobar siempre un repositorio](https://megalinter.io/beta/install-native/#always-approve-a-repository), y lo que usted acepta con esa opción

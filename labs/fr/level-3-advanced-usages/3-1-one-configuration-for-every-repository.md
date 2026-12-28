@@ -16,7 +16,7 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/3-1-extends
-source_rev: "441c040350f5"
+source_rev: "aa7d5c24c566"
 ---
 
 # Lab 3.1 - Une seule configuration pour tous les dépôts
@@ -118,10 +118,11 @@ dans Patchwork **(4)** :
   l'exécution a besoin d'un token capable de le lire
 - **La CI échoue avec `Unable to retrieve EXTENDS config file` et une erreur 5xx** : GitHub a été en panne
   un moment. Relancez le job en échec
-- **Votre machine n'applique pas les règles partagées** : les exécutions natives et les hooks affichent
-  `Remote EXTENDS ... ignored`. Sur votre machine, MegaLinter ignore une configuration distante tant que vous
-  ne faites pas confiance au dépôt : ajoutez `--trust-repo-commands` à la commande native (ou définissez
-  `NATIVE_TRUST_REPO_COMMANDS=true` dans votre environnement). La CI l'applique toujours
+- **Votre machine n'applique pas les règles partagées** : une exécution native se termine par `Repository
+  settings ignored in native mode: remote EXTENDS`. Sur votre machine, MegaLinter ignore une configuration
+  distante tant que vous ne faites pas confiance au dépôt. `--always-approve-repo` (Lab 2.8) le fait une fois
+  pour toutes, pour les exécutions natives et les hooks. Ou ajoutez `--trust-repo-commands` à une commande
+  native, pour cette exécution seulement. La CI l'applique toujours
 
 ## Vérifiez votre travail
 

@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "0e68fc1e5063"
+source_rev: "113952c081f7"
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -247,6 +247,8 @@ pylint o checkov: el agente los corrige en el Laboratorio 2.5, antes de la fusi�
 - **La comprobación dice que `docs/hackathon.md` todavía tiene el problema MD030**: el agente descartó la
   corrección de su ejecución nativa junto con los cambios de fin de línea de otros archivos. Pídale que
   conserve las correcciones hechas por MegaLinter
+- **`ty` o pyright sigue señalando `yaml` y `requests` en su máquina**: una ejecución nativa ignora los
+  `PRE_COMMANDS` hasta que usted apruebe el repositorio, en el Laboratorio 2.8. La CI los ejecuta
 - **El agente cambia `random.choice` por `secrets.choice`**: eso solo silencia el linter, y la verificación
   de este laboratorio lo señala. Pida `# nosec B311` con su motivo
 - **cspell informa de decenas de palabras en un archivo de configuración que copió el agente**, como un

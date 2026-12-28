@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "fe8045462f35"
+source_rev: "aae33fead071"
 ---
 
 # Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert
@@ -92,9 +92,9 @@ Objectif : les problèmes dangereux corrigés dès aujourd'hui.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Corrigez maintenant les résultats dangereux : problèmes de sécurité et vrais bugs.
-    Laissez le reste pour plus tard, et vérifiez vos corrections avec MegaLinter sur ma
-    machine.
+    Corrigez maintenant les résultats dangereux, dans la même pull request : problèmes
+    de sécurité et vrais bugs. Laissez le reste pour plus tard, et vérifiez vos
+    corrections avec MegaLinter sur ma machine.
     ```
 
 2. Lisez le diff que l'agent vous montre. Demandez une explication pour toute modification que vous ne

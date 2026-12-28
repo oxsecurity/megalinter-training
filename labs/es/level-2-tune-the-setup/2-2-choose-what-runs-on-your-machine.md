@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "bc1e4d0c36db"
+source_rev: "0153031f5a87"
 ---
 
 # Laboratorio 2.2 - Elija lo que se ejecuta en su máquina
@@ -126,6 +126,9 @@ errores acepta. Los umbrales del Laboratorio 1.4 se aplican a las ejecuciones na
 ```text title="Lo que ejecutó el agente"
 npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
+
+Las claves reemplazan toda la lista: el agente da los linters que se conservan y el nuevo. Cuando un linter
+sale de la lista, el log lo nombra.
 
 </details>
 

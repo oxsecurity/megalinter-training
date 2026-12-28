@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "fe8045462f35"
+source_rev: "aae33fead071"
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -93,8 +93,9 @@ Objetivo: los problemas peligrosos corregidos hoy.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    Corrija ahora los hallazgos peligrosos: problemas de seguridad y errores reales. Deje el
-    resto para más adelante, y compruebe sus correcciones con MegaLinter en mi máquina.
+    Corrija ahora los hallazgos peligrosos, en la misma pull request: problemas de
+    seguridad y errores reales. Deje el resto para más adelante, y compruebe sus
+    correcciones con MegaLinter en mi máquina.
     ```
 
 2. Lea el diff que le muestra el agente. Pida una explicación de cualquier cambio que no entienda.

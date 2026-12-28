@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-5-pre
   - annotated/agent/3-5-post
-source_rev: "a3b89a10ac02"
+source_rev: "34df189377fb"
 ---
 
 # Laboratorio 3.5 - Comandos previos y posteriores
@@ -99,8 +99,10 @@ Objetivo: algo útil después de que se ejecuten los linters.
 
 #### Por qué
 
-Los comandos posteriores se ejecutan después de los linters, antes de que terminen los reporters: un buen
-lugar para una notificación, un resumen o para limpiar lo que creó un comando previo.
+Los comandos posteriores se ejecutan después de los linters, y antes de que MegaLinter escriba sus informes
+finales: un buen lugar para una notificación, un resumen o para limpiar lo que creó un comando previo. Pueden
+leer el log de cada linter, pero no el informe JSON ni el total de errores. Lo que los necesita es un paso del
+workflow, después de MegaLinter.
 
 #### Lo que debería ver ahora
 

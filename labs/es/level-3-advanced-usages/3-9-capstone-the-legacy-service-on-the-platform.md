@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
-source_rev: "2682a6b9cd20"
+source_rev: "e6d59776ed40"
 ---
 
 # Laboratorio 3.9 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
@@ -84,6 +84,9 @@ Usted hizo que MegaLinter formara parte de cómo su equipo entrega con agentes d
 luego fue más allá: configuración compartida, comprobaciones obligatorias en todas partes, su propia regla,
 su propia imagen, observabilidad y un despliegue progresivo en código heredado. En sus propios repositorios,
 empiece con el Nivel 1, ajuste con el Nivel 2 y tome del Nivel 3 solo lo que necesite.
+
+Su máquina todavía confía en el repositorio de prácticas: abra un terminal en su clon de Patchwork y ejecute el
+comando de aprobación del Laboratorio 2.8 con `--revoke-repo`.
 
 ## Si algo sale mal
 

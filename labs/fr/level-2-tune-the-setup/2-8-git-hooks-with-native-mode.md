@@ -7,7 +7,7 @@ lab: 8
 lang: fr
 depends_on:
   variables: [NATIVE_LINTERS]
-  runner_options: [--install-hooks, --approve-repo, --native]
+  runner_options: [--install-hooks, --approve-repo, --always-approve-repo, --revoke-repo, --native]
   skills: [megalinter-setup#native-mode]
   linters: [BASH_SHELLCHECK]
   reporters: []
@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-8-approve
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
-source_rev: "1d2cc6310e70"
+source_rev: "a1051e109530"
 ---
 
 # Lab 2.8 - Des hooks Git avec le mode natif
@@ -96,6 +96,9 @@ Objectif : chaque linter de `NATIVE_LINTERS` tourne dans vos hooks.
    après `PYTHON_PYLINT_PRE_COMMANDS` ne tourne qu'avec pylint, qui reste en CI. Si vous voyez un
    `pip install` après `PRE_COMMANDS` seul, répondez `N` : il changerait les paquets de votre machine.
    Demandez à votre agent de le rattacher au linter qui en a besoin.
+3. Les labs suivants changent souvent la configuration, et chaque changement vous poserait à nouveau la
+   question. Ce dépôt est votre propre fork, où seuls vous et votre agent poussez : lancez la même commande
+   avec `--always-approve-repo` au lieu de `--approve-repo`, lisez l'avertissement, puis tapez `always`.
 
 #### Pourquoi
 
@@ -104,7 +107,15 @@ chargent du code du dépôt, comme `eslint.config.js` ou un plugin pylint : tant
 le dépôt, les hooks ignorent ces linters et le disent.
 
 Cette décision vous appartient, donc l'agent ne peut pas la prendre : la commande ne répond que dans un
-terminal. Quand la configuration change, MegaLinter vous demande de la regarder et de l'approuver à nouveau.
+terminal.
+
+| Option                  | Quand la configuration change                                                  | À utiliser pour                                      |
+|:------------------------|:-------------------------------------------------------------------------------|:-----------------------------------------------------|
+| `--approve-repo`        | Vous lisez la modification, et approuvez à nouveau                             | Un dépôt que vous partagez avec une équipe           |
+| `--always-approve-repo` | Rien n'est demandé : tout futur commit peut exécuter du code sur votre machine | Un dépôt où vous êtes seul à pousser, comme celui-ci |
+
+Avec `--approve-repo`, un changement qui ne peut rien exécuter, comme un commentaire, un délai ou un seuil
+d'erreurs, garde l'approbation. `--revoke-repo` retire les deux : lancez-la quand vous terminez le cours.
 
 #### Vous devriez maintenant voir
 
@@ -174,11 +185,11 @@ Le commentaire MegaLinter de la pull request **(9)**, puis le README sur `main`.
 
 - **Le hook dit qu'un linter n'est pas installé** : un hook n'installe jamais rien. Demandez à votre agent
   d'installer à nouveau les hooks, ce qui installe les linters manquants
-- **Le hook dit que le dépôt doit être approuvé à nouveau** : la configuration MegaLinter, ou un fichier qui
-  peut charger du code, a changé, comme dans la plupart des labs suivants. Lisez la modification, puis
-  refaites l'étape 2 et dites-le à votre agent. D'ici là, ces linters tournent toujours en CI
-- **Votre agent se méfie d'un message qui demande de lancer `--approve-repo`** : il vient du hook, et
-  l'agent a raison de ne pas lancer la commande. Elle est pour vous
+- **Le hook dit que des linters ont été ignorés, car le dépôt n'est pas approuvé avec sa configuration
+  actuelle** : vous l'avez approuvé avec `--approve-repo`, et la configuration MegaLinter, ou un fichier qui
+  peut charger du code, a changé. Lisez la modification, puis refaites l'étape 2 et dites-le à votre agent.
+  D'ici là, ces linters tournent toujours en CI
+- **Votre agent veut approuver le dépôt lui-même** : il ne peut pas, et il ne doit pas. La commande est pour vous
 - **Un hook existe déjà** : MegaLinter ne le remplace pas. Dites à votre agent s'il faut le garder
 - **Un linter échoue sur votre machine et passe en CI**, comme ty qui ne trouve pas `requests`, ou ESLint
   qui ne peut pas charger les paquets que requiert `eslint.config.js` : l'image Docker les contient, votre
@@ -200,3 +211,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.8
 
 - [Les hooks Git du mode natif](https://megalinter.io/beta/install-native/#git-hooks)
 - [La sécurité des hooks](https://megalinter.io/beta/install-native/#security-of-the-hooks)
+- [Toujours approuver un dépôt](https://megalinter.io/beta/install-native/#always-approve-a-repository), et ce que vous acceptez avec cette option

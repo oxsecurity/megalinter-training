@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-6-flavor
   - annotated/web/flavor-package
   - annotated/agent/3-6-use
-source_rev: "d0517ec9e238"
+source_rev: "345b15374c14"
 ---
 
 # Laboratorio 3.6 - Un flavor personalizado en ghcr.io
@@ -130,12 +130,27 @@ Objetivo: la CI de Patchwork ejecuta su flavor.
 
 2. Fusiónela y luego compare la duración del job de MegaLinter con una ejecución anterior.
 
+#### Por qué
+
+Su imagen se construyó a partir de la beta de MegaLinter, así que solo tiene la etiqueta `beta`, y el workflow
+debe nombrarla. La etiqueta `latest` de un flavor siempre viene de la última versión publicada de MegaLinter:
+se publica cuando usted crea una release del repositorio del flavor para esa versión. En sus propios
+repositorios, esa es la que debe usar, con la acción del repositorio del flavor en lugar de su imagen.
+
+<details markdown="1"><summary>Bajo el capó: lo que escribió el agente</summary>
+
+```yaml title="Workflow"
+uses: docker://ghcr.io/<you>/megalinter-custom-flavor-patchwork/megalinter-custom-flavor:beta
+```
+
+</details>
+
 #### Lo que debería ver ahora
 
-El workflow usa `<you>/megalinter-custom-flavor-patchwork` **(7)**, la ejecución está en verde y arranca
-más rápido. La primera ejecución puede fallar por un hallazgo del propio cambio, como cspell, que no
-conoce su login en la línea `uses:`: el agente da la causa y la corrección **(8)**, y lo que conviene
-saber sobre la etiqueta de la imagen y el commit fijado **(9)**:
+El workflow usa la imagen `beta` de `<you>/megalinter-custom-flavor-patchwork` **(7)**, la ejecución está en
+verde y arranca más rápido. La primera ejecución puede fallar por un hallazgo del propio cambio, como cspell,
+que no conoce su login en la línea `uses:`: el agente da la causa y la corrección **(8)**, y lo que conviene
+saber sobre la etiqueta de la imagen **(9)**:
 
 ![VS Code muestra el paso MegaLinter del workflow usando el flavor personalizado, junto a la causa, la corrección y las notas del agente](../../_assets/annotated/agent/3-6-use.png)
 
@@ -151,6 +166,9 @@ saber sobre la etiqueta de la imagen y el commit fijado **(9)**:
   repositorio de flavor que borró o renombró. Los paquetes sobreviven a su repositorio. En su perfil, abra
   **Packages**, el paquete, **Package settings** y luego **Manage Actions access**: añada su nuevo
   repositorio con el rol **Write** y vuelva a lanzar el build. O borre el paquete allí
+- **El job de MegaLinter no encuentra la imagen, `latest` not found**: el workflow llama al repositorio del
+  flavor (`uses: <you>/megalinter-custom-flavor-patchwork@main`), cuya acción necesita una imagen `latest`.
+  Pida a su agente que use la imagen `beta` en su lugar
 - **Falta un linter en las nuevas ejecuciones**: no estaba en la lista. Añádalo a
   `megalinter-custom-flavor.yml` y vuelva a construir
 
