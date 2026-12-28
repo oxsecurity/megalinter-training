@@ -10,5 +10,10 @@ Patchwork was built in 48 hours by five people. This page keeps what we decided 
 
 ## Known shortcuts
 
-The `HACKATHON-TODO` comments mark what we skipped to finish on time.
+What we skipped to finish on time:
+
+`HACKATHON-TODO`: the reviewer score does not know who is on holiday.
+
+`HACKATHON-TODO`: the page stays empty, without a message, when it can not load the pull requests.
+
 The vendored sparkline library and the built bundle in `web/dist` were committed for the demo.

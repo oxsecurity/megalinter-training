@@ -7,6 +7,7 @@
 - **Lab 3.1**: once the repository is always approved, your machine applies the shared configuration too
 - **Lab 3.6** uses the `beta` image of your flavor: `latest` only comes from a released MegaLinter
 - The checks accept one comment giving the reason of several disabled linters, as the prompt of Lab 1.3 does
+- **Lab 3.4** has two notes of the hackathon to find: an agent could remove the only one while it fixed the secrets of Lab 2.5
 - The checks no longer read the committed MegaLinter sub-agents, whose text quotes a suppression
 - **Lab 2.4** says why `ty` can still miss the API's libraries on your machine
 - **Lab 1.4** asks for the fixes in the setup pull request: some agents opened a second one

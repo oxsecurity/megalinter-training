@@ -158,6 +158,11 @@ test("Kwame's change breaks EXTENDS and points to a missing ruff configuration",
   assert.match(breakConfig("APPLY_FIXES: all\n", "ada"), /^EXTENDS: /);
 });
 
+test("Lab 3.4 finds notes of the hackathon that no earlier lab removes", () => {
+  const notes = fs.readFileSync(path.join(ROOT, "scripts/start-states/patchwork/level-2/files/docs/hackathon.md"), "utf8");
+  assert.equal(notes.match(/HACKATHON-TODO/g).length, 2);
+});
+
 test("the suppression audit skips the agent skills committed in Lab 1.5, not the code", () => {
   for (const file of [".agents/skills/megalinter-fix/linters/python_ruff.md", ".claude/skills/megalinter-check/SKILL.md", ".github/skills/x/SKILL.md", ".claude/agents/megalinter-fixer.md"]) {
     assert.match(file, INSTALLED_SKILLS);

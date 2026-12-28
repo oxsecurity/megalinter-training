@@ -31,7 +31,7 @@ same format as the built-in ones, and every repository that lists it runs it.
 
 ## The situation
 
-The hackathon left `HACKATHON-TODO` comments where the team cut corners. Maya wants none of them on
+The hackathon left `HACKATHON-TODO` notes where the team cut corners. Maya wants none of them on
 `main` ever again, in any repository: a team rule, enforced like any other.
 
 ## Before you start
@@ -91,8 +91,8 @@ repository; a pull request would only lint the files it changes (Lab 2.6).
 
 #### You should now see
 
-The re-run of `main` red, because of your linter. It reports the `HACKATHON-TODO` line of
-`docs/hackathon.md` **(4)** **(5)**, the agent asks what to do with it **(6)**:
+The re-run of `main` red, because of your linter. It reports the `HACKATHON-TODO` lines of
+`docs/hackathon.md` **(4)** **(5)**, the agent asks what to do with them **(6)**:
 
 ![VS Code shows docs/hackathon.md beside the agent's report: the plugin linted every file and found one HACKATHON-TODO line, then three options](../../_assets/annotated/agent/3-4-reports.png)
 

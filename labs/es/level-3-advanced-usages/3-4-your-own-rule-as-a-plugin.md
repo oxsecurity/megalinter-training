@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "0bcdb49e4cf1"
+source_rev: "a2720a2133b0"
 ---
 
 # Laboratorio 3.4 - Su propia regla como plugin de MegaLinter
@@ -32,8 +32,8 @@ mismo formato que los integrados, y todos los repositorios que lo declaran lo ej
 
 ## La situación
 
-El hackathon dejó comentarios `HACKATHON-TODO` donde el equipo tomó atajos. Maya no quiere volver a ver
-ninguno en `main`, en ningún repositorio: una regla del equipo, aplicada como cualquier otra.
+El hackathon dejó notas `HACKATHON-TODO` donde el equipo tomó atajos. Maya no quiere volver a ver
+ninguna en `main`, en ningún repositorio: una regla del equipo, aplicada como cualquier otra.
 
 ## Antes de empezar
 
@@ -92,8 +92,8 @@ analiza todo el repositorio; una pull request solo analizaría los archivos que 
 
 #### Lo que debería ver ahora
 
-La ejecución relanzada de `main` en rojo, por su linter. Señala la línea `HACKATHON-TODO` de
-`docs/hackathon.md` **(4)** **(5)**, y el agente pregunta qué hacer con ella **(6)**:
+La ejecución relanzada de `main` en rojo, por su linter. Señala las líneas `HACKATHON-TODO` de
+`docs/hackathon.md` **(4)** **(5)**, y el agente pregunta qué hacer con ellas **(6)**:
 
 ![VS Code muestra docs/hackathon.md junto al informe del agente: el plugin analizó todos los archivos y encontró una línea HACKATHON-TODO, y luego tres opciones](../../_assets/annotated/agent/3-4-reports.png)
 

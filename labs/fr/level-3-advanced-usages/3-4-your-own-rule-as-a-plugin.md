@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "0bcdb49e4cf1"
+source_rev: "a2720a2133b0"
 ---
 
 # Lab 3.4 - Votre propre règle sous forme de plugin MegaLinter
@@ -32,8 +32,8 @@ décrit dans le même format que les linters intégrés, et chaque dépôt qui l
 
 ## La situation
 
-Le hackathon a laissé des commentaires `HACKATHON-TODO` là où l'équipe a pris des raccourcis. Maya
-n'en veut plus jamais aucun sur `main`, dans aucun dépôt : une règle d'équipe, appliquée comme
+Le hackathon a laissé des notes `HACKATHON-TODO` là où l'équipe a pris des raccourcis. Maya
+n'en veut plus jamais aucune sur `main`, dans aucun dépôt : une règle d'équipe, appliquée comme
 n'importe quelle autre.
 
 ## Avant de commencer
@@ -93,7 +93,7 @@ request n'analyserait que les fichiers qu'elle modifie (Lab 2.6).
 
 #### Vous devriez maintenant voir
 
-Le run relancé de `main` en rouge, à cause de votre linter. Il signale la ligne `HACKATHON-TODO` de
+Le run relancé de `main` en rouge, à cause de votre linter. Il signale les lignes `HACKATHON-TODO` de
 `docs/hackathon.md` **(4)** **(5)**, et l'agent demande quoi en faire **(6)** :
 
 ![VS Code montre docs/hackathon.md à côté du rapport de l'agent : le plugin a analysé tous les fichiers et trouvé une ligne HACKATHON-TODO, puis trois options](../../_assets/annotated/agent/3-4-reports.png)
