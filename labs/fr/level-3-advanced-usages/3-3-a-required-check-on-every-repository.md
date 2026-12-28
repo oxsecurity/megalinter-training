@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "20c89590e5f0"
+source_rev: "d2d8a373e3ba"
 ---
 
 # Lab 3.3 - Un check obligatoire sur chaque dépôt
@@ -159,6 +159,9 @@ La pull request mergée, avec un check **MegaLinter** au vert marqué **Required
   de la pull request
 - **L'API répond 403 ou 404** : le token de la CLI GitHub n'a pas le scope `repo`, ou le dépôt n'est pas
   le vôtre. Demandez à votre agent de renouveler la connexion de la CLI GitHub avec le scope `repo`
+- **La pull request reste bloquée après un commit de MegaLinter** : les checks de son commit de correction
+  attendent une approbation (`action_required`), comme dans le Lab 2.7. Demandez à votre agent de récupérer le
+  commit et de pousser un commit vide
 - **Aucun commentaire de MegaLinter sur la pull request** : le workflow a perdu sa permission
   `pull-requests: write`. Demandez à votre agent de le comparer avec le workflow de l'installeur
 

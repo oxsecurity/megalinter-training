@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "20c89590e5f0"
+source_rev: "d2d8a373e3ba"
 ---
 
 # Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio
@@ -163,6 +163,9 @@ La pull request fusionada, con una comprobación **MegaLinter** en verde marcada
   ruleset con los nombres de las comprobaciones de la pull request
 - **La API responde 403 o 404**: el token de la CLI de GitHub no tiene el scope `repo`, o el repositorio
   no es suyo. Pídale a su agente que renueve el inicio de sesión de la CLI de GitHub con el scope `repo`
+- **La pull request sigue bloqueada después de un commit de MegaLinter**: las comprobaciones de su commit de
+  corrección esperan una aprobación (`action_required`), como en el Lab 2.7. Pídale a su agente que traiga el
+  commit y haga push de un commit vacío
 - **Ningún comentario de MegaLinter en la pull request**: el workflow perdió su permiso
   `pull-requests: write`. Pídale a su agente que lo compare con el workflow del instalador
 

@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "a2720a2133b0"
+source_rev: "6a8a441a5e34"
 ---
 
 # Lab 3.4 - Votre propre règle sous forme de plugin MegaLinter
@@ -53,8 +53,12 @@ Objectif : un descripteur de plugin dans le dépôt de configuration.
     ```text title="Demandez à votre agent"
     En suivant https://megalinter.io/beta/plugins/ et chaque exigence de cette page,
     écrivez dans megalinter-training-config un plugin mega-linter-plugin-hackathon dont le
-    linter signale chaque ligne HACKATHON-TODO avec grep. Mergez-le via une pull request.
+    linter signale chaque ligne HACKATHON-TODO avec grep, dans tous les fichiers
+    (file_extensions: ["*"]). Mergez-le via une pull request.
     ```
+
+2. Si votre agent demande à tester le plugin avec Docker et que vous ne l'avez pas, répondez **on s'en passe** :
+   l'étape 2 lance le plugin en CI.
 
 #### Pourquoi
 
@@ -68,7 +72,7 @@ Utiliser un outil déjà présent dans l'image évite toute étape d'installatio
 dépôt de configuration. Un plugin est un linter de sa propre famille **(1)**, et l'agent enveloppe `grep`
 pour qu'une correspondance fasse échouer le linter **(2)**. Il explique pourquoi **(3)** :
 
-![VS Code montre le descripteur du plugin, son descriptor_id et l'enveloppe sh autour de grep, à côté de l'explication de l'agent sur le code de sortie inversé](../../_assets/annotated/agent/3-4-plugin.png)
+![VS Code montre le descripteur du plugin, son descriptor_id et l'enveloppe autour de grep, à côté de l'explication de l'agent sur le code de sortie inversé](../../_assets/annotated/agent/3-4-plugin.png)
 
 ### 2. Utilisez-le dans chaque dépôt
 
@@ -94,9 +98,9 @@ request n'analyserait que les fichiers qu'elle modifie (Lab 2.6).
 #### Vous devriez maintenant voir
 
 Le run relancé de `main` en rouge, à cause de votre linter. Il signale les lignes `HACKATHON-TODO` de
-`docs/hackathon.md` **(4)** **(5)**, et l'agent demande quoi en faire **(6)** :
+`docs/hackathon.md` **(4)** **(5)**, de vrais problèmes que l'étape 3 résout **(6)** :
 
-![VS Code montre docs/hackathon.md à côté du rapport de l'agent : le plugin a analysé tous les fichiers et trouvé une ligne HACKATHON-TODO, puis trois options](../../_assets/annotated/agent/3-4-reports.png)
+![VS Code montre docs/hackathon.md à côté du rapport de l'agent : le plugin a analysé tous les fichiers et trouvé deux lignes HACKATHON-TODO, qui sont de vrais problèmes](../../_assets/annotated/agent/3-4-reports.png)
 
 ### 3. Corrigez ce qu'il a trouvé
 

@@ -51,8 +51,12 @@ Goal: a plugin descriptor in the configuration repository.
     ```text title="Ask your agent"
     Following https://megalinter.io/beta/plugins/ and every requirement of that page,
     write in megalinter-training-config a plugin mega-linter-plugin-hackathon whose linter
-    reports each HACKATHON-TODO line with grep. Merge it through a pull request.
+    reports each HACKATHON-TODO line with grep, in every file (file_extensions: ["*"]).
+    Merge it through a pull request.
     ```
+
+2. If your agent asks to test the plugin with Docker and you do not have it, answer **skip it**: step 2 runs the
+   plugin in CI.
 
 #### Why
 
@@ -66,7 +70,7 @@ is already in the image avoids any install step.
 configuration repository. A plugin is a linter of its own family **(1)**, and the agent wraps `grep` so
 that a match fails the linter **(2)**. It explains why **(3)**:
 
-![VS Code shows the plugin descriptor, its descriptor_id and the sh wrapper around grep, beside the agent's explanation of the inverted exit code](../../_assets/annotated/agent/3-4-plugin.png)
+![VS Code shows the plugin descriptor, its descriptor_id and the wrapper around grep, beside the agent's explanation of the inverted exit code](../../_assets/annotated/agent/3-4-plugin.png)
 
 ### 2. Use it in every repository
 
@@ -92,9 +96,9 @@ repository; a pull request would only lint the files it changes (Lab 2.6).
 #### You should now see
 
 The re-run of `main` red, because of your linter. It reports the `HACKATHON-TODO` lines of
-`docs/hackathon.md` **(4)** **(5)**, the agent asks what to do with them **(6)**:
+`docs/hackathon.md` **(4)** **(5)**, real findings that step 3 resolves **(6)**:
 
-![VS Code shows docs/hackathon.md beside the agent's report: the plugin linted every file and found one HACKATHON-TODO line, then three options](../../_assets/annotated/agent/3-4-reports.png)
+![VS Code shows docs/hackathon.md beside the agent's report: the plugin linted every file and found two HACKATHON-TODO lines, which are real findings](../../_assets/annotated/agent/3-4-reports.png)
 
 ### 3. Fix what it found
 

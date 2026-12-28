@@ -156,6 +156,8 @@ The pull request merged, with a green **MegaLinter** check marked **Required**.
   request
 - **The API answers 403 or 404**: the GitHub CLI token lacks the `repo` scope, or the repository is
   not yours. Ask your agent to refresh the GitHub CLI sign-in with the `repo` scope
+- **The pull request stays blocked after a commit of MegaLinter**: the checks of its fix commit wait for an
+  approval (`action_required`), as in Lab 2.7. Ask your agent to pull the commit and push an empty commit
 - **No MegaLinter comment on the pull request**: the workflow lost its `pull-requests: write`
   permission. Ask your agent to compare it with the installer's workflow
 

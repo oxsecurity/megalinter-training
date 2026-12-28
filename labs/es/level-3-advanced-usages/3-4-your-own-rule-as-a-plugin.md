@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "a2720a2133b0"
+source_rev: "6a8a441a5e34"
 ---
 
 # Laboratorio 3.4 - Su propia regla como plugin de MegaLinter
@@ -52,8 +52,12 @@ Objetivo: un descriptor de plugin en el repositorio de configuración.
     ```text title="Pídale a su agente"
     Siguiendo https://megalinter.io/beta/plugins/ y cada requisito de esa página,
     escriba en megalinter-training-config un plugin mega-linter-plugin-hackathon cuyo linter
-    señale cada línea HACKATHON-TODO con grep. Fusiónelo mediante una pull request.
+    señale cada línea HACKATHON-TODO con grep, en todos los archivos
+    (file_extensions: ["*"]). Fusiónelo mediante una pull request.
     ```
+
+2. Si su agente pide probar el plugin con Docker y usted no lo tiene, responda **lo omitimos**: el paso 2
+   ejecuta el plugin en la CI.
 
 #### Por qué
 
@@ -67,7 +71,7 @@ herramienta que ya está en la imagen evita cualquier paso de instalación.
 repositorio de configuración. Un plugin es un linter de su propia familia **(1)**, y el agente envuelve
 `grep` para que una coincidencia haga fallar el linter **(2)**. Explica por qué **(3)**:
 
-![VS Code muestra el descriptor del plugin, su descriptor_id y el envoltorio sh alrededor de grep, junto a la explicación del agente sobre el código de salida invertido](../../_assets/annotated/agent/3-4-plugin.png)
+![VS Code muestra el descriptor del plugin, su descriptor_id y el envoltorio alrededor de grep, junto a la explicación del agente sobre el código de salida invertido](../../_assets/annotated/agent/3-4-plugin.png)
 
 ### 2. Úselo en todos los repositorios
 
@@ -93,9 +97,9 @@ analiza todo el repositorio; una pull request solo analizaría los archivos que 
 #### Lo que debería ver ahora
 
 La ejecución relanzada de `main` en rojo, por su linter. Señala las líneas `HACKATHON-TODO` de
-`docs/hackathon.md` **(4)** **(5)**, y el agente pregunta qué hacer con ellas **(6)**:
+`docs/hackathon.md` **(4)** **(5)**, hallazgos reales que el paso 3 resuelve **(6)**:
 
-![VS Code muestra docs/hackathon.md junto al informe del agente: el plugin analizó todos los archivos y encontró una línea HACKATHON-TODO, y luego tres opciones](../../_assets/annotated/agent/3-4-reports.png)
+![VS Code muestra docs/hackathon.md junto al informe del agente: el plugin analizó todos los archivos y encontró dos líneas HACKATHON-TODO, que son hallazgos reales](../../_assets/annotated/agent/3-4-reports.png)
 
 ### 3. Corrija lo que encontró
 
