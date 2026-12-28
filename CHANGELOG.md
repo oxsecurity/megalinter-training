@@ -9,6 +9,7 @@
 - The checks accept one comment giving the reason of several disabled linters, as the prompt of Lab 1.3 does
 - **Lab 3.4** has two notes of the hackathon to find: an agent could remove the only one while it fixed the secrets of Lab 2.5
 - The checks no longer read the committed MegaLinter sub-agents, whose text quotes a suppression
+- **Lab 3.3** asks for the pull request of the ruleset file, which some agents never opened
 - **Lab 2.11** keeps MegaLinter on the beta: some agents pinned a released version so that Dependabot could update it
 - **Lab 2.8** keeps the README and the script in one pull request, and no longer advises to leave `ty` to CI: its pre-command works on your machine once the repository is approved
 - **Lab 2.4** says why `ty` can still miss the API's libraries on your machine

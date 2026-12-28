@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "36255e0f80da"
+source_rev: "20c89590e5f0"
 ---
 
 # Lab 3.3 - Un check obligatoire sur chaque dépôt
@@ -53,17 +53,17 @@ Objectif : `main` de `megalinter-training-cli` exige le check MegaLinter, par un
 
     ```text title="Demandez à votre agent"
     Exigez le check MegaLinter sur main de megalinter-training-cli avec un ruleset créé
-    via l'API GitHub, et enregistrez son JSON sous rulesets/main.json dans
-    megalinter-training-config.
+    via l'API GitHub. Enregistrez le JSON de la requête sous rulesets/main.json dans
+    megalinter-training-config, par une pull request que vous mergez.
     ```
 
-2. Le fichier ne garde que les champs de la requête, dans une pull request que vous mergez. La réponse de
-   l'API contient aussi l'`id`, les dates et les liens du ruleset, qui n'ont aucun sens dans un autre
-   dépôt : si votre agent les a enregistrés, ou a laissé la pull request ouverte, envoyez :
+2. Le fichier ne garde que les champs de la requête. La réponse de l'API contient aussi l'`id`, les dates et
+   les liens du ruleset, qui n'ont aucun sens dans un autre dépôt : si votre agent les a enregistrés, ou n'a
+   pas mergé le fichier, envoyez :
 
     ```text title="Demandez à votre agent"
-    Ne gardez que les champs de la requête dans rulesets/main.json, puis mergez cette pull
-    request.
+    Ne gardez que les champs de la requête dans rulesets/main.json, et mergez-le par une
+    pull request.
     ```
 
 #### Pourquoi

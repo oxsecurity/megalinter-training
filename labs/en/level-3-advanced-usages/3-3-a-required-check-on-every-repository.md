@@ -52,17 +52,17 @@ Goal: `main` of `megalinter-training-cli` requires the MegaLinter check, through
 
     ```text title="Ask your agent"
     Require the MegaLinter check on main of megalinter-training-cli with a ruleset created
-    through the GitHub API, and save its JSON as rulesets/main.json in
-    megalinter-training-config.
+    through the GitHub API. Save the JSON of the request as rulesets/main.json in
+    megalinter-training-config, through a pull request that you merge.
     ```
 
-2. The file keeps the request fields only, in a pull request you merge. The answer of the API also holds
-   the `id`, dates and links of the ruleset, which mean nothing in another repository: if your agent saved
-   them, or left the pull request open, send:
+2. The file keeps the request fields only. The answer of the API also holds the `id`, dates and links of the
+   ruleset, which mean nothing in another repository: if your agent saved them, or did not merge the file,
+   send:
 
     ```text title="Ask your agent"
-    Keep only the fields of the request in rulesets/main.json, then merge that pull
-    request.
+    Keep only the fields of the request in rulesets/main.json, and merge it through a
+    pull request.
     ```
 
 #### Why

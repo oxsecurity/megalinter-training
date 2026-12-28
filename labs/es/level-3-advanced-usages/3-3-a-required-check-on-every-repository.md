@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "36255e0f80da"
+source_rev: "20c89590e5f0"
 ---
 
 # Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio
@@ -54,17 +54,18 @@ Objetivo: `main` de `megalinter-training-cli` exige la comprobación MegaLinter,
 
     ```text title="Pídale a su agente"
     Exija la comprobación MegaLinter en main de megalinter-training-cli con un ruleset
-    creado mediante la API de GitHub, y guarde su JSON como rulesets/main.json en
-    megalinter-training-config.
+    creado mediante la API de GitHub. Guarde el JSON de la petición como
+    rulesets/main.json en megalinter-training-config, mediante una pull request que usted
+    mismo fusiona.
     ```
 
-2. El archivo solo guarda los campos de la petición, en una pull request que usted fusiona. La respuesta
-   de la API también contiene el `id`, las fechas y los enlaces del ruleset, que no significan nada en
-   otro repositorio: si su agente los guardó, o dejó la pull request abierta, envíe:
+2. El archivo solo guarda los campos de la petición. La respuesta de la API también contiene el `id`, las
+   fechas y los enlaces del ruleset, que no significan nada en otro repositorio: si su agente los guardó, o no
+   fusionó el archivo, envíe:
 
     ```text title="Pídale a su agente"
-    Deje solo los campos de la petición en rulesets/main.json y luego fusione esa pull
-    request.
+    Deje solo los campos de la petición en rulesets/main.json, y fusiónelo mediante una
+    pull request.
     ```
 
 #### Por qué
