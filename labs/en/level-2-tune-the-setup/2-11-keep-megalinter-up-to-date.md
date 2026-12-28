@@ -38,15 +38,15 @@ else had. Maya wants Patchwork to get its updates without anyone remembering to.
 
 ### 1. Turn on automatic updates
 
-Goal: a pull request each time MegaLinter (and the other actions) has a new version.
+Goal: a pull request each time an action of the workflows has a new version.
 
 #### Do
 
 1. Send:
 
     ```text title="Ask your agent"
-    Have Dependabot propose weekly updates of Patchwork's GitHub Actions, MegaLinter
-    included, in a pull request.
+    Have Dependabot propose weekly updates of Patchwork's GitHub Actions, in a pull
+    request. Keep MegaLinter on the beta, and tell me if Dependabot updates it.
     ```
 
 2. Merge it.
@@ -105,6 +105,8 @@ Patchwork uses the beta, which moves by itself: each CI run downloads the latest
 
 - **Dependabot proposes nothing for MegaLinter**: Dependabot follows version tags, and `@beta` is a
   moving branch it never updates. Once v11 is released, pin `v11` and Dependabot follows its updates
+- **The agent replaces the beta with a released version**, so that Dependabot can update it: refuse. The course
+  needs the beta until v11 is released
 
 ## Check your work
 

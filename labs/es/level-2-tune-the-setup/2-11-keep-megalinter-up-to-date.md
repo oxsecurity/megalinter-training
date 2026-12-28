@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "827c4565fbea"
+source_rev: "f65f0fe7b5fa"
 ---
 
 # Laboratorio 2.11 - Mantenga MegaLinter actualizado
@@ -41,7 +41,7 @@ que acordarse.
 
 ### 1. Active las actualizaciones automáticas
 
-Objetivo: una pull request cada vez que MegaLinter (y las demás actions) tiene una versión nueva.
+Objetivo: una pull request cada vez que una action de los workflows tiene una versión nueva.
 
 #### Qué hacer
 
@@ -49,7 +49,8 @@ Objetivo: una pull request cada vez que MegaLinter (y las demás actions) tiene 
 
     ```text title="Pídale a su agente"
     Haga que Dependabot proponga actualizaciones semanales de las GitHub Actions de
-    Patchwork, MegaLinter incluido, en una pull request.
+    Patchwork, en una pull request. Mantenga MegaLinter en la beta, y dígame si
+    Dependabot lo actualiza.
     ```
 
 2. Fusiónela.
@@ -112,6 +113,8 @@ reciente **(5)**.
 - **Dependabot no propone nada para MegaLinter**: Dependabot sigue las etiquetas de versión, y `@beta` es
   una rama móvil que nunca actualiza. Cuando se publique v11, fije `v11` y Dependabot seguirá sus
   actualizaciones
+- **El agente reemplaza la beta por una versión publicada**, para que Dependabot pueda actualizarla: niéguese.
+  El curso necesita la beta hasta que se publique v11
 
 ## Verifique su trabajo
 
