@@ -528,10 +528,25 @@ test("Lab 1.4 never accepts a security linter as debt", async () => {
 test("Lab 1.6 still passes with the debt of Lab 1.4 in the configuration", async () => {
   const ev = {
     requiredChecks: async () => ["MegaLinter"],
-    greenMergedPulls: async () => [setupMerged, { ...setupMerged, number: 3 }],
+    greenMergedPulls: async () => [{ ...setupMerged, number: 3 }, setupMerged],
+    pullFiles: async () => ["api/patchwork/app.py"],
     config: async () => ({ config: parseConfig(DEBT + LYCHEE), text: DEBT + LYCHEE }),
   };
   assert.equal((await rules["1.6"](ev)).ok, true);
+});
+
+test("Lab 1.6 wants the feature merged, not only the setup and the skills", async () => {
+  const files = { 2: ["api/patchwork/db.py", ".mega-linter.yml"], 3: ["AGENTS.md", ".agents/skills/megalinter-check/SKILL.md"], 4: ["api/patchwork/app.py"] };
+  const pull = (number) => ({ ...setupMerged, number, merged_at: `2026-12-0${number}T10:00:00Z` });
+  const check = (...numbers) =>
+    rules["1.6"]({
+      requiredChecks: async () => ["MegaLinter", "Tests"],
+      greenMergedPulls: async () => numbers.map(pull),
+      pullFiles: async (repo, number) => files[number],
+    });
+  assert.equal((await check(3, 2)).ok, false);
+  assert.equal((await check(2)).ok, false);
+  assert.equal((await check(4, 3, 2)).ok, true);
 });
 
 test("the debt of a configuration: thresholds above 1, DISABLE_ERRORS_LINTERS, <KEY>_DISABLE_ERRORS", () => {

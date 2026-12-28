@@ -25,7 +25,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-6-claim
   - annotated/web/claim-form
-source_rev: "e873e0b97050"
+source_rev: "fb00e7e37f28"
 ---
 
 # Lab 1.6 - Défi final : protégez main et livrez une fonctionnalité au vert
@@ -68,7 +68,8 @@ Objectif : GitHub refuse de merger une pull request dont la vérification des te
 
     ![Require status checks to pass coché, et la liste Add checks qui propose MegaLinter pour la recherche MegaLinter](../../_assets/annotated/web/ruleset-checks.png)
 
-4. Cliquez sur **Create**.
+4. Cliquez sur **Create**. GitHub peut d'abord vous demander de confirmer votre accès, avec votre mot de passe, un
+   code ou votre téléphone.
 
 #### Pourquoi
 

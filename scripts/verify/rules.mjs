@@ -302,11 +302,14 @@ export const rules = {
     if (!required.some((context) => /mega-?linter/i.test(context))) {
       return miss("main does not require the MegaLinter check: add a branch rule (ruleset) that requires it");
     }
+    // Newest first. The setup of Lab 1.4 is the oldest, and Lab 1.5 changes no code: the feature changes the API
     const green = await ev.greenMergedPulls();
-    if (green.length < 2) {
-      return miss("Ship a second pull request green through the protected main");
+    for (const pull of green.slice(0, -1).reverse()) {
+      if ((await ev.pullFiles("patchwork", pull.number)).some((file) => file.startsWith("api/"))) {
+        return pass("main requires MegaLinter, and features land green", pull.merged_at);
+      }
     }
-    return pass("main requires MegaLinter, and features land green", green[0].merged_at);
+    return miss("Merge the pull request of the feature, with a green MegaLinter check, through the protected main");
   },
 
   "2.1": async (ev) => {

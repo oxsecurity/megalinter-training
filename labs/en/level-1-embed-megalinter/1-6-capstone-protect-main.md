@@ -65,7 +65,7 @@ Goal: GitHub refuses to merge a pull request whose tests or MegaLinter check fai
 
     ![Require status checks to pass ticked, and the Add checks list showing MegaLinter for the search MegaLinter](../../_assets/annotated/web/ruleset-checks.png)
 
-4. Click **Create**.
+4. Click **Create**. GitHub may ask you to confirm your access first, with your password, a code or your phone.
 
 #### Why
 

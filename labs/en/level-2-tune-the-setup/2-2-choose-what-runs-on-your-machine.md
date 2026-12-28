@@ -101,12 +101,13 @@ Goal: `NATIVE_LINTERS` updated, the new linters installed.
 
     ![Claude Code adds TERRAFORM_TERRAFORM_FMT to NATIVE_LINTERS, then offers a first native run](../../_assets/annotated/agent/2-2-config.png)
 
-    If your agent already ran it, it leaves the fixed files uncommitted for you to review.
+    If your agent already ran it, the next message undoes what it rewrote.
 
 2. Send:
 
     ```text title="Ask your agent"
-    Commit the change on this branch.
+    Commit the change of .mega-linter.yml on this branch, and undo any file that
+    MegaLinter rewrote.
     ```
 
 #### Why

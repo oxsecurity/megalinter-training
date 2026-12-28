@@ -9,6 +9,10 @@
 - The checks accept one comment giving the reason of several disabled linters, as the prompt of Lab 1.3 does
 - **Lab 3.4** has two notes of the hackathon to find: an agent could remove the only one while it fixed the secrets of Lab 2.5
 - The checks no longer read the committed MegaLinter sub-agents, whose text quotes a suppression
+- **Lab 1.6**: the check wants the pull request of the feature merged. It passed with the two pull requests of the
+  previous labs only
+- **Lab 1.4** commits the files that MegaLinter fixed too: some agents left them aside
+- **Lab 2.2** undoes what the first native run rewrote: the vendored code is excluded in the next lab only
 - **Lab 3.9** says to approve the legacy clone too, for its hooks, and to remove both approvals at the end
 - **Lab 3.3** asks for the pull request of the ruleset file, which some agents never opened
 - **Lab 2.11** keeps MegaLinter on the beta: some agents pinned a released version so that Dependabot could update it

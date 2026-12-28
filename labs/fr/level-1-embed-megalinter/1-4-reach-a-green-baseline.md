@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "aae33fead071"
+source_rev: "5821b6fa8113"
 ---
 
 # Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert
@@ -121,16 +121,17 @@ Seuls les linters de `NATIVE_LINTERS` tournent, sur votre machine, sans Docker.
 
 #### Vous devriez maintenant voir
 
-Des fichiers modifiés dans `api/`, `scripts/`, `config/` et `web/`. Cliquez sur l'un d'eux dans la vue
-Source Control pour voir son diff, comme la requête de `db.py` qui prend maintenant `repo` en paramètre
-**(2)**. L'agent relance en natif les linters concernés par ses corrections, en quelques secondes **(3)** :
+Des fichiers modifiés dans `api/`, `scripts/`, `config/` et `web/` : ouvrez-en un, comme `db.py`,
+dont la requête prend maintenant `repo` en paramètre **(2)**. Quand l'agent a poussé les corrections, l'onglet
+**Files changed** de la pull request montre chaque diff. L'agent les a vérifiées en natif, en quelques
+secondes **(3)** :
 
-![Claude Code vérifie ses corrections en natif avec MegaLinter : bandit, ty, ruff et shellcheck passent, flake8 et hadolint gardent des résultats mineurs](../../_assets/annotated/agent/1-4-fix-native.png)
+![Claude Code a poussé ses corrections dans la même pull request : les tests passent, et une exécution native de MegaLinter ne signale plus shellcheck, ty et yamllint](../../_assets/annotated/agent/1-4-fix-native.png)
 
 Puis il résume chaque correction **(4)**. Les agents corrigent souvent au passage quelques résultats
 faciles : c'est très bien.
 
-![VS Code affiche le diff de db.py à côté du tableau des corrections de Claude Code](../../_assets/annotated/agent/1-4-fix.png)
+![VS Code affiche la requête corrigée de db.py à côté de la liste des corrections de Claude Code](../../_assets/annotated/agent/1-4-fix.png)
 
 ### 3. Justifiez ce qui n'est pas réel
 
@@ -275,8 +276,8 @@ Objectif : MegaLinter au vert en CI, et la configuration sur `main`.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Commitez, poussez, et dites-moi quand la vérification MegaLinter de ma pull request est
-    au vert.
+    Commitez tout, y compris les fichiers corrigés par MegaLinter, poussez, et dites-moi
+    quand la vérification MegaLinter de ma pull request est au vert.
     ```
 
     L'agent pousse ce qui reste et surveille la CI **(2)**, corrige ce qui est encore rouge, et vous dit

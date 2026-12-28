@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "aae33fead071"
+source_rev: "5821b6fa8113"
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -120,16 +120,16 @@ Solo se ejecutan los linters de `NATIVE_LINTERS`, en su máquina, sin Docker.
 
 #### Lo que debería ver ahora
 
-Archivos modificados en `api/`, `scripts/`, `config/` y `web/`. Haga clic en uno de ellos en la vista
-Source Control para ver su diff, como la consulta de `db.py` que ahora recibe `repo` como parámetro
-**(2)**. El agente vuelve a ejecutar en nativo los linters afectados por sus cambios, en segundos **(3)**:
+Archivos modificados en `api/`, `scripts/`, `config/` y `web/`: abra uno, como `db.py`, cuya consulta
+ahora recibe `repo` como parámetro **(2)**. Cuando el agente ha hecho push de las correcciones, la pestaña
+**Files changed** de la pull request muestra cada diff. El agente las comprobó en nativo, en segundos **(3)**:
 
-![Claude Code comprueba sus correcciones en nativo con MegaLinter: bandit, ty, ruff y shellcheck pasan, flake8 y hadolint mantienen hallazgos menores](../../_assets/annotated/agent/1-4-fix-native.png)
+![Claude Code hizo push de sus correcciones en la misma pull request: las pruebas pasan, y una ejecución nativa de MegaLinter ya no señala shellcheck, ty ni yamllint](../../_assets/annotated/agent/1-4-fix-native.png)
 
 Luego resume cada corrección **(4)**. Los agentes suelen corregir de paso algunos hallazgos fáciles: no
 pasa nada.
 
-![VS Code muestra el diff de db.py junto a la tabla de correcciones de Claude Code](../../_assets/annotated/agent/1-4-fix.png)
+![VS Code muestra la consulta corregida de db.py junto a la lista de correcciones de Claude Code](../../_assets/annotated/agent/1-4-fix.png)
 
 ### 3. Justifique lo que no es real
 
@@ -272,8 +272,8 @@ Objetivo: MegaLinter en verde en la CI, y la configuración en `main`.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    Haga commit, push, y avíseme cuando la comprobación de MegaLinter de mi pull request
-    esté en verde.
+    Haga commit de todo, incluidos los archivos que MegaLinter corrigió, haga push, y
+    avíseme cuando la comprobación de MegaLinter de mi pull request esté en verde.
     ```
 
     El agente hace push de lo que queda y vigila la CI **(2)**, corrige lo que sigue en rojo, y le avisa

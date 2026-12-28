@@ -116,15 +116,15 @@ Only the linters of `NATIVE_LINTERS` run, on your machine, without Docker.
 
 #### You should now see
 
-Files changed in `api/`, `scripts/`, `config/` and `web/`. Click one in the Source Control view to see
-its diff, such as the query of `db.py` now taking `repo` as a parameter **(2)**. The agent re-runs the
-linters it touched natively, in seconds **(3)**:
+Files changed in `api/`, `scripts/`, `config/` and `web/`: open one, such as `db.py`, whose query now takes
+`repo` as a parameter **(2)**. When the agent has pushed the fixes, the **Files changed** tab of the pull
+request shows every diff. The agent checked them natively, in seconds **(3)**:
 
-![Claude Code checks its fixes natively with MegaLinter: bandit, ty, ruff and shellcheck pass, flake8 and hadolint keep minor findings](../../_assets/annotated/agent/1-4-fix-native.png)
+![Claude Code pushed its fixes to the same pull request: the tests pass, and a native MegaLinter run no longer reports shellcheck, ty and yamllint](../../_assets/annotated/agent/1-4-fix-native.png)
 
 Then it sums up each fix **(4)**. Agents often fix a few easy findings on the way: that is fine.
 
-![VS Code shows the diff of db.py beside Claude Code's table of fixes](../../_assets/annotated/agent/1-4-fix.png)
+![VS Code shows the fixed query of db.py beside Claude Code's list of fixes](../../_assets/annotated/agent/1-4-fix.png)
 
 ### 3. Justify what is not real
 
@@ -263,7 +263,8 @@ Goal: MegaLinter green in CI, and the setup on `main`.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Commit, push, and tell me when the MegaLinter check of my pull request is green.
+    Commit everything, the files MegaLinter fixed included, push, and tell me when the
+    MegaLinter check of my pull request is green.
     ```
 
     The agent pushes what is left and watches CI **(2)**, fixes what is still red, and tells you when it is

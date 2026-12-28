@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "0153031f5a87"
+source_rev: "f1f4af4ad0f6"
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -104,12 +104,13 @@ Objectif : `NATIVE_LINTERS` mis à jour, les nouveaux linters installés.
 
     ![Claude Code ajoute TERRAFORM_TERRAFORM_FMT à NATIVE_LINTERS, puis propose un premier run natif](../../_assets/annotated/agent/2-2-config.png)
 
-    Si votre agent l'a déjà lancé, il laisse les fichiers corrigés non commités pour que vous les relisiez.
+    Si votre agent l'a déjà lancé, le message suivant annule ce qui a été réécrit.
 
 2. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Commitez le changement sur cette branche.
+    Commitez le changement de .mega-linter.yml sur cette branche, et annulez les
+    modifications des fichiers réécrits par MegaLinter.
     ```
 
 #### Pourquoi

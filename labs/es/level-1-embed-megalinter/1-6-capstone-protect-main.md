@@ -25,7 +25,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-6-claim
   - annotated/web/claim-form
-source_rev: "e873e0b97050"
+source_rev: "fb00e7e37f28"
 ---
 
 # Laboratorio 1.6 - Proyecto final: proteja main y entregue una funcionalidad en verde
@@ -67,7 +67,8 @@ Objetivo: GitHub se niega a fusionar una pull request cuyos tests o cuya comprob
 
     ![Require status checks to pass marcado, y la lista Add checks que propone MegaLinter para la búsqueda MegaLinter](../../_assets/annotated/web/ruleset-checks.png)
 
-4. Haga clic en **Create**.
+4. Haga clic en **Create**. GitHub puede pedirle antes que confirme su acceso, con su contraseña, un código o su
+   teléfono.
 
 #### Por qué
 
