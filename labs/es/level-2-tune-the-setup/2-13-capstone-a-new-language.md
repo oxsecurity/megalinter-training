@@ -20,7 +20,7 @@ screenshots:
   - annotated/web/pr-go-green
   - annotated/agent/2-13-claim
   - annotated/web/claim-form-2
-source_rev: "f8929c882dc7"
+source_rev: "469854c84715"
 ---
 
 # Laboratorio 2.13 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
@@ -90,23 +90,24 @@ rápida la verificación local, y dejar menos deuda de la que encontró.
 
 #### Lo que debería ver ahora
 
-Por ejemplo, con este prompt **(5)**:
+Por ejemplo, con este prompt:
 
 ```text title="Pídale a su agente"
 Ponga en verde la pull request de Ravi y luego fusiónela. Corrija o justifique cada
-hallazgo de Go, mantenga activos los linters de Go, ejecute los rápidos en local y no
-deje ningún umbral.
+hallazgo de Go, mantenga activos los linters de Go, ejecute en local solo los linters
+de Go rápidos y no deje ningún umbral.
 ```
 
-El agente corrige cada hallazgo y explica cómo, uno por uno **(6)**: la corrección del hallazgo de
+El agente corrige cada hallazgo y explica cómo, uno por uno **(5)**: la corrección del hallazgo de
 golangci-lint también repara un error que no nombraba, un cuerpo de petición que nunca se enviaba.
-Añade `GO_REVIVE` a `NATIVE_LINTERS` **(7)**, y explica por qué golangci-lint se queda en la CI en esta
-máquina **(8)**.
+Añade `GO_REVIVE` a `NATIVE_LINTERS` **(6)**, y explica por qué golangci-lint se queda en la CI en esta
+máquina **(7)**. También puede dejar que MegaLinter instale un Go reciente para su propio uso, y ejecutar
+los dos linters de Go en local.
 
 ![VS Code muestra NATIVE_LINTERS con GO_REVIVE añadido, junto a la lista del agente con las correcciones de Go](../../_assets/annotated/agent/2-13-fixes.png)
 
-La pull request de Ravi fusionada, con una comprobación **MegaLinter** en verde **(9)**: los dos linters
-de Go están activos **(10)**.
+La pull request de Ravi fusionada, con una comprobación **MegaLinter** en verde **(8)**: los dos linters
+de Go están activos **(9)**.
 
 ![El comentario de MegaLinter en verde de la pull request de Ravi, con golangci-lint y revive incluidos](../../_assets/annotated/web/pr-go-green.png)
 
@@ -114,7 +115,7 @@ Las claves que hay que leer:
 
 - **`GO_REVIVE`** añadido a `NATIVE_LINTERS`: Go también se comprueba en su máquina.
   **`GO_GOLANGCI_LINT`** se le une cuando su máquina tiene un Go al menos tan reciente como aquel con el
-  que se construye golangci-lint
+  que se construye golangci-lint, o cuando MegaLinter instala uno en `~/.megalinter/runtimes`
 - **`.golangci.yml`**, si el agente configura golangci-lint: cada regla que desactiva, con un comentario
 - no queda ningún **`_DISABLE_ERRORS_IF_LESS_THAN`**, ni para Go ni para otro linter: el primer error de
   cada linter, salvo lychee, vuelve a hacer fallar la ejecución, excepto los formateadores, que informan
@@ -136,7 +137,10 @@ Esta configuración está completa para un repositorio. El Nivel 3 muestra lo qu
 - **revive pide un comentario en un nombre exportado**: escriba uno que empiece por el nombre, como
   hace la documentación de Go. Haga el nombre no exportado solo si ningún otro paquete lo usa
 - **golangci-lint falla en su máquina y pasa en la CI**: carga los paquetes con su Go, que es más
-  antiguo que el que pide `go.mod`. Instale un Go reciente, o mantenga golangci-lint solo en la CI
+  antiguo que el que pide `go.mod`. Instale un Go reciente, deje que MegaLinter instale uno
+  para su propio uso (`NATIVE_INSTALL_RUNTIMES=auto`), o mantenga golangci-lint solo en la CI
+- **La comprobación del Lab 2.2 vuelve a fallar**: su agente añadió osv-scanner a `NATIVE_LINTERS`, porque
+  también informa sobre la versión de Go. Analiza todo el repositorio: pida a su agente que lo deje a la CI
 - **Un hallazgo sobre un error no comprobado parece inútil**: decida si el error puede realmente
   ignorarse y luego trátelo explícitamente en el código, que es la manera de hacerlo en Go
 

@@ -88,27 +88,29 @@ found.
 
 #### You should now see
 
-For example, with this prompt **(5)**:
+For example, with this prompt:
 
 ```text title="Ask your agent"
 Make Ravi's pull request green, then merge it. Fix or justify every Go finding,
-keep the Go linters active, run the fast ones natively, and leave no threshold.
+keep the Go linters active, run only the fast Go ones natively, and leave no threshold.
 ```
 
-The agent fixes each finding and tells how, one by one **(6)**: the fix of golangci-lint's finding also
-repairs a bug it did not name, a body that was never sent. It adds `GO_REVIVE` to `NATIVE_LINTERS` **(7)**,
-and explains why golangci-lint stays in CI on this machine **(8)**.
+The agent fixes each finding and tells how, one by one **(5)**: the fix of golangci-lint's finding also
+repairs a bug it did not name, a body that was never sent. It adds `GO_REVIVE` to `NATIVE_LINTERS` **(6)**,
+and explains why golangci-lint stays in CI on this machine **(7)**. It can also let MegaLinter install a recent
+Go for itself, and run both Go linters natively.
 
 ![VS Code shows NATIVE_LINTERS with GO_REVIVE added, beside the agent's list of the Go fixes](../../_assets/annotated/agent/2-13-fixes.png)
 
-Ravi's pull request merged, with a green **MegaLinter** check **(9)**: both Go linters active **(10)**.
+Ravi's pull request merged, with a green **MegaLinter** check **(8)**: both Go linters active **(9)**.
 
 ![The green MegaLinter comment of Ravi's pull request, golangci-lint and revive included](../../_assets/annotated/web/pr-go-green.png)
 
 The keys to read:
 
 - **`GO_REVIVE`** added to `NATIVE_LINTERS`: Go is checked on your machine too. **`GO_GOLANGCI_LINT`**
-  joins it when your machine has a Go at least as recent as the one golangci-lint is built with
+  joins it when your machine has a Go at least as recent as the one golangci-lint is built with, or when
+  MegaLinter installs one in `~/.megalinter/runtimes`
 - **`.golangci.yml`**, if the agent configures golangci-lint: each rule it turns off, with a comment
 - no **`_DISABLE_ERRORS_IF_LESS_THAN`** left, for Go or any other linter: the first error of every linter
   but lychee fails the run again, except the formatters, which report what they can not fix as warnings
@@ -129,7 +131,10 @@ This setup is complete for one repository. Level 3 shows what MegaLinter offers 
 - **revive asks for a comment on an exported name**: write one that starts with the name, as Go
   documentation does. Make the name unexported only if no other package uses it
 - **golangci-lint fails on your machine and passes in CI**: it loads the packages with your Go, which is
-  older than `go.mod` asks for. Install a recent Go, or keep golangci-lint in CI only
+  older than `go.mod` asks for. Install a recent Go, let MegaLinter install one for itself
+  (`NATIVE_INSTALL_RUNTIMES=auto`), or keep golangci-lint in CI only
+- **The check of Lab 2.2 fails again**: your agent added osv-scanner to `NATIVE_LINTERS`, because it reports
+  the Go version too. It scans the whole repository: ask your agent to leave it to CI
 - **A finding about an unchecked error looks pointless**: decide whether the error can really be
   ignored, then handle it explicitly in the code, which is the Go way
 

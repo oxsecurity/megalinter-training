@@ -901,11 +901,11 @@
       },
       "pills": [
         {
-          "n": 9,
+          "n": 8,
           "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
         },
         {
-          "n": 10,
+          "n": 9,
           "selectors": [
             "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='golangci-lint']])[1]",
             "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='revive']])[1]"
