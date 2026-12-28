@@ -16,6 +16,8 @@
 - **Labs 2.4 and 2.5** ask for the pre-commands of pylint and ty only: in CI, pyright finds the packages by itself
 - **Lab 2.7** says what to do when the checks of a MegaLinter fix commit wait for an approval
 - **Lab 2.8** has new pictures, with the warning of `--always-approve-repo`
+- **Lab 2.9** asks for the single merged SARIF report: with one report per linter, the pull request was green, then `main` failed
+- **Lab 2.11** has a new picture, with the prompt that keeps MegaLinter on the beta
 - **Lab 3.9** says to approve the legacy clone too, for its hooks, and to remove both approvals at the end
 - **Lab 3.3** asks for the pull request of the ruleset file, which some agents never opened
 - **Lab 2.11** keeps MegaLinter on the beta: some agents pinned a released version so that Dependabot could update it

@@ -45,8 +45,8 @@ Goal: MegaLinter results in the Security tab.
 1. Send:
 
     ```text title="Ask your agent"
-    Send MegaLinter's findings to the GitHub Security tab. Open a pull request, and tell
-    me when it is green.
+    Send MegaLinter's findings to the GitHub Security tab: upload its single merged
+    report, megalinter-report.sarif. Open a pull request, and tell me when it is green.
     ```
 
 2. Merge it.
@@ -158,10 +158,9 @@ the job summary, the IDE configuration).
 ## If it goes wrong
 
 - **"Resource not accessible by integration" on upload**: the job lacks `security-events: write`
-- **"No more than 25 items are allowed"** on upload: GitHub accepts at most 25 SARIF runs in one upload,
-  and MegaLinter versions before the fix of
-  [#9784](https://github.com/oxsecurity/megalinter/pull/9784) wrote one run per linter. Use the beta
-  image, which writes a single **MegaLinter** run
+- **"No more than 25 items are allowed"** on upload, on `main` only: the workflow uploads the folder
+  `megalinter-reports/sarif`, one report per linter, and GitHub accepts at most 25. A pull request runs fewer
+  linters, so it was green. Ask for the merged report, `megalinter-reports/megalinter-report.sarif`
 - **No zizmor alert in the Security tab**, and `[Sarif] ERROR: there is no SARIF output file found` for
   ACTION_ZIZMOR in the log: with `APPLY_FIXES`, `zizmor --fix` prints a message inside its SARIF, and
   MegaLinter dropped it. Fixed by [#9786](https://github.com/oxsecurity/megalinter/pull/9786): the

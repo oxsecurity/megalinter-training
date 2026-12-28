@@ -18,7 +18,7 @@ screenshots:
   - annotated/web/pr-sarif-files
   - annotated/web/code-scanning
   - annotated/agent/2-9-reporters
-source_rev: "43e4f68ac576"
+source_rev: "5946f8d9eaa8"
 ---
 
 # Laboratorio 2.9 - Informes donde usted mira
@@ -48,8 +48,9 @@ Objetivo: los resultados de MegaLinter en la pestaña Security.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Envíe los hallazgos de MegaLinter a la pestaña Security de GitHub. Abra una pull
-    request, y avíseme cuando esté en verde.
+    Envíe los hallazgos de MegaLinter a la pestaña Security de GitHub: suba su informe
+    único fusionado, megalinter-report.sarif. Abra una pull request, y avíseme cuando
+    esté en verde.
     ```
 
 2. Fusiónela.
@@ -165,10 +166,9 @@ Markdown mostrado como resumen del job, la configuración del IDE).
 ## Si algo sale mal
 
 - **"Resource not accessible by integration" al subir**: al job le falta `security-events: write`
-- **"No more than 25 items are allowed"** al subir: GitHub acepta como máximo 25 ejecuciones SARIF en
-  una misma subida, y las versiones de MegaLinter anteriores a la corrección de
-  [#9784](https://github.com/oxsecurity/megalinter/pull/9784) escribían una ejecución por linter. Use
-  la imagen beta, que escribe una sola ejecución **MegaLinter**
+- **"No more than 25 items are allowed"** al subir, solo en `main`: el workflow sube la carpeta
+  `megalinter-reports/sarif`, un informe por linter, y GitHub acepta 25 como máximo. Una pull request ejecuta menos
+  linters, por eso estaba en verde. Pida el informe fusionado, `megalinter-reports/megalinter-report.sarif`
 - **Ninguna alerta de zizmor en la pestaña Security**, y `[Sarif] ERROR: there is no SARIF output file found`
   para ACTION_ZIZMOR en el log: con `APPLY_FIXES`, `zizmor --fix` escribe un mensaje en medio de su SARIF, y
   MegaLinter lo descartaba. Corregido por [#9786](https://github.com/oxsecurity/megalinter/pull/9786): la
