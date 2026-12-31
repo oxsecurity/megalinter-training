@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-7-check
   - annotated/web/pr-fix-commits
   - annotated/agent/2-7-none
-source_rev: "e748daff946e"
+source_rev: "439d01ae8a1f"
 ---
 
 # Laboratorio 2.7 - Deje que MegaLinter corrija por usted
@@ -73,6 +73,9 @@ al paso 3. Si `APPLY_FIXES` vale `none`, continúe con el paso 2.
 Objetivo: las correcciones de formato confirmadas con commit en las pull requests.
 
 #### Qué hacer
+
+Omita este paso si la respuesta del paso 1 dice que las correcciones ya están activas: sin nada que activar, un
+agente puede relajar el workflow, que entonces hace commit de correcciones aunque queden errores.
 
 1. Envíe:
 

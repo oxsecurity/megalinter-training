@@ -70,6 +70,9 @@ Goal: formatting fixes committed on pull requests.
 
 #### Do
 
+Skip this step when the answer of step 1 says that the fixes are already on: with nothing to turn on, an agent
+can loosen the workflow, so that it commits fixes while errors remain.
+
 1. Send:
 
     ```text title="Ask your agent"
