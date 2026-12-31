@@ -21,7 +21,7 @@ screenshots:
 
 # Lab 3.3 - A required check on every repository
 
-In Lab 1.6 you clicked a ruleset together for one repository. A platform has many, and the rule must
+In Lab 1.6 you created a ruleset by hand for one repository. A platform has many, and the rule must
 be the same on each: this lab has your agent write it through the GitHub API, then lands the CLI fixes
 behind it.
 
@@ -102,8 +102,8 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 #### You should now see
 
 In `megalinter-training-cli`, **Settings**, **Rulesets** lists the ruleset (`main`, or the name your
-agent gave it) as Active, and the merge box of the setup pull request shows the **MegaLinter** checks as **Required** **(1)**, and the
-merge button stays grey **(2)** while they fail:
+agent gave it) as Active, and the merge box of the setup pull request shows each **MegaLinter** check as
+**Required** **(1)**: two, or three when the workflow also sends its findings to the Security tab. The merge button stays grey **(2)** while they fail:
 
 ![The merge box of the CLI's setup pull request: three failing MegaLinter checks, each marked Required, and a grey merge button](../../_assets/annotated/web/cli-required.png)
 

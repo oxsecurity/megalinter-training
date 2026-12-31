@@ -136,6 +136,7 @@ const SUPPRESSIONS = [
   /#\s*shellcheck\s+disable=[\w,]+/,
   /#\s*hadolint\s+ignore=[\w,]+/,
   /#\s*checkov:skip=[\w]+/,
+  /checkov\.io\/skip\d+["']?\s*:\s*["']?[\w]+/,
   /\/\/\s*nolint(:[\w,]+)?/,
   /#\s*yamllint\s+disable(-line)?(\s+rule:[\w-]+)*/,
   /<!--\s*markdownlint-disable(-next-line|-line)?(\s+(MD\d{3}|[a-z]+(-[a-z]+)+))*/,
@@ -154,7 +155,7 @@ export function unjustifiedSuppressions(file, text) {
       }
       const after = line
         .slice(match.index + match[0].length)
-        .replace(/^[:\s-]+/, "")
+        .replace(/^[:=\s-]+/, "")
         .replace(/(-->|\*\/)\s*$/, "")
         .trim();
       // A reason comment may head a block of consecutive lines carrying the same suppression

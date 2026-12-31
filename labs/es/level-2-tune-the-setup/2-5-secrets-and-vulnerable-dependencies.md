@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: "4b75d1843102"
+source_rev: "a74e2cb7701d"
 ---
 
 # Laboratorio 2.5 - Secretos y dependencias vulnerables
@@ -117,9 +117,8 @@ Objetivo: todo el hackathon en `main`, en verde.
     ```text title="Pídale a su agente"
     Corrija lo que sigue en rojo, como en el Laboratorio 2.4: primero una corrección, si no
     una configuración o una excepción con su motivo. Los paquetes que les faltan a pylint y
-    ty se instalan solo en la CI, con los PRE_COMMANDS de cada linter: estos dos
-    linters se quedan en la CI. Haga push, y vigile la pull request hasta que esté
-    en verde.
+    ty se instalan con los PRE_COMMANDS de cada linter. Haga push, y vigile la pull
+    request hasta que esté en verde.
     ```
 
 3. Cuando el agente diga que MegaLinter está en verde **(10)**, abra la pull request en GitHub: todas las

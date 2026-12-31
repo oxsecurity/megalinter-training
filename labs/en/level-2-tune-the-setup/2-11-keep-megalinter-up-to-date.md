@@ -49,7 +49,7 @@ Goal: a pull request each time an action of the workflows has a new version.
     request. Keep MegaLinter on the beta, and tell me if Dependabot updates it.
     ```
 
-2. Merge it.
+2. Merge it, and tell your agent: I merged it, go back to an up to date main.
 
 #### Why
 
@@ -85,7 +85,8 @@ Goal: an upgrade pull request, made by the skill.
     - **A customization of yours conflicts with the new template**: keep yours
     - **Create a pull request or run MegaLinter locally**: **Create a pull request**
 
-3. Merge it when it is green. If the agent finds nothing to upgrade, there is nothing to merge
+3. Merge it when it is green. If the agent finds nothing to upgrade, there is nothing to merge.
+   After the merge, tell your agent to go back to an up to date `main`
 
 #### Why
 

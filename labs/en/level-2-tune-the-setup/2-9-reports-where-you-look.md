@@ -49,7 +49,7 @@ Goal: MegaLinter results in the Security tab.
     report, megalinter-report.sarif. Open a pull request, and tell me when it is green.
     ```
 
-2. Merge it.
+2. Merge it, and tell your agent: I merged it, go back to an up to date main.
 
 #### Why
 
@@ -94,7 +94,7 @@ Goal: see what reached it.
 
 #### Do
 
-1. In your fork, open **Security**, then **Code scanning**.
+1. In your fork, open **Security and quality**, then **Code scanning**.
 
 #### Why
 
@@ -106,7 +106,7 @@ security team too, with its file, line and rule, and each finding you fix in a l
 
 The code scanning page lists the findings MegaLinter sent from `main`:
 
-![The code scanning alerts of main, all detected by MegaLinter: a broken link, YAML warnings and infrastructure checks](../../_assets/annotated/web/code-scanning.png)
+![The code scanning alerts of main, all detected by MegaLinter: a broken link and infrastructure checks](../../_assets/annotated/web/code-scanning.png)
 
 The keys to read:
 
@@ -148,9 +148,7 @@ The keys to read:
 - **Console** **(9)**: the results of each linter and the summary table, in the job log
 - **SARIF** **(10)**: one file per linter, merged into `megalinter-reports/megalinter-report.sarif`, the file
   the workflow uploads to the Security tab. It is on because of **`SARIF_REPORTER: true`** **(12)**
-- **GitHub comment** **(11)**: the results table on the pull request, one comment updated on each run. The
-  installer's workflow runs on `push` and on `pull_request`: when both runs finish together, each may post
-  its own
+- **GitHub comment** **(11)**: the results table on the pull request, one comment, updated on each run
 
 The answer also names the file reports of `megalinter-reports/` (text logs, the Markdown summary shown as
 the job summary, the IDE configuration).
@@ -161,16 +159,7 @@ the job summary, the IDE configuration).
 - **"No more than 25 items are allowed"** on upload, on `main` only: the workflow uploads the folder
   `megalinter-reports/sarif`, one report per linter, and GitHub accepts at most 25. A pull request runs fewer
   linters, so it was green. Ask for the merged report, `megalinter-reports/megalinter-report.sarif`
-- **No zizmor alert in the Security tab**, and `[Sarif] ERROR: there is no SARIF output file found` for
-  ACTION_ZIZMOR in the log: with `APPLY_FIXES`, `zizmor --fix` prints a message inside its SARIF, and
-  MegaLinter dropped it. Fixed by [#9786](https://github.com/oxsecurity/megalinter/pull/9786): the
-  beta image has the fix. The other linters' findings are not affected
 - **"Code scanning is not enabled"**: your fork is private. The course needs it public
-- **The upload says `locationFromSarifResult: expected at least one location`**: a linter failed without
-  findings (a download that failed, for example), and MegaLinter reported the failure without a file, which code
-  scanning refuses for the whole report. Fixed by
-  [#9791](https://github.com/oxsecurity/megalinter/pull/9791): the beta image has the fix. You can also
-  re-run the job once the linter passes
 
 ## Check your work
 

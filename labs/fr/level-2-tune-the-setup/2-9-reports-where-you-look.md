@@ -18,7 +18,7 @@ screenshots:
   - annotated/web/pr-sarif-files
   - annotated/web/code-scanning
   - annotated/agent/2-9-reporters
-source_rev: "5946f8d9eaa8"
+source_rev: "b66b5a1b9b8e"
 ---
 
 # Lab 2.9 - Des rapports là où vous regardez
@@ -53,7 +53,7 @@ Objectif : les résultats de MegaLinter dans l'onglet Security.
     dites-moi quand elle est au vert.
     ```
 
-2. Mergez-la.
+2. Mergez-la, et dites à votre agent : je l'ai mergée, revenez sur un main à jour.
 
 #### Pourquoi
 
@@ -98,7 +98,7 @@ Objectif : voir ce qui y est arrivé.
 
 #### À faire
 
-1. Dans votre fork, ouvrez **Security**, puis **Code scanning**.
+1. Dans votre fork, ouvrez **Security and quality**, puis **Code scanning**.
 
 #### Pourquoi
 
@@ -111,7 +111,7 @@ corrigez dans un lab suivant ferme son alerte.
 
 La page de code scanning liste les résultats envoyés par MegaLinter depuis `main` :
 
-![Les alertes de code scanning de main, toutes détectées par MegaLinter : un lien cassé, des avertissements YAML et des contrôles d'infrastructure](../../_assets/annotated/web/code-scanning.png)
+![Les alertes de code scanning de main, toutes détectées par MegaLinter : un lien cassé et des contrôles d'infrastructure](../../_assets/annotated/web/code-scanning.png)
 
 Les clés à lire :
 
@@ -156,9 +156,8 @@ Les clés à lire :
 - **Console** **(9)** : les résultats de chaque linter et le tableau récapitulatif, dans le log du job
 - **SARIF** **(10)** : un fichier par linter, fusionnés dans `megalinter-reports/megalinter-report.sarif`, le
   fichier que le workflow envoie à l'onglet Security. Il est actif grâce à **`SARIF_REPORTER: true`** **(12)**
-- **GitHub comment** **(11)** : le tableau des résultats sur la pull request, un commentaire mis à jour à
-  chaque exécution. Le workflow de l'installeur tourne sur `push` et sur `pull_request` : quand les deux
-  exécutions se terminent ensemble, chacune peut publier le sien
+- **GitHub comment** **(11)** : le tableau des résultats sur la pull request, un seul commentaire, mis à
+  jour à chaque exécution
 
 La réponse cite aussi les rapports fichiers de `megalinter-reports/` (les logs texte, le résumé Markdown
 affiché comme résumé du job, la configuration de l'IDE).
@@ -170,17 +169,7 @@ affiché comme résumé du job, la configuration de l'IDE).
   `megalinter-reports/sarif`, un rapport par linter, et GitHub en accepte 25 au plus. Une pull request lance moins
   de linters, elle était donc au vert. Demandez le rapport fusionné,
   `megalinter-reports/megalinter-report.sarif`
-- **Aucune alerte zizmor dans l'onglet Security**, et `[Sarif] ERROR: there is no SARIF output file found`
-  pour ACTION_ZIZMOR dans le log : avec `APPLY_FIXES`, `zizmor --fix` écrit un message au milieu de son
-  SARIF, et MegaLinter l'ignorait. Corrigé par [#9786](https://github.com/oxsecurity/megalinter/pull/9786) :
-  l'image beta contient la correction. Les résultats des autres linters ne sont pas
-  touchés
 - **"Code scanning is not enabled"** : votre fork est privé. Le cours a besoin qu'il soit public
-- **L'envoi indique `locationFromSarifResult: expected at least one location`** : un linter a échoué sans
-  résultat (un téléchargement raté, par exemple), et MegaLinter a signalé l'échec sans fichier, ce que code
-  scanning refuse pour tout le rapport. Corrigé par
-  [#9791](https://github.com/oxsecurity/megalinter/pull/9791) : l'image beta contient la correction. Vous
-  pouvez aussi relancer le job une fois le linter passé
 
 ## Vérifiez votre travail
 

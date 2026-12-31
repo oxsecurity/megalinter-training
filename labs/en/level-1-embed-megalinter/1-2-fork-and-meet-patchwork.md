@@ -87,7 +87,7 @@ you. MegaLinter runs in GitHub Actions from Lab 1.3 on.
 
 The Actions tab lists the course workflows **(3)** instead of the warning.
 
-![The Actions tab of the fork, with the MegaLinter workflow listed in the sidebar](../../_assets/annotated/web/fork-actions.png)
+![The Actions tab of the fork, with the course workflows listed in the sidebar](../../_assets/annotated/web/fork-actions.png)
 
 ### 3. Let your agent turn the fork into Patchwork
 

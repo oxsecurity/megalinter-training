@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "5821b6fa8113"
+source_rev: "8a90a48c796b"
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -104,8 +104,8 @@ Objetivo: los problemas peligrosos corregidos hoy.
 
 Algunos hallazgos no pueden esperar: la consulta de `db.py` es una inyección SQL (bandit), `scoring.py`
 une un texto y un número (mypy: esa función falla cuando se la llama, y ningún test la llama), el
-script de despliegue falla con una ruta que contiene un espacio (shellcheck), y un archivo JSON o YAML roto detiene la aplicación (jsonlint, yamllint). El resto, como
-una variable sin usar o una falta de ortografía, es real pero no urgente. Ejecutar la verificación
+script de despliegue falla con una ruta que contiene un espacio (shellcheck), y `settings.yml` define
+`timeout` dos veces, así que uno de los dos valores se ignora en silencio (yamllint). El resto, como una variable sin usar o una falta de ortografía, es real pero no urgente. Ejecutar la verificación
 nativa después de las correcciones le da una respuesta en segundos, antes de la CI.
 
 <details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
@@ -172,9 +172,9 @@ Las claves que hay que leer:
   `.bandit.yml` por su nombre en la raíz del repositorio. Su agente puede en cambio terminar cada `assert`
   de los tests con `# nosec B101`, con su razón en un comentario en la línea de arriba: bandit omite
   entonces solo esa línea, lo que también vale
-- **`# yamllint disable-line rule:truthy`** **(4)** encima de `on:` en el workflow, con su razón: yamllint
-  lee `on` como el booleano `true`, y GitHub Actions exige esta clave. El comentario desactiva una regla,
-  solo en la línea siguiente
+- **`# yamllint disable-line rule:truthy`** **(4)** en la línea `on:` del workflow o encima de ella: el
+  instalador de la beta lo escribe por usted; si no, su agente lo añade con su razón. yamllint lee `on` como
+  el booleano `true`, y GitHub Actions exige esta clave. El comentario desactiva una regla, en una sola línea
 - **`ignored: [DL3008]`** en `.hadolint.yaml`, si el agente justifica un hallazgo de hadolint en lugar de
   corregirlo: hadolint ya no pide fijar las versiones de los paquetes `apt-get`, en ningún Dockerfile
 
@@ -282,9 +282,9 @@ Objetivo: MegaLinter en verde en la CI, y la configuración en `main`.
     ![Claude Code vigila la ejecución de su push, corrige los últimos errores de cspell, y luego anuncia MegaLinter en verde con los errores todavía aceptados](../../_assets/annotated/agent/1-4-green.png)
 
     Si MegaLinter corrigió archivos durante una ejecución en la CI, los sube en un commit "[MegaLinter]
-    Apply linters fixes". GitHub no lanza ninguna comprobación sobre un commit subido por un workflow, así
-    que el agente hace push de un commit vacío a continuación: las comprobaciones vuelven a ejecutarse
-    sobre el código corregido.
+    Apply linters fixes". Sobre un commit subido por un workflow, GitHub no lanza ninguna
+    comprobación, o las deja a la espera de una aprobación que usted no necesita dar: el agente hace entonces
+    push de un commit vacío, y las comprobaciones vuelven a ejecutarse sobre el código corregido.
 
 2. Cuando la comprobación esté en verde **(4)**, abra la pull request en GitHub y haga clic en
    **Merge pull request** **(5)**.
@@ -327,8 +327,8 @@ por defecto (`FORMATTERS_DISABLE_ERRORS`). El Nivel 2 lo salda todo.
 - **zizmor falla con `401 Unauthorized`**: necesita el token del workflow para sus auditorías en línea.
   Pida a su agente que añada `GITHUB_TOKEN` a `ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES` en
   `.mega-linter.yml`, con un comentario
-- **zizmor señala `unpinned-uses` en el workflow de MegaLinter**: pida a su agente que fije cada acción a
-  un SHA de commit, con la versión en un comentario. `oxsecurity/megalinter` fijado al commit de su
+- **zizmor señala `unpinned-uses` en el workflow de MegaLinter**: solo con un workflow escrito por un
+  instalador más antiguo. Pida a su agente que fije cada acción a un SHA de commit, con la versión en un comentario. `oxsecurity/megalinter` fijado al commit de su
   etiqueta `beta` sigue ejecutando la imagen `megalinter:beta`: el curso sigue la beta
 - **Un linter falla en una descarga, por ejemplo con un error `503`**: un sitio web no respondió. No es un
   hallazgo: pida a su agente que vuelva a ejecutar el job fallido

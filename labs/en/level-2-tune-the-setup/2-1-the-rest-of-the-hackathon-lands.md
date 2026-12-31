@@ -96,7 +96,7 @@ Goal: understand what MegaLinter says about code you did not write.
 
     then the real problems **(7)** and the security findings **(8)**:
 
-    ![The real problems of the pull request, then the security group: two committed secrets, the workflow, unsafe YAML loading and vulnerable packages](../../_assets/annotated/agent/2-1-sort-security.png)
+    ![The real problems of the pull request, then the security group: two committed secrets and the workflow](../../_assets/annotated/agent/2-1-sort-security.png)
 
 2. Open the pull request on GitHub and read the MegaLinter comment yourself: **MegaLinter analysis: Error**
    **(9)**, and a row per linter with its errors **(10)**.

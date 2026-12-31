@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "a660466ab6aa"
+source_rev: "b47c4d2e05b9"
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -99,6 +99,14 @@ Objetivo: los falsos positivos tratados mediante configuración, cada uno con un
     - las probes del deployment: **omitirlas con un motivo**, la API ejecuta un comando puntual sin
       servidor que sondear
 
+    Para responder a todo de una vez:
+
+    ```text title="Pídale a su agente"
+    Haga el bucket privado y endurézcalo. Omita con un motivo: los controles que necesitan
+    una segunda región, el tag y el digest de la imagen (la demo ejecuta a propósito el
+    último build), y las probes (la API es un comando puntual, no hay servidor).
+    ```
+
     ![Claude Code enumera lo que espera su decisión: los imports de pylint, los hallazgos de checkov que quedan en el bucket, los valores que adivinó para el despliegue](../../_assets/annotated/agent/2-4-question.png)
 
 2. La skill resuelve los demás casos por sí misma, o le pregunta por ellos. Las respuestas correctas:
@@ -107,7 +115,11 @@ Objetivo: los falsos positivos tratados mediante configuración, cada uno con un
       reserva, no es seguridad
     - `import-error` en `yaml` y `requests` (pylint, ty): **instalarlos con
       `PYTHON_PYLINT_PRE_COMMANDS` y `PYTHON_TY_PRE_COMMANDS`**, con un comentario: MegaLinter no instala las dependencias de la API. Rechace un `PRE_COMMANDS` solo: se
-      ejecuta antes de cada ejecución, sean cuales sean los linters
+      ejecuta antes de cada ejecución, sean cuales sean los linters. Si su agente escribió uno:
+
+    ```text title="Pídale a su agente"
+    Use PYTHON_PYLINT_PRE_COMMANDS y PYTHON_TY_PRE_COMMANDS en lugar de PRE_COMMANDS.
+    ```
 
 #### Por qué
 
@@ -138,7 +150,8 @@ Las claves que hay que leer:
   módulos que importa la API. Solo se ejecuta cuando se ejecuta pylint, es decir en la CI: pylint no está en
   `NATIVE_LINTERS`
 - **`# checkov:skip=<ID>:<reason>`** en el recurso: checkov omite esa comprobación solo en ese recurso, e
-  imprime el motivo en su informe
+  imprime el motivo en su informe. En un manifiesto de Kubernetes, es una anotación:
+  `checkov.io/skip1: <ID>=<reason>`
 
 ### 3. Salde la deuda del Nivel 1
 
@@ -147,7 +160,7 @@ Objetivo: los umbrales del Laboratorio 1.4 eliminados.
 #### Qué hacer
 
 1. Mire `.mega-linter.yml`: el paso 1 también corrigió los errores que los umbrales aceptaban, así que el
-   agente eliminó las cinco líneas `_DISABLE_ERRORS_IF_LESS_THAN`. Mire también el README: markdownlint
+   agente eliminó las líneas `_DISABLE_ERRORS_IF_LESS_THAN`. Mire también el README: markdownlint
    es un formateador, así que un título que no puede corregir es solo una advertencia, y la ejecución
    sigue en verde. Si queda un umbral o el título `### What is inside`, envíe:
 
@@ -252,10 +265,6 @@ pylint o checkov: el agente los corrige en el Laboratorio 2.5, antes de la fusi�
   de este laboratorio lo señala. Pida `# nosec B311` con su motivo
 - **cspell informa de decenas de palabras en un archivo de configuración que copió el agente**, como un
   `.pylintrc` completo: pida un archivo corto con solo los ajustes que necesita
-- **pylint falla con `E0015 Unrecognized option found: suggestion-mode`**: la configuración de pylint por
-  defecto de MegaLinter define una opción que pylint 4 eliminó, corregido en las imágenes beta recientes.
-  Mientras su imagen no tenga la corrección, un `.pylintrc` con `errors-only=yes` mantiene las mismas
-  reglas
 - **checkov sigue reportando el deployment**: pida al agente que lo vuelva a ejecutar sobre el archivo;
   una corrección de Kubernetes a menudo necesita el `securityContext` y los
   límites de recursos a la vez

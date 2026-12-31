@@ -166,6 +166,22 @@ export class Evidence {
     return this.once(`comments:${id}`, () => this.gh.paginate(`/repos/${this.login}/${this.repoName(id)}/issues/comments?sort=created&direction=desc`, 300));
   }
 
+  // A comment whose text matches, now or before an edit: MegaLinter updates the same comment on each run,
+  // so what a red run said is only left in the edit history once the pull request is green
+  async commentWith(pattern, id = "patchwork") {
+    const comments = await this.issueComments(id);
+    const current = comments.find((item) => pattern.test(item.body || ""));
+    if (current) {
+      return current;
+    }
+    for (const comment of comments.filter((item) => item.node_id && item.updated_at !== item.created_at).slice(0, 50)) {
+      if ((await this.gh.commentVersions(comment.node_id)).some((text) => pattern.test(text))) {
+        return comment;
+      }
+    }
+    return undefined;
+  }
+
   commitsTouching(id, filePath) {
     return this.once(
       `commits:${id}:${filePath}`,

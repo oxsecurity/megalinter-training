@@ -39,7 +39,7 @@ day. Nothing may block us for weeks."
 
 ## Before you start
 
-- Labs 3.1 and 3.6 are done: the shared configuration and your flavor exist
+- Lab 3.1 is done: the shared configuration exists
 
 ## Steps
 
@@ -107,7 +107,7 @@ first to pay back.
 The MegaLinter comment shows a success with warnings **(3)**: the linters in debt report their errors
 as warnings, not errors **(4)**.
 
-![The MegaLinter comment of the legacy setup pull request: success with warnings, betterleaks, devskim, trivy and cspell reporting errors without failing](../../_assets/annotated/web/legacy-debt.png)
+![The MegaLinter comment of the legacy setup pull request: success with warnings, betterleaks, checkov, devskim, trivy and cspell reporting errors without failing](../../_assets/annotated/web/legacy-debt.png)
 
 ### 3. Pay back one linter
 
@@ -132,8 +132,8 @@ shrinks, and a removed linter can never regress, because it blocks again.
 #### You should now see
 
 The second pull request merged, and `DISABLE_ERRORS_LINTERS` one entry shorter. After your prompt
-**(5)**, the agent fixes the files of that linter, here the scripts for shellcheck **(6)**, tells what it changed **(7)**, and the one behavior that
-changes with it **(8)**:
+**(5)**, the agent fixes the files of that linter, here shellcheck and its scripts **(6)** (yours can be
+another linter), tells what it changed **(7)**, and the one behavior that changes with it **(8)**:
 
 ![VS Code shows scripts/nightly.sh after the shellcheck fixes, beside the agent's list of the changes and the behavior to be aware of](../../_assets/annotated/agent/3-8-pay.png)
 

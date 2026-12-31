@@ -23,7 +23,7 @@ screenshots:
   - annotated/web/fork-after-init
   - annotated/agent/1-2-tour
   - annotated/agent/1-2-check
-source_rev: "b1c62ddcf62f"
+source_rev: "68a51e2b052f"
 ---
 
 # Lab 1.2 - Forkez la formation et découvrez Patchwork
@@ -89,7 +89,7 @@ aucune commande ne peut le faire à votre place. MegaLinter tourne dans GitHub A
 
 L'onglet Actions liste les workflows du cours **(3)** au lieu de l'avertissement.
 
-![L'onglet Actions du fork, avec le workflow MegaLinter dans la barre latérale](../../_assets/annotated/web/fork-actions.png)
+![L'onglet Actions du fork, avec les workflows du cours dans la barre latérale](../../_assets/annotated/web/fork-actions.png)
 
 ### 3. Laissez votre agent transformer le fork en Patchwork
 

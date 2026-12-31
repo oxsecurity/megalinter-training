@@ -2,7 +2,7 @@
 title: "Ayuda"
 description: "Qué hacer cuando un laboratorio no sale como está escrito: las causas habituales, cómo volver a empezar y dónde preguntar."
 lang: es
-source_rev: "b4b19212e418"
+source_rev: "da481c489b0d"
 ---
 
 # Ayuda
@@ -19,8 +19,8 @@ source_rev: "b4b19212e418"
   ayuda al siguiente participante
 - **Una verificación falla aunque el trabajo parece hecho**: lea el mensaje, indica qué se buscó y
   dónde. La mayoría de las verificaciones leen la rama `main`: fusione primero
-- **Un límite de un servicio gratuito**: la clave de Google AI Studio tiene una cuota por minuto. Espere
-  y vuelva a intentarlo
+- **Un límite de un servicio gratuito**: la clave de Google AI Studio tiene una cuota por minuto y por
+  día. Espere y vuelva a intentarlo
 - **Su agente no puede fusionar**: su modo de permisos puede rechazar `gh pr merge` como una acción
   arriesgada (el modo auto de Claude Code lo hace). Pulse usted mismo **Merge pull request** en GitHub, y
   luego dígaselo al agente
@@ -29,8 +29,8 @@ source_rev: "b4b19212e418"
 
 - **Un laboratorio**: pida a su agente que revierta los commits de ese laboratorio en una rama, y vuelva a
   hacerlo
-- **Todo**: elimine su fork en GitHub (**Settings**, **Danger Zone**), vuelva a hacer un fork y empiece de
-  nuevo en el [Laboratorio 1.2](level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md). Las insignias ya
+- **Todo**: elimine su fork en GitHub (**Settings**, **Danger Zone**) y su carpeta en su máquina, vuelva
+  a hacer un fork y empiece de nuevo en el [Laboratorio 1.2](level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md). Las insignias ya
   obtenidas siguen siendo suyas
 
 ## Preguntar

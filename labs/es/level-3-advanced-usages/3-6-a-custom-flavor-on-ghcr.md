@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-6-flavor
   - annotated/web/flavor-package
   - annotated/agent/3-6-use
-source_rev: "345b15374c14"
+source_rev: "f3cc3cd0b55d"
 ---
 
 # Laboratorio 3.6 - Un flavor personalizado en ghcr.io
@@ -78,7 +78,7 @@ desde otros repositorios.
 ```text title="Lo que ejecutó el agente"
 gh repo create megalinter-custom-flavor-patchwork --public --clone
 cd megalinter-custom-flavor-patchwork
-npx mega-linter-runner@beta --custom-flavor-setup --custom-flavor-linters PYTHON_RUFF,PYTHON_BANDIT,...
+npx mega-linter-runner@beta --custom-flavor-setup --no-prompt --custom-flavor-linters PYTHON_RUFF,PYTHON_BANDIT,...
 ```
 
 </details>
@@ -160,8 +160,10 @@ saber sobre la etiqueta de la imagen **(9)**:
   por qué fallan las comprobaciones y que lo corrija
 - **Se rechaza el comando del agente que crea el repositorio público** por una comprobación de permisos:
   apruébelo en un mensaje, como comandos separados (`gh repo create` y luego el generador)
-- **La construcción falla por permisos**: el repositorio del flavor necesita **Settings**, **Actions**, **General**,
-  **Workflow permissions** configurado en **Read and write**, o el token descrito en la página de flavors personalizados
+- **La construcción falla por permisos**: pida a su agente que compruebe que el job de
+  `megalinter-custom-flavor-builder.yml` sigue teniendo `packages: write`
+- **`invalid reference format: repository name must be lowercase`**: escriba su login en minúsculas en la línea
+  `uses:`, aunque tenga mayúsculas en GitHub
 - **El envío de la imagen indica `permission_denied: write_package`**: el paquete ya existe, de un
   repositorio de flavor que borró o renombró. Los paquetes sobreviven a su repositorio. En su perfil, abra
   **Packages**, el paquete, **Package settings** y luego **Manage Actions access**: añada su nuevo
@@ -181,4 +183,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.6
 
 ## Para profundizar
 
-- [Flavors personalizados](https://megalinter.io/latest/custom-flavors/)
+- [Flavors personalizados](https://megalinter.io/beta/custom-flavors/)

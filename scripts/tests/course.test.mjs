@@ -120,6 +120,8 @@ test("an inline suppression needs a reason", () => {
   assert.equal(unjustifiedSuppressions("a.ts", "// the fixture keeps any on purpose\n// eslint-disable-next-line\nconst a: any = 1;\n").length, 0);
   assert.equal(unjustifiedSuppressions("a.py", "import os  # noqa: F401 kept for the plugins\n").length, 0);
   assert.equal(unjustifiedSuppressions("a.py", "import os  # noqa: F401\n").length, 1);
+  assert.equal(unjustifiedSuppressions("d.yaml", '    checkov.io/skip1: "CKV_K8S_43=the demo runs the newest build on purpose"\n').length, 0);
+  assert.equal(unjustifiedSuppressions("d.yaml", "    checkov.io/skip1: CKV_K8S_43\n").length, 1);
   assert.equal(unjustifiedSuppressions("a.md", "<!-- markdownlint-disable-next-line MD013 the table row stays long -->\n").length, 0);
   // One reason comment above a block of the same suppression covers the block, not a different one
   const block = "    # assert is how pytest checks results\n    assert a  # nosec B101\n    assert b  # nosec B101\n";
@@ -170,6 +172,26 @@ test("the suppression audit skips the agent skills committed in Lab 1.5, not the
   for (const file of ["api/patchwork/skills/scoring.py", "skills/notes.md", "docs/.agents/skills/a.md", ".claude/agents/reviewer.md"]) {
     assert.doesNotMatch(file, INSTALLED_SKILLS);
   }
+});
+
+test("Lab 2.10 accepts the installer's expression, and finds the suggestions in the history of an edited comment", async () => {
+  const step = (enabled) => `jobs:\n  megalinter:\n    steps:\n      - uses: oxsecurity/megalinter@beta\n        env:\n${enabled}          GOOGLE_API_KEY: \${{ secrets.GOOGLE_API_KEY }}\n`;
+  const installer = "          LLM_ADVISOR_ENABLED: >-\n            ${{\n              github.event_name != 'pull_request'\n            }}\n";
+  const edited = { node_id: "IC_1", body: "All green", created_at: "2026-12-01T10:00:00Z", updated_at: "2026-12-01T11:00:00Z" };
+  const run = (workflow, comments, versions) =>
+    rules["2.10"](
+      Object.assign(new Evidence({ login: "ada", universe, gh: { commentVersions: async () => versions } }), {
+        config: async () => ({ config: {} }),
+        megalinterWorkflow: async () => ({ text: workflow }),
+        issueComments: async () => comments,
+      }),
+    );
+  const history = ["All green", "<summary>AI-Powered Fix Suggestions</summary>"];
+  assert.equal((await run(step(installer), [edited], history)).ok, true);
+  assert.equal((await run(step("          LLM_ADVISOR_ENABLED: true\n"), [{ ...edited, body: history[1] }], [])).ok, true);
+  assert.equal((await run(step(installer), [edited], ["All green"])).ok, false);
+  assert.equal((await run(step("          # LLM_ADVISOR_ENABLED: true\n"), [edited], history)).ok, false);
+  assert.equal((await run(step("          LLM_ADVISOR_ENABLED: false\n"), [edited], history)).ok, false);
 });
 
 test("Lab 2.11 passes on a merged MegaLinter upgrade of the workflow", async () => {

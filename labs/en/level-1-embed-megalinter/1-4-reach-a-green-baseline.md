@@ -99,8 +99,8 @@ Goal: the dangerous problems fixed today.
 
 Some findings can not wait: the query in `db.py` is an SQL injection (bandit), `scoring.py` joins a text
 and a number (mypy: that function crashes when it is called, and no test calls it), the deploy script
-breaks on a path with a space (shellcheck), and a broken JSON or YAML file stops the app (jsonlint,
-yamllint). The rest, such as an unused variable or a spelling
+breaks on a path with a space (shellcheck), and `settings.yml` defines `timeout` twice, so one of the two
+values is silently ignored (yamllint). The rest, such as an unused variable or a spelling
 mistake, is real but not urgent. Running the native check after the fixes gives you an answer in
 seconds, before CI.
 
@@ -166,9 +166,9 @@ The keys to read:
   still runs on the application code. MegaLinter finds `.bandit.yml` by its name at the root of the
   repository. Your agent may instead end each test `assert` with `# nosec B101`, its reason in a comment
   on the line above: bandit then skips that line only, which is fine too
-- **`# yamllint disable-line rule:truthy`** **(4)** above `on:` in the workflow, with its reason: yamllint
-  reads `on` as the boolean `true`, and GitHub Actions requires this key. The comment turns off one rule,
-  on the next line only
+- **`# yamllint disable-line rule:truthy`** **(4)** on or above `on:` in the workflow: the installer of the beta
+  writes it for you, otherwise your agent adds it with its reason. yamllint reads `on` as the boolean `true`,
+  and GitHub Actions requires this key. The comment turns off one rule, on one line only
 - **`ignored: [DL3008]`** in `.hadolint.yaml`, if the agent justifies a hadolint finding instead of fixing
   it: hadolint no longer asks to pin the versions of `apt-get` packages, in every Dockerfile
 
@@ -273,7 +273,8 @@ Goal: MegaLinter green in CI, and the setup on `main`.
     ![Claude Code watches the run of its push, fixes the last cspell errors, then reports MegaLinter green with the errors still accepted](../../_assets/annotated/agent/1-4-green.png)
 
     If MegaLinter fixed files during a CI run, it pushes them as a commit "[MegaLinter] Apply linters
-    fixes". GitHub runs no check on a commit pushed by a workflow, so the agent then pushes an empty commit:
+    fixes". On a commit pushed by a workflow, GitHub runs no check, or leaves the
+    checks waiting for an approval that you do not need to give: the agent then pushes an empty commit:
     the checks run again on the fixed code.
 
 2. When the check is green **(4)**, open the pull request on GitHub and click **Merge pull request** **(5)**.
@@ -316,7 +317,8 @@ default (`FORMATTERS_DISABLE_ERRORS`). Level 2 pays all of it back.
 - **zizmor fails with `401 Unauthorized`**: it needs the workflow token for its online audits. Ask your
   agent to add `GITHUB_TOKEN` to `ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES` in `.mega-linter.yml`, with a
   comment
-- **zizmor reports `unpinned-uses` in the MegaLinter workflow**: ask your agent to pin every action to a
+- **zizmor reports `unpinned-uses` in the MegaLinter workflow**: only with a workflow written by an older
+  installer. Ask your agent to pin every action to a
   commit SHA, with the version in a comment. `oxsecurity/megalinter` pinned to the commit of its `beta`
   tag still runs the `megalinter:beta` image: the course keeps following the beta
 - **A linter fails on a download, such as an error `503`**: a website did not answer. It is not a

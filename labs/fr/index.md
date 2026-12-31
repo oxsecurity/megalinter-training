@@ -2,7 +2,7 @@
 title: "Intégrez MegaLinter à votre livraison avec des agents"
 description: "Un cours pratique gratuit : faites de MegaLinter v11 une étape de la façon dont les agents de code livrent votre code, en CI et en natif, en trois niveaux avec un badge chacun."
 lang: fr
-source_rev: "a8a5b358ee18"
+source_rev: "8c8b351de970"
 ---
 
 # Intégrez MegaLinter à votre livraison avec des agents
@@ -49,8 +49,8 @@ vous demande d'intégrer un vieux service sans bloquer personne.
 
 - **Vous forkez ce cours sur GitHub.** Votre agent transforme le fork en dépôt Patchwork : c'est là que
   vous travaillez, en public, et c'est ce que lit l'audit des badges
-- **Chaque action est un prompt à votre agent de code**, ou un clic dans GitHub. Vous lisez ce
-  que l'agent propose, vous l'acceptez ou le corrigez, et vous vérifiez le résultat. Les commandes
+- **Chaque action est un prompt à votre agent de code**, ou un clic dans GitHub, sauf l'installation
+  des outils (Lab 1.1) et une approbation (Lab 2.8). Vous lisez ce que l'agent propose, vous l'acceptez ou le corrigez, et vous vérifiez le résultat. Les commandes
   n'apparaissent que dans des blocs repliés « Sous le capot », pour montrer ce que l'agent a lancé
 - **N'importe lequel de cinq agents convient** : Claude Code, Codex, GitHub Copilot, Gemini CLI ou Cursor.
   Les prompts sont écrits en langage courant : écrivez-les dans votre propre langue si vous préférez.

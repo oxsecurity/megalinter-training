@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: "64b41bbdda52"
+source_rev: "49046e11d886"
 ---
 
 # Laboratorio 1.3 - Deje que su agente configure MegaLinter
@@ -71,34 +71,20 @@ Objetivo: MegaLinter en la CI y en su máquina, con una sola petición.
     - **Dónde se ejecuta MegaLinter**: **CI y nativo (recomendado)**
     - **Qué linters se ejecutan de forma nativa**: vaya al paso 2 antes de responder
     - **Git hooks**: **Sin hooks**. Los configura en el Laboratorio 2.8
+    - **De qué hacer commit primero**, antes de la primera ejecución en su máquina: **de nada todavía**
+    - **Qué hacer con los errores de la primera ejecución**: **dejarla en rojo**. El Laboratorio 1.4 se ocupa de
+      ellos
     - **Cómo ver MegaLinter en acción**, su última pregunta: **todavía no**. Lee los archivos en el paso 3
       y luego abre la pull request en el paso 4
 
     Elige el flavor según lo que encontró: para un repositorio que mezcla tantos lenguajes, `all`. Nunca
     hace commit ni push sin preguntarle.
 
-3. Cuando la configuración termine, incluida su respuesta del paso 2, deje fuera los linters que
-   ralentizarían sus ejecuciones, o las harían fallar al azar:
-
-    ```text title="Pídale a su agente"
-    Deje estos linters fuera de MegaLinter, con el motivo en un comentario:
-    - REPOSITORY_GRYPE: lento, Trivy y OSV-Scanner encuentran las mismas vulnerabilidades
-    - TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM, JSON_V8R y YAML_V8R: fallan cuando falla un
-      sitio web
-    ```
-
 #### Por qué
 
 La skill no improvisa un workflow: ejecuta `mega-linter-runner --install`, el instalador oficial, con
 opciones elegidas según lo que encontró en el repositorio. Eso le da un workflow de CI y un
 `.mega-linter.yml` que siguen las plantillas de MegaLinter, lo que cuenta cada vez que actualice.
-
-Grype descarga toda su base de datos de vulnerabilidades en cada ejecución de la CI: más de un minuto de
-espera, por vulnerabilidades que Trivy y OSV-Scanner también señalan. TFLint descarga sus plugins de GitHub,
-que limita las descargas anónimas, y kubeconform y v8r descargan sus esquemas de un sitio web: una
-comprobación que falla sin motivo enseña al equipo a ignorarla. Checkov y Trivy siguen comprobando los
-archivos de Terraform y Kubernetes. Elegir sus herramientas antes de leer sus hallazgos forma parte de una
-configuración. Apagar un linter porque encontró algo, no: el Laboratorio 1.4 lo rechaza.
 
 <details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
 
@@ -127,7 +113,6 @@ Abra `.mega-linter.yml` junto al agente. Sus claves:
 - **`APPLY_FIXES: all`** **(7)**: cada linter capaz de corregir sus hallazgos (formateadores, ruff, eslint...) los
   corrige durante la ejecución; `none` solo informa
 - **`SHOW_ELAPSED_TIME: true`** **(8)**: el informe muestra cuánto tiempo tardó cada linter
-- **`DISABLE_LINTERS`**, más abajo en el archivo: los cinco linters que dejó fuera, con sus motivos
 
 ![VS Code: los archivos nuevos en el Explorador, .mega-linter.yml abierto con sus claves, y Claude Code que carga la skill megalinter-setup y ejecuta el instalador con la beta](../../_assets/annotated/agent/1-3-setup.png)
 
@@ -170,12 +155,30 @@ Objetivo: una lista corta de linters rápidos en `NATIVE_LINTERS`.
 
     ![Claude Code explica que lychee comprueba enlaces por la red: es lento y se queda en la CI](../../_assets/annotated/agent/1-3-lychee.png)
 
+3. Cuando la configuración termine, deje fuera los linters que ralentizarían sus ejecuciones, o las harían
+   fallar al azar:
+
+    ```text title="Pídale a su agente"
+    Deje estos linters fuera de MegaLinter, con el motivo en un comentario:
+    - REPOSITORY_GRYPE: lento, Trivy y OSV-Scanner encuentran las mismas vulnerabilidades
+    - TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM, JSON_V8R y YAML_V8R: fallan cuando falla un
+      sitio web
+    ```
+
 #### Por qué
 
 El modo nativo ejecuta los linters en su máquina sin Docker, en segundos. No sustituye a la CI: la CI
 sigue ejecutando todos los linters, `NATIVE_LINTERS` solo indica cuáles se ejecutan en local. Los linters
 lentos y los escáneres que leen todo el repositorio se quedan en la CI, donde nadie los espera. Ajustará
 esta lista en el Laboratorio 2.2.
+
+Grype descarga toda su base de datos de vulnerabilidades en cada ejecución de la CI: más de un minuto de
+espera, por vulnerabilidades que Trivy y OSV-Scanner también señalan. TFLint descarga sus plugins de GitHub,
+que limita las descargas anónimas, y kubeconform y v8r descargan sus esquemas de un sitio web: una
+comprobación que falla sin motivo enseña al equipo a ignorarla. Checkov y Trivy siguen comprobando los
+archivos de Terraform y Kubernetes, que llegan en el Nivel 2. Elegir sus herramientas antes de leer sus
+hallazgos forma parte de una configuración. Apagar un linter porque encontró algo, no: el Laboratorio 1.4 lo
+rechaza.
 
 #### Lo que debería ver ahora
 
@@ -188,6 +191,8 @@ ejecución nativa, con errores: es lo esperado, el Laboratorio 1.4 se ocupa de e
 `mega-linter-runner --native` ejecuta en su máquina, sin Docker. La CI ignora esta lista y sigue
 ejecutando todos los linters activos. Una clave de linter es siempre `<DESCRIPTOR>_<LINTER>`, el nombre
 que muestra el informe y el prefijo de todas las variables de ese linter.
+
+**`DISABLE_LINTERS`** enumera los cinco linters que dejó fuera, con sus motivos.
 
 Algunos archivos pueden estar ya modificados (`git status` los muestra): `APPLY_FIXES: all` deja que los
 formateadores y ruff corrijan lo que pueden durante esa primera ejecución, como un import sin usar o una
@@ -255,8 +260,8 @@ y el Laboratorio 1.4 la pone en verde.
 
 #### Lo que debería ver ahora
 
-Una pull request en su fork con dos comprobaciones: **Tests**, en verde, y **MegaLinter**, que termina en
-fallo.
+Las comprobaciones de la pull request: **Tests**, en verde, y **MegaLinter**, que termina en fallo.
+MegaLinter se ejecuta dos veces, una por el push y otra por la pull request.
 
 ### 5. Lea el comentario de MegaLinter
 

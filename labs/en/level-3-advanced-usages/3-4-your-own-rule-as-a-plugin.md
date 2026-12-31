@@ -67,7 +67,7 @@ is already in the image avoids any install step.
 #### You should now see
 
 `mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml` (or a similar name) in the
-configuration repository. A plugin is a linter of its own family **(1)**, and the agent wraps `grep` so
+configuration repository. The plugin has its own `descriptor_id` **(1)**, and the agent wraps `grep` so
 that a match fails the linter **(2)**. It explains why **(3)**:
 
 ![VS Code shows the plugin descriptor, its descriptor_id and the wrapper around grep, beside the agent's explanation of the inverted exit code](../../_assets/annotated/agent/3-4-plugin.png)
@@ -126,7 +126,7 @@ The pull request merged, green, and no `HACKATHON-TODO` left on `main`.
   active, it does not give it files. Ask your agent for `file_extensions: ["*"]` in the descriptor
 - **Issues are disabled on your fork**: GitHub turns them off on forks. Turn them on in **Settings**,
   **General**, **Features**, **Issues**, or resolve each shortcut for real
-- **"Plugin descriptor not found" or a URL error**: the URL must be the raw one
+- **`[Plugins] Unable to load remote plugin`**: the URL must be the raw one
   (`raw.githubusercontent.com`), and contain `mega-linter-plugin-`
 - **The linter passes when it should fail**: `grep` returns 0 when it finds something. Ask your agent to
   invert the exit code, or to use `awk` with an explicit exit

@@ -17,12 +17,12 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "d2d8a373e3ba"
+source_rev: "6b70ee9bcff7"
 ---
 
 # Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio
 
-En el Laboratorio 1.6 creó un ruleset con clics, para un repositorio. Una plataforma tiene muchos, y la
+En el Laboratorio 1.6 creó un ruleset a mano, para un repositorio. Una plataforma tiene muchos, y la
 regla debe ser la misma en todos: este laboratorio hace que su agente la escriba con la API de GitHub, y
 luego integra las correcciones de la CLI detrás de ella.
 
@@ -106,8 +106,9 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 #### Lo que debería ver ahora
 
 En `megalinter-training-cli`, **Settings**, **Rulesets** muestra el ruleset (`main`, o el nombre que le dio su agente) como Active, y el cuadro de
-fusión de la pull request de la configuración muestra las comprobaciones **MegaLinter** como **Required**
-**(1)**, y el botón de fusión sigue gris **(2)** mientras fallan:
+fusión de la pull request de la configuración muestra cada comprobación **MegaLinter** como **Required**
+**(1)**: dos, o tres cuando el workflow también envía sus hallazgos a la pestaña Security. El botón de fusión
+sigue gris **(2)** mientras fallan:
 
 ![El cuadro de fusión de la pull request de configuración de la CLI: tres comprobaciones MegaLinter fallidas, cada una marcada Required, y un botón de fusión gris](../../_assets/annotated/web/cli-required.png)
 

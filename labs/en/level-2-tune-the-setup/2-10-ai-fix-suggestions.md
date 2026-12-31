@@ -41,7 +41,8 @@ Goal: a model key in your fork's secrets.
 #### Do
 
 1. Create an API key in Google AI Studio and copy it.
-2. In your fork, add the repository secret `GOOGLE_API_KEY` with the key.
+2. In your fork, open **Settings**, **Secrets and variables**, **Actions**, then **New repository secret**:
+   name `GOOGLE_API_KEY`, value the key.
 
 #### Why
 
@@ -61,7 +62,7 @@ Goal: AI suggestions in the MegaLinter pull request comment.
 1. Send:
 
     ```text title="Ask your agent"
-    Following https://megalinter.io/latest/llm-advisor/, turn on the LLM advisor on
+    Following https://megalinter.io/beta/llm-advisor/, turn on the LLM advisor on
     Patchwork with a fast Gemini model and our GOOGLE_API_KEY secret. Merge nothing yet.
     ```
 
@@ -72,7 +73,9 @@ whether warnings get suggestions too; the default, errors only, keeps the calls 
 
 #### You should now see
 
-The three settings in `.mega-linter.yml` or the workflow, and the secret passed to the step.
+`LLM_PROVIDER: google` and `LLM_MODEL_NAME` in `.mega-linter.yml` or the workflow, and `GOOGLE_API_KEY` passed
+to the MegaLinter step from the secret. The workflow already holds `LLM_ADVISOR_ENABLED`, as an expression that
+skips the pull requests of the bots: keep it, it wins over `.mega-linter.yml`.
 
 ### 3. See a suggestion
 
@@ -83,13 +86,15 @@ Goal: a pull request comment with AI suggestions.
 1. Send:
 
     ```text title="Ask your agent"
-    On that branch, add a deliberate unused variable to the API, without checking it on
-    my machine: I want to see the suggestion. Open a pull request, and tell me when the
-    MegaLinter comment is posted.
+    On that branch, add a deliberate unused variable to a function of the API. Skip the
+    git hooks and the check on my machine, this once: I want CI to find it. Open a pull
+    request, and tell me when the MegaLinter comment is posted.
     ```
 
-2. Read the comment: below the errors, a section **AI-Powered Fix Suggestions**.
-3. Ask your agent to remove the deliberate error, wait for green, and merge.
+2. Read the comment: under **Detailed Issues**, unfold a linter in error. Below its log comes
+   **AI-Powered Fix Suggestions**. Read it now: the next run replaces the text of the comment.
+3. Ask your agent to remove the deliberate error, wait for green, and merge. Then tell it to go back to an
+   up to date `main`.
 
 #### You should now see
 
@@ -99,7 +104,9 @@ The comment with suggestions on the pull request, then the pull request merged g
 
 - **No AI section in the comment**: check the job log for the advisor; a wrong model name or a quota
   error is printed there
-- **429 errors**: the free quota is per minute. Re-run the job later
+- **The job log says nothing about the advisor**: without a key, it turns itself off. Ask your agent to check that
+  the workflow passes `GOOGLE_API_KEY` to the MegaLinter step
+- **429 errors**: the free quota is per minute and per day. Re-run the job later
 
 ## Check your work
 
@@ -110,4 +117,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.10
 
 ## Go deeper
 
-- [LLM advisor](https://megalinter.io/latest/llm-advisor/) and [LLM providers](https://megalinter.io/latest/llm-providers/)
+- [LLM advisor](https://megalinter.io/beta/llm-advisor/) and [LLM providers](https://megalinter.io/beta/llm-providers/)

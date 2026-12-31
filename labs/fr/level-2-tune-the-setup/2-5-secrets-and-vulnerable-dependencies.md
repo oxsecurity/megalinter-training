@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: "4b75d1843102"
+source_rev: "a74e2cb7701d"
 ---
 
 # Lab 2.5 - Secrets et dépendances vulnérables
@@ -118,8 +118,8 @@ Objectif : tout le hackathon sur `main`, au vert.
     ```text title="Demandez à votre agent"
     Corrigez ce qui est encore rouge, comme au Lab 2.4 : d'abord une correction, sinon une
     configuration ou une exception avec sa raison. Les paquets qui manquent à pylint et
-    ty s'installent en CI seulement, avec les PRE_COMMANDS de chaque linter : ces
-    deux linters restent en CI. Poussez, et surveillez la pull request jusqu'au vert.
+    ty s'installent avec les PRE_COMMANDS de chaque linter. Poussez, et surveillez la
+    pull request jusqu'au vert.
     ```
 
 3. Quand l'agent dit que MegaLinter est au vert **(10)**, ouvrez la pull request sur GitHub : toutes les

@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [llm-advisor, llm-providers]
   hooks: []
-source_rev: "db6f461a16f7"
+source_rev: "9ef1849963a7"
 ---
 
 # Lab 2.10 - Suggestions de correction par IA dans les commentaires de pull request
@@ -43,7 +43,8 @@ Objectif : une clé de modèle dans les secrets de votre fork.
 #### À faire
 
 1. Créez une clé d'API dans Google AI Studio et copiez-la.
-2. Dans votre fork, ajoutez le secret de dépôt `GOOGLE_API_KEY` avec la clé.
+2. Dans votre fork, ouvrez **Settings**, **Secrets and variables**, **Actions**, puis **New repository
+   secret** : nom `GOOGLE_API_KEY`, valeur la clé.
 
 #### Pourquoi
 
@@ -63,7 +64,7 @@ Objectif : des suggestions par IA dans le commentaire MegaLinter de la pull requ
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    En suivant https://megalinter.io/latest/llm-advisor/, activez le LLM advisor sur
+    En suivant https://megalinter.io/beta/llm-advisor/, activez le LLM advisor sur
     Patchwork avec un modèle Gemini rapide et notre secret GOOGLE_API_KEY. Ne mergez rien
     pour l'instant.
     ```
@@ -76,7 +77,9 @@ nombre d'appels.
 
 #### Vous devriez maintenant voir
 
-Les trois paramètres dans `.mega-linter.yml` ou dans le workflow, et le secret passé à l'étape.
+`LLM_PROVIDER: google` et `LLM_MODEL_NAME` dans `.mega-linter.yml` ou dans le workflow, et `GOOGLE_API_KEY`
+passé à l'étape MegaLinter depuis le secret. Le workflow contient déjà `LLM_ADVISOR_ENABLED`, sous la forme
+d'une expression qui ignore les pull requests des bots : gardez-la, elle l'emporte sur `.mega-linter.yml`.
 
 ### 3. Observez une suggestion
 
@@ -87,13 +90,16 @@ Objectif : un commentaire de pull request avec des suggestions par IA.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Sur cette branche, ajoutez une variable inutilisée volontaire dans l'API, sans la
-    vérifier sur ma machine : je veux voir la suggestion. Ouvrez une pull request, et
-    dites-moi quand le commentaire de MegaLinter est publié.
+    Sur cette branche, ajoutez une variable inutilisée volontaire dans une fonction de
+    l'API. Sautez les hooks git et la vérification sur ma machine, pour cette fois : je
+    veux que la CI la trouve. Ouvrez une pull request, et dites-moi quand le commentaire
+    de MegaLinter est publié.
     ```
 
-2. Lisez le commentaire : sous les erreurs, une section **AI-Powered Fix Suggestions**.
-3. Demandez à votre agent de retirer l'erreur volontaire, attendez le vert, et mergez.
+2. Lisez le commentaire : sous **Detailed Issues**, dépliez un linter en erreur. Sous son log se trouve
+   **AI-Powered Fix Suggestions**. Lisez-la maintenant : l'exécution suivante remplace le texte du commentaire.
+3. Demandez à votre agent de retirer l'erreur volontaire, attendez le vert, et mergez. Puis dites-lui de
+   revenir sur un `main` à jour.
 
 #### Vous devriez maintenant voir
 
@@ -103,7 +109,9 @@ Le commentaire avec des suggestions sur la pull request, puis la pull request me
 
 - **Pas de section IA dans le commentaire** : cherchez l'advisor dans le log du job ; un nom de modèle
   erroné ou une erreur de quota y est affiché
-- **Erreurs 429** : le quota gratuit est par minute. Relancez le job plus tard
+- **Le log du job ne dit rien de l'advisor** : sans clé, il se désactive tout seul. Demandez à votre agent de
+  vérifier que le workflow passe `GOOGLE_API_KEY` à l'étape MegaLinter
+- **Erreurs 429** : le quota gratuit est par minute et par jour. Relancez le job plus tard
 
 ## Vérifiez votre travail
 
@@ -114,4 +122,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.10
 
 ## Pour aller plus loin
 
-- [LLM advisor](https://megalinter.io/latest/llm-advisor/) et [providers LLM](https://megalinter.io/latest/llm-providers/)
+- [LLM advisor](https://megalinter.io/beta/llm-advisor/) et [providers LLM](https://megalinter.io/beta/llm-providers/)

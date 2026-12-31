@@ -126,8 +126,8 @@ This setup is complete for one repository. Level 3 shows what MegaLinter offers 
 
 ## If it goes wrong
 
-- **`NATIVE_LINTERS` holds only the Go linters**: `--native-setup` replaces the whole list, and its log names
-  the linters it removed. Ask your agent to put them back
+- **`NATIVE_LINTERS` holds only the Go linters**: your agent used `--native-setup-replace`, or wrote the list
+  again. Ask it to put the others back
 - **revive asks for a comment on an exported name**: write one that starts with the name, as Go
   documentation does. Make the name unexported only if no other package uses it
 - **golangci-lint fails on your machine and passes in CI**: it loads the packages with your Go, which is

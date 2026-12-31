@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "f65f0fe7b5fa"
+source_rev: "25eccc3f8340"
 ---
 
 # Laboratorio 2.11 - Mantenga MegaLinter actualizado
@@ -53,7 +53,7 @@ Objetivo: una pull request cada vez que una action de los workflows tiene una ve
     Dependabot lo actualiza.
     ```
 
-2. Fusiónela.
+2. Fusiónela, y dígale a su agente: la he fusionado, vuelva a un main actualizado.
 
 #### Por qué
 
@@ -91,7 +91,7 @@ Objetivo: una pull request de actualización, hecha por la skill.
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
 
 3. Fusiónela cuando esté en verde. Si el agente no encuentra nada que actualizar, no hay nada
-   que fusionar
+   que fusionar. Después de fusionar, dígale a su agente que vuelva a un `main` actualizado
 
 #### Por qué
 

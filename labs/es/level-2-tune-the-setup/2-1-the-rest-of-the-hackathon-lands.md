@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-1-sort-security
   - annotated/web/pr-teammate-error
   - annotated/agent/2-1-plan
-source_rev: "6d0ee533393d"
+source_rev: "a84d1f7f96da"
 ---
 
 # Laboratorio 2.1 - Llega el resto del hackathon
@@ -99,7 +99,7 @@ Objetivo: entender lo que MegaLinter dice de un código que usted no escribió.
 
     y luego los problemas reales **(7)** y los hallazgos de seguridad **(8)**:
 
-    ![Los problemas reales de la pull request, y luego el grupo de seguridad: dos secretos en commits, el workflow, una carga de YAML insegura y paquetes vulnerables](../../_assets/annotated/agent/2-1-sort-security.png)
+    ![Los problemas reales de la pull request, y luego el grupo de seguridad: dos secretos en commits y el workflow](../../_assets/annotated/agent/2-1-sort-security.png)
 
 2. Abra la pull request en GitHub y lea usted mismo el comentario de MegaLinter: **MegaLinter analysis:
    Error** **(9)**, y una fila por linter con sus errores **(10)**.

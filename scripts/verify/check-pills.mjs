@@ -11,8 +11,9 @@
 // heading and what follows, down to the next heading; the blocks of a step (#### Do, Why, You should
 // now see) are parts of it, since a "You should now see" often cites the picture its "Do" shows.
 //
-// It also fails on a lab pointing at a raw capture instead of its annotated copy, on a picture no lab
-// uses, and on a "screenshots:" front matter that is not the list of the pictures the lab shows.
+// It also fails on a pill drawn outside its picture, on a lab pointing at a raw capture instead of its
+// annotated copy, on a picture no lab uses, and on a "screenshots:" front matter that is not the list of
+// the pictures the lab shows.
 import fs from "node:fs";
 import path from "node:path";
 import { LAB_WORDS } from "../build/lab-blocks.mjs";
@@ -25,13 +26,19 @@ const CITED = /\*\*[^*\n]*?\((\d{1,2})\)[^*\n]*?\*\*/g;
 
 export function checkPills() {
   const pillsByFile = new Map();
+  const outside = [];
   for (const [key, entry] of Object.entries(readSpec().images || {})) {
+    for (const pill of entry.pills || []) {
+      if (pill.x < 0 || pill.y < 0 || pill.x >= 100 || pill.y >= 100) {
+        outside.push(`labs/_assets/annotations.json: pill ${pill.n} of ${key} is outside the picture (x ${pill.x} %, y ${pill.y} %)`);
+      }
+    }
     pillsByFile.set(
       annotatedName(key),
       (entry.pills || []).map((pill) => Number(pill.n)),
     );
   }
-  const problems = [];
+  const problems = [...outside];
   const referenced = new Set();
   let checked = 0;
   const locales = fs.readdirSync(LABS, { withFileTypes: true }).filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"));

@@ -32,7 +32,7 @@ one place.
 ## The situation
 
 Maya made you the owner of code quality for every Patchwork repository. The platform team's rule is
-"one source of truth": the exclusions, the reporters and the team's decisions live in a configuration
+"one source of truth": the reporters, the linters left out and the team's decisions live in a configuration
 repository, and each project only says what is specific to it.
 
 ## Before you start
@@ -56,8 +56,9 @@ Goal: a public `megalinter-training-config` repository holding the shared settin
     repository should share.
     ```
 
-2. If your agent asks what to share: the reporters, `APPLY_FIXES`, the exclusions of generated and
-   vendored folders, and the comments that give their reasons. What only applies to Patchwork stays there.
+2. If your agent asks what to share: the reporters, `APPLY_FIXES`, the linters left out and `SPELL_LYCHEE` kept
+   non-blocking, with the comments that give their reasons. What only applies to Patchwork stays there: the
+   folders to exclude, the pre-commands and `NATIVE_LINTERS`.
 
 #### Why
 

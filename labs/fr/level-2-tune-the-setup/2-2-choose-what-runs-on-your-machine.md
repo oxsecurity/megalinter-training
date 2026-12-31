@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "f1f4af4ad0f6"
+source_rev: "08ab3bab1cb8"
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -128,8 +128,8 @@ accepte. Les seuils du Lab 1.4 s'appliquent aux runs natifs comme en CI.
 npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
 
-Les clés remplacent toute la liste : l'agent donne les linters à garder et le nouveau. Quand un linter quitte
-la liste, le log le nomme.
+Les clés s'ajoutent à la liste. `--native-setup-replace` remplace la liste à la place, et le log nomme les
+linters qu'il retire.
 
 </details>
 
@@ -172,7 +172,6 @@ existe quatre réponses, de la meilleure au dernier recours :
 #### Vous devriez maintenant voir
 
 Les linters les plus lents des deux runs avec leur durée, lue dans les rapports, et une réponse pour chacun.
-Un second run natif, sans aucune modification, est plus rapide que le premier.
 
 ## En cas de problème
 

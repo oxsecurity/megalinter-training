@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-12-why
   - annotated/agent/2-12-fix
-source_rev: "a07c3ae75959"
+source_rev: "fc647c41b2e0"
 ---
 
 # Lab 2.12 - Dépannez une configuration cassée
@@ -81,8 +81,9 @@ Deux problèmes, et une modification qui mérite d'être gardée :
 
 - **`EXTENDS`** **(1)** charge une configuration depuis une URL, et il n'y a rien à cette adresse :
   MegaLinter s'arrête avant qu'aucun linter ne tourne
-- **`PYTHON_RUFF_CONFIG_FILE`** **(2)** nomme un fichier qui n'a jamais été commité. Celui-ci échoue en
-  silence : ruff tourne avec ses propres règles par défaut, et personne ne le remarquerait
+- **`PYTHON_RUFF_CONFIG_FILE`** **(2)** nomme un fichier qui n'a jamais été commité. Celui-ci ne fait
+  pas échouer l'exécution : ruff utilise ses propres règles par défaut, et seul un avertissement dans le log le
+  dit. Vous ne le voyez pas encore, car `EXTENDS` arrête MegaLinter avant
 - **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** est valide. Il ne rend aucun linter plus rapide, mais aucun ne
   peut retenir la CI plus de trois minutes : c'est la partie utile de la modification
 
@@ -101,7 +102,7 @@ Objectif : la pull request de Kwame au vert, ou remplacée par une pull request 
     pointent vers des fichiers qui n'existent pas. Mettez-la au vert.
     ```
 
-2. Mergez-la.
+2. Mergez-la, et dites à votre agent : je l'ai mergée, revenez sur un main à jour.
 
 #### Pourquoi
 

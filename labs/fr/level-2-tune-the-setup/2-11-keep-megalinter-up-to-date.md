@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "f65f0fe7b5fa"
+source_rev: "25eccc3f8340"
 ---
 
 # Lab 2.11 - Gardez MegaLinter à jour
@@ -53,7 +53,7 @@ Objectif : une pull request chaque fois qu'une action des workflows sort une nou
     Dependabot le met à jour.
     ```
 
-2. Mergez-la.
+2. Mergez-la, et dites à votre agent : je l'ai mergée, revenez sur un main à jour.
 
 #### Pourquoi
 
@@ -92,7 +92,7 @@ Objectif : une pull request de mise à niveau, faite par le skill.
     - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
 
 3. Mergez-la quand elle est au vert. Si l'agent ne trouve rien à mettre à niveau, il n'y a rien à
-   merger
+   merger. Après le merge, dites à votre agent de revenir sur un `main` à jour
 
 #### Pourquoi
 

@@ -67,6 +67,16 @@ export class GitHub {
     return items;
   }
 
+  // The successive texts of an edited comment. The history is only in the GraphQL API, which needs a token
+  async commentVersions(nodeId) {
+    if (!this.token) {
+      return [];
+    }
+    const query = "query($id: ID!) { node(id: $id) { ... on IssueComment { userContentEdits(first: 100) { nodes { diff } } } } }";
+    const result = await this.request("/graphql", { method: "POST", body: { query, variables: { id: nodeId } } });
+    return (result?.data?.node?.userContentEdits?.nodes || []).map((edit) => edit.diff || "");
+  }
+
   repo(owner, name) {
     return this.request(`/repos/${owner}/${name}`);
   }

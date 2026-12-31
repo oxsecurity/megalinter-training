@@ -7,7 +7,7 @@ lab: 9
 lang: en
 depends_on:
   variables: [EXTENDS, DISABLE_ERRORS_LINTERS, NATIVE_LINTERS]
-  runner_options: [--native-setup]
+  runner_options: [--native-setup, --install-hooks, --approve-repo, --revoke-repo]
   skills: [megalinter-setup, megalinter-check, megalinter-fix]
   linters: [PYTHON_RUFF, PYTHON_BANDIT, BASH_SHELLCHECK, DOCKERFILE_HADOLINT, SQL_SQLFLUFF, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL]
   reporters: []

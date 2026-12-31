@@ -75,8 +75,9 @@ The key, one of the two:
 - **`ADDITIONAL_EXCLUDED_DIRECTORIES: [dist, vendor]`**: MegaLinter skips every folder with one of these
   names, at any depth, on top of its default list (`node_modules`, `.git`...). `EXCLUDED_DIRECTORIES`
   would replace that default list
-- **`FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)`**: MegaLinter skips every file whose path matches the
-  regular expression, for every linter. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` does the same for one linter.
+- **`FILTER_REGEX_EXCLUDE`** with `web/dist/` and `web/vendor/` added after the folders of the skills, that Lab 1.5
+  excluded, such as `(.claude/skills/|.agents/skills/|web/dist/|web/vendor/)`: MegaLinter
+  skips every file whose path matches the regular expression, for every linter. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` does the same for one linter.
   Keep it a plain list of folder paths written with `/`, on Windows too: MegaLinter reads the folders from
   it to forward them
 
@@ -129,9 +130,9 @@ StandardJS **(9)** now lint a single file, `eslint.config.js`, without errors.
   them instead
 - **The agent adds the folders to `.gitignore`**: the files are already committed, so `.gitignore` changes
   nothing for them. Ask for a MegaLinter setting
-- **The agent writes a complex regular expression**, with `[\\/]` for Windows or groups such as
-  `web/(dist|vendor)/`: MegaLinter matches paths written with `/` on every system. Ask for the plain form
-  `(web/dist/|web/vendor/)`, which MegaLinter forwards to the scanners of the whole repository
+- **The agent writes a complex regular expression**, with `[\\/]` for Windows:
+  MegaLinter matches paths written with `/` on every system. Ask for a plain list of folders, which MegaLinter
+  forwards to the scanners of the whole repository. The folders of the skills must stay in it
 
 ## Check your work
 

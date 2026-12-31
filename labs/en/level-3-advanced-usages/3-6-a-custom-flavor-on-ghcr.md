@@ -75,7 +75,7 @@ repositories.
 ```text title="What the agent ran"
 gh repo create megalinter-custom-flavor-patchwork --public --clone
 cd megalinter-custom-flavor-patchwork
-npx mega-linter-runner@beta --custom-flavor-setup --custom-flavor-linters PYTHON_RUFF,PYTHON_BANDIT,...
+npx mega-linter-runner@beta --custom-flavor-setup --no-prompt --custom-flavor-linters PYTHON_RUFF,PYTHON_BANDIT,...
 ```
 
 </details>
@@ -156,8 +156,10 @@ image tag **(9)**:
   checks fail and fix it
 - **The agent's command creating the public repository is refused** by a permission check: approve it
   in a message, as separate commands (`gh repo create`, then the generator)
-- **The build fails on permissions**: the flavor repository needs **Settings**, **Actions**, **General**,
-  **Workflow permissions** set to **Read and write**, or the token described in the custom flavor page
+- **The build fails on permissions**: ask your agent to check that the job of
+  `megalinter-custom-flavor-builder.yml` still has `packages: write`
+- **`invalid reference format: repository name must be lowercase`**: write your login in lowercase in the `uses:`
+  line, even when it has capital letters on GitHub
 - **The push of the image says `permission_denied: write_package`**: the package already exists, from a
   flavor repository you deleted or renamed. Packages outlive their repository. In your profile, open
   **Packages**, the package, **Package settings**, then **Manage Actions access**: add your new
@@ -177,4 +179,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.6
 
 ## Go deeper
 
-- [Custom flavors](https://megalinter.io/latest/custom-flavors/)
+- [Custom flavors](https://megalinter.io/beta/custom-flavors/)

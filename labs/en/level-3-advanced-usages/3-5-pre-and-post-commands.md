@@ -51,7 +51,7 @@ Goal: mypy sees the real types of the dependencies.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Following https://megalinter.io/latest/config-precommands/, make mypy see the types of
+    Following https://megalinter.io/beta/config-precommands/, make mypy see the types of
     the API dependencies (api/requirements.txt, and the stubs of requests and PyYAML) with
     PYTHON_MYPY_PRE_COMMANDS. Explain where it runs.
     ```
@@ -112,10 +112,8 @@ the fix with a run of the whole repository before you merge **(10)**:
 
 ## If it goes wrong
 
-- **`Could not open requirements file` with `venv:` and `cwd: workspace`**: MegaLinter versions without
-  [this fix](https://github.com/oxsecurity/megalinter/pull/9787) run a `venv` command from the
-  virtual environment's folder, whatever its `cwd`. Call the environment's `pip` by its path instead:
-  `/venvs/mypy/bin/pip install -r api/requirements.txt`, with `cwd: workspace`
+- **`Could not open requirements file`**: the command needs `cwd: workspace`, to run from the root of the
+  repository
 - **The pre-command fails and MegaLinter stops**: `continue_if_failed: false` makes it stop on purpose.
   Read the command's output in the log
 - **mypy now reports new errors**: it sees more types, so it finds more. Fix them: they are real
@@ -129,4 +127,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.5
 
 ## Go deeper
 
-- [Pre-commands](https://megalinter.io/latest/config-precommands/) and [post-commands](https://megalinter.io/latest/config-postcommands/)
+- [Pre-commands](https://megalinter.io/beta/config-precommands/) and [post-commands](https://megalinter.io/beta/config-postcommands/)

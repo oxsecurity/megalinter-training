@@ -45,12 +45,17 @@ Goal: the URLs and credentials MegaLinter sends to.
 
 #### Do
 
-1. In your Grafana Cloud portal, open your stack, then **Loki**, **Details**: note the URL and the user.
-2. Do the same for **Prometheus**: note the remote write URL and the user.
-3. Create an **access policy token** with the scopes `logs:write` and `metrics:write`, and copy it.
-4. Create a **service account token** in your Grafana instance (**Administration**, **Service
-   accounts**) with the **Editor** role: it is the `GRAFANA_TOKEN` of step 3, used once to upload the
-   dashboards.
+1. In your Grafana Cloud portal, open your stack, then **Loki**, **Details**: note the user and the URL. The URL
+   must end with `/loki/api/v1/push`: add it if it is missing.
+2. Do the same for **Prometheus**: note the user and the URL, then change the URL, as MegaLinter sends its
+   metrics in the Influx format. `prometheus-` becomes `influx-`, and everything after `.grafana.net` becomes
+   `/api/v1/push/influx/write`. For example:
+   `https://influx-prod-24-prod-eu-west-2.grafana.net/api/v1/push/influx/write`.
+3. In the portal, **Security**, **Access Policies**, create an **access policy token** with the
+   scopes `logs:write` and `metrics:write`, and copy it.
+4. Create a **service account token** in your Grafana instance (**Administration**, **Users and
+   access**, **Service accounts**) with the **Editor** role: it is the `GRAFANA_TOKEN`
+   of step 3, used once to upload the dashboards.
 
 #### Why
 
@@ -110,14 +115,17 @@ holds the lines, commented.
 
 #### You should now see
 
-The workflow passes the six secrets, the MegaLinter log says the API reporter sent its data, and the
-overview dashboard shows your fork's repository, its health score and the run you just merged.
+The workflow passes the six secrets, the MegaLinter log says `Successfully posted data to` for the logs and for
+the metrics, and the overview dashboard shows your fork's repository, its health score and the run you just merged.
 
 ## If it goes wrong
 
 - **401 from Loki or Prometheus**: the access policy token lacks a scope, or the user number is wrong
-- **The dashboards are empty**: they show data from the moment the reporter was on. Merge one more
-  pull request
+- **The run is green but the dashboards are empty**: a refused post never fails the run. Look in the MegaLinter log
+  for `[Grafana Logs]` and `[Grafana Metrics]`: `Error posting data to` comes with the HTTP code. Then check the
+  two URLs of step 1. The dashboards only show data from the moment the reporter was on: merge one more pull
+  request
+- **A run on your machine says `You need to define API_REPORTER_URL`**: it is normal, only CI has the secrets
 
 ## Check your work
 

@@ -124,8 +124,8 @@ accepts. The thresholds of Lab 1.4 apply to native runs as they do in CI.
 npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
 
-The keys replace the whole list: the agent gives the linters to keep and the new one. When a linter leaves the
-list, the log names it.
+The keys are added to the list. `--native-setup-replace` replaces the list instead: the log then names
+the linters that left it.
 
 </details>
 
@@ -166,8 +166,7 @@ from the best to the last resort:
 
 #### You should now see
 
-The slowest linters of both runs with their time, read from the reports, and an answer for each. A second
-native run, without any change, is faster than the first.
+The slowest linters of both runs with their time, read from the reports, and an answer for each.
 
 ## If it goes wrong
 

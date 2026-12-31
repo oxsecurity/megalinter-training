@@ -16,7 +16,7 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/3-1-extends
-source_rev: "aa7d5c24c566"
+source_rev: "6af76db0629e"
 ---
 
 # Laboratorio 3.1 - Una configuración para todos los repositorios
@@ -33,8 +33,8 @@ ajustes compartidos en un solo lugar.
 ## La situación
 
 Maya lo ha nombrado responsable de la calidad del código de todos los repositorios de Patchwork. La regla
-del equipo de plataforma es "una única fuente de verdad": las exclusiones, los reporters y las decisiones
-del equipo viven en un repositorio de configuración, y cada proyecto solo indica lo que le es propio.
+del equipo de plataforma es "una única fuente de verdad": los reporters, los linters que se dejan fuera y
+las decisiones del equipo viven en un repositorio de configuración, y cada proyecto solo indica lo que le es propio.
 
 ## Antes de empezar
 
@@ -58,9 +58,10 @@ Objetivo: un repositorio público `megalinter-training-config` que contenga los 
     de Patchwork deben compartir.
     ```
 
-2. Si su agente pregunta qué compartir: los reporters, `APPLY_FIXES`, las exclusiones de las carpetas
-   generadas y de terceros, y los comentarios que dan sus razones. Lo que solo concierne a Patchwork se
-   queda allí.
+2. Si su agente pregunta qué compartir: los reporters, `APPLY_FIXES`, los linters que se dejan
+   fuera y `SPELL_LYCHEE` mantenido como no bloqueante, con los comentarios que dan sus razones. Lo que solo
+   concierne a Patchwork se queda allí: las carpetas que se excluyen, los comandos previos y
+   `NATIVE_LINTERS`.
 
 #### Por qué
 

@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "6a8a441a5e34"
+source_rev: "da7388b17dcb"
 ---
 
 # Laboratorio 3.4 - Su propia regla como plugin de MegaLinter
@@ -68,7 +68,7 @@ herramienta que ya está en la imagen evita cualquier paso de instalación.
 #### Lo que debería ver ahora
 
 `mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml` (o un nombre parecido) en el
-repositorio de configuración. Un plugin es un linter de su propia familia **(1)**, y el agente envuelve
+repositorio de configuración. El plugin tiene su propio `descriptor_id` **(1)**, y el agente envuelve
 `grep` para que una coincidencia haga fallar el linter **(2)**. Explica por qué **(3)**:
 
 ![VS Code muestra el descriptor del plugin, su descriptor_id y el envoltorio alrededor de grep, junto a la explicación del agente sobre el código de salida invertido](../../_assets/annotated/agent/3-4-plugin.png)
@@ -128,7 +128,7 @@ La pull request fusionada, en verde, y ningún `HACKATHON-TODO` en `main`.
   linter activo, no le da archivos. Pídale a su agente `file_extensions: ["*"]` en el descriptor
 - **Las issues están desactivadas en su fork**: GitHub las desactiva en los forks. Actívelas en
   **Settings**, **General**, **Features**, **Issues**, o resuelva cada atajo de verdad
-- **"Plugin descriptor not found" o un error de URL**: la URL debe ser la raw
+- **`[Plugins] Unable to load remote plugin`**: la URL debe ser la raw
   (`raw.githubusercontent.com`) y contener `mega-linter-plugin-`
 - **El linter pasa cuando debería fallar**: `grep` devuelve 0 cuando encuentra algo. Pídale a su agente que
   invierta el código de salida, o que use `awk` con una salida explícita

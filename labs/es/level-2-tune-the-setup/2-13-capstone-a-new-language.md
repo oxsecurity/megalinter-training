@@ -20,7 +20,7 @@ screenshots:
   - annotated/web/pr-go-green
   - annotated/agent/2-13-claim
   - annotated/web/claim-form-2
-source_rev: "469854c84715"
+source_rev: "9f67d7e08a09"
 ---
 
 # Laboratorio 2.13 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
@@ -132,8 +132,8 @@ Esta configuración está completa para un repositorio. El Nivel 3 muestra lo qu
 
 ## Si algo sale mal
 
-- **`NATIVE_LINTERS` solo contiene los linters de Go**: `--native-setup` reemplaza toda la lista, y su log
-  nombra los linters que quitó. Pida a su agente que los vuelva a poner
+- **`NATIVE_LINTERS` solo contiene los linters de Go**: su agente usó
+  `--native-setup-replace`, o reescribió la lista. Pídale que vuelva a poner los demás
 - **revive pide un comentario en un nombre exportado**: escriba uno que empiece por el nombre, como
   hace la documentación de Go. Haga el nombre no exportado solo si ningún otro paquete lo usa
 - **golangci-lint falla en su máquina y pasa en la CI**: carga los paquetes con su Go, que es más

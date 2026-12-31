@@ -16,7 +16,7 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/3-1-extends
-source_rev: "aa7d5c24c566"
+source_rev: "6af76db0629e"
 ---
 
 # Lab 3.1 - Une seule configuration pour tous les dépôts
@@ -33,8 +33,8 @@ réglages partagés au même endroit.
 ## La situation
 
 Maya vous a confié la qualité du code de tous les dépôts Patchwork. La règle de l'équipe plateforme est
-« une seule source de vérité » : les exclusions, les reporters et les décisions de l'équipe vivent dans
-un dépôt de configuration, et chaque projet ne dit que ce qui lui est propre.
+« une seule source de vérité » : les reporters, les linters écartés et les décisions de l'équipe
+vivent dans un dépôt de configuration, et chaque projet ne dit que ce qui lui est propre.
 
 ## Avant de commencer
 
@@ -58,9 +58,9 @@ Objectif : un dépôt public `megalinter-training-config` qui contient les régl
     Patchwork doivent partager.
     ```
 
-2. Si votre agent demande quoi partager : les reporters, `APPLY_FIXES`, les exclusions des dossiers
-   générés et vendorisés, et les commentaires qui en donnent les raisons. Ce qui ne concerne que
-   Patchwork y reste.
+2. Si votre agent demande quoi partager : les reporters, `APPLY_FIXES`, les linters écartés et
+   `SPELL_LYCHEE` gardé non bloquant, avec les commentaires qui en donnent les raisons. Ce qui ne concerne
+   que Patchwork y reste : les dossiers à exclure, les pré-commandes et `NATIVE_LINTERS`.
 
 #### Pourquoi
 

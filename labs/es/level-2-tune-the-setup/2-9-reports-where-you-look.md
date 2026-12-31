@@ -18,7 +18,7 @@ screenshots:
   - annotated/web/pr-sarif-files
   - annotated/web/code-scanning
   - annotated/agent/2-9-reporters
-source_rev: "5946f8d9eaa8"
+source_rev: "b66b5a1b9b8e"
 ---
 
 # Laboratorio 2.9 - Informes donde usted mira
@@ -53,7 +53,7 @@ Objetivo: los resultados de MegaLinter en la pestaña Security.
     esté en verde.
     ```
 
-2. Fusiónela.
+2. Fusiónela, y dígale a su agente: la he fusionado, vuelva a un main actualizado.
 
 #### Por qué
 
@@ -98,7 +98,7 @@ Objetivo: ver lo que llegó a ella.
 
 #### Qué hacer
 
-1. En su fork, abra **Security** y luego **Code scanning**.
+1. En su fork, abra **Security and quality** y luego **Code scanning**.
 
 #### Por qué
 
@@ -111,7 +111,7 @@ un laboratorio posterior cierra su alerta.
 
 La página de code scanning lista los resultados que MegaLinter envió desde `main`:
 
-![Las alertas de code scanning de main, todas detectadas por MegaLinter: un enlace roto, avisos de YAML y controles de infraestructura](../../_assets/annotated/web/code-scanning.png)
+![Las alertas de code scanning de main, todas detectadas por MegaLinter: un enlace roto y controles de infraestructura](../../_assets/annotated/web/code-scanning.png)
 
 Las claves que hay que leer:
 
@@ -156,9 +156,8 @@ Las claves que hay que leer:
 - **Console** **(9)**: los resultados de cada linter y la tabla resumen, en el log del job
 - **SARIF** **(10)**: un archivo por linter, fusionados en `megalinter-reports/megalinter-report.sarif`, el
   archivo que el workflow envía a la pestaña Security. Está activo gracias a **`SARIF_REPORTER: true`** **(12)**
-- **GitHub comment** **(11)**: la tabla de resultados en la pull request, un comentario actualizado en cada
-  ejecución. El workflow del instalador se ejecuta en `push` y en `pull_request`: cuando ambas ejecuciones
-  terminan a la vez, cada una puede publicar el suyo
+- **GitHub comment** **(11)**: la tabla de resultados en la pull request, un solo comentario, actualizado en
+  cada ejecución
 
 La respuesta nombra también los informes en archivo de `megalinter-reports/` (los logs de texto, el resumen
 Markdown mostrado como resumen del job, la configuración del IDE).
@@ -169,16 +168,7 @@ Markdown mostrado como resumen del job, la configuración del IDE).
 - **"No more than 25 items are allowed"** al subir, solo en `main`: el workflow sube la carpeta
   `megalinter-reports/sarif`, un informe por linter, y GitHub acepta 25 como máximo. Una pull request ejecuta menos
   linters, por eso estaba en verde. Pida el informe fusionado, `megalinter-reports/megalinter-report.sarif`
-- **Ninguna alerta de zizmor en la pestaña Security**, y `[Sarif] ERROR: there is no SARIF output file found`
-  para ACTION_ZIZMOR en el log: con `APPLY_FIXES`, `zizmor --fix` escribe un mensaje en medio de su SARIF, y
-  MegaLinter lo descartaba. Corregido por [#9786](https://github.com/oxsecurity/megalinter/pull/9786): la
-  imagen beta incluye la corrección. Los resultados de los demás linters no se ven afectados
 - **"Code scanning is not enabled"**: su fork es privado. El curso lo necesita público
-- **El envío indica `locationFromSarifResult: expected at least one location`**: un linter falló sin
-  hallazgos (una descarga fallida, por ejemplo), y MegaLinter informó del fallo sin archivo, lo que code scanning
-  rechaza para todo el informe. Corregido por
-  [#9791](https://github.com/oxsecurity/megalinter/pull/9791): la imagen beta incluye la corrección.
-  También puede volver a ejecutar el job cuando el linter pase
 
 ## Verifique su trabajo
 

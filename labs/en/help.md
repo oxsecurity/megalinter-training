@@ -16,14 +16,15 @@ lang: en
   mind. If you are not sure, say so on the lab page (comments at the bottom): it helps the next learner
 - **A check fails although the work looks done**: read the message, it names what was looked for and
   where. Most checks read the `main` branch: merge first
-- **A free service limit**: the Google AI Studio key has a quota per minute. Wait, then retry
+- **A free service limit**: the Google AI Studio key has a quota per minute and per day. Wait, then retry
 - **Your agent can not merge**: its permission mode may refuse `gh pr merge` as a risky action (Claude
   Code's auto mode does). Click **Merge pull request** on GitHub yourself, then tell the agent
 
 ## Start over
 
 - **One lab**: ask your agent to revert the commits of that lab on a branch, and do it again
-- **Everything**: delete your fork on GitHub (**Settings**, **Danger Zone**), fork again, and restart at
+- **Everything**: delete your fork on GitHub (**Settings**, **Danger Zone**) and its folder on your
+  machine, fork again, and restart at
   [Lab 1.2](level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md). Badges already earned stay yours
 
 ## Ask

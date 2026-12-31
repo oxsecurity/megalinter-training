@@ -47,7 +47,8 @@ service in without blocking anyone.
 
 - **You fork this course on GitHub.** Your agent turns the fork into the Patchwork repository: that is
   where you work, in public, and what the badge audit reads
-- **Every action is a prompt to your coding agent**, or a click in GitHub. You read what the
+- **Every action is a prompt to your coding agent**, or a click in GitHub, except the installation of the
+  tools (Lab 1.1) and one approval (Lab 2.8). You read what the
   agent proposes, accept or correct it, and check the result. Commands appear only in folded "Under the
   hood" blocks, to show what the agent ran
 - **Any of five agents works**: Claude Code, Codex, GitHub Copilot, Gemini CLI or Cursor. The prompts are

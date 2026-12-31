@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-3-exclude
   - annotated/agent/2-3-list
   - annotated/web/pr-teammate-exclude
-source_rev: "15cbfc61863d"
+source_rev: "08422721b257"
 ---
 
 # Lab 2.3 - Excluez ce qui n'est pas à vous
@@ -80,9 +80,10 @@ La clé, l'une des deux :
 - **`ADDITIONAL_EXCLUDED_DIRECTORIES: [dist, vendor]`** : MegaLinter ignore chaque dossier qui porte l'un
   de ces noms, à n'importe quelle profondeur, en plus de sa liste par défaut (`node_modules`, `.git`...).
   `EXCLUDED_DIRECTORIES` remplacerait cette liste par défaut
-- **`FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)`** : MegaLinter ignore chaque fichier dont le chemin
-  correspond à l'expression régulière, pour tous les linters. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` fait la
-  même chose pour un seul linter. Gardez-la sous forme d'une simple liste de chemins de dossiers écrits
+- **`FILTER_REGEX_EXCLUDE`** avec `web/dist/` et `web/vendor/` ajoutés aux dossiers des skills exclus au
+  Lab 1.5, comme `(.claude/skills/|.agents/skills/|web/dist/|web/vendor/)` : MegaLinter ignore chaque
+  fichier dont le chemin correspond à l'expression régulière, pour tous les linters.
+  `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` fait la même chose pour un seul linter. Gardez-la sous forme d'une simple liste de chemins de dossiers écrits
   avec `/`, sous Windows aussi : MegaLinter y lit les dossiers pour les transmettre
 
 ### 2. Prouvez que votre propre code est toujours linté
@@ -135,9 +136,9 @@ erreur.
   les exclure à la place
 - **L'agent ajoute les dossiers à `.gitignore`** : les fichiers sont déjà commités, donc `.gitignore` ne
   change rien pour eux. Demandez un réglage MegaLinter
-- **L'agent écrit une expression régulière complexe**, avec `[\\/]` pour Windows ou des groupes comme
-  `web/(dist|vendor)/` : MegaLinter compare des chemins écrits avec `/` sur tous les systèmes. Demandez la
-  forme simple `(web/dist/|web/vendor/)`, que MegaLinter transmet aux scanners de tout le dépôt
+- **L'agent écrit une expression régulière complexe**, avec `[\\/]` pour Windows :
+  MegaLinter compare des chemins écrits avec `/` sur tous les systèmes. Demandez une simple liste de dossiers,
+  que MegaLinter transmet aux scanners de tout le dépôt. Les dossiers des skills doivent y rester
 
 ## Vérifiez votre travail
 

@@ -77,8 +77,9 @@ Two problems, and a change worth keeping:
 
 - **`EXTENDS`** **(1)** loads a configuration from a URL, and nothing is there: MegaLinter stops before any
   linter runs
-- **`PYTHON_RUFF_CONFIG_FILE`** **(2)** names a file that was never committed. This one fails silently: ruff
-  runs with its own default rules, and nobody would notice
+- **`PYTHON_RUFF_CONFIG_FILE`** **(2)** names a file that was never committed. This one does not fail the run:
+  ruff uses its own default rules, and only a warning in the log says so. You do not see it yet, as `EXTENDS`
+  stops MegaLinter first
 - **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** is valid. It makes no linter faster, but none can hold CI for more
   than three minutes: this is the useful part of the change
 
@@ -97,7 +98,7 @@ Goal: Kwame's pull request green, or replaced by a working one.
     that do not exist. Get it green.
     ```
 
-2. Merge it.
+2. Merge it, and tell your agent: I merged it, go back to an up to date main.
 
 #### Why
 

@@ -1176,7 +1176,10 @@
           "NATIVE_LINTERS"
         ],
         "runner_options": [
-          "--native-setup"
+          "--native-setup",
+          "--install-hooks",
+          "--approve-repo",
+          "--revoke-repo"
         ],
         "skills": [
           "megalinter-setup",
@@ -1374,7 +1377,8 @@
         "lab-2-8"
       ],
       "--approve-repo": [
-        "lab-2-8"
+        "lab-2-8",
+        "lab-3-9"
       ],
       "--custom-flavor-linters": [
         "lab-3-6"
@@ -1394,7 +1398,8 @@
         "lab-3-8"
       ],
       "--install-hooks": [
-        "lab-2-8"
+        "lab-2-8",
+        "lab-3-9"
       ],
       "--install-linters": [
         "lab-2-2"
@@ -1419,7 +1424,8 @@
         "lab-2-2"
       ],
       "--revoke-repo": [
-        "lab-2-8"
+        "lab-2-8",
+        "lab-3-9"
       ],
       "--setup-ci": [
         "lab-3-2"

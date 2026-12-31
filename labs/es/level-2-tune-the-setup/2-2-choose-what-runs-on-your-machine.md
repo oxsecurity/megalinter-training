@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "f1f4af4ad0f6"
+source_rev: "08ab3bab1cb8"
 ---
 
 # Laboratorio 2.2 - Elija lo que se ejecuta en su máquina
@@ -128,8 +128,8 @@ errores acepta. Los umbrales del Laboratorio 1.4 se aplican a las ejecuciones na
 npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
 
-Las claves reemplazan toda la lista: el agente da los linters que se conservan y el nuevo. Cuando un linter
-sale de la lista, el log lo nombra.
+Las claves se añaden a la lista. `--native-setup-replace` reemplaza la lista en su lugar, y el log nombra los
+linters que quita.
 
 </details>
 
@@ -173,7 +173,7 @@ respuestas, de la mejor al último recurso:
 #### Lo que debería ver ahora
 
 Los linters más lentos de ambas ejecuciones con su tiempo, leído de los informes, y una respuesta para cada
-uno. Una segunda ejecución nativa, sin ningún cambio, es más rápida que la primera.
+uno.
 
 ## Si algo sale mal
 

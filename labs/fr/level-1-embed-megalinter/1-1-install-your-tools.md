@@ -19,14 +19,14 @@ screenshots:
   - annotated/agent/1-1-agent
   - annotated/agent/1-1-skills
   - annotated/agent/1-1-check
-source_rev: "e38fdbdd22cc"
+source_rev: "edb48b30418a"
 ---
 
 # Lab 1.1 - Installez votre agent et le plugin MegaLinter
 
 Tout ce que vous faites dans ce cours passe par un agent de code. Ce lab l'installe, ainsi que les quelques
-outils dont il a besoin, et le plugin MegaLinter qui lui apprend à mettre MegaLinter en place. C'est le
-seul lab où vous tapez les commandes vous-même.
+outils dont il a besoin, et le plugin MegaLinter qui lui apprend à mettre MegaLinter en place. À part une
+approbation au Lab 2.8, c'est le seul lab où vous tapez les commandes vous-même.
 
 ## La situation
 
@@ -67,7 +67,8 @@ Objectif : disposer des quatre outils sur lesquels reposent MegaLinter et le cou
 
     === "Linux"
 
-        Installez Node.js 22 ou plus récent et Git depuis votre distribution, puis :
+        Installez Git depuis votre distribution, et Node.js 24 LTS (24.11 ou plus récent) depuis
+        [nodejs.org](https://nodejs.org/), car les distributions en fournissent souvent un plus ancien. Puis :
 
         ```bash title="Lancez dans un terminal"
         curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -199,8 +200,8 @@ Objectif : donner à votre agent les skills MegaLinter : mise en place, vérific
 Le plugin installe quatre skills : `megalinter` (le point d'entrée), `megalinter-setup`, `megalinter-check`
 et `megalinter-fix`. Un skill est un ensemble d'instructions que votre agent charge quand une tâche y
 correspond : grâce à eux, « mettre MegaLinter en place » signifie lancer l'installeur officiel avec les
-bonnes options, pas improviser. Claude Code et Cursor reçoivent aussi trois sous-agents qui gardent les
-longs logs de CI hors de la conversation.
+bonnes options, pas improviser. Claude Code, Cursor et GitHub Copilot reçoivent aussi trois
+sous-agents qui gardent les longs logs de CI hors de la conversation.
 
 #### Vous devriez maintenant voir
 
@@ -214,7 +215,8 @@ d'entrée `megalinter` à `megalinter-fix` **(2)**, et les sous-agents que les s
 - **`winget` est introuvable** : mettez à jour « App Installer » depuis le Microsoft Store, ou installez
   chaque outil depuis son site web
 - **`gh auth login` échoue derrière un proxy d'entreprise** : utilisez `gh auth login --with-token` avec un
-  token créé sur [github.com/settings/tokens](https://github.com/settings/tokens)
+  token créé sur [github.com/settings/tokens](https://github.com/settings/tokens), avec les scopes `repo`,
+  `workflow`, `read:org` et `gist`
 - **L'agent ne liste pas les skills** : redémarrez-le. Avec Claude Code, `/plugin` indique si
   `megalinter@megalinter` est activé
 

@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-5-pre
   - annotated/agent/3-5-post
-source_rev: "34df189377fb"
+source_rev: "4d714fd826f9"
 ---
 
 # Lab 3.5 - Commandes avant et après
@@ -52,7 +52,7 @@ Objectif : mypy voit les vrais types des dépendances.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    En suivant https://megalinter.io/latest/config-precommands/, faites voir à mypy les types
+    En suivant https://megalinter.io/beta/config-precommands/, faites voir à mypy les types
     des dépendances de l'API (api/requirements.txt, et les stubs de requests et PyYAML) avec
     PYTHON_MYPY_PRE_COMMANDS. Expliquez où elle s'exécute.
     ```
@@ -116,11 +116,8 @@ request. Il installe avec le `pip` de l'environnement virtuel de mypy **(7)**, �
 
 ## En cas de problème
 
-- **`Could not open requirements file` avec `venv:` et `cwd: workspace`** : les versions de MegaLinter
-  sans [cette correction](https://github.com/oxsecurity/megalinter/pull/9787) lancent une commande
-  `venv` depuis le dossier de l'environnement virtuel, quel que soit son `cwd`. Appelez plutôt le `pip`
-  de l'environnement par son chemin : `/venvs/mypy/bin/pip install -r api/requirements.txt`, avec
-  `cwd: workspace`
+- **`Could not open requirements file`** : la commande a besoin de `cwd: workspace`, pour s'exécuter depuis la
+  racine du dépôt
 - **La pré-commande échoue et MegaLinter s'arrête** : `continue_if_failed: false` le fait s'arrêter
   exprès. Lisez la sortie de la commande dans le log
 - **mypy signale maintenant de nouvelles erreurs** : il voit plus de types, donc il trouve plus de
@@ -135,4 +132,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.5
 
 ## Pour aller plus loin
 
-- [Pré-commandes](https://megalinter.io/latest/config-precommands/) et [post-commandes](https://megalinter.io/latest/config-postcommands/)
+- [Pré-commandes](https://megalinter.io/beta/config-precommands/) et [post-commandes](https://megalinter.io/beta/config-postcommands/)

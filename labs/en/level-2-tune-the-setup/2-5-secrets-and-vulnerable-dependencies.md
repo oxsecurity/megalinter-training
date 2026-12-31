@@ -109,9 +109,8 @@ Goal: the whole hackathon on `main`, green.
 
     ```text title="Ask your agent"
     Fix what is still red, as in Lab 2.4: a fix first, otherwise a configuration or an
-    exception with its reason. The packages pylint and ty miss are installed in CI
-    only, with the PRE_COMMANDS of each linter: these two linters stay in CI.
-    Push, and watch the pull request until it is green.
+    exception with its reason. The packages pylint and ty miss are installed with
+    the PRE_COMMANDS of each linter. Push, and watch the pull request until it is green.
     ```
 
 3. When the agent says MegaLinter is green **(10)**, open the pull request on GitHub: all checks have

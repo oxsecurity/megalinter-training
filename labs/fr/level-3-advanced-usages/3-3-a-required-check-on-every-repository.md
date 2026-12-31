@@ -17,12 +17,12 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "d2d8a373e3ba"
+source_rev: "6b70ee9bcff7"
 ---
 
 # Lab 3.3 - Un check obligatoire sur chaque dépôt
 
-Au Lab 1.6, vous avez créé un ruleset en cliquant, pour un dépôt. Une plateforme en a beaucoup, et la
+Au Lab 1.6, vous avez créé un ruleset à la main, pour un dépôt. Une plateforme en a beaucoup, et la
 règle doit être la même partout : ce lab la fait écrire par votre agent via l'API GitHub, puis fait
 entrer les corrections de la CLI derrière elle.
 
@@ -103,8 +103,8 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 #### Vous devriez maintenant voir
 
 Dans `megalinter-training-cli`, **Settings**, **Rulesets** liste le ruleset (`main`, ou le nom que votre agent lui a donné) comme Active, et la zone de
-merge de la pull request de l'installation montre les checks **MegaLinter** comme **Required** **(1)**,
-et le bouton de merge reste gris **(2)** tant qu'ils échouent :
+merge de la pull request de l'installation montre chaque check **MegaLinter** comme **Required** **(1)** :
+deux, ou trois quand le workflow envoie aussi ses résultats à l'onglet Security. Le bouton de merge reste gris **(2)** tant qu'ils échouent :
 
 ![La zone de merge de la pull request d'installation de la CLI : trois checks MegaLinter en échec, chacun marqué Required, et un bouton de merge gris](../../_assets/annotated/web/cli-required.png)
 

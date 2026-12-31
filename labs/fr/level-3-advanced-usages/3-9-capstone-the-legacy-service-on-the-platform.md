@@ -7,7 +7,7 @@ lab: 9
 lang: fr
 depends_on:
   variables: [EXTENDS, DISABLE_ERRORS_LINTERS, NATIVE_LINTERS]
-  runner_options: [--native-setup]
+  runner_options: [--native-setup, --install-hooks, --approve-repo, --revoke-repo]
   skills: [megalinter-setup, megalinter-check, megalinter-fix]
   linters: [PYTHON_RUFF, PYTHON_BANDIT, BASH_SHELLCHECK, DOCKERFILE_HADOLINT, SQL_SQLFLUFF, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL]
   reporters: []
@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
-source_rev: "f18e5672f4d4"
+source_rev: "3c2d7d3e5447"
 ---
 
 # Lab 3.9 - Défi final : le service historique sur toute la configuration plateforme

@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-12-why
   - annotated/agent/2-12-fix
-source_rev: "a07c3ae75959"
+source_rev: "fc647c41b2e0"
 ---
 
 # Laboratorio 2.12 - Diagnostique una configuración rota
@@ -79,8 +79,9 @@ Dos problemas, y un cambio que vale la pena conservar:
 
 - **`EXTENDS`** **(1)** carga una configuración desde una URL, y allí no hay nada: MegaLinter se detiene
   antes de que se ejecute ningún linter
-- **`PYTHON_RUFF_CONFIG_FILE`** **(2)** nombra un archivo del que nunca se hizo commit. Este falla en
-  silencio: ruff se ejecuta con sus propias reglas por defecto, y nadie se daría cuenta
+- **`PYTHON_RUFF_CONFIG_FILE`** **(2)** nombra un archivo del que nunca se hizo commit. Este no hace
+  fallar la ejecución: ruff usa sus propias reglas por defecto, y solo lo dice una advertencia en el log. Usted
+  todavía no la ve, porque `EXTENDS` detiene MegaLinter antes
 - **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** es válido. No hace más rápido a ningún linter, pero ninguno puede
   retener la CI más de tres minutos: esta es la parte útil del cambio
 
@@ -99,7 +100,7 @@ Objetivo: la pull request de Kwame en verde, o sustituida por una que funcione.
     a archivos que no existen. Póngala en verde.
     ```
 
-2. Fusiónela.
+2. Fusiónela, y dígale a su agente: la he fusionado, vuelva a un main actualizado.
 
 #### Por qué
 

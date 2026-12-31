@@ -498,13 +498,16 @@ export const rules = {
   "2.10": async (ev) => {
     const config = (await ev.config("patchwork", "main"))?.config;
     const workflow = await workflowEnv(ev);
-    if (String(setting(config, workflow, "LLM_ADVISOR_ENABLED")).toLowerCase() !== "true") {
+    // The installer's workflow sets an expression that skips the pull requests of the bots: MegaLinter reads
+    // it before the configuration file, so it counts as on
+    const enabled = /^\s*LLM_ADVISOR_ENABLED\s*:\s*(["']?true["']?\s*(#.*)?$|[>|]-?\s*$|\$\{\{)/im.test(workflow);
+    if (!enabled && String(setting(config, workflow, "LLM_ADVISOR_ENABLED")).toLowerCase() !== "true") {
       return miss("LLM_ADVISOR_ENABLED is not true");
     }
     if (!/_API_KEY\s*:\s*\$\{\{\s*secrets\./.test(workflow)) {
       return miss("The workflow does not pass the model key from a repository secret");
     }
-    const comment = (await ev.issueComments()).find((item) => /AI-Powered Fix Suggestions/i.test(item.body || ""));
+    const comment = await ev.commentWith(/AI-Powered Fix Suggestions/i);
     return comment ? pass("The LLM advisor commented a pull request", comment.created_at) : miss("No pull request comment with AI-Powered Fix Suggestions yet");
   },
 
