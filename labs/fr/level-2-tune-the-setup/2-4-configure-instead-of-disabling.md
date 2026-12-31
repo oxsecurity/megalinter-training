@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "b47c4d2e05b9"
+source_rev: "c797b9bca2a5"
 ---
 
 # Lab 2.4 - Configurez les linters au lieu de les désactiver
@@ -164,8 +164,8 @@ Objectif : les seuils du Lab 1.4 supprimés.
    l'exécution reste verte. S'il reste un seuil ou le titre `### What is inside`, envoyez :
 
     ```text title="Demandez à votre agent"
-    Remboursez la dette MegaLinter acceptée au Niveau 1 : corrigez ces erreurs, puis
-    supprimez les seuils.
+    Sur cette branche aussi, remboursez la dette MegaLinter acceptée au Niveau 1 :
+    corrigez ces erreurs, puis supprimez les seuils.
     ```
 
 #### Pourquoi
@@ -200,8 +200,9 @@ Objectif : aucune désactivation sans raison, nulle part.
 1. Envoyez **(13)** :
 
     ```text title="Demandez à votre agent"
-    Listez chaque exception de ce dépôt avec sa raison : linters et règles désactivés,
-    seuils, et suppressions en ligne. Corrigez celles qui n'ont pas de raison.
+    Listez chaque exception de cette branche avec sa raison : linters et règles
+    désactivés, seuils, et suppressions en ligne. Corrigez ici aussi celles qui n'ont
+    pas de raison.
     ```
 
 #### Pourquoi
@@ -258,6 +259,9 @@ Lab 2.5, avant le merge.
 - **La vérification dit que `docs/hackathon.md` contient encore le problème MD030** : l'agent a jeté la
   correction de votre run natif avec les changements de fins de ligne d'autres fichiers. Demandez-lui de
   garder les corrections faites par MegaLinter
+- **L'agent travaille sur une nouvelle branche, ou ouvre une autre pull request** : demandez-lui de ramener ses
+  commits sur la branche des coéquipiers, et de fermer l'autre pull request. Les Labs 2.2 à 2.5 se passent
+  tous sur cette branche
 - **`ty` signale toujours `yaml` et `requests` sur votre machine** : un run natif ignore les
   `PRE_COMMANDS` tant que vous n'avez pas approuvé le dépôt, au Lab 2.8. La CI les lance
 - **L'agent remplace `random.choice` par `secrets.choice`** : cela ne fait que faire taire le linter, et la

@@ -121,7 +121,8 @@ Goal: decide from the pull request alone, as a reviewer does.
 
     ![The MegaLinter comment of the feature pull request: Success with warnings, and a linter under its maximum of errors](../../_assets/annotated/web/pr-feature-comment.png)
 
-2. When both checks are green, merge the pull request.
+2. When both checks are green, merge the pull request, and tell your agent: I merged it, go back to an up to
+   date main.
 
 #### Why
 

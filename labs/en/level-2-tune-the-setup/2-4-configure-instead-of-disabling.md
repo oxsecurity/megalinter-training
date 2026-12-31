@@ -157,8 +157,8 @@ Goal: the thresholds of Lab 1.4 gone.
    `### What is inside` heading is left, send:
 
     ```text title="Ask your agent"
-    Pay back the MegaLinter debt we accepted in Level 1: fix those errors, then remove
-    the thresholds.
+    On this branch too, pay back the MegaLinter debt we accepted in Level 1: fix those
+    errors, then remove the thresholds.
     ```
 
 #### Why
@@ -192,8 +192,8 @@ Goal: no disable without a reason, anywhere.
 1. Send **(13)**:
 
     ```text title="Ask your agent"
-    List every exception in this repository with its reason: disabled linters and
-    rules, thresholds, and inline suppressions. Fix the ones without a reason.
+    List every exception on this branch with its reason: disabled linters and rules,
+    thresholds, and inline suppressions. Fix the ones without a reason, here too.
     ```
 
 #### Why
@@ -247,6 +247,8 @@ only run in CI, such as pylint or checkov, may be left: the agent fixes them in 
 
 - **The check says `docs/hackathon.md` still holds the MD030 problem**: the agent discarded the fix of your
   native run with the line-ending changes of other files. Ask it to keep the fixes MegaLinter made
+- **The agent works on a new branch, or opens another pull request**: ask it to bring its commits to the
+  teammates' branch, and to close the other pull request. Labs 2.2 to 2.5 all happen on that branch
 - **`ty` still reports `yaml` and `requests` on your machine**: a native run ignores the
   `PRE_COMMANDS` until you approve the repository, in Lab 2.8. CI runs them
 - **The agent swaps `random.choice` for `secrets.choice`**: it only silences the linter, and the check of

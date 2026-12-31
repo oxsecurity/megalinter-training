@@ -25,7 +25,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-6-claim
   - annotated/web/claim-form
-source_rev: "fb00e7e37f28"
+source_rev: "88b695c57f9e"
 ---
 
 # Laboratorio 1.6 - Proyecto final: proteja main y entregue una funcionalidad en verde
@@ -125,7 +125,8 @@ Objetivo: decidir solo a partir de la pull request, como hace un revisor.
 
     ![El comentario de MegaLinter de la pull request de la funcionalidad: Success with warnings, y un linter por debajo de su máximo de errores](../../_assets/annotated/web/pr-feature-comment.png)
 
-2. Cuando ambas comprobaciones estén en verde, fusione la pull request.
+2. Cuando ambas comprobaciones estén en verde, fusione la pull request, y dígale a su agente: la he fusionado,
+   vuelva a un main actualizado.
 
 #### Por qué
 

@@ -25,7 +25,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-6-claim
   - annotated/web/claim-form
-source_rev: "fb00e7e37f28"
+source_rev: "88b695c57f9e"
 ---
 
 # Lab 1.6 - Défi final : protégez main et livrez une fonctionnalité au vert
@@ -128,7 +128,8 @@ Objectif : décider à partir de la seule pull request, comme le fait un relecte
 
     ![Le commentaire MegaLinter de la pull request de la fonctionnalité : succès avec des avertissements, et un linter sous son maximum d'erreurs](../../_assets/annotated/web/pr-feature-comment.png)
 
-2. Quand les deux vérifications sont vertes, mergez la pull request.
+2. Quand les deux vérifications sont vertes, mergez la pull request, et dites à votre agent : je l'ai mergée,
+   revenez sur un main à jour.
 
 #### Pourquoi
 

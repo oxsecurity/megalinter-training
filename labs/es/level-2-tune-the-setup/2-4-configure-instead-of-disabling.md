@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "b47c4d2e05b9"
+source_rev: "c797b9bca2a5"
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -165,8 +165,8 @@ Objetivo: los umbrales del Laboratorio 1.4 eliminados.
    sigue en verde. Si queda un umbral o el título `### What is inside`, envíe:
 
     ```text title="Pídale a su agente"
-    Salde la deuda de MegaLinter que aceptamos en el Nivel 1: corrija esos errores y luego
-    elimine los umbrales.
+    También en esta rama, salde la deuda de MegaLinter que aceptamos en el Nivel 1:
+    corrija esos errores y luego elimine los umbrales.
     ```
 
 #### Por qué
@@ -201,8 +201,8 @@ Objetivo: ninguna desactivación sin motivo, en ninguna parte.
 1. Envíe **(13)**:
 
     ```text title="Pídale a su agente"
-    Liste cada excepción de este repositorio con su motivo: linters y reglas desactivados,
-    umbrales y supresiones en línea. Corrija las que no tengan motivo.
+    Liste cada excepción de esta rama con su motivo: linters y reglas desactivados,
+    umbrales y supresiones en línea. Corrija también aquí las que no tengan motivo.
     ```
 
 #### Por qué
@@ -259,6 +259,9 @@ pylint o checkov: el agente los corrige en el Laboratorio 2.5, antes de la fusi�
 - **La comprobación dice que `docs/hackathon.md` todavía tiene el problema MD030**: el agente descartó la
   corrección de su ejecución nativa junto con los cambios de fin de línea de otros archivos. Pídale que
   conserve las correcciones hechas por MegaLinter
+- **El agente trabaja en una rama nueva, o abre otra pull request**: pídale que lleve sus commits a la rama de
+  los compañeros de equipo y que cierre la otra pull request. Los Laboratorios 2.2 a 2.5 ocurren todos en
+  esa rama
 - **`ty` sigue señalando `yaml` y `requests` en su máquina**: una ejecución nativa ignora los
   `PRE_COMMANDS` hasta que usted apruebe el repositorio, en el Laboratorio 2.8. La CI los ejecuta
 - **El agente cambia `random.choice` por `secrets.choice`**: eso solo silencia el linter, y la verificación
