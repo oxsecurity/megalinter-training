@@ -122,6 +122,8 @@ The pull request merged, green, and no `HACKATHON-TODO` left on `main`.
 ## If it goes wrong
 
 - **The agent leaves the plugin on a branch**: MegaLinter reads it from `main`. Ask your agent to merge it
+- **cspell fails too, on files it did not check before**: it checks every file that the other linters check, and
+  your plugin takes them all. Add the real words to `.cspell.json`, in the pull request of step 3
 - **The linter lints 0 files** (`has no file to lint` in the log): `lint_all_files: true` keeps a linter
   active, it does not give it files. Ask your agent for `file_extensions: ["*"]` in the descriptor
 - **Issues are disabled on your fork**: GitHub turns them off on forks. Turn them on in **Settings**,

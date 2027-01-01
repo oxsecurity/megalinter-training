@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "da7388b17dcb"
+source_rev: "de9e0cb5fa93"
 ---
 
 # Laboratorio 3.4 - Su propia regla como plugin de MegaLinter
@@ -124,6 +124,8 @@ La pull request fusionada, en verde, y ningún `HACKATHON-TODO` en `main`.
 
 - **El agente deja el plugin en una rama**: MegaLinter lo lee desde `main`. Pídale a su agente que lo
   fusione
+- **cspell también falla, en archivos que antes no revisaba**: revisa cada archivo que revisan los demás linters, y
+  su plugin los toma todos. Agregue las palabras reales a `.cspell.json`, en la pull request del paso 3
 - **El linter analiza 0 archivos** (`has no file to lint` en el log): `lint_all_files: true` mantiene un
   linter activo, no le da archivos. Pídale a su agente `file_extensions: ["*"]` en el descriptor
 - **Las issues están desactivadas en su fork**: GitHub las desactiva en los forks. Actívelas en

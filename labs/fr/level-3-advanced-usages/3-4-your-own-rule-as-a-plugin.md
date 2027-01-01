@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "da7388b17dcb"
+source_rev: "de9e0cb5fa93"
 ---
 
 # Lab 3.4 - Votre propre règle sous forme de plugin MegaLinter
@@ -125,6 +125,9 @@ La pull request mergée, au vert, et plus aucun `HACKATHON-TODO` sur `main`.
 
 - **L'agent laisse le plugin sur une branche** : MegaLinter le lit depuis `main`. Demandez à votre agent de
   le merger
+- **cspell échoue aussi, sur des fichiers qu'il ne vérifiait pas avant** : il vérifie chaque fichier que les autres
+  linters vérifient, et votre plugin les prend tous. Ajoutez les vrais mots à `.cspell.json`, dans la pull
+  request de l'étape 3
 - **Le linter analyse 0 fichier** (`has no file to lint` dans le log) : `lint_all_files: true` garde un
   linter actif, il ne lui donne pas de fichiers. Demandez à votre agent `file_extensions: ["*"]` dans le
   descripteur
