@@ -39,14 +39,14 @@ lang: en
 
 Your agent runs the course command for you. What it does:
 
-| Command                    | What it does                                                                  |
-|:---------------------------|:------------------------------------------------------------------------------|
-| `init`                     | Turns your fork into the Patchwork repository (Lab 1.2)                       |
-| `check --lab N.M`          | Checks one lab, from your public repositories                                 |
-| `check --level N`          | Checks every lab of a level                                                   |
-| `status`                   | Shows how far you are                                                         |
-| `teammate N.M`             | Opens the pull request of a teammate (Labs 2.1, 2.12, 2.13)                   |
-| `scaffold cli` or `legacy` | Writes a Level 3 project into a new folder                                    |
-| `claim --level N`          | Gives the link of the badge claim form                                        |
+| Command                    | What it does                                                |
+|:---------------------------|:------------------------------------------------------------|
+| `init`                     | Turns your fork into the Patchwork repository (Lab 1.2)     |
+| `check --lab N.M`          | Checks one lab, from your public repositories               |
+| `check --level N`          | Checks every lab of a level                                 |
+| `status`                   | Shows how far you are                                       |
+| `teammate N.M`             | Opens the pull request of a teammate (Labs 2.1, 2.12, 2.13) |
+| `scaffold cli` or `legacy` | Writes a Level 3 project into a new folder                  |
+| `claim --level N`          | Gives the link of the badge claim form                      |
 
 Each one is run as `npx -y github:oxsecurity/megalinter-training <command>`.

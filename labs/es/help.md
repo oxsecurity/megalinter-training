@@ -2,7 +2,7 @@
 title: "Ayuda"
 description: "Qué hacer cuando un laboratorio no sale como está escrito: las causas habituales, cómo volver a empezar y dónde preguntar."
 lang: es
-source_rev: "da481c489b0d"
+source_rev: "0dbf6ef14818"
 ---
 
 # Ayuda
@@ -46,14 +46,14 @@ source_rev: "da481c489b0d"
 
 Su agente ejecuta el comando del curso por usted. Lo que hace:
 
-| Comando                    | Lo que hace                                                                   |
-|:---------------------------|:------------------------------------------------------------------------------|
-| `init`                     | Convierte su fork en el repositorio de Patchwork (Laboratorio 1.2)            |
-| `check --lab N.M`          | Verifica un laboratorio, a partir de sus repositorios públicos                |
-| `check --level N`          | Verifica todos los laboratorios de un nivel                                   |
-| `status`                   | Muestra cuánto ha avanzado                                                    |
-| `teammate N.M`             | Abre la pull request de un compañero (Laboratorios 2.1, 2.13, 2.12)           |
-| `scaffold cli` o `legacy`  | Escribe un proyecto del Nivel 3 en una carpeta nueva                          |
-| `claim --level N`          | Da el enlace del formulario de reclamación de la insignia                     |
+| Comando                   | Lo que hace                                                         |
+|:--------------------------|:--------------------------------------------------------------------|
+| `init`                    | Convierte su fork en el repositorio de Patchwork (Laboratorio 1.2)  |
+| `check --lab N.M`         | Verifica un laboratorio, a partir de sus repositorios públicos      |
+| `check --level N`         | Verifica todos los laboratorios de un nivel                         |
+| `status`                  | Muestra cuánto ha avanzado                                          |
+| `teammate N.M`            | Abre la pull request de un compañero (Laboratorios 2.1, 2.13, 2.12) |
+| `scaffold cli` o `legacy` | Escribe un proyecto del Nivel 3 en una carpeta nueva                |
+| `claim --level N`         | Da el enlace del formulario de reclamación de la insignia           |
 
 Cada uno se ejecuta como `npx -y github:oxsecurity/megalinter-training <command>`.

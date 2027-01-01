@@ -2,7 +2,7 @@
 title: "Aide"
 description: "Que faire quand un lab ne se déroule pas comme prévu : les causes habituelles, comment recommencer, et où poser vos questions."
 lang: fr
-source_rev: "da481c489b0d"
+source_rev: "0dbf6ef14818"
 ---
 
 # Aide
@@ -44,14 +44,14 @@ source_rev: "da481c489b0d"
 
 Votre agent lance la commande du cours pour vous. Ce qu'elle fait :
 
-| Commande                   | Ce qu'elle fait                                                               |
-|:---------------------------|:------------------------------------------------------------------------------|
-| `init`                     | Transforme votre fork en dépôt Patchwork (Lab 1.2)                            |
-| `check --lab N.M`          | Vérifie un lab, à partir de vos dépôts publics                                |
-| `check --level N`          | Vérifie tous les labs d'un niveau                                             |
-| `status`                   | Montre où vous en êtes                                                        |
-| `teammate N.M`             | Ouvre la pull request d'un coéquipier (Labs 2.1, 2.12, 2.13)                  |
-| `scaffold cli` ou `legacy` | Écrit un projet du Niveau 3 dans un nouveau dossier                           |
-| `claim --level N`          | Donne le lien du formulaire de demande de badge                               |
+| Commande                   | Ce qu'elle fait                                              |
+|:---------------------------|:-------------------------------------------------------------|
+| `init`                     | Transforme votre fork en dépôt Patchwork (Lab 1.2)           |
+| `check --lab N.M`          | Vérifie un lab, à partir de vos dépôts publics               |
+| `check --level N`          | Vérifie tous les labs d'un niveau                            |
+| `status`                   | Montre où vous en êtes                                       |
+| `teammate N.M`             | Ouvre la pull request d'un coéquipier (Labs 2.1, 2.12, 2.13) |
+| `scaffold cli` ou `legacy` | Écrit un projet du Niveau 3 dans un nouveau dossier          |
+| `claim --level N`          | Donne le lien du formulaire de demande de badge              |
 
 Chacune se lance avec `npx -y github:oxsecurity/megalinter-training <command>`.
