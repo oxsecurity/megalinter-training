@@ -104,8 +104,8 @@ not the JSON report or the total of the errors. What needs them is a step of the
 In the MegaLinter job log, the pre-command before the linters and your summary at the end, and the
 pull request merged green.
 
-If `main` failed first, the agent tells why **(9)**: the pre-command never ran in the pull request. It
-installs with the `pip` of mypy's virtual environment **(7)**, next to your summary **(8)**, and proves
+If `main` failed first, the agent tells why **(9)**: the pre-command never ran in the pull request. The
+packages go to mypy's virtual environment **(7)**, next to your summary **(8)**, and the agent proves
 the fix with a run of the whole repository before you merge **(10)**:
 
 ![VS Code shows the mypy pre-command and the POST_COMMANDS summary in .mega-linter.yml, beside the agent's cause, fix and proof](../../_assets/annotated/agent/3-5-post.png)

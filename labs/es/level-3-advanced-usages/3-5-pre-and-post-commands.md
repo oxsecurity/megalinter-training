@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-5-pre
   - annotated/agent/3-5-post
-source_rev: "4d714fd826f9"
+source_rev: "d561a57d8384"
 ---
 
 # Laboratorio 3.5 - Comandos previos y posteriores
@@ -110,7 +110,7 @@ En el log del job de MegaLinter, el comando previo antes de los linters y su res
 pull request fusionada en verde.
 
 Si `main` falló primero, el agente explica por qué **(9)**: el comando previo nunca se ejecutó en la pull
-request. Instala con el `pip` del entorno virtual de mypy **(7)**, junto a su resumen **(8)**, y prueba la
+request. Los paquetes van al entorno virtual de mypy **(7)**, junto a su resumen **(8)**, y el agente prueba la
 corrección con una ejecución de todo el repositorio antes de que usted fusione **(10)**:
 
 ![VS Code muestra el comando previo de mypy y el resumen POST_COMMANDS en .mega-linter.yml, junto a la causa, la corrección y la prueba del agente](../../_assets/annotated/agent/3-5-post.png)

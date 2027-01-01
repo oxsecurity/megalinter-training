@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-5-pre
   - annotated/agent/3-5-post
-source_rev: "4d714fd826f9"
+source_rev: "d561a57d8384"
 ---
 
 # Lab 3.5 - Commandes avant et après
@@ -109,8 +109,8 @@ Dans le log du job MegaLinter, la pré-commande avant les linters et votre résu
 request mergée au vert.
 
 Si `main` a d'abord échoué, l'agent dit pourquoi **(9)** : la pré-commande n'a jamais tourné dans la pull
-request. Il installe avec le `pip` de l'environnement virtuel de mypy **(7)**, à côté de votre résumé
-**(8)**, et prouve la correction par un run de tout le dépôt avant que vous ne mergiez **(10)** :
+request. Les paquets vont dans l'environnement virtuel de mypy **(7)**, à côté de votre résumé **(8)**, et
+l'agent prouve la correction par un run de tout le dépôt avant que vous ne mergiez **(10)** :
 
 ![VS Code montre la pré-commande de mypy et le résumé POST_COMMANDS dans .mega-linter.yml, à côté de la cause, de la correction et de la preuve données par l'agent](../../_assets/annotated/agent/3-5-post.png)
 
