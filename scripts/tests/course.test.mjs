@@ -200,11 +200,15 @@ test("Lab 2.11 passes on a merged MegaLinter upgrade of the workflow", async () 
     file: async () => "updates:\n  - package-ecosystem: github-actions\n",
     fileCommits: async () => [{ commit: { committer: { date: "2026-11-30T10:00:00Z" } } }],
     mergedPulls: async () => [{ number: 7, title: "Upgrade MegaLinter to v11", merged_at: "2026-12-01T10:00:00Z" }],
+    teammatePull: async () => null,
     pullFiles: async () => [".github/workflows/mega-linter.yml"],
   };
   const result = await rules["2.11"](ev);
   assert.equal(result.ok, true);
   assert.match(result.message, /#7 upgraded it/);
+  const later = await rules["2.11"]({ ...ev, teammatePull: async () => ({ created_at: "2026-11-30T18:00:00Z" }) });
+  assert.equal(later.ok, true);
+  assert.doesNotMatch(later.message, /#7/, "a pull request merged after Lab 2.12 started is not the upgrade");
 });
 
 test("Lab 2.11 passes with nothing to upgrade, and never cites a MegaLinter pull request of an earlier lab", async () => {
@@ -213,6 +217,7 @@ test("Lab 2.11 passes with nothing to upgrade, and never cites a MegaLinter pull
     file: async () => "updates:\n  - package-ecosystem: github-actions\n",
     fileCommits: async () => [{ commit: { committer: { date: "2026-12-08T08:40:00Z" } } }],
     mergedPulls: async () => [{ number: 13, title: "Run MegaLinter with the Patchwork custom flavor", merged_at: "2026-12-08T06:41:52Z" }],
+    teammatePull: async () => null,
     pullFiles: async () => [".github/workflows/mega-linter.yml"],
   };
   const result = await rules["2.11"](ev);

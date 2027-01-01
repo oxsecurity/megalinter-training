@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **Labs 1.3 to 3.9** say to tell your agent when you merged its pull request, so that it goes on from an up to date `main`
+- **Lab 1.3** has you choose the linters to leave out before you read their findings, and gives the reason of each one
+- **Lab 2.4** keeps the debt and the exceptions on the teammates' branch: some agents opened other pull requests for
+  them. It also gives prompts to answer every question of the agent at once
+- **Lab 2.7** says when to skip step 2: with the fixes already on, an agent could loosen the workflow
+- **Lab 2.10**: the check accepts the `LLM_ADVISOR_ENABLED` that the installer writes, and finds the suggestions that
+  a later run replaced in the comment
+- **Lab 2.11**: the check no longer takes a pull request of a later lab for an upgrade of MegaLinter
+- **Lab 3.4** explains why cspell can fail when you add your plugin
+- **Lab 3.5**: the packages of the mypy pre-command go to its own environment, without the path of its `pip`
+- **Lab 3.7** gives the addresses that Grafana Cloud needs for the logs and the metrics
+- **Lab 3.8** says what to do when only the code scanning check is red
+- Links to pages of MegaLinter that do not exist in the released version go to the beta documentation
 - **Lab 2.8** uses the new `--always-approve-repo` of native mode, so that the hooks do not ask for your approval
   again after each lab, and says when to prefer `--approve-repo`. The last lab of Level 3 says how to remove it
 - **Lab 3.1**: once the repository is always approved, your machine applies the shared configuration too
