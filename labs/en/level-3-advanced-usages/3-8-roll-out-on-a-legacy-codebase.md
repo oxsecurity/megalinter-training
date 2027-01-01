@@ -143,6 +143,9 @@ another linter), tells what it changed **(7)**, and the one behavior that change
   carries it. Ask for a new pull request from `main`
 - **The last commit, "[MegaLinter] Apply linters fixes", waits for an approval or has no check**: as in Lab
   2.7, ask your agent to pull it and push an empty commit
+- **The two runs are green, and the MegaLinter check of GitHub code scanning is red**: it reports the errors of the
+  files that the setup added, even from a linter in debt. Ask your agent to fix these ones, often words missing
+  in `.cspell.json`
 - **The diff mode lints nothing**: the checkout must fetch the history (`fetch-depth: 0`)
 - **The agent wants to fix everything at once**: refuse; a 300-line diff across a whole service is the
   review nobody does well

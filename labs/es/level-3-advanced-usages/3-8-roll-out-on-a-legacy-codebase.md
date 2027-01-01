@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-8-setup
   - annotated/web/legacy-debt
   - annotated/agent/3-8-pay
-source_rev: "993b816f25f8"
+source_rev: "ffe98cdba035"
 ---
 
 # Laboratorio 3.8 - Despliegue en un código heredado sin bloquear al equipo
@@ -148,6 +148,9 @@ ser otro **(6)**, dice lo que cambió **(7)** y el único comportamiento que cam
   pull request la lleva. Pida una nueva pull request desde `main`
 - **El último commit, "[MegaLinter] Apply linters fixes", espera una aprobación o no tiene ninguna
   comprobación**: como en el Laboratorio 2.7, pida a su agente que lo traiga y haga push de un commit vacío
+- **Las dos ejecuciones están en verde y el check MegaLinter del code scanning de GitHub está en rojo**: señala los
+  errores de los archivos que agregó la configuración, incluso los de un linter en deuda. Pídale a su agente que
+  corrija esos, a menudo palabras que faltan en `.cspell.json`
 - **El modo diff no analiza nada**: el checkout debe recuperar el historial (`fetch-depth: 0`)
 - **El agente quiere corregirlo todo a la vez**: niéguese; un diff de 300 líneas en todo un servicio es la
   revisión que nadie hace bien
