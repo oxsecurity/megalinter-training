@@ -731,7 +731,9 @@ export const rules = {
       return miss(`ghcr.io/${image} is not published, or not public`);
     }
     const workflow = await workflowEnv(ev);
-    return workflow.toLowerCase().includes(`${ev.login}/${ev.repoName("flavor")}`.toLowerCase())
+    // The whole name: a repository whose name only starts with it is another flavor
+    const repo = `${ev.login}/${ev.repoName("flavor")}`.toLowerCase().replace(/[.]/g, "\\.");
+    return new RegExp(`${repo}(?![\\w.-])`).test(workflow.toLowerCase())
       ? pass(`Patchwork runs your flavor ghcr.io/${image}`)
       : miss("The Patchwork workflow does not use your custom flavor");
   },

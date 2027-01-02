@@ -789,6 +789,21 @@ test("Lab 1.2 needs a fork holding Patchwork and its delivery process", async ()
   assert.equal((await rules["1.2"](ev(tree, { ...fork, fork: false }))).ok, false);
 });
 
+test("Lab 3.6 wants the flavor itself in the workflow, not another one whose name starts the same", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => ({ ok: true, json: async () => ({ token: "t", tags: ["beta"] }) }));
+  const check = (uses) =>
+    rules["3.6"]({
+      login: "Ada",
+      repoName: () => "megalinter-custom-flavor-patchwork",
+      repo: async () => ({ default_branch: "main" }),
+      file: async () => "label: patchwork",
+      megalinterWorkflow: async () => ({ text: `uses: ${uses}\n` }),
+    });
+  assert.equal((await check("docker://ghcr.io/ada/megalinter-custom-flavor-patchwork/megalinter-custom-flavor:beta")).ok, true);
+  assert.equal((await check("ada/megalinter-custom-flavor-patchwork@main")).ok, true);
+  assert.equal((await check("docker://ghcr.io/ada/megalinter-custom-flavor-patchwork-2/megalinter-custom-flavor:beta")).ok, false);
+});
+
 test("one successful MegaLinter run on a commit is enough: the other run can be running, or have failed on the network", async () => {
   const statusOf = (...runs) =>
     evidenceFor({
