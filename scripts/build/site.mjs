@@ -61,7 +61,7 @@ function levelsTable(universe, t) {
     `<div class="grid cards ml-levels" markdown>`,
     "",
     ...universe.levels.flatMap((level) => [
-      `-   ![${level.badge}](assets/badges/level-${level.level}.svg){ .off-glb .ml-level-badge width="72" }`,
+      `-   ![${level.badge}](assets/badges/level-${level.level}.svg){ .off-glb .ml-level-badge width="120" }`,
       "",
       `    [${t.level} ${level.level} - ${t.levels[level.level]}](${level.slug}/index.md){ .ml-level-title }`,
       "",
