@@ -77,7 +77,10 @@ Goal: MegaLinter in CI and on your machine, from one request.
       then open the pull request in step 4
 
     It picks the flavor from what it found: for a repository mixing this many languages, `all`. It never
-    commits or pushes without asking you.
+    pushes to `main`.
+
+    `AGENTS.md` tells agents to open a pull request for each change: yours may already open the one of the setup
+    here, before its questions. Answer them all the same, and step 4 then adds the rest to this pull request.
 
 #### Why
 

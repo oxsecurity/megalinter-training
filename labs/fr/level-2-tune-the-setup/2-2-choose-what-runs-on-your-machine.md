@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "27659efc5c7a"
+source_rev: "caff8be28ee9"
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -111,8 +111,8 @@ Objectif : `NATIVE_LINTERS` mis à jour, les nouveaux linters installés.
 2. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Commitez le changement de .mega-linter.yml sur cette branche, et annulez les
-    modifications des fichiers réécrits par MegaLinter.
+    Annulez les modifications des fichiers réécrits par MegaLinter, puis commitez le
+    changement de .mega-linter.yml sur cette branche et poussez-le.
     ```
 
 #### Pourquoi
@@ -189,7 +189,7 @@ Les linters les plus lents des deux runs avec leur durée, lue dans les rapports
 
 ## Vérifiez votre travail
 
-Le check lit la branche des coéquipiers jusqu'à ce qu'elle soit mergée.
+Le check lit la branche des coéquipiers sur GitHub jusqu'à ce qu'elle soit mergée : poussez d'abord votre commit.
 
 ```text title="Demandez à votre agent"
 Vérifiez mon travail sur le Lab 2.2 :

@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "27659efc5c7a"
+source_rev: "caff8be28ee9"
 ---
 
 # Laboratorio 2.2 - Elija lo que se ejecuta en su máquina
@@ -111,8 +111,8 @@ Objetivo: `NATIVE_LINTERS` actualizado y los nuevos linters instalados.
 2. Envíe:
 
     ```text title="Pídale a su agente"
-    Haga commit del cambio de .mega-linter.yml en esta rama, y deshaga los cambios de
-    los archivos que MegaLinter reescribió.
+    Deshaga los cambios de los archivos que MegaLinter reescribió, luego haga commit del
+    cambio de .mega-linter.yml en esta rama y haga push.
     ```
 
 #### Por qué
@@ -190,7 +190,7 @@ uno.
 
 ## Verifique su trabajo
 
-La verificación lee la rama de los compañeros de equipo hasta que se fusiona.
+La verificación lee la rama de los compañeros de equipo en GitHub hasta que se fusiona: haga push de su commit antes.
 
 ```text title="Pídale a su agente"
 Verifique mi trabajo del Laboratorio 2.2:

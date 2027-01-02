@@ -108,8 +108,8 @@ Goal: `NATIVE_LINTERS` updated, the new linters installed.
 2. Send:
 
     ```text title="Ask your agent"
-    Commit the change of .mega-linter.yml on this branch, and undo any file that
-    MegaLinter rewrote.
+    Undo any file that MegaLinter rewrote, then commit the change of .mega-linter.yml
+    on this branch and push it.
     ```
 
 #### Why
@@ -182,7 +182,7 @@ The slowest linters of both runs with their time, read from the reports, and an 
 
 ## Check your work
 
-The check reads the teammates' branch until it is merged.
+The check reads the teammates' branch on GitHub until it is merged: push your commit first.
 
 ```text title="Ask your agent"
 Check my work on Lab 2.2:

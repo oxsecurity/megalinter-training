@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: "9bcf46ed4a8e"
+source_rev: "3bd07e9293ec"
 ---
 
 # Lab 1.3 - Laissez votre agent mettre MegaLinter en place
@@ -80,7 +80,11 @@ Objectif : MegaLinter en CI et sur votre machine, en une seule demande.
       fichiers à l'étape 3, puis ouvrez la pull request à l'étape 4
 
     Il choisit la flavor d'après ce qu'il a trouvé : pour un dépôt qui mélange autant de langages, `all`. Il
-    ne commite et ne pousse jamais sans votre accord.
+    ne pousse jamais sur `main`.
+
+    `AGENTS.md` demande aux agents d'ouvrir une pull request pour chaque changement : le vôtre peut déjà ouvrir
+    ici celle de la configuration, avant ses questions. Répondez-y quand même, et l'étape 4 ajoute alors le
+    reste à cette pull request.
 
 #### Pourquoi
 

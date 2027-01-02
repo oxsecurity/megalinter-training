@@ -158,7 +158,7 @@ Goal: the thresholds of Lab 1.4 gone.
 
     ```text title="Ask your agent"
     On this branch too, pay back the MegaLinter debt we accepted in Level 1: fix those
-    errors, then remove the thresholds.
+    errors, then remove the thresholds. Fix the markdownlint warnings of README.md too.
     ```
 
 #### Why

@@ -8,6 +8,11 @@
   removed them in Level 1 because nothing used them yet. Before, its tests failed
 - **Lab 2.2** says in its prompt to leave the scanners of the whole repository in CI: some agents added secret scanners
   to your machine, and the check failed
+- **Lab 1.3** says that your agent may open the setup pull request before its questions: the instructions of Patchwork ask
+  for a pull request for each change
+- **Lab 2.2** now pushes its commit: its check reads GitHub, and it passed on the list of linters of Level 1
+- **Lab 2.4** asks for the heading of the README in its message about the debt: markdownlint does not block the run, so
+  some agents left it, and the check failed
 - **Lab 3.3** says in its prompt to fix every finding: after the "do not fix" of Lab 3.2, some agents accepted them as debt
 - **Lab 3.4** asks the agent to merge the change that turns your plugin on: some agents stopped before, and CI had nothing to show
 - **Lab 3.6**: the check no longer takes another flavor whose name starts the same for yours

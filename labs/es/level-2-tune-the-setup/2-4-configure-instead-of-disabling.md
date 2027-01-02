@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "c797b9bca2a5"
+source_rev: "4e59fafccede"
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -166,7 +166,8 @@ Objetivo: los umbrales del Laboratorio 1.4 eliminados.
 
     ```text title="Pídale a su agente"
     También en esta rama, salde la deuda de MegaLinter que aceptamos en el Nivel 1:
-    corrija esos errores y luego elimine los umbrales.
+    corrija esos errores y luego elimine los umbrales. Corrija también los avisos
+    de markdownlint de README.md.
     ```
 
 #### Por qué

@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "c797b9bca2a5"
+source_rev: "4e59fafccede"
 ---
 
 # Lab 2.4 - Configurez les linters au lieu de les désactiver
@@ -165,7 +165,8 @@ Objectif : les seuils du Lab 1.4 supprimés.
 
     ```text title="Demandez à votre agent"
     Sur cette branche aussi, remboursez la dette MegaLinter acceptée au Niveau 1 :
-    corrigez ces erreurs, puis supprimez les seuils.
+    corrigez ces erreurs, puis supprimez les seuils. Corrigez aussi les avertissements
+    markdownlint de README.md.
     ```
 
 #### Pourquoi
