@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "25eccc3f8340"
+source_rev: "c59c32610ebe"
 ---
 
 # Laboratorio 2.11 - Mantenga MegaLinter actualizado
@@ -88,6 +88,8 @@ Objetivo: una pull request de actualización, hecha por la skill.
     - **Cómo se instalaron las skills de MegaLinter**: **incluidas en el repositorio**, en el
       Laboratorio 1.5
     - **Una personalización suya entra en conflicto con la nueva plantilla**: conserve la suya
+    - **Insignia de MegaLinter en el README**: **Sin insignia**, como en el Laboratorio 1.3. La skill puede
+      preguntarlo aunque no haya nada que actualizar
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
 
 3. Fusiónela cuando esté en verde. Si el agente no encuentra nada que actualizar, no hay nada

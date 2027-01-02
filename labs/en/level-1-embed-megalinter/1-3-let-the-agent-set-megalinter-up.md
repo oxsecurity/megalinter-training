@@ -71,6 +71,7 @@ Goal: MegaLinter in CI and on your machine, from one request.
     - **Which linters run natively**: go to step 2 before answering
     - **Git hooks**: **No hooks**. You set them up in Lab 2.8
     - **What to commit first**, before the first run on your machine: **nothing yet**
+    - **MegaLinter badge in the README**: **No badge**. It shows nothing until you merge the setup, in Lab 1.4
     - **What to do with the errors of the first run**: **leave it red**. Lab 1.4 deals with them
     - **How to see MegaLinter in action**, its last question: **not yet**. You read the files in step 3,
       then open the pull request in step 4

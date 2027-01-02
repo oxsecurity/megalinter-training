@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Labs 1.3, 2.11, 3.2 and 3.8** say what to answer when the agent offers a MegaLinter badge for the README, a new
+  question of the setup skill
 - **Lab 2.1**: the teammate's pull request brings back the packages it needs in `api/requirements.txt`, when your agent
   removed them in Level 1 because nothing used them yet. Before, its tests failed
 - **Lab 2.2** says in its prompt to leave the scanners of the whole repository in CI: some agents added secret scanners

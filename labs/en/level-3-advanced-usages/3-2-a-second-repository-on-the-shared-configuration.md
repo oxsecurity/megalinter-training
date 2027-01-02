@@ -83,6 +83,7 @@ Goal: a GitHub Actions workflow running MegaLinter on the CLI, extending the sha
 
 2. The `megalinter-setup` skill analyzes the project, then asks you:
     - **Where MegaLinter runs**: **CI only**. Kwame's team wants no native linters on this project
+    - **MegaLinter badge in the README**: **No badge**, as in Lab 1.3
     - **Create a pull request or run MegaLinter locally**: **Create a pull request**
 
     The agent may decide where MegaLinter runs from your prompt, and ask about the pull request in a

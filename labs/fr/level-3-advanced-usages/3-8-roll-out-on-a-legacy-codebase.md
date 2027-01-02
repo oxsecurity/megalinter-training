@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-8-setup
   - annotated/web/legacy-debt
   - annotated/agent/3-8-pay
-source_rev: "ffe98cdba035"
+source_rev: "35452e59830b"
 ---
 
 # Lab 3.8 - Déployez progressivement sur un code historique sans bloquer l'équipe
@@ -82,6 +82,7 @@ Objectif : MegaLinter activé, rien de bloquant pour l'instant, le nouveau code 
     - **Quels linters en échec vont dans la dette** : **tous**, les linters de sécurité aussi. Ils
       continuent de signaler, et ce sont les premiers à rembourser
     - **Où MegaLinter tourne** : **CI uniquement**. Les hooks natifs viennent avec le défi final, Lab 3.9
+    - **Badge MegaLinter dans le README** : **Pas de badge**, comme au Lab 1.3
     - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
     - **Comment trouver les linters en échec**, s'il ne peut pas lancer MegaLinter avec Docker : **par un run de
       CI sur tout le dépôt, avec un commit temporaire** qu'il annule ensuite

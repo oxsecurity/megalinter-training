@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-2-setup
   - annotated/agent/3-2-where
-source_rev: "bb09d2cb48ce"
+source_rev: "e26df3c4984a"
 ---
 
 # Lab 3.2 - Un second dépôt sur la configuration partagée
@@ -86,6 +86,7 @@ Objectif : un workflow GitHub Actions qui lance MegaLinter sur la CLI et étend 
 2. Le skill `megalinter-setup` analyse le projet, puis vous demande :
     - **Où MegaLinter tourne** : **CI uniquement**. L'équipe de Kwame ne veut pas de linters natifs sur
       ce projet
+    - **Badge MegaLinter dans le README** : **Pas de badge**, comme au Lab 1.3
     - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
 
     L'agent peut déduire de votre prompt où MegaLinter tourne, et poser la question de la pull request

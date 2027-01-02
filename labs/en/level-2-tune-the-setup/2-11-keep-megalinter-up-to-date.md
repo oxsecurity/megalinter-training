@@ -83,6 +83,8 @@ Goal: an upgrade pull request, made by the skill.
 2. The `megalinter-setup` skill runs in upgrade mode, and may ask you:
     - **How the MegaLinter skills were installed**: **committed in the repository**, in Lab 1.5
     - **A customization of yours conflicts with the new template**: keep yours
+    - **MegaLinter badge in the README**: **No badge**, as in Lab 1.3. The skill may ask even when there is
+      nothing to upgrade
     - **Create a pull request or run MegaLinter locally**: **Create a pull request**
 
 3. Merge it when it is green. If the agent finds nothing to upgrade, there is nothing to merge.

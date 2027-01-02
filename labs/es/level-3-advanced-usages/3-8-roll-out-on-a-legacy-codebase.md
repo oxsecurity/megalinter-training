@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-8-setup
   - annotated/web/legacy-debt
   - annotated/agent/3-8-pay
-source_rev: "ffe98cdba035"
+source_rev: "35452e59830b"
 ---
 
 # Laboratorio 3.8 - Despliegue en un código heredado sin bloquear al equipo
@@ -83,6 +83,7 @@ Objetivo: MegaLinter activo, nada bloqueante todavía, el código nuevo cumple e
       informando, y son los primeros que hay que saldar
     - **Dónde se ejecuta MegaLinter**: **Solo CI**. Los hooks nativos llegan con el proyecto final,
       Laboratorio 3.9
+    - **Insignia de MegaLinter en el README**: **Sin insignia**, como en el Laboratorio 1.3
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
     - **Cómo encontrar los linters que fallan**, si no puede ejecutar MegaLinter con Docker: **con una ejecución de
       CI de todo el repositorio, mediante un commit temporal** que revierte después

@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-2-setup
   - annotated/agent/3-2-where
-source_rev: "bb09d2cb48ce"
+source_rev: "e26df3c4984a"
 ---
 
 # Laboratorio 3.2 - Un segundo repositorio con la configuración compartida
@@ -87,6 +87,7 @@ compartida.
 2. La skill `megalinter-setup` analiza el proyecto y luego le pregunta:
     - **Dónde se ejecuta MegaLinter**: **Solo CI**. El equipo de Kwame no quiere linters nativos en este
       proyecto
+    - **Insignia de MegaLinter en el README**: **Sin insignia**, como en el Laboratorio 1.3
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
 
     El agente puede deducir de su prompt dónde se ejecuta MegaLinter, y preguntar por la pull request en

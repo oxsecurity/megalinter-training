@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: "49046e11d886"
+source_rev: "9bcf46ed4a8e"
 ---
 
 # Lab 1.3 - Laissez votre agent mettre MegaLinter en place
@@ -73,6 +73,8 @@ Objectif : MegaLinter en CI et sur votre machine, en une seule demande.
     - **Quels linters tournent en natif** : passez à l'étape 2 avant de répondre
     - **Hooks Git** : **Pas de hooks**. Vous les mettez en place au Lab 2.8
     - **Que commiter d'abord**, avant la première exécution sur votre machine : **rien pour l'instant**
+    - **Badge MegaLinter dans le README** : **Pas de badge**. Il n'affiche rien avant le merge de la mise en place,
+      au Lab 1.4
     - **Que faire des erreurs de la première exécution** : **laisser au rouge**. Le Lab 1.4 s'en occupe
     - **Comment voir MegaLinter en action**, sa dernière question : **pas encore**. Vous lisez les
       fichiers à l'étape 3, puis ouvrez la pull request à l'étape 4

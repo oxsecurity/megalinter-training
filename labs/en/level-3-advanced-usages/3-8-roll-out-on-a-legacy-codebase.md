@@ -80,6 +80,7 @@ Goal: MegaLinter on, nothing blocking yet, new code held to the standard.
     - **Which failing linters go to the debt**: **all of them**, the security linters too. They keep
       reporting, and they are the first to pay back
     - **Where MegaLinter runs**: **CI only**. The native hooks come with the capstone, Lab 3.9
+    - **MegaLinter badge in the README**: **No badge**, as in Lab 1.3
     - **Create a pull request or run MegaLinter locally**: **Create a pull request**
     - **How to find the failing linters**, if it can not run MegaLinter with Docker: **from a CI run of the whole
       repository, with a temporary commit** that it reverts afterwards

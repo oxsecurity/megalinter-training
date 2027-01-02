@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "25eccc3f8340"
+source_rev: "c59c32610ebe"
 ---
 
 # Lab 2.11 - Gardez MegaLinter à jour
@@ -89,6 +89,8 @@ Objectif : une pull request de mise à niveau, faite par le skill.
 2. Le skill `megalinter-setup` s'exécute en mode upgrade, et peut vous demander :
     - **Comment les skills MegaLinter ont été installés** : **commités dans le dépôt**, au Lab 1.5
     - **Une de vos personnalisations entre en conflit avec le nouveau modèle** : gardez la vôtre
+    - **Badge MegaLinter dans le README** : **Pas de badge**, comme au Lab 1.3. Le skill peut poser la question
+      même s'il n'y a rien à mettre à niveau
     - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
 
 3. Mergez-la quand elle est au vert. Si l'agent ne trouve rien à mettre à niveau, il n'y a rien à

@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: "49046e11d886"
+source_rev: "9bcf46ed4a8e"
 ---
 
 # Laboratorio 1.3 - Deje que su agente configure MegaLinter
@@ -72,6 +72,8 @@ Objetivo: MegaLinter en la CI y en su máquina, con una sola petición.
     - **Qué linters se ejecutan de forma nativa**: vaya al paso 2 antes de responder
     - **Git hooks**: **Sin hooks**. Los configura en el Laboratorio 2.8
     - **De qué hacer commit primero**, antes de la primera ejecución en su máquina: **de nada todavía**
+    - **Insignia de MegaLinter en el README**: **Sin insignia**. No muestra nada hasta que fusione la
+      configuración, en el Laboratorio 1.4
     - **Qué hacer con los errores de la primera ejecución**: **dejarla en rojo**. El Laboratorio 1.4 se ocupa de
       ellos
     - **Cómo ver MegaLinter en acción**, su última pregunta: **todavía no**. Lee los archivos en el paso 3
