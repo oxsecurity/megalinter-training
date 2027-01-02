@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "08ab3bab1cb8"
+source_rev: "27659efc5c7a"
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -91,10 +91,12 @@ Objectif : `NATIVE_LINTERS` mis à jour, les nouveaux linters installés.
 1. Acceptez la proposition, et gardez les exclusions pour le Lab 2.3 :
 
     ```text title="Demandez à votre agent"
-    Appliquez la liste de linters. Laissez les exclusions pour plus tard.
+    Appliquez la liste de linters, sans les scanners qui lisent tout le dépôt : ils restent
+    en CI. Laissez les exclusions pour plus tard.
     ```
 
-    Chaque scanner qui lit tout le dépôt reste en CI. Si le skill propose des hooks Git, répondez
+    Certains agents proposent aussi un scanner de secrets : sur votre machine, il lirait tout le dépôt à
+    chaque run. Si le skill propose des hooks Git, répondez
     **Pas de hooks** : vous les ajoutez au Lab 2.8.
 
     `TERRAFORM_TERRAFORM_FMT` entre dans `NATIVE_LINTERS`, dans `.mega-linter.yml` **(5)**. L'agent peut

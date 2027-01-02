@@ -89,10 +89,12 @@ Goal: `NATIVE_LINTERS` updated, the new linters installed.
 1. Accept the proposal, and keep the exclusions for Lab 2.3:
 
     ```text title="Ask your agent"
-    Apply the linter list. Leave the exclusions for later.
+    Apply the linter list, without the scanners that read the whole repository: they stay
+    in CI. Leave the exclusions for later.
     ```
 
-    Every scanner that reads the whole repository stays in CI. If the skill offers git hooks,
+    Some agents propose a secret scanner too: on your machine, it would read the whole repository on each
+    run. If the skill offers git hooks,
     answer **No hooks**: you add them in Lab 2.8.
 
     `TERRAFORM_TERRAFORM_FMT` joins `NATIVE_LINTERS` in `.mega-linter.yml` **(5)**. The agent may offer a

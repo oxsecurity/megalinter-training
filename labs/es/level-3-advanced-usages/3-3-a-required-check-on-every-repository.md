@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "6b70ee9bcff7"
+source_rev: "3a9b36e07716"
 ---
 
 # Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio
@@ -121,7 +121,8 @@ Objetivo: una comprobación MegaLinter en verde en la pull request.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Ponga en verde la pull request de configuración de megalinter-training-cli.
+    Ponga en verde la pull request de configuración de megalinter-training-cli: corrija cada
+    hallazgo, sin umbrales y sin desactivar reglas.
     ```
 
 2. La skill `megalinter-check` lee la comprobación fallida y luego `megalinter-fix` corrige los

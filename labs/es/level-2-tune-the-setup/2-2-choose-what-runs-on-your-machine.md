@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "08ab3bab1cb8"
+source_rev: "27659efc5c7a"
 ---
 
 # Laboratorio 2.2 - Elija lo que se ejecuta en su máquina
@@ -91,10 +91,12 @@ Objetivo: `NATIVE_LINTERS` actualizado y los nuevos linters instalados.
 1. Acepte la propuesta, y deje las exclusiones para el Laboratorio 2.3:
 
     ```text title="Pídale a su agente"
-    Aplique la lista de linters. Deje las exclusiones para más tarde.
+    Aplique la lista de linters, sin los escáneres que leen el repositorio completo: se
+    quedan en la CI. Deje las exclusiones para más tarde.
     ```
 
-    Todos los escáneres que leen el repositorio completo se quedan en la CI. Si la skill ofrece git hooks,
+    Algunos agentes proponen también un escáner de secretos: en su máquina, leería el repositorio completo en
+    cada ejecución. Si la skill ofrece git hooks,
     responda **Sin hooks**: los añade en el Laboratorio 2.8.
 
     `TERRAFORM_TERRAFORM_FMT` entra en `NATIVE_LINTERS` en `.mega-linter.yml` **(5)**. El agente puede

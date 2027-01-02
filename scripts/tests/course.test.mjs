@@ -706,6 +706,9 @@ test("a teammate's requirements keep the pins the learner changed", () => {
     mergeRequirements("requests==2.31.0\nflask==3.0\n", "flask==3.0\nrequests==2.31.0\npyyaml==6.0.2\n", "requests==2.32.4\nflask==3.0\nPyYAML==5.3\n"),
     "flask==3.0\nrequests==2.32.4\npyyaml==6.0.2\n",
   );
+  // A package the learner removed, unused in Level 1, comes back: the teammate's code imports it
+  assert.equal(mergeRequirements(base, "# No dependency\n", teammate), "# No dependency\nrequests==2.32.4\nPyYAML==5.3\nJinja2==2.10\n");
+  assert.equal(mergeRequirements(base, "", teammate), teammate);
 });
 
 test("a teammate's layer is applied as a patch on the learner's main", async () => {

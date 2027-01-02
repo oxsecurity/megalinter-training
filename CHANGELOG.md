@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Lab 2.1**: the teammate's pull request brings back the packages it needs in `api/requirements.txt`, when your agent
+  removed them in Level 1 because nothing used them yet. Before, its tests failed
+- **Lab 2.2** says in its prompt to leave the scanners of the whole repository in CI: some agents added secret scanners
+  to your machine, and the check failed
+- **Lab 3.3** says in its prompt to fix every finding: after the "do not fix" of Lab 3.2, some agents accepted them as debt
 - **Badges** are round, with the ox, the alpaca, MegaLinter by OX Security and a color that fills up with the level.
   They say that they are not a certification. Badges already earned change too
 - **Labs 1.3 to 3.9** say to tell your agent when you merged its pull request, so that it goes on from an up to date `main`

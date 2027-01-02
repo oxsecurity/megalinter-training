@@ -116,7 +116,8 @@ Goal: a green MegaLinter check on the pull request.
 1. Send:
 
     ```text title="Ask your agent"
-    Make the setup pull request of megalinter-training-cli green.
+    Make the setup pull request of megalinter-training-cli green: fix every finding, with no
+    threshold and no disabled rule.
     ```
 
 2. The `megalinter-check` skill reads the failed check, then `megalinter-fix` fixes the findings. If they

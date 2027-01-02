@@ -56,7 +56,8 @@ const packageName = (line) => {
 };
 
 // Three-way merge of a pip requirements file, one package per line: the teammate's change to a package
-// applies only where the learner left it as it was; a pin the learner changed or added stays
+// applies only where the learner left it as it was; a pin the learner changed or added stays. A package the
+// learner removed comes back: nothing used requests in Level 1, and the teammate's client imports it
 export function mergeRequirements(base, ours, theirs) {
   const index = (text) => {
     const map = new Map();
@@ -70,7 +71,7 @@ export function mergeRequirements(base, ours, theirs) {
   };
   const [b, o, t] = [index(base), index(ours), index(theirs)];
   const lines = [];
-  for (const line of ours.replace(/\n$/, "").split("\n")) {
+  for (const line of ours ? ours.replace(/\n$/, "").split("\n") : []) {
     const name = packageName(line);
     if (!name || o.get(name) !== b.get(name)) {
       lines.push(line);
@@ -79,7 +80,7 @@ export function mergeRequirements(base, ours, theirs) {
     }
   }
   for (const [name, line] of t) {
-    if (!o.has(name) && !b.has(name)) {
+    if (!o.has(name)) {
       lines.push(line);
     }
   }

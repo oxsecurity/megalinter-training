@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "6b70ee9bcff7"
+source_rev: "3a9b36e07716"
 ---
 
 # Lab 3.3 - Un check obligatoire sur chaque dépôt
@@ -117,7 +117,8 @@ Objectif : un check MegaLinter au vert sur la pull request.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Mettez au vert la pull request d'installation de megalinter-training-cli.
+    Mettez au vert la pull request d'installation de megalinter-training-cli : corrigez chaque
+    problème, sans seuil et sans règle désactivée.
     ```
 
 2. Le skill `megalinter-check` lit le check en échec, puis `megalinter-fix` corrige les problèmes. S'ils
