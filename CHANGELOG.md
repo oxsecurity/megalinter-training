@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **Badges** are round, with the ox, the alpaca, MegaLinter by OX Security and a color that fills up with the level.
-  Badges already earned change too
+  They say that they are not a certification. Badges already earned change too
 - **Labs 1.3 to 3.9** say to tell your agent when you merged its pull request, so that it goes on from an up to date `main`
 - **Lab 1.3** has you choose the linters to leave out before you read their findings, and gives the reason of each one
 - **Lab 2.4** keeps the debt and the exceptions on the teammates' branch: some agents opened other pull requests for

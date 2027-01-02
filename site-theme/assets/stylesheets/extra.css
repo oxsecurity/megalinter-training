@@ -59,9 +59,6 @@
   --md-default-bg-color--light: #f7f7ff;
   --md-default-bg-color--lighter: #f7f7ff;
   --md-default-bg-color--lightest: #fff;
-  --md-primary-fg-color: #061c37;
-  --md-primary-fg-color--light: #07224a;
-  --md-primary-fg-color--dark: #03101f;
   --md-primary-bg-color: #fff;
   --md-primary-bg-color--light: #f7f7ff;
   --md-accent-fg-color: #3f11f7;
@@ -99,14 +96,18 @@
   --ml-check-bg: #061c37;
 }
 
+/* The navy header is the same in light and dark mode */
+[data-md-color-scheme] {
+  --md-primary-fg-color: #061c37;
+  --md-primary-fg-color--light: #07224a;
+  --md-primary-fg-color--dark: #03101f;
+}
+
 /* Navy slate: --md-hue drives every computed dark surface in the theme */
 [data-md-color-scheme="slate"] {
   --md-hue: 212;
   --md-default-bg-color: #061c37;
   --md-default-fg-color--lightest: #1d3a5f;
-  --md-primary-fg-color: #061c37;
-  --md-primary-fg-color--light: #07224a;
-  --md-primary-fg-color--dark: #03101f;
   --md-primary-bg-color: #f7f7ff;
   --md-primary-bg-color--light: #fff;
 

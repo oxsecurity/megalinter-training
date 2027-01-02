@@ -41,16 +41,16 @@ export function badgeSvg(level, badgeName, issuer) {
   <title>${label}</title>
   <style>${FONTS}</style>
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="g${level}" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="${light}"/>
       <stop offset="1" stop-color="${dark}"/>
     </linearGradient>
-    <clipPath id="c"><circle cx="200" cy="200" r="188"/></clipPath>
+    <clipPath id="c${level}"><circle cx="200" cy="200" r="188"/></clipPath>
   </defs>
   <circle cx="200" cy="200" r="198" fill="${light}"/>
   <circle cx="200" cy="200" r="188" fill="${NIGHT}"/>
-  <g clip-path="url(#c)">
-    <path d="${wave(surface, -18)}" fill="url(#g)"/>
+  <g clip-path="url(#c${level})">
+    <path d="${wave(surface, -18)}" fill="url(#g${level})"/>
     <path d="${wave(surface + 12, 18)}" fill="${dark}" fill-opacity="0.55"/>
     <path d="M0 176 H40 M0 112 H54" stroke="#ffffff" stroke-opacity="0.7" stroke-width="3"/>
     <image href="${MASCOTS}" x="50" y="49.5" width="262" height="198.5"/>
@@ -61,6 +61,7 @@ export function badgeSvg(level, badgeName, issuer) {
   ${text(208.6, 313.3, 15.7, "#ffffff", "by", { weight: 700 })}
   <image href="${LOGO}" x="221.6" y="300.9" width="106.9" height="15.7"/>
   ${text(200, 342, 22, light, words, { weight: 700 })}
+  ${text(200, 366, 12.5, "#cfcae6", "Badge, not a certification", { weight: 700 })}
 </svg>
 `;
 }

@@ -804,6 +804,7 @@ test("each level has a self-contained round badge that shows its number and name
     assert.match(svg, /viewBox="0 0 400 400"/);
     assert.match(svg, new RegExp(`>${level.level}</text>`));
     assert.ok(svg.includes(`>${level.badge.replace(/^MegaLinter /, "")}</text>`));
+    assert.ok(svg.includes(">Badge, not a certification</text>"));
     assert.doesNotMatch(svg, /(href="|url\()(?!data:|#)/);
   }
 });
