@@ -82,8 +82,8 @@ Goal: the plugin runs on Patchwork.
 
     ```text title="Ask your agent"
     List the mega-linter-plugin-hackathon plugin of megalinter-training-config in PLUGINS of
-    the shared mega-linter-base.yml, then re-run the last MegaLinter run of Patchwork's main
-    and show me what the plugin reports.
+    the shared mega-linter-base.yml, through a pull request that you merge. Then re-run the
+    last MegaLinter run of Patchwork's main and show me what the plugin reports.
     ```
 
 #### Why

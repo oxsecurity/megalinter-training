@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "de9e0cb5fa93"
+source_rev: "14f1342f1244"
 ---
 
 # Laboratorio 3.4 - Su propia regla como plugin de MegaLinter
@@ -83,8 +83,9 @@ Objetivo: el plugin se ejecuta en Patchwork.
 
     ```text title="Pídale a su agente"
     Añada el plugin mega-linter-plugin-hackathon de megalinter-training-config a PLUGINS
-    en el mega-linter-base.yml compartido, luego vuelva a lanzar la última ejecución de
-    MegaLinter en el main de Patchwork y muéstreme lo que señala el plugin.
+    en el mega-linter-base.yml compartido, mediante una pull request que usted mismo
+    fusiona. Luego vuelva a lanzar la última ejecución de MegaLinter en el main de Patchwork
+    y muéstreme lo que señala el plugin.
     ```
 
 #### Por qué

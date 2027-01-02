@@ -7,6 +7,7 @@
 - **Lab 2.2** says in its prompt to leave the scanners of the whole repository in CI: some agents added secret scanners
   to your machine, and the check failed
 - **Lab 3.3** says in its prompt to fix every finding: after the "do not fix" of Lab 3.2, some agents accepted them as debt
+- **Lab 3.4** asks the agent to merge the change that turns your plugin on: some agents stopped before, and CI had nothing to show
 - **Lab 3.6**: the check no longer takes another flavor whose name starts the same for yours
 - **Badges** are round, with the ox, the alpaca, MegaLinter by OX Security and a color that fills up with the level.
   They say that they are not a certification. Badges already earned change too
