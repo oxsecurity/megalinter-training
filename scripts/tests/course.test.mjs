@@ -12,6 +12,7 @@ import { LAB_WORDS, formatLab, formatPage, paintPills, reflowPrompts } from "../
 import { learnByDoing, showcase } from "../build/doc-links.mjs";
 import { annotatedName, pillFromBox } from "../build/annotate.mjs";
 import { leaks, markdown, readSessions } from "../build/render-transcript.mjs";
+import { badgeSvg } from "../badges/badge-svg.mjs";
 import { linkedinUrl } from "../build/site.mjs";
 import { compare } from "../i18n/check-structure.mjs";
 import { asList, isExcluded, isV11OrLater, megalinterActionRef, parseConfig, unjustifiedDisables, unjustifiedSuppressions } from "../lib/megalinter-config.mjs";
@@ -795,4 +796,14 @@ test("one successful MegaLinter run on a commit is enough: the other run can be 
   assert.equal(await statusOf(["completed", "success"], ["completed", "failure"]), "success");
   assert.equal(await statusOf(["completed", "failure"], ["in_progress", null]), "running");
   assert.equal(await statusOf(["completed", "failure"], ["completed", "cancelled"]), "failure");
+});
+
+test("each level has a self-contained round badge that shows its number and name", () => {
+  for (const level of readUniverse().levels) {
+    const svg = badgeSvg(level.level, level.badge, "OX Security");
+    assert.match(svg, /viewBox="0 0 400 400"/);
+    assert.match(svg, new RegExp(`>${level.level}</text>`));
+    assert.ok(svg.includes(`>${level.badge.replace(/^MegaLinter /, "")}</text>`));
+    assert.doesNotMatch(svg, /(href="|url\()(?!data:|#)/);
+  }
 });

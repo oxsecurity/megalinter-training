@@ -16,6 +16,7 @@ on:
       - "scripts/lib/pills.mjs"
       - "scripts/build/universe.mjs"
       - "scripts/badges/badge-svg.mjs"
+      - "scripts/badges/assets/**"
       - "scripts/i18n/check-translations.mjs"
       - "scripts/lib/util.mjs"
   workflow_dispatch:
